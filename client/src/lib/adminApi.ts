@@ -3,9 +3,10 @@ import type {
   AdminCategoryUpdatePayload,
   AdminItemPayload,
   Category,
+  ImportItemsResponse,
   Item,
 } from "@budget-draft/shared";
-import { apiRequest } from "./api";
+import { apiRequest, SERVER_URL } from "./api";
 
 // The admin password lives in sessionStorage: it survives a refresh but is
 // forgotten when the tab closes. Every admin request sends it as a header.
@@ -53,4 +54,16 @@ export const adminApi = {
     adminRequest<Item>(`/categories/${slug}/items`, { method: "POST", body }),
   updateItem: (id: string, body: AdminItemPayload) => adminRequest<Item>(`/items/${id}`, { method: "PUT", body }),
   deleteItem: (id: string) => adminRequest<void>(`/items/${id}`, { method: "DELETE" }),
+  importItems: (slug: string, csv: string) =>
+    adminRequest<ImportItemsResponse>(`/categories/${slug}/import`, { method: "POST", body: { csv } }),
+  // The CSV as text. A plain link can't send the password header, so it's fetched here.
+  exportItems: async (slug: string): Promise<string> => {
+    const response = await fetch(`${SERVER_URL}/api/admin/categories/${slug}/export.csv`, {
+      headers: { "x-admin-password": getAdminPassword() },
+    });
+    if (!response.ok) {
+      throw new Error(`Export failed (${response.status})`);
+    }
+    return response.text();
+  },
 };

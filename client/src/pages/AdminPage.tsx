@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import type { AdminCategoryPayload, AdminItemPayload, Category, Item } from "@budget-draft/shared";
 import { CategoryForm } from "../components/admin/CategoryForm";
+import { CsvPanel } from "../components/admin/CsvPanel";
 import { ItemForm } from "../components/admin/ItemForm";
 import { Avatar } from "../components/Avatar";
 import { INPUT_CLASS, Label, UrgentNote } from "../components/brand/primitives";
@@ -242,6 +243,13 @@ function ItemsEditor({ slug, onItemsChanged }: { slug: string; onItemsChanged: (
         <CardTitle>Add item</CardTitle>
         <ItemForm onSave={createItem} />
       </Card>
+      <CsvPanel
+        slug={slug}
+        onImported={() => {
+          void loadItems();
+          onItemsChanged();
+        }}
+      />
       <Card className="grid gap-4">
         <CardTitle>Items {items && `(${items.length})`}</CardTitle>
         {error && <ErrorBox message={error} onRetry={() => void loadItems()} />}

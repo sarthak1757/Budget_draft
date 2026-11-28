@@ -5,6 +5,10 @@ import {
   adminCategoryUpdateSchema,
   adminItemSchema,
   categorySlugSchema,
+  itemsToCsv,
+  parseItemsCsv,
+  type ApiError,
+  type ImportItemsResponse,
 } from "@budget-draft/shared";
 import { HttpError } from "../middleware/errorHandler";
 import { requireAdmin } from "../middleware/requireAdmin";
@@ -103,6 +107,57 @@ export function adminRouter(adminPassword: string): Router {
       }
       throw error;
     }
+  });
+
+  // A category's items as a CSV file (name,price,rating,tag,emoji).
+  router.get("/categories/:slug/export.csv", async (req, res) => {
+    const slug = parseOrThrow(categorySlugSchema, req.params.slug);
+    const items = await getCategoryItems(slug);
+    if (items === null) {
+      throw new HttpError(404, "Category not found");
+    }
+    res
+      .type("text/csv; charset=utf-8")
+      .attachment(`${slug}-items.csv`)
+      .send(itemsToCsv(items));
+  });
+
+  // Imports a CSV: items are matched by name, so an existing item is updated
+  // and a new one is added. Nothing is saved unless every line is valid.
+  router.post("/categories/:slug/import", async (req, res) => {
+    const slug = parseOrThrow(categorySlugSchema, req.params.slug);
+    const csv: unknown = (req.body as { csv?: unknown } | undefined)?.csv;
+    if (typeof csv !== "string") {
+      throw new HttpError(400, "Send the file as { csv: \"...\" }");
+    }
+    const roles = await getCategoryRoles(slug);
+    if (roles === null) {
+      throw new HttpError(404, "Category not found");
+    }
+    const parsed = parseItemsCsv(csv, roles);
+    if (!parsed.ok) {
+      const count = new Set(parsed.errors.map((error) => error.line)).size;
+      const body: ApiError = {
+        error: count === 1 ? "1 line has a problem. Nothing was imported." : `${count} lines have problems. Nothing was imported.`,
+        lineErrors: parsed.errors,
+      };
+      res.status(422).json(body);
+      return;
+    }
+    const result = await ItemModel.bulkWrite(
+      parsed.items.map((item) => ({
+        updateOne: {
+          filter: { categorySlug: slug, name: item.name },
+          update:
+            item.emoji === undefined
+              ? { $set: { ...item, categorySlug: slug }, $unset: { emoji: 1 } }
+              : { $set: { ...item, categorySlug: slug } },
+          upsert: true,
+        },
+      })),
+    );
+    const response: ImportItemsResponse = { added: result.upsertedCount, updated: result.matchedCount };
+    res.json(response);
   });
 
   router.put("/items/:id", async (req, res) => {

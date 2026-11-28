@@ -1,10 +1,21 @@
 import type { AvatarId } from "../game/avatars";
+import type { CsvLineError } from "../game/itemCsv";
 import type { DraftStyle, GameMode, Phase } from "./game";
 
 // Response shapes for the REST API, shared so the client and server agree.
 
 export interface ApiError {
   error: string;
+  lineErrors?: CsvLineError[]; // CSV import: every problem, by line
+}
+
+// POST /api/admin/categories/:slug/import
+export interface ImportItemsPayload {
+  csv: string;
+}
+export interface ImportItemsResponse {
+  added: number;
+  updated: number;
 }
 
 export interface CreateRoomResponse {

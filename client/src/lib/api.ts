@@ -1,4 +1,15 @@
-import type { ApiError } from "@budget-draft/shared";
+import type { ApiError, CsvLineError } from "@budget-draft/shared";
+
+// A failed request. lineErrors is set when a CSV import lists bad lines.
+export class ApiRequestError extends Error {
+  readonly status: number;
+  readonly lineErrors: CsvLineError[];
+  constructor(message: string, status: number, lineErrors: CsvLineError[] = []) {
+    super(message);
+    this.status = status;
+    this.lineErrors = lineErrors;
+  }
+}
 
 // Where the API and Socket.io live.
 // Production: the same server that sent this page, so always our own origin.
@@ -40,7 +51,7 @@ export async function apiRequest<T>(
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     const message = isApiError(body) ? body.error : `Request failed (${response.status})`;
-    throw new Error(message);
+    throw new ApiRequestError(message, response.status, isApiError(body) ? (body.lineErrors ?? []) : []);
   }
   // The server and client share these types, so we trust the shape here.
   return body as T;

@@ -48,6 +48,8 @@ Also everywhere:
   "Join my Budget Draft room" (`server/src/linkPreview.ts`).
 - **My games** (`/games`): the last 20 games finished on this device, with every final team.
   The device keeps only the saved results' ids in localStorage; the results come from the server.
+- **Admin CSV import/export**: download a category's items as CSV, edit them in a spreadsheet
+  and import them back. Imports are all-or-nothing and list every problem by line number.
 - **Stats page** (`/stats`): the most bought items with the average price really paid, the best
   value picks (most rating per dollar, bought at least 3 times) and the most popular categories.
   Built with one MongoDB aggregation over ranked online games, backed by compound indexes on
@@ -284,6 +286,8 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `POST /api/daily` | Submit a Daily Challenge: `{ dateKey, playerName, moves }`. The server replays the moves to get the score → `{ total, rank, players }` |
 | `GET /api/daily/leaderboard?date=YYYY-MM-DD` | Top 20 for one day's daily (default today, UTC) |
 | `/api/admin/...` | Category and item CRUD, needs the `x-admin-password` header |
+| `GET /api/admin/categories/:slug/export.csv` | A category's items as CSV (`name,price,rating,tag,emoji`); text cells starting with `= + - @` get a leading `'` so spreadsheets don't run them |
+| `POST /api/admin/categories/:slug/import` | `{ csv }`: items matched by name are updated, new ones added. Every line is checked with the seed file zod schema (and the category's roles); any bad line returns 422 with `lineErrors` and nothing is saved |
 
 ### Socket events
 

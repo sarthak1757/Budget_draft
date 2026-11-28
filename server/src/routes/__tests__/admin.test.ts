@@ -92,3 +92,44 @@ describe("admin categories and items", () => {
     expect((await CategoryModel.findOne({ slug: "five-a-side" }).lean())?.roles).toEqual(["Keeper", "Outfield"]);
   });
 });
+
+describe("admin CSV import and export", () => {
+  const games = { slug: "csv-games", name: "CSV Games", emoji: "🧩", description: "Games for the CSV tests." };
+
+  it("exports a category's items as a CSV file", async () => {
+    await admin().post("/api/admin/categories", games);
+    await admin().post(`/api/admin/categories/${games.slug}/items`, { name: "Chess, the classic", price: 9, rating: 95, tag: "Strategy", emoji: "♟️" });
+    const res = await admin().get(`/api/admin/categories/${games.slug}/export.csv`);
+    expect(res.status).toBe(200);
+    expect(res.headers["content-type"]).toMatch(/^text\/csv/);
+    expect(res.headers["content-disposition"]).toContain("csv-games-items.csv");
+    expect(res.text).toBe('name,price,rating,tag,emoji\r\n"Chess, the classic",9,95,Strategy,♟️\r\n');
+    expect((await request(app).get(`/api/admin/categories/${games.slug}/export.csv`)).status).toBe(401);
+  });
+
+  it("adds new items and updates existing ones by name", async () => {
+    const csv = "name,price,rating,tag,emoji\nChess, the classic,8,96,Strategy,\nGo,7,93,Strategy,⚫\n".replace("Chess, the classic", '"Chess, the classic"');
+    const res = await admin().post(`/api/admin/categories/${games.slug}/import`, { csv });
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ added: 1, updated: 1 });
+    const chess = await ItemModel.findOne({ categorySlug: games.slug, name: "Chess, the classic" }).lean();
+    expect(chess).toMatchObject({ price: 8, rating: 96 });
+    expect(chess?.emoji).toBeUndefined(); // an empty emoji cell removes it
+    expect(await ItemModel.countDocuments({ categorySlug: games.slug })).toBe(2);
+  });
+
+  it("imports nothing and lists each bad line", async () => {
+    const before = await ItemModel.countDocuments({ categorySlug: games.slug });
+    const csv = "name,price,rating,tag\nRisk,4,70,War\nMonopoly,0,40,Family\nGo,4,101,Strategy\n";
+    const res = await admin().post(`/api/admin/categories/${games.slug}/import`, { csv });
+    expect(res.status).toBe(422);
+    expect(res.body.error).toBe("2 lines have problems. Nothing was imported.");
+    expect(res.body.lineErrors.map((error: { line: number }) => error.line)).toEqual([3, 4]);
+    expect(await ItemModel.countDocuments({ categorySlug: games.slug })).toBe(before);
+  });
+
+  it("rejects a missing body or category", async () => {
+    expect((await admin().post(`/api/admin/categories/${games.slug}/import`, {})).status).toBe(400);
+    expect((await admin().post("/api/admin/categories/nope/import", { csv: "name,price,rating,tag\n" })).status).toBe(404);
+  });
+});

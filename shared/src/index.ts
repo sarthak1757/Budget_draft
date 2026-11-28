@@ -25,3 +25,4 @@ export * from "./game/avatars";
 export * from "./game/pricing";
 export * from "./game/achievements";
 export * from "./game/series";
+export * from "./game/itemCsv";
