@@ -9,7 +9,8 @@
     "start": "node --enable-source-maps --env-file-if-exists=../.env dist/index.js",
     "seed": "tsx --env-file-if-exists=../.env src/scripts/seed.ts",
     "test": "vitest run --passWithNoTests",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "e2e:server": "tsx src/scripts/e2eServer.ts"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",

@@ -6,7 +6,8 @@
     "shared",
     "server",
     "client",
-    "tooling"
+    "tooling",
+    "e2e"
   ],
   "scripts": {
     "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
@@ -18,7 +19,8 @@
     "lint": "node --import ./tooling/use-typescript-6.mjs node_modules/eslint/bin/eslint.js --config tooling/eslint.config.js --max-warnings 0 .",
     "lint:fix": "node --import ./tooling/use-typescript-6.mjs node_modules/eslint/bin/eslint.js --config tooling/eslint.config.js --fix .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "e2e": "npm run test:e2e -w e2e"
   },
   "devDependencies": {
     "concurrently": "^10.0.7"
