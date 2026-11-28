@@ -87,4 +87,8 @@ const gameResultSchema = new Schema<GameResultDoc>({
   playedAt: { type: Date, default: Date.now, index: true },
 });
 
+// The leaderboard and stats page read ranked games only, often by category.
+gameResultSchema.index({ countsForLeaderboard: 1, categorySlug: 1 });
+gameResultSchema.index({ countsForLeaderboard: 1, playedAt: -1 });
+
 export const GameResultModel = model<GameResultDoc>("GameResult", gameResultSchema);

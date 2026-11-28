@@ -55,6 +55,9 @@ export function PageShell({ title, children, backTo }: { title?: string; childre
             <Link to="/leaderboard" className="label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory">
               Leaderboard
             </Link>
+            <Link to="/stats" className="label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory">
+              Stats
+            </Link>
             <Link to="/games" className="label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory">
               My games
             </Link>

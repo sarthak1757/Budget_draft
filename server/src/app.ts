@@ -10,6 +10,7 @@ import { adminRouter } from "./routes/admin";
 import { categoriesRouter } from "./routes/categories";
 import { dailyRouter } from "./routes/daily";
 import { leaderboardRouter } from "./routes/leaderboard";
+import { statsRouter } from "./routes/stats";
 import { resultsRouter } from "./routes/results";
 import { renderIndexHtml } from "./linkPreview";
 import { applyRateLimits, securityHeaders, type SecurityLimits } from "./security";
@@ -71,6 +72,7 @@ export function createApp(options: AppOptions): Express {
   app.use("/api/categories", categoriesRouter());
   app.use("/api/rooms", roomsRouter(options.rooms));
   app.use("/api/leaderboard", leaderboardRouter());
+  app.use("/api/stats", statsRouter());
   app.use("/api/results", resultsRouter());
   app.use("/api/daily", dailyRouter(loadAllSeedFiles(), options.now ?? (() => new Date())));
   app.use("/api/admin", adminRouter(options.adminPassword));

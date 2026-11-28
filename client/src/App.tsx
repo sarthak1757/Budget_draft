@@ -19,6 +19,7 @@ const AdminPage = lazyNamed(() => import("./pages/AdminPage"), "AdminPage");
 const DailyPage = lazyNamed(() => import("./pages/DailyPage"), "DailyPage");
 const GameDetailPage = lazyNamed(() => import("./pages/GameDetailPage"), "GameDetailPage");
 const LeaderboardPage = lazyNamed(() => import("./pages/LeaderboardPage"), "LeaderboardPage");
+const StatsPage = lazyNamed(() => import("./pages/StatsPage"), "StatsPage");
 const LocalResultsPage = lazyNamed(loadLocalResultsPage, "LocalResultsPage");
 const MyGamesPage = lazyNamed(() => import("./pages/MyGamesPage"), "MyGamesPage");
 const StyleGuidePage = lazyNamed(() => import("./pages/StyleGuidePage"), "StyleGuidePage");
@@ -54,6 +55,7 @@ export function App() {
               <Route path="/daily" element={<DailyPage />} />
               <Route path="/style-guide" element={<StyleGuidePage />} />
               <Route path="/leaderboard" element={<LeaderboardPage />} />
+              <Route path="/stats" element={<StatsPage />} />
               <Route path="/games" element={<MyGamesPage />} />
               <Route path="/games/:id" element={<GameDetailPage />} />
               <Route path="/admin" element={<AdminPage />} />

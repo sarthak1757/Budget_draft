@@ -71,3 +71,9 @@ export const WRONG_PIN_ERROR = "Wrong PIN";
 // Wrong PINs from one network for one room before it has to wait.
 export const PIN_MAX_TRIES = 5;
 export const PIN_LOCK_MS = 5 * 60 * 1000;
+
+// Stats page: an item needs this many purchases before it can be a "best value"
+// pick, so one lucky $1 buy doesn't top the list.
+export const STATS_MIN_PICKS = 3;
+// How many rows each stats list shows.
+export const STATS_LIST_LENGTH = 10;

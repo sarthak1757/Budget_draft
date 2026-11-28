@@ -48,6 +48,10 @@ Also everywhere:
   "Join my Budget Draft room" (`server/src/linkPreview.ts`).
 - **My games** (`/games`): the last 20 games finished on this device, with every final team.
   The device keeps only the saved results' ids in localStorage; the results come from the server.
+- **Stats page** (`/stats`): the most bought items with the average price really paid, the best
+  value picks (most rating per dollar, bought at least 3 times) and the most popular categories.
+  Built with one MongoDB aggregation over ranked online games, backed by compound indexes on
+  `countsForLeaderboard`.
 - **Keyboard shortcuts** on desktop: **B** buys, **P** passes, **1 / 2 / 5** are the +$1/+$2/+$5
   quick bids, and **?** opens how to play. Each button shows its key as a small hint (only with a
   mouse or trackpad). They're off while typing in a field, while a dialog is open, and with
@@ -275,6 +279,7 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `POST /api/rooms` | Create a room → `{ code }`. Optional `customItems` (20–150 `{ name, price, rating, tag }`) plays the host's own list |
 | `GET /api/rooms/:code` | Room info (phase, player count, joinable, whether it needs a PIN) |
 | `GET /api/leaderboard` | Wins, games played, best score (online games only; best score from Classic games with no extras) |
+| `GET /api/stats` | Most bought items, average price paid, best value picks (rating per dollar, items bought 3+ times) and most popular categories, from ranked online games, in one `$facet` aggregation |
 | `POST /api/results` | Store a finished local/bot game (never ranked) |
 | `POST /api/daily` | Submit a Daily Challenge: `{ dateKey, playerName, moves }`. The server replays the moves to get the score → `{ total, rank, players }` |
 | `GET /api/daily/leaderboard?date=YYYY-MM-DD` | Top 20 for one day's daily (default today, UTC) |
