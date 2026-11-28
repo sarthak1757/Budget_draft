@@ -22,6 +22,8 @@ import {
   type OnlineTimers,
   type RoomInfo,
   type RoomSnapshot,
+  type SeriesLength,
+  type SeriesState,
   type Spectator,
 } from "@budget-draft/shared";
 
@@ -52,6 +54,8 @@ export interface Room {
   customItems: Item[] | null;
   game: GameState | null; // null while in the lobby
   results: GameResults | null;
+  bestOf: SeriesLength; // the host's lobby choice: single games or Best of 3
+  series: SeriesState | null; // the current series (kept after it ends, for the winner screen)
   resultSaved: boolean;
   resultId: string | null; // set once the finished game is stored
   lastReactionAt: Record<string, number>; // playerId -> when they last sent an emoji
@@ -85,6 +89,8 @@ export function createRoom(
     customItems,
     game: null,
     results: null,
+    bestOf: 1,
+    series: null,
     resultSaved: false,
     resultId: null,
     lastReactionAt: {},
@@ -107,6 +113,13 @@ export function applyRoomSettings(room: Room, settings: GameSettings, timers: On
     voteSeconds: timers.voteSeconds,
   };
   // New rules: everyone has to look again and say they're ready.
+  resetReady(room);
+}
+
+// Single games or Best of 3. Lobby only; a new choice starts a fresh series.
+export function applyBestOf(room: Room, bestOf: SeriesLength): void {
+  room.bestOf = bestOf;
+  room.series = null;
   resetReady(room);
 }
 
@@ -350,6 +363,8 @@ export function toRoomSnapshot(room: Room): RoomSnapshot {
     results: room.results,
     customItemCount: room.customItems === null ? null : room.customItems.length,
     resultId: room.resultId,
+    bestOf: room.bestOf,
+    series: room.series,
   };
 }
 

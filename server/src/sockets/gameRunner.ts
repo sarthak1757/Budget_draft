@@ -5,7 +5,10 @@ import {
   createGame,
   endVoting,
   getCurrentPlayerId,
+  isSeriesOver,
   peekNextItem,
+  recordSeriesGame,
+  startSeries,
   toPublicItem,
   toPublicState,
   type GameResults,
@@ -79,6 +82,12 @@ export class GameRunner {
     room.players = room.players.filter((player) => player.isConnected);
     // Chat is for the lobby; nobody needs it during the game.
     room.chat = [];
+    // Best of 3: the first game (or the first after a finished series) starts a new series.
+    if (room.bestOf === 1) {
+      room.series = null;
+    } else if (room.series === null || isSeriesOver(room.series)) {
+      room.series = startSeries(room.bestOf);
+    }
     room.game = createGame({
       mode: "online",
       settings: settingsForGame(room),
@@ -218,9 +227,14 @@ export class GameRunner {
     room.results = results;
     this.io.to(room.code).emit("game:end", { state: toPublicState(game), results });
 
-    // Save once, even if something calls finish twice.
+    // Count it and save it once, even if something calls finish twice.
     if (!room.resultSaved) {
       room.resultSaved = true;
+      if (room.series !== null) {
+        room.series = recordSeriesGame(room.series, game.players, results.statsWinnerIds);
+        // The scoreboard (and the series winner) come with the room snapshot.
+        this.broadcastRoom(room);
+      }
       this.deps
         .saveResult(game, results, room.code)
         .then((resultId) => {

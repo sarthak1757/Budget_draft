@@ -1,7 +1,7 @@
 import { Eye, RotateCcw } from "lucide-react";
 import { Suspense, useEffect } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
-import { getCurrentPlayerId, type PublicPlayerState, type RoomSnapshot } from "@budget-draft/shared";
+import { getCurrentPlayerId, isSeriesOver, type PublicPlayerState, type RoomSnapshot } from "@budget-draft/shared";
 import { ArrowLink, ICON_STROKE, Label, UrgentNote } from "../components/brand/primitives";
 import { Countdown } from "../components/Countdown";
 import { YourTurnBanner } from "../components/YourTurnBanner";
@@ -9,6 +9,7 @@ import { GameBoard } from "../components/GameBoard";
 import { LobbyView } from "../components/LobbyView";
 import { ReactionBar, ReactionLayer } from "../components/Reactions";
 import { ReconnectingOverlay } from "../components/ReconnectingOverlay";
+import { SeriesScoreboard, SeriesStrip, SeriesWinner } from "../components/SeriesBoard";
 import { Button, ErrorBox, PageShell, Spinner } from "../components/ui";
 import { VotePanel } from "../components/VotePanel";
 import { fetchCategories } from "../lib/categories";
@@ -140,6 +141,7 @@ function RoomContent({ room, playerId, categories, busy, onLeave }: RoomContentP
         categories={categories}
         busy={busy}
         onChangeSettings={store.updateSettings}
+        onBestOf={store.setBestOf}
         onReady={store.setReady}
         onKick={store.kick}
         onMakeHost={store.makeHost}
@@ -154,11 +156,30 @@ function RoomContent({ room, playerId, categories, busy, onLeave }: RoomContentP
   const me: PublicPlayerState | undefined = game.players.find((player) => player.id === playerId);
   const watching = isSpectator(room, playerId);
 
+  const series = room.series;
+
   if (game.phase === "finished") {
     const isHost = room.hostId === playerId;
+    const seriesOver = series !== null && isSeriesOver(series);
+    let rematchLabel = "Rematch";
+    if (series !== null) {
+      rematchLabel = seriesOver ? "New series" : `Next game (${series.gamesPlayed + 1} of ${series.bestOf})`;
+    }
     return (
       <>
-        <h1 className="display-serif mb-10 text-5xl text-ivory sm:text-7xl">Results</h1>
+        {seriesOver ? (
+          <div className="mb-10">
+            <SeriesWinner series={series} />
+          </div>
+        ) : (
+          <h1 className="display-serif mb-10 text-5xl text-ivory sm:text-7xl">{series === null ? "Results" : `Game ${series.gamesPlayed} results`}</h1>
+        )}
+        {series !== null && (
+          <div className="mb-10">
+            <SeriesScoreboard series={series} viewerId={playerId} />
+          </div>
+        )}
+        {seriesOver && <h2 className="display-serif mb-6 text-4xl text-ivory sm:text-5xl">Last game</h2>}
         {room.results ? (
           <Suspense fallback={<Spinner />}>
             <ResultsView
@@ -171,7 +192,7 @@ function RoomContent({ room, playerId, categories, busy, onLeave }: RoomContentP
                   {isHost && (
                     <Button variant="secondary" onClick={store.rematch} disabled={busy}>
                       <RotateCcw size={16} strokeWidth={ICON_STROKE} className="mr-2 inline" aria-hidden />
-                      Rematch
+                      {rematchLabel}
                     </Button>
                   )}
                   <Button variant="ghost" onClick={onLeave}>
@@ -188,7 +209,11 @@ function RoomContent({ room, playerId, categories, busy, onLeave }: RoomContentP
           <p className="mt-6 text-sm text-mist">
             {watching
               ? "You'll get a seat in the next game when the host starts a rematch."
-              : "The host can start a rematch with everyone here."}
+              : series === null
+                ? "The host can start a rematch with everyone here."
+                : seriesOver
+                  ? "The host can start a new series with everyone here."
+                  : "The host starts the next game of the series."}
           </p>
         )}
       </>
@@ -204,15 +229,18 @@ function RoomContent({ room, playerId, categories, busy, onLeave }: RoomContentP
       );
     }
     return (
-      <VotePanel
-        voterId={me.id}
-        voterName={me.name}
-        players={game.players}
-        selectedId={game.votes[me.id]}
-        disabled={busy}
-        timer={<Countdown deadline={game.voteDeadline} totalSeconds={game.settings.voteSeconds} label="Voting closes in" />}
-        onVote={store.vote}
-      />
+      <>
+        {series !== null && <SeriesStrip series={series} />}
+        <VotePanel
+          voterId={me.id}
+          voterName={me.name}
+          players={game.players}
+          selectedId={game.votes[me.id]}
+          disabled={busy}
+          timer={<Countdown deadline={game.voteDeadline} totalSeconds={game.settings.voteSeconds} label="Voting closes in" />}
+          onVote={store.vote}
+        />
+      </>
     );
   }
 
@@ -230,6 +258,7 @@ function RoomContent({ room, playerId, categories, busy, onLeave }: RoomContentP
     <>
       <YourTurnBanner isMyTurn={isMyTurn} />
       {watching && <WatchingBanner />}
+      {series !== null && <SeriesStrip series={series} />}
       <GameBoard
         state={game}
         viewerId={playerId}

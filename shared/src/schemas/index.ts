@@ -118,6 +118,9 @@ export const roomTargetSchema = z.object({ playerId: playerIdSchema });
 
 export const peekSchema = z.object({ roundNumber: roundNumberSchema });
 
+// Lobby: a single game or a Best of 3 series.
+export const roomSeriesSchema = z.object({ bestOf: z.union([z.literal(1), z.literal(3)]) });
+
 // ---- REST payloads ----
 
 // A MongoDB id (24 hex characters), e.g. a saved game for "My games".
@@ -276,6 +279,7 @@ export type RoomTargetPayload = z.infer<typeof roomTargetSchema>;
 export type ChatPayload = z.input<typeof chatSchema>;
 export type RoomAvatarPayload = z.infer<typeof roomAvatarSchema>;
 export type PeekPayload = z.infer<typeof peekSchema>;
+export type RoomSeriesPayload = z.infer<typeof roomSeriesSchema>;
 export type CreateRoomPayload = z.infer<typeof createRoomSchema>;
 export type VoteCastPayload = z.infer<typeof voteCastSchema>;
 export type GameSettingsPayload = z.input<typeof gameSettingsSchema>;

@@ -6,6 +6,7 @@ import type {
   Reaction,
   ReactionPayload,
   RoomSnapshot,
+  SeriesLength,
   TurnActionPayload,
   TurnMove,
 } from "@budget-draft/shared";
@@ -46,6 +47,7 @@ interface OnlineStore {
   enterRoom: (code: string, name: string) => void;
   leaveRoom: () => Promise<void>;
   updateSettings: (settings: GameSettings) => Promise<void>;
+  setBestOf: (bestOf: SeriesLength) => Promise<void>;
   setReady: (ready: boolean) => Promise<void>;
   kick: (playerId: string) => Promise<void>;
   makeHost: (playerId: string) => Promise<void>;
@@ -264,6 +266,7 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
     },
 
     updateSettings: (settings) => run(() => socket.emitWithAck("room:settings", settings)),
+    setBestOf: (bestOf) => run(() => socket.emitWithAck("room:series", { bestOf })),
     setReady: (ready) => run(() => socket.emitWithAck("room:ready", { ready })),
     kick: (playerId) => run(() => socket.emitWithAck("room:kick", { playerId })),
     makeHost: (playerId) => run(() => socket.emitWithAck("room:makeHost", { playerId })),

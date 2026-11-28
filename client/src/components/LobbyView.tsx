@@ -1,7 +1,7 @@
 import { Check, Crown, Share2, UserX } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
 import { useState } from "react";
-import { MAX_PLAYERS, MAX_SLOTS, MIN_HUMANS_FOR_VOTE, MIN_SLOTS, type AvatarId, type Category, type RoomSnapshot } from "@budget-draft/shared";
+import { MAX_PLAYERS, MAX_SLOTS, MIN_HUMANS_FOR_VOTE, MIN_SLOTS, type AvatarId, type Category, type RoomSnapshot, type SeriesLength } from "@budget-draft/shared";
 import { useLayoutAnimations } from "../lib/layoutAnimations";
 import { DISTANCE, enterTransition, exitTransition, SPRING } from "../lib/motion";
 import { isTouchDevice } from "../lib/useMediaQuery";
@@ -21,6 +21,7 @@ interface LobbyViewProps {
   categories: Category[];
   busy: boolean;
   onChangeSettings: (settings: RoomSnapshot["settings"]) => void;
+  onBestOf: (bestOf: SeriesLength) => void;
   onReady: (ready: boolean) => void;
   onKick: (playerId: string) => void;
   onMakeHost: (playerId: string) => void;
@@ -30,7 +31,7 @@ interface LobbyViewProps {
   onLeave: () => void;
 }
 
-export function LobbyView({ room, playerId, categories, busy, onChangeSettings, onReady, onKick, onMakeHost, onChat, onAvatar, onStart, onLeave }: LobbyViewProps) {
+export function LobbyView({ room, playerId, categories, busy, onChangeSettings, onBestOf, onReady, onKick, onMakeHost, onChat, onAvatar, onStart, onLeave }: LobbyViewProps) {
   const [pickingAvatar, setPickingAvatar] = useState(false);
   // The player whose host controls (Make host / Remove) are open.
   const [managingId, setManagingId] = useState<string | null>(null);
@@ -220,6 +221,7 @@ export function LobbyView({ room, playerId, categories, busy, onChangeSettings, 
             </span>
           </p>
         )}
+        <SeriesPicker bestOf={room.bestOf} isHost={isHost} disabled={busy} onPick={onBestOf} />
         <Stepper
           label="Budget"
           value={settings.startingBudget}
@@ -276,6 +278,48 @@ export function LobbyView({ room, playerId, categories, busy, onChangeSettings, 
       <Button variant="ghost" onClick={onLeave}>
         Leave room
       </Button>
+    </div>
+  );
+}
+
+const SERIES_CHOICES: { bestOf: SeriesLength; label: string }[] = [
+  { bestOf: 1, label: "Single game" },
+  { bestOf: 3, label: "Best of 3" },
+];
+
+// Single games, or a Best of 3 series with a running scoreboard.
+function SeriesPicker({ bestOf, isHost, disabled, onPick }: { bestOf: SeriesLength; isHost: boolean; disabled: boolean; onPick: (bestOf: SeriesLength) => void }) {
+  if (!isHost) {
+    return (
+      <p className="flex items-baseline justify-between gap-4">
+        <Label>Match</Label>
+        <span className="display-serif text-2xl text-ivory">{bestOf === 1 ? "Single game" : `Best of ${bestOf}`}</span>
+      </p>
+    );
+  }
+  return (
+    <div className="grid gap-2">
+      <Label>Match</Label>
+      <div role="group" aria-label="Match length" className="grid grid-cols-2 gap-1 rounded-full p-1 ring-1 ring-mist/15">
+        {SERIES_CHOICES.map((choice) => {
+          const selected = choice.bestOf === bestOf;
+          return (
+            <button
+              key={choice.bestOf}
+              type="button"
+              aria-pressed={selected}
+              disabled={disabled}
+              onClick={() => {
+                if (!selected) onPick(choice.bestOf);
+              }}
+              className={`min-h-11 rounded-full text-base transition disabled:opacity-60 ${selected ? "bg-gold text-ink" : "text-ivory hover:bg-ink-hover"}`}
+            >
+              {choice.label}
+            </button>
+          );
+        })}
+      </div>
+      {bestOf > 1 && <p className="text-sm text-mist">First to 2 wins takes the series. Rematch plays the next game.</p>}
     </div>
   );
 }

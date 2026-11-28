@@ -1,7 +1,18 @@
 import { randomUUID } from "node:crypto";
-import { chatSchema, gameSettingsSchema, roomAvatarSchema, onlineTimersSchema, roomJoinSchema, roomReadySchema, roomTargetSchema, type RoomSnapshot } from "@budget-draft/shared";
+import {
+  chatSchema,
+  gameSettingsSchema,
+  roomAvatarSchema,
+  onlineTimersSchema,
+  roomJoinSchema,
+  roomReadySchema,
+  roomSeriesSchema,
+  roomTargetSchema,
+  type RoomSnapshot,
+} from "@budget-draft/shared";
 import {
   addPlayer,
+  applyBestOf,
   applyRoomSettings,
   addChatMessage,
   addSpectator,
@@ -115,6 +126,31 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       return;
     }
     applyRoomSettings(room, parsed.data, timers.data);
+    reply({ ok: true, data: null });
+    ctx.runner.broadcastRoom(room);
+  });
+
+  socket.on("room:series", (payload, ack) => {
+    const reply = safeAck<null>(ack);
+    const parsed = roomSeriesSchema.safeParse(payload);
+    if (!parsed.success) {
+      reply({ ok: false, error: "Pick a single game or Best of 3" });
+      return;
+    }
+    const room = socket.data.roomCode === undefined ? undefined : ctx.rooms.get(socket.data.roomCode);
+    if (!room) {
+      reply({ ok: false, error: "You're not in a room" });
+      return;
+    }
+    if (room.hostId !== socket.data.playerId) {
+      reply({ ok: false, error: "Only the host can change settings" });
+      return;
+    }
+    if (room.game !== null) {
+      reply({ ok: false, error: "Settings are locked once the game starts" });
+      return;
+    }
+    applyBestOf(room, parsed.data.bestOf);
     reply({ ok: true, data: null });
     ctx.runner.broadcastRoom(room);
   });

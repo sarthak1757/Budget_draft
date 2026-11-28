@@ -1,6 +1,7 @@
 import type { GameResults, GameSettings, PublicGameState } from "./game";
 import type { PublicItem } from "./item";
 import type { AvatarId } from "../game/avatars";
+import type { SeriesLength, SeriesState } from "../game/series";
 import type {
   GameSettingsPayload,
   PeekPayload,
@@ -10,6 +11,7 @@ import type {
   ChatPayload,
   RoomAvatarPayload,
   RoomJoinPayload,
+  RoomSeriesPayload,
   TurnActionPayload,
   VoteCastPayload,
 } from "../schemas";
@@ -52,6 +54,8 @@ export interface RoomSnapshot {
   results: GameResults | null;
   customItemCount: number | null; // set when the host pasted their own list
   resultId: string | null; // the saved result, once the finished game is stored
+  bestOf: SeriesLength; // 1 = single games, 3 = Best of 3
+  series: SeriesState | null; // the running (or just finished) series; null for single games
 }
 
 // Every client request gets a reply through a Socket.io acknowledgement callback.
@@ -69,6 +73,8 @@ export interface ClientToServerEvents {
   "room:makeHost": (payload: RoomTargetPayload, ack: Ack<null>) => void;
   // Lobby only, one per second per player.
   "chat:send": (payload: ChatPayload, ack: Ack<null>) => void;
+  // Host only, lobby only: single games or Best of 3.
+  "room:series": (payload: RoomSeriesPayload, ack: Ack<null>) => void;
   // Lobby only: pick a different avatar.
   "room:avatar": (payload: RoomAvatarPayload, ack: Ack<null>) => void;
   "game:start": (ack: Ack<null>) => void;

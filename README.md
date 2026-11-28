@@ -17,7 +17,7 @@ Mongoose and Socket.io.
 | Mode | How it works | Needs the server? |
 | --- | --- | --- |
 | 📱 Pass & Play | 2–4 players on one device. A "pass the device" screen between turns. | No (uses bundled data) |
-| 🌐 Online Room | Create a room, share the 6-letter code or link. Everyone taps **Ready**, and the host can start once they all have (changing a setting or a new player joining resets it). The host can tap a player to **make them host** or **remove** them (a removed player can't rejoin that room). Anyone who joins after the game started **watches** the same public board (no hidden ratings) and gets a seat on Rematch, up to 4 players. Everyone picks one of 12 **avatars** (also in local setup), shown on the board and the results. A small **lobby chat** (120 characters, one message per second, kept in memory only, closed once the game starts). The host picks the timers in the lobby (10–60s per turn, 5–20s per bid, 15–60s to vote; defaults 15s, 7s and 30s), and they stay for rematches. The host can **Rematch** from the results (same players, new shuffle), or create the room with **their own list** of 20–150 items (`name, price, rating, tag` per line, pasted from anywhere, kept for that room only). | Yes |
+| 🌐 Online Room | Create a room, share the 6-letter code or link. Everyone taps **Ready**, and the host can start once they all have (changing a setting or a new player joining resets it). The host can tap a player to **make them host** or **remove** them (a removed player can't rejoin that room). Anyone who joins after the game started **watches** the same public board (no hidden ratings) and gets a seat on Rematch, up to 4 players. Everyone picks one of 12 **avatars** (also in local setup), shown on the board and the results. A small **lobby chat** (120 characters, one message per second, kept in memory only, closed once the game starts). The host picks the timers in the lobby (10–60s per turn, 5–20s per bid, 15–60s to vote; defaults 15s, 7s and 30s), and they stay for rematches. The host can **Rematch** from the results (same players, new shuffle), or pick **Best of 3** in the lobby: a scoreboard shows between games, Rematch plays the next game, and the series winner gets their own screen (each game's top score wins it, a tie gives every tied player a win, first to 2 or the most wins after 3). The host can also create the room with **their own list** of 20–150 items (`name, price, rating, tag` per line, pasted from anywhere, kept for that room only). | Yes |
 | 🤖 Solo vs Bots | You against 1–3 bots (easy, medium or hard). | No |
 | 📅 Daily Challenge | Same category and item order for everyone today (UTC), against one hard bot. One try per day. Share your score as "Budget Draft #12 — 412 pts 🟩🟩🟨🟩⬜". | To post a score |
 
@@ -283,6 +283,7 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `room:join` (code, name, stored playerId) | `room:update` (lobby + game snapshot) |
 | `room:leave` | `item:reveal` (new item + state) |
 | `room:settings` (host only) | `game:state` (after every action) |
+| `room:series` (host only: single game or Best of 3) | |
 | `game:start` (host only) | `game:end` (final state + results) |
 | `game:rematch` (host only, after the game ends: same players, new shuffle) | |
 | `turn:action` (buy/pass/bid/veto/discount + round number) | |
