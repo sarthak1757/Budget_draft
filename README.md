@@ -48,6 +48,10 @@ Also everywhere:
   "Join my Budget Draft room" (`server/src/linkPreview.ts`).
 - **My games** (`/games`): the last 20 games finished on this device, with every final team.
   The device keeps only the saved results' ids in localStorage; the results come from the server.
+- **Keyboard shortcuts** on desktop: **B** buys, **P** passes, **1 / 2 / 5** are the +$1/+$2/+$5
+  quick bids, and **?** opens how to play. Each button shows its key as a small hint (only with a
+  mouse or trackpad). They're off while typing in a field, while a dialog is open, and with
+  Ctrl/Cmd/Alt held (`client/src/lib/shortcuts.ts`).
 - **Sound effects** for buy, pass, the last 5 seconds of a timer, and the results. They're
   generated with the Web Audio API (no audio files). The speaker button mutes them, and
   that choice is remembered in localStorage.

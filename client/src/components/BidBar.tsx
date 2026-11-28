@@ -1,5 +1,7 @@
 import { getBidBlockReason, minimumBid, type AuctionState, type PublicPlayerState } from "@budget-draft/shared";
+import { useShortcuts } from "../lib/shortcuts";
 import { Label, PillButton, UrgentNote } from "./brand/primitives";
+import { KeyHint } from "./KeyHint";
 import { RollingNumber } from "./MotionBits";
 
 // Quick-bid steps: one tap raises the high bid by this much.
@@ -27,14 +29,36 @@ export function BidBar({ auction, highBidderName, bidder, canAct, busy = false, 
     blockReason = getBidBlockReason(bidder, auction, minimum);
   }
 
+  // A quick bid is allowed when it's your turn and the budget rule lets you pay it.
+  function canBid(amount: number): boolean {
+    return canAct && !busy && bidder !== undefined && getBidBlockReason(bidder, auction, amount) === null;
+  }
+  const canPass = canAct && !busy;
+
+  // Desktop: 1, 2 and 5 raise the high bid by that much; P passes.
+  const shortcuts: Record<string, () => void> = {
+    p: () => {
+      if (canPass) onPass();
+    },
+  };
+  for (const step of QUICK_BID_STEPS) {
+    shortcuts[String(step)] = () => {
+      const amount = auction.highBid + step;
+      if (canBid(amount)) onBid(amount);
+    };
+  }
+  useShortcuts(shortcuts);
+
   const passButton = (
     <PillButton
       variant="secondary"
       className={compact ? "px-2 py-3 text-base tracking-[0.12em]" : "py-3 text-lg tracking-[0.15em]"}
-      disabled={!canAct || busy}
+      disabled={!canPass}
       onClick={onPass}
+      aria-keyshortcuts="P"
     >
       PASS
+      <KeyHint>P</KeyHint>
     </PillButton>
   );
 
@@ -56,17 +80,18 @@ export function BidBar({ auction, highBidderName, bidder, canAct, busy = false, 
         {QUICK_BID_STEPS.map((step) => {
           // With no bids yet, "+$1" means "open at $1".
           const amount = auction.highBid + step;
-          const blocked = bidder === undefined || getBidBlockReason(bidder, auction, amount) !== null;
           return (
             <PillButton
               key={step}
-              className="grid gap-0 px-2 py-3 text-lg leading-tight"
-              disabled={!canAct || busy || blocked}
+              className="relative grid gap-0 px-2 py-3 text-lg leading-tight"
+              disabled={!canBid(amount)}
               onClick={() => onBid(amount)}
               aria-label={`Bid $${amount}`}
+              aria-keyshortcuts={String(step)}
             >
               ${amount}
               <span className="label-caps opacity-80">+${step}</span>
+              <KeyHint className="absolute top-1.5 right-2">{String(step)}</KeyHint>
             </PillButton>
           );
         })}
