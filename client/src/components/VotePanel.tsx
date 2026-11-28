@@ -1,5 +1,6 @@
 import type { PublicItem, PublicPlayerState } from "@budget-draft/shared";
 import type { ReactNode } from "react";
+import { useRescueFocus } from "../lib/useRescueFocus";
 import { Hairline, Label } from "./brand/primitives";
 
 interface VotePanelProps {
@@ -26,6 +27,7 @@ function ratingTotal(team: (PublicItem | null)[]): number {
 
 // Everyone votes for the best team that isn't their own.
 export function VotePanel({ voterId, voterName, players, selectedId, disabled = false, timer, onVote }: VotePanelProps) {
+  const headingRef = useRescueFocus<HTMLHeadingElement>();
   const candidates: PublicPlayerState[] = [];
   for (const player of players) {
     if (player.id !== voterId) {
@@ -37,7 +39,9 @@ export function VotePanel({ voterId, voterName, players, selectedId, disabled = 
     <div className="grid gap-8">
       <div className="grid gap-3">
         <Label>Vote · {voterName}</Label>
-        <h1 className="display-serif text-5xl text-ivory sm:text-7xl">Vote for the best team</h1>
+        <h1 ref={headingRef} tabIndex={-1} className="display-serif text-5xl text-ivory outline-none sm:text-7xl">
+          Vote for the best team
+        </h1>
         <p className="text-mist">Pick the team you like most. You can't vote for yourself.</p>
       </div>
       {timer}

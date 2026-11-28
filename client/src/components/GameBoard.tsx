@@ -16,6 +16,7 @@ import { EASE, GAME_MOMENT, gameTransition } from "../lib/motion";
 import { useIsPhone } from "../lib/useMediaQuery";
 import { isPeekVisible, type PeekedItem } from "../lib/peek";
 import { useGameSounds } from "../lib/useGameSounds";
+import { useRescueFocus } from "../lib/useRescueFocus";
 import { buzz } from "../store/soundStore";
 import { ICON_STROKE, Label } from "./brand/primitives";
 import { ActionBar } from "./ActionBar";
@@ -73,6 +74,14 @@ export function findSelfId(players: PublicPlayerState[], viewerId: string | null
 export function GameBoard({ state, viewerId, canAct, busy = false, turnLabel, peeked = null, onMove, onPeek }: GameBoardProps) {
   useGameSounds(state);
   const isPhone = useIsPhone();
+  // The board's page heading, for screen readers: the item card, the players
+  // and the buttons all follow it. (The design has no visible title here.)
+  const headingRef = useRescueFocus<HTMLHeadingElement>();
+  const heading = (
+    <h1 ref={headingRef} tabIndex={-1} className="sr-only">
+      Draft board
+    </h1>
+  );
   const currentId = getCurrentPlayerId(state);
 
   // Whose budget decides if BUY/BID is allowed: the viewer online, the current player locally.
@@ -189,6 +198,7 @@ export function GameBoard({ state, viewerId, canAct, busy = false, turnLabel, pe
 
     return (
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
+        {heading}
         <CoinFlights state={state} />
         <OpponentStrip players={others} badges={badges} />
         {itemCard}
@@ -225,6 +235,7 @@ export function GameBoard({ state, viewerId, canAct, busy = false, turnLabel, pe
 
   return (
     <div className="grid grid-cols-2 gap-3 lg:flex lg:items-start lg:justify-center">
+      {heading}
       <CoinFlights state={state} />
       {state.players.slice(0, half).map(renderColumn)}
 

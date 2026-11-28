@@ -33,6 +33,12 @@ export function Button({ variant = "primary", className = "", ...rest }: ButtonP
 export function PageShell({ title, children, backTo }: { title?: string; children: ReactNode; backTo?: string }) {
   return (
     <div className="flex min-h-dvh flex-col">
+      <a
+        href="#main"
+        className="label-caps sr-only z-50 rounded-full bg-gold px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Skip to content
+      </a>
       {/* Padded by the notch / status bar height when installed full-screen. */}
       <header className="border-b border-mist/15 bg-ink-raised pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-1.5 sm:gap-5 sm:px-8 sm:py-2">
@@ -71,10 +77,11 @@ export function PageShell({ title, children, backTo }: { title?: string; childre
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pt-4 pb-16 sm:px-8 sm:pt-12">
+      {/* The page title sits inside <main>, so screen readers find it with the content. */}
+      <main id="main" tabIndex={-1} className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pt-4 pb-16 outline-none sm:px-8 sm:pt-12">
         {title !== undefined && <h1 className="display-serif mb-10 text-5xl text-ivory sm:text-7xl">{title}</h1>}
-        <main className="flex-1">{children}</main>
-      </div>
+        <div className="flex-1">{children}</div>
+      </main>
 
       <footer className="border-t border-mist/15 bg-ink-raised">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-8">

@@ -657,7 +657,7 @@ function TimerSpecimen({ seconds, total }: { seconds: number; total: number }) {
 function PowerChip({ Icon, name, used = false }: { Icon: LucideIcon; name: string; used?: boolean }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 ring-1 ${used ? "text-mist/50 ring-mist/20" : "text-mist ring-mist/60"}`}
+      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 ring-1 ${used ? "text-mist/70 ring-mist/20 line-through" : "text-mist ring-mist/60"}`}
     >
       <Icon size={16} strokeWidth={ICON_STROKE} className="text-gold" aria-hidden />
       <span className="label-caps">{name}</span>
@@ -725,11 +725,11 @@ function ListsSection() {
           <li className="flex items-center gap-3">
             <span className="display-serif text-2xl text-ivory">Asha</span>
             <Label className="text-gold">Host</Label>
-            <span className="ml-auto size-2 rounded-full bg-ivory" aria-label="online" />
+            <span className="ml-auto size-2 rounded-full bg-ivory" role="img" aria-label="online" />
           </li>
           <li className="flex items-center gap-3">
             <span className="display-serif text-2xl text-ivory">Ben</span>
-            <span className="ml-auto size-2 rounded-full ring-1 ring-mist/60" aria-label="offline" />
+            <span className="ml-auto size-2 rounded-full ring-1 ring-mist/60" role="img" aria-label="offline" />
           </li>
         </ul>
       </Panel>

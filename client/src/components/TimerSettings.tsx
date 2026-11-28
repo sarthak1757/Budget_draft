@@ -83,7 +83,6 @@ function SecondsPicker({ label, options, value, onPick }: SecondsPickerProps) {
               key={seconds}
               type="button"
               aria-pressed={selected}
-              aria-label={`${seconds} seconds`}
               onClick={() => onPick(seconds)}
               className={`min-h-11 min-w-11 rounded-full text-base tabular-nums transition disabled:opacity-60 ${selected ? "bg-gold text-ink" : "text-ivory hover:bg-ink-hover"}`}
             >

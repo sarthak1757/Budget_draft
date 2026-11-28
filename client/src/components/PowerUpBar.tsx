@@ -67,7 +67,7 @@ export function PowerUpBar({ state, playerId, canAct, busy = false, compact = fa
               disabled={disabled}
               onClick={() => onUse(powerUp)}
               title={used ? `${name} used` : (blockReason ?? help)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 ring-1 transition disabled:cursor-not-allowed ${used ? "text-mist/50 ring-mist/20 line-through" : "text-mist ring-mist/60 enabled:hover:bg-ink-hover disabled:opacity-60"}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 ring-1 transition disabled:cursor-not-allowed ${used ? "text-mist/70 ring-mist/20 line-through" : "text-mist ring-mist/60 enabled:hover:bg-ink-hover disabled:opacity-60"}`}
             >
               <Icon size={16} strokeWidth={ICON_STROKE} className="text-gold" aria-hidden />
               <span className="label-caps">{name}</span>
@@ -130,7 +130,7 @@ export function PowerUpBar({ state, playerId, canAct, busy = false, compact = fa
 // Used: struck through. Not usable right now: dimmer. Ready: ivory.
 function compactTone(used: boolean, disabled: boolean): string {
   if (used) {
-    return "text-mist/50 ring-mist/20 line-through";
+    return "text-mist/70 ring-mist/20 line-through";
   }
   if (disabled) {
     return "text-mist/70 ring-mist/30";

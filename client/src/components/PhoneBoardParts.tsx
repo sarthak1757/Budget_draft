@@ -90,10 +90,11 @@ function OpponentChip({ player, badges, onOpen }: { player: PublicPlayerState; b
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`${player.name}: $${player.budget} left, ${filled} of ${player.team.length} slots filled${status}. Show team`}
       className={`relative grid min-h-14 w-full gap-0.5 rounded-2xl bg-ink-raised px-2.5 py-1.5 text-left transition active:scale-[0.98] ${frame} ${badges.boughtBy === player.id ? "animate-bought" : ""} ${player.isConnected ? "" : "opacity-60"}`}
     >
-      <span className="flex min-w-0 items-center gap-1.5">
+      {/* Screen readers get the whole sentence; the short visual version is hidden from them. */}
+      <span className="sr-only">{`${player.name}: $${player.budget} left, ${filled} of ${player.team.length} slots filled${status}. Show team`}</span>
+      <span aria-hidden className="flex min-w-0 items-center gap-1.5">
         <LeaderGlow active={isHighBidder}>
           {player.isBot ? (
             <Bot size={14} strokeWidth={ICON_STROKE} className="shrink-0 text-gold" aria-hidden />
@@ -103,7 +104,7 @@ function OpponentChip({ player, badges, onOpen }: { player: PublicPlayerState; b
         </LeaderGlow>
         <Label className={`truncate tracking-[0.1em] ${isCurrent ? "text-ivory" : ""}`}>{player.name}</Label>
       </span>
-      <span className="flex items-baseline justify-between gap-1">
+      <span aria-hidden className="flex items-baseline justify-between gap-1">
         <span className="display-serif text-2xl text-ivory tabular-nums" data-budget-for={player.id}>
           ${shownBudget}
         </span>
@@ -141,21 +142,23 @@ export function MyTeamBar({ player, title, badges }: MyTeamBarProps) {
         type="button"
         aria-expanded={open}
         aria-controls="my-team-slots"
-        aria-label={`${title}: $${player.budget} left, ${filled} of ${player.team.length} slots filled`}
         onClick={() => setOpen(!open)}
         className="flex min-h-12 w-full items-center gap-3 px-4 text-left"
       >
-        {player.avatar && (
-          <LeaderGlow active={player.id === badges.highBidderId}>
-            <Avatar name={player.name} avatar={player.avatar} size="sm" />
-          </LeaderGlow>
-        )}
-        <Label className="min-w-0 flex-1 truncate text-ivory">{title}</Label>
-        <Label className="shrink-0 text-mist/80">
-          {filled}/{player.team.length}
-        </Label>
-        <span className="display-serif shrink-0 text-2xl text-ivory tabular-nums" data-budget-for={player.id}>
-          ${shownBudget}
+        <span className="sr-only">{`${title}: $${player.budget} left, ${filled} of ${player.team.length} slots filled`}</span>
+        <span aria-hidden className="contents">
+          {player.avatar && (
+            <LeaderGlow active={player.id === badges.highBidderId}>
+              <Avatar name={player.name} avatar={player.avatar} size="sm" />
+            </LeaderGlow>
+          )}
+          <Label className="min-w-0 flex-1 truncate text-ivory">{title}</Label>
+          <Label className="shrink-0 text-mist/80">
+            {filled}/{player.team.length}
+          </Label>
+          <span className="display-serif shrink-0 text-2xl text-ivory tabular-nums" data-budget-for={player.id}>
+            ${shownBudget}
+          </span>
         </span>
         <ChevronUp
           size={18}

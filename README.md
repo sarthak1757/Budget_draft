@@ -437,6 +437,23 @@ Spotting them is the skill. A test (`server/src/seed/__tests__/seedFiles.test.ts
 every file: 40+ items, valid prices and ratings, tags, unique names and the bargain/overpriced
 counts. Ratings are a playful opinion for the game, not a real-world ranking.
 
+## Accessibility
+
+- **axe on every page** (`e2e/tests/a11y.spec.ts`): every route, the how-to-play dialog,
+  and each screen of a game (hand-off, board, vote, results, online lobby) at 375px and
+  1440px, against axe's WCAG 2.1 A/AA rules and best practices. Any violation fails CI.
+- **Keyboard** (`e2e/tests/keyboard.spec.ts`): a "Skip to content" link is the first Tab
+  stop; the lobby goes top to bottom (invite, PIN, players, chat, rules, ready, start); when
+  a screen replaces the one that had focus (lobby to board, board to vote or results), focus
+  moves to the new screen's heading instead of falling back to the top of the page, so the
+  next Tab is BUY (`client/src/lib/useRescueFocus.ts`). The pass-and-play hand-off button
+  is focused as soon as it appears.
+- Fixed in this pass: the page title now sits inside `<main>`; the lobby and the board have
+  a level-one heading; the phone player chips read the same sentence as before but keep
+  their visible text in it; the online dot is announced as an image; a mystery item's rating
+  bar isn't a meter without a value; "Not ready" and used power-ups are readable (AA); and a
+  `Label` given its own colour no longer depends on stylesheet order to get it.
+
 ## Security
 
 - **Headers:** `helmet`, with a content security policy that allows only this site's own scripts,

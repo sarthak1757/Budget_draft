@@ -4,6 +4,7 @@ import { ACHIEVEMENTS, achievementsFor, pricePaid, type GameResults, type Public
 import { m } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 import { buildResultsShareText } from "../lib/shareResults";
+import { useRescueFocus } from "../lib/useRescueFocus";
 import { copyToClipboard } from "../lib/daily";
 import { DISTANCE, enterTransition, RESULTS_DELAY, SPRING, STAGGER } from "../lib/motion";
 import { buzz, playSound } from "../store/soundStore";
@@ -68,6 +69,7 @@ export function ResultsView({ players, results, actions, hideShare = false, view
     // Only when the results first appear, not on every update.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the results first appear
   }, []);
+  const winnerRef = useRescueFocus<HTMLElement>();
   const statsTie = results.statsWinnerIds.length > 1;
   const voteTie = results.voteWinnerIds.length > 1;
 
@@ -79,7 +81,7 @@ export function ResultsView({ players, results, actions, hideShare = false, view
   return (
     <div className="grid gap-12">
       {/* The winner, huge, with a chrome shape behind the letters. */}
-      <section className="relative isolate grid gap-4 overflow-hidden pb-2">
+      <section ref={winnerRef} tabIndex={-1} className="relative isolate grid gap-4 overflow-hidden pb-2 outline-none">
         {/* Smaller on phones so it stays behind the name, clear of the buttons. */}
         <ChromeBlob shape="ribbon" className="absolute -top-4 -right-8 -z-10 w-36 sm:-top-6 sm:right-[8%] sm:w-80" />
         <Label className="flex items-center gap-2 text-ivory">

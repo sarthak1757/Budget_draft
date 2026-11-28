@@ -7,8 +7,12 @@ import { Link } from "react-router";
 // ---- Text ----
 
 // Tiny uppercase letter-spaced label ("SLOT 1", "ROOM CODE", prices, timer).
+// A colour passed in className replaces the default mist (both in one class
+// list would leave the winner to the order of Tailwind's stylesheet).
+const TEXT_COLOUR = /(^|\s)text-(ink|ivory|gold|mist)/;
+
 export function Label({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <span className={`label-caps text-mist ${className}`}>{children}</span>;
+  return <span className={`label-caps ${TEXT_COLOUR.test(className) ? "" : "text-mist"} ${className}`}>{children}</span>;
 }
 
 // Small vertical label running up the side of a section, used sparingly.
@@ -151,12 +155,17 @@ export function RatingBar({ rating, className = "" }: { rating: number | null; c
       </div>
       <div
         className="h-[2px] w-full bg-mist/20"
-        role="meter"
-        aria-label="Rating"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={rating ?? undefined}
-        aria-valuetext={rating === null ? "hidden until the draft ends" : `${rating} out of 100`}
+        // A meter needs a value; a mystery item's rating has none yet.
+        {...(rating === null
+          ? { role: "img", "aria-label": "Rating hidden until the draft ends" }
+          : {
+              role: "meter",
+              "aria-label": "Rating",
+              "aria-valuemin": 0,
+              "aria-valuemax": 100,
+              "aria-valuenow": rating,
+              "aria-valuetext": `${rating} out of 100`,
+            })}
       >
         <div className="h-full bg-mist" style={{ width: `${percent}%` }} />
       </div>

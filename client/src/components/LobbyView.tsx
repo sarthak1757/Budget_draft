@@ -110,8 +110,13 @@ export function LobbyView({
   return (
     <div className="mx-auto grid max-w-xl gap-4">
       <Card className="grid justify-items-center gap-4 text-center">
-        <Label>Room code</Label>
-        <p className="display-serif max-w-full text-6xl tracking-[0.08em] text-ivory sm:text-8xl sm:tracking-[0.12em]">{room.code}</p>
+        {/* The lobby's page heading: "Room code ABC123". */}
+        <h1 className="grid max-w-full justify-items-center gap-4">
+          <Label>Room code</Label>
+          <span className="display-serif max-w-full text-6xl tracking-[0.08em] text-ivory sm:text-8xl sm:tracking-[0.12em]">
+            {room.code}
+          </span>
+        </h1>
         <Button variant="secondary" onClick={shareLink} className="w-full">
           {copied && (
             <>
@@ -461,10 +466,11 @@ function LobbyPlayerRow({ player, isMe, onManage }: LobbyPlayerRowProps) {
             Ready
           </Label>
         ) : (
-          <Label className="text-mist/60">Not ready</Label>
+          <Label className="text-mist/70">Not ready</Label>
         )}
         <span
           className={`size-2.5 rounded-full ${player.isConnected ? "bg-ivory" : "ring-1 ring-mist/60"}`}
+          role="img"
           aria-label={player.isConnected ? "online" : "offline"}
         />
       </span>
@@ -477,9 +483,10 @@ function LobbyPlayerRow({ player, isMe, onManage }: LobbyPlayerRowProps) {
     <button
       type="button"
       onClick={onManage}
-      aria-label={`Manage ${player.name}`}
       className="-mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center gap-3 rounded-2xl px-2 text-left transition hover:bg-ink-hover"
     >
+      {/* Read as "Manage Ben, Ready, online": the visible text stays in the name. */}
+      <span className="sr-only">Manage </span>
       {content}
     </button>
   );
