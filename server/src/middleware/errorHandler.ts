@@ -1,5 +1,6 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import type { ApiError } from "@budget-draft/shared";
+import { logger } from "../logger";
 
 // Throw this from a route to send a specific status code and message.
 // Express 5 passes errors from async handlers to the error handler automatically.
@@ -16,7 +17,7 @@ export const notFoundHandler: RequestHandler = (_req, _res, next) => {
   next(new HttpError(404, "Not found"));
 };
 
-export const errorHandler: ErrorRequestHandler = (error: unknown, _req, res, _next) => {
+export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _next) => {
   if (error instanceof HttpError) {
     const body: ApiError = { error: error.message };
     res.status(error.status).json(body);
@@ -36,7 +37,7 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, _req, res, _ne
     return;
   }
   // Anything else is a bug: log the details, but don't leak them to the client.
-  console.error(error);
+  logger.error({ err: error, method: req.method, url: req.url }, "Unhandled error in a request");
   const body: ApiError = { error: "Something went wrong on the server" };
   res.status(500).json(body);
 };

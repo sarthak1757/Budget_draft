@@ -3,6 +3,8 @@ import { extname, join } from "node:path";
 import cors from "cors";
 import express, { type Express } from "express";
 import mongoose from "mongoose";
+import { pinoHttp } from "pino-http";
+import { logger } from "./logger";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
 import type { RoomStore } from "./rooms/roomStore";
 import { loadAllSeedFiles } from "./seed/loadSeedFiles";
@@ -55,6 +57,22 @@ export function createApp(options: AppOptions): Express {
   if (options.behindProxy === true) {
     app.set("trust proxy", 1);
   }
+  // One log line per API request: method, path, status and time. Headers and
+  // bodies are never logged, so the admin password can't end up in the logs.
+  app.use(
+    pinoHttp({
+      logger,
+      autoLogging: { ignore: (req) => !(req.url ?? "").startsWith("/api") || req.url === "/api/health" },
+      serializers: {
+        req: (req: { method?: string; url?: string }) => ({ method: req.method, url: req.url }),
+        res: (res: { statusCode?: number }) => ({ statusCode: res.statusCode }),
+      },
+      customLogLevel: (_req, res, error) => (error !== undefined || res.statusCode >= 500 ? "error" : res.statusCode >= 400 ? "warn" : "info"),
+      // originalUrl: inside a router, req.url is only the router's part ("/check").
+      customSuccessMessage: (req, res) => `${req.method} ${(req as { originalUrl?: string }).originalUrl ?? req.url} ${res.statusCode}`,
+      customErrorMessage: (req, res) => `${req.method} ${(req as { originalUrl?: string }).originalUrl ?? req.url} ${res.statusCode}`,
+    }),
+  );
   app.use(securityHeaders(options.clientUrl));
   // Only our own front-end may call the API from a browser.
   app.use(cors({ origin: options.clientUrl }));

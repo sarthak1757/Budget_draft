@@ -1,3 +1,4 @@
+import { logger } from "../logger";
 import mongoose from "mongoose";
 
 // Used when the connection string doesn't name a database. Atlas's
@@ -32,7 +33,7 @@ export async function connectToDatabase(uri: string): Promise<void> {
     options.dbName = DEFAULT_DATABASE_NAME;
   }
   await mongoose.connect(uri, options);
-  console.log(`Connected to MongoDB (database "${mongoose.connection.name}")`);
+  logger.info({ database: mongoose.connection.name }, "Connected to MongoDB");
 }
 
 export async function disconnectFromDatabase(): Promise<void> {

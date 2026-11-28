@@ -2,6 +2,7 @@ import { loadEnv } from "./config/env";
 import { connectToDatabase } from "./db/connect";
 import { CLIENT_DIST_DIR } from "./paths";
 import { PRODUCTION_LIMITS } from "./security";
+import { logger } from "./logger";
 import { createGameServer } from "./server";
 import { MongoRoomSnapshotStore } from "./services/liveRooms";
 
@@ -25,19 +26,19 @@ async function main(): Promise<void> {
   });
   const restored = await server.restoreRooms();
   if (restored > 0) {
-    console.log(`Restored ${restored} live room${restored === 1 ? "" : "s"}`);
+    logger.info({ rooms: restored }, `Restored ${restored} live room${restored === 1 ? "" : "s"}`);
   }
   server.httpServer.listen(env.PORT, () => {
     if (production) {
-      console.log(`Budget Draft (production) listening on port ${env.PORT}`);
+      logger.info({ port: env.PORT }, "Budget Draft (production) listening");
     } else {
-      console.log(`Budget Draft server on http://localhost:${env.PORT}`);
+      logger.info({ port: env.PORT }, `Budget Draft server on http://localhost:${env.PORT}`);
     }
   });
 
   // Ctrl+C / container stop: close sockets cleanly.
   const shutdown = () => {
-    console.log("Shutting down…");
+    logger.info("Shutting down…");
     server.close().finally(() => process.exit(0));
   };
   process.on("SIGINT", shutdown);
@@ -45,6 +46,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : error);
+  logger.fatal({ err: error }, "The server could not start");
   process.exit(1);
 });

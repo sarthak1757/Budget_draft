@@ -20,6 +20,7 @@ import {
   type TurnActionPayload,
 } from "@budget-draft/shared";
 import { seatSpectators, settingsForGame, toRoomSnapshot, type Room } from "../rooms/room";
+import { logger } from "../logger";
 import type { GameServer } from "./types";
 
 export interface GameRunnerDeps {
@@ -106,6 +107,10 @@ export class GameRunner {
       roles: category.roles,
       now: this.deps.now(),
     });
+    logger.info(
+      { room: room.code, players: seated.length, category: room.settings.categorySlug, draftStyle: room.settings.draftStyle, series: room.series?.bestOf ?? 1 },
+      "game started",
+    );
     this.broadcastRoom(room);
     this.afterChange(room, 0);
     return { ok: true };
@@ -236,6 +241,9 @@ export class GameRunner {
     this.clearTimers(room.code);
     const results = computeResults(game);
     room.results = results;
+    if (!room.resultSaved) {
+      logger.info({ room: room.code, players: game.players.length, winners: results.statsWinnerIds.length, votingHeld: results.votingHeld }, "game ended");
+    }
     this.io.to(room.code).emit("game:end", { state: toPublicState(game), results });
 
     // Count it and save it once, even if something calls finish twice.
@@ -257,7 +265,7 @@ export class GameRunner {
         })
         .catch((error: unknown) => {
           // The players already saw their results; a failed save only affects the leaderboard.
-          console.error(`Could not save result for room ${room.code}:`, error);
+          logger.error({ err: error, room: room.code }, "Could not save the game result");
         });
     }
   }

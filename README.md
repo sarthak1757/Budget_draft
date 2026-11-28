@@ -126,6 +126,7 @@ at startup and stops with a clear message if one is missing.
 | `MONGO_URI` | server | `mongodb://localhost:27017/budget-draft` | Database connection. With no database name in it, `budget-draft` is used |
 | `PORT` | server | `4000` | API + Socket.io port (Render sets it) |
 | `ADMIN_PASSWORD` | server | at least 8 characters | Password for `/admin` |
+| `LOG_LEVEL` | server | optional | `debug` in development, `info` in production |
 | `CLIENT_URL` | server | `http://localhost:5173` | The only other origin allowed by CORS and sockets. Required in production |
 | `NODE_ENV` | server | `production` | `production` makes the server also serve `client/dist` |
 | `VITE_SERVER_URL` | client | `http://localhost:4000` | Development only: where the web app finds the API. A production build always uses its own origin |
@@ -436,6 +437,16 @@ counts. Ratings are a playful opinion for the game, not a real-world ranking.
   (`server/src/rooms/pin.ts`).
 - Behind Render's proxy the visitor's IP comes from `X-Forwarded-For` (`trust proxy` = 1).
   The limits are in `server/src/security.ts`.
+
+### Logging
+
+The server logs with [pino](https://getpino.io): readable coloured lines in development
+(`pino-pretty`), one JSON object per line in production (Render keeps and searches them),
+and nothing in tests. It logs one line per API request (method, path, status, time),
+socket connects and disconnects, games starting and ending, and errors with their stack.
+Headers and request bodies are never logged, and `password`, `pin`, cookies and the
+`x-admin-password` header are redacted wherever they appear (`server/src/logger.ts`, with a
+test). Set `LOG_LEVEL` (`debug`, `info`, `warn`...) to change how much is written.
 
 ## Known limits
 

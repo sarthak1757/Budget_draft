@@ -2,6 +2,7 @@ import { createServer, type Server as HttpServer } from "node:http";
 import { Server } from "socket.io";
 import type { Express } from "express";
 import { createApp } from "./app";
+import { logger } from "./logger";
 import { PinGuard } from "./rooms/pin";
 import { LIVE_ROOM_TTL_MS, RESTORE_GRACE_MS, reviveRoom, RoomSaver, type RoomSnapshotStore } from "./rooms/roomPersistence";
 import { passHostIfNeeded } from "./rooms/room";
@@ -66,7 +67,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
       ? null
       : new RoomSaver(snapshots, {
           throttleMs: options.snapshotThrottleMs,
-          onError: (error, code) => console.error(`Could not save room ${code}:`, error),
+          onError: (error, code) => logger.error({ err: error, room: code }, "Could not save the room snapshot"),
         });
   if (saver !== null) {
     rooms.listen({ created: (room) => saver.schedule(room), removed: (code) => saver.remove(code) });
@@ -90,6 +91,11 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
   };
 
   io.on("connection", (socket) => {
+    // The IP is left out on purpose; the socket id is enough to follow one connection.
+    logger.info({ socket: socket.id }, "socket connected");
+    socket.on("disconnect", (reason) => {
+      logger.info({ socket: socket.id, reason, room: socket.data.roomCode, player: socket.data.playerId }, "socket disconnected");
+    });
     registerRoomHandlers(socket, ctx);
     registerGameHandlers(socket, ctx);
   });
@@ -128,7 +134,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
         graceTimers.add(timer);
         restored += 1;
       } catch (error) {
-        console.error(`Could not restore room ${code}:`, error);
+        logger.error({ err: error, room: code }, "Could not restore a room");
       }
     }
     return restored;
