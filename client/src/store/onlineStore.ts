@@ -43,8 +43,17 @@ interface OnlineStore {
   peeked: PeekedItem | null;
   reactions: Reaction[]; // currently floating on screen
   kicked: boolean; // the host removed this player from the lobby
+  // Private rooms: the PIN to send with the next join (memory only, never stored),
+  // and the PIN this host set, so they can read it out to friends.
+  joinPin: string | null;
+  hostPin: string | null;
 
   enterRoom: (code: string, name: string) => void;
+  // From the join page, before opening the room: the PIN to join with.
+  prepareJoinPin: (pin: string | null) => void;
+  // From the room page's PIN prompt: try joining again with this PIN.
+  retryWithPin: (pin: string) => void;
+  setRoomPin: (pin: string | null) => Promise<void>;
   leaveRoom: () => Promise<void>;
   updateSettings: (settings: GameSettings) => Promise<void>;
   setBestOf: (bestOf: SeriesLength) => Promise<void>;
@@ -77,11 +86,13 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
     }
     const playerId = getStoredPlayerId(code);
     const avatar = getStoredAvatar();
+    const pin = get().joinPin;
     const payload = {
       code,
       playerName: name,
       ...(playerId === undefined ? {} : { playerId }),
       ...(avatar === undefined ? {} : { avatar }),
+      ...(pin === null ? {} : { pin }),
     };
     const response =
       timeoutMs === undefined
@@ -94,7 +105,8 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
         showToast("Back online", "success");
       }
       storePlayerId(code, response.data.playerId);
-      set({ playerId: response.data.playerId, room: response.data.room, joinError: null, connection: "connected" });
+      // Seated: reconnects use the stored player id, so the PIN isn't needed any more.
+      set({ playerId: response.data.playerId, room: response.data.room, joinError: null, connection: "connected", joinPin: null });
     } else {
       droppedConnection = false;
       set({ joinError: response.error, connection: "connected" });
@@ -240,11 +252,32 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
     peeked: null,
     reactions: [],
     kicked: false,
+    joinPin: null,
+    hostPin: null,
+
+    prepareJoinPin: (pin) => set({ joinPin: pin }),
+
+    retryWithPin: (pin) => {
+      set({ joinPin: pin, joinError: null, connection: "connecting" });
+      if (socket.connected) {
+        void sendJoin();
+      } else {
+        socket.connect();
+      }
+    },
+
+    setRoomPin: async (pin) => {
+      await run(() => socket.emitWithAck("room:pin", { pin }));
+      if (get().actionError === null) {
+        set({ hostPin: pin });
+      }
+    },
 
     enterRoom: (code, name) => {
       const upper = code.toUpperCase();
       storeName(name);
-      set({ code: upper, name, room: null, joinError: null, actionError: null, kicked: false, connection: "connecting" });
+      // A new room forgets the last room's host PIN (the join PIN is kept: the join page sets it just before).
+      set({ code: upper, name, room: null, joinError: null, actionError: null, kicked: false, connection: "connecting", hostPin: null });
       if (socket.connected) {
         void sendJoin();
       } else {
@@ -262,7 +295,7 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
       }
       socket.disconnect();
       droppedConnection = false;
-      set({ code: null, playerId: null, room: null, connection: "idle", joinError: null, reactions: [], kicked: false });
+      set({ code: null, playerId: null, room: null, connection: "idle", joinError: null, reactions: [], kicked: false, joinPin: null, hostPin: null });
     },
 
     updateSettings: (settings) => run(() => socket.emitWithAck("room:settings", settings)),

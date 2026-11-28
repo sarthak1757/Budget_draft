@@ -80,12 +80,19 @@ export const onlineTimersSchema = z.object({
 
 export const avatarSchema = z.enum(AVATAR_IDS);
 
+// Private rooms: a 4-digit PIN set by the host.
+export const pinSchema = z.string().trim().regex(/^\d{4}$/, "The PIN is 4 digits");
+
 export const roomJoinSchema = z.object({
   code: roomCodeSchema,
   playerName: playerNameSchema,
   avatar: avatarSchema.optional(),
   playerId: playerIdSchema.optional(), // sent when reconnecting
+  pin: pinSchema.optional(), // needed by newcomers to a private room
 });
+
+// Host only, lobby only: set a PIN, or null to make the room open again.
+export const roomPinSchema = z.object({ pin: pinSchema.nullable() });
 
 // The round the player was looking at. Lets the server ignore a stale click
 // that arrives after the round already moved on.
@@ -280,6 +287,7 @@ export type ChatPayload = z.input<typeof chatSchema>;
 export type RoomAvatarPayload = z.infer<typeof roomAvatarSchema>;
 export type PeekPayload = z.infer<typeof peekSchema>;
 export type RoomSeriesPayload = z.infer<typeof roomSeriesSchema>;
+export type RoomPinPayload = z.infer<typeof roomPinSchema>;
 export type CreateRoomPayload = z.infer<typeof createRoomSchema>;
 export type VoteCastPayload = z.infer<typeof voteCastSchema>;
 export type GameSettingsPayload = z.input<typeof gameSettingsSchema>;

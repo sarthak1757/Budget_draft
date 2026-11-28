@@ -27,6 +27,9 @@ export function Sheet({ open, onClose, title, children, className = "" }: SheetP
     }
     if (open && !dialog.open) {
       dialog.showModal();
+      // showModal() focuses the first button (the close X). A field marked
+      // data-autofocus (like a PIN to type) takes the focus instead.
+      dialog.querySelector<HTMLElement>("[data-autofocus]")?.focus();
     } else if (!open && dialog.open) {
       dialog.close();
     }

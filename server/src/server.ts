@@ -2,6 +2,7 @@ import { createServer, type Server as HttpServer } from "node:http";
 import { Server } from "socket.io";
 import type { Express } from "express";
 import { createApp } from "./app";
+import { PinGuard } from "./rooms/pin";
 import { RoomStore } from "./rooms/roomStore";
 import { categoryExists, loadCategoryForGame } from "./services/catalog";
 import { saveGameResult } from "./services/gameResults";
@@ -10,7 +11,7 @@ import { registerGameHandlers } from "./sockets/gameHandlers";
 import { GameRunner } from "./sockets/gameRunner";
 import { registerRoomHandlers } from "./sockets/roomHandlers";
 import type { GameServer } from "./sockets/types";
-import { limitSocketsPerIp, type SecurityLimits } from "./security";
+import { limitSocketsPerIp, socketClientIp, type SecurityLimits } from "./security";
 
 const CLEANUP_INTERVAL_MS = 60 * 1000;
 
@@ -65,6 +66,8 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     connections: new PlayerConnections(),
     now: () => Date.now(),
     categoryExists,
+    pinGuard: new PinGuard(),
+    clientIp: (socket) => socketClientIp(socket.request, options.behindProxy === true),
   };
 
   io.on("connection", (socket) => {

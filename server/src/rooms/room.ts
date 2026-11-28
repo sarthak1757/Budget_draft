@@ -26,6 +26,7 @@ import {
   type SeriesState,
   type Spectator,
 } from "@budget-draft/shared";
+import type { PinHash } from "./pin";
 
 // One online room. Lives only in server memory (see README: lost on restart).
 // The functions below change the room they're given; the socket handlers
@@ -56,6 +57,7 @@ export interface Room {
   results: GameResults | null;
   bestOf: SeriesLength; // the host's lobby choice: single games or Best of 3
   series: SeriesState | null; // the current series (kept after it ends, for the winner screen)
+  pin: PinHash | null; // private room: newcomers need this PIN (only its hash is kept)
   resultSaved: boolean;
   resultId: string | null; // set once the finished game is stored
   lastReactionAt: Record<string, number>; // playerId -> when they last sent an emoji
@@ -91,6 +93,7 @@ export function createRoom(
     results: null,
     bestOf: 1,
     series: null,
+    pin: null,
     resultSaved: false,
     resultId: null,
     lastReactionAt: {},
@@ -365,6 +368,7 @@ export function toRoomSnapshot(room: Room): RoomSnapshot {
     resultId: room.resultId,
     bestOf: room.bestOf,
     series: room.series,
+    hasPin: room.pin !== null,
   };
 }
 
@@ -377,6 +381,7 @@ export function toRoomInfo(room: Room): RoomInfo {
     maxPlayers: MAX_PLAYERS,
     joinable: room.game === null && room.players.length < MAX_PLAYERS,
     watchable: room.game !== null && room.spectators.length < MAX_SPECTATORS,
+    requiresPin: room.pin !== null,
   };
 }
 

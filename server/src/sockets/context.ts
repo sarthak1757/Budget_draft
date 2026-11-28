@@ -1,6 +1,7 @@
+import type { PinGuard } from "../rooms/pin";
 import type { RoomStore } from "../rooms/roomStore";
 import type { GameRunner } from "./gameRunner";
-import type { GameServer } from "./types";
+import type { GameServer, GameSocket } from "./types";
 
 // Tracks which sockets belong to which player. A player can briefly have two
 // sockets (a refresh connects the new one before the old one times out), so
@@ -44,4 +45,6 @@ export interface SocketContext {
   connections: PlayerConnections;
   now: () => number;
   categoryExists: (slug: string) => Promise<boolean>;
+  pinGuard: PinGuard; // wrong-PIN limits for private rooms
+  clientIp: (socket: GameSocket) => string; // the visitor's IP (from X-Forwarded-For behind Render's proxy)
 }

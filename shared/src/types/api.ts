@@ -19,6 +19,7 @@ export interface RoomInfo {
   maxPlayers: number;
   joinable: boolean; // false once the game has started or the room is full
   watchable: boolean; // the game has started and there's room to watch it
+  requiresPin: boolean; // private room: newcomers need the host's PIN
 }
 
 // A finished game as stored on the server, for "My games".

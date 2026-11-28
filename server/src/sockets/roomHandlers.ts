@@ -2,9 +2,12 @@ import { randomUUID } from "node:crypto";
 import {
   chatSchema,
   gameSettingsSchema,
+  PIN_REQUIRED_ERROR,
+  WRONG_PIN_ERROR,
   roomAvatarSchema,
   onlineTimersSchema,
   roomJoinSchema,
+  roomPinSchema,
   roomReadySchema,
   roomSeriesSchema,
   roomTargetSchema,
@@ -25,6 +28,7 @@ import {
   toRoomSnapshot,
   type Room,
 } from "../rooms/room";
+import { hashPin, pinMatches } from "../rooms/pin";
 import type { SocketContext } from "./context";
 import { safeAck, type GameSocket } from "./types";
 
@@ -36,7 +40,7 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       reply({ ok: false, error: parsed.error.issues[0]?.message ?? "Invalid join request" });
       return;
     }
-    const { code, playerName, playerId, avatar } = parsed.data;
+    const { code, playerName, playerId, avatar, pin } = parsed.data;
     const room = ctx.rooms.get(code);
     if (!room) {
       reply({ ok: false, error: "No room with that code. It may have expired." });
@@ -56,6 +60,27 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
     let joinedId: string;
     const returning = playerId === undefined ? undefined : findRoomPlayer(room, playerId);
     const returningSpectator = playerId === undefined ? undefined : findSpectator(room, playerId);
+
+    // Private room: newcomers need the PIN. Someone getting their own seat back doesn't.
+    if (room.pin !== null && !returning && !returningSpectator) {
+      const ip = ctx.clientIp(socket);
+      const locked = ctx.pinGuard.lockedMessage(room.code, ip, ctx.now());
+      if (locked !== null) {
+        reply({ ok: false, error: locked });
+        return;
+      }
+      if (pin === undefined) {
+        reply({ ok: false, error: PIN_REQUIRED_ERROR });
+        return;
+      }
+      if (!pinMatches(room.pin, pin)) {
+        ctx.pinGuard.recordFailure(room.code, ip, ctx.now());
+        reply({ ok: false, error: WRONG_PIN_ERROR });
+        return;
+      }
+      ctx.pinGuard.recordSuccess(room.code, ip);
+    }
+
     if (returning) {
       // Reconnect: same seat, same team. The stored id is the only "login" we have.
       joinedId = returning.id;
@@ -151,6 +176,31 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       return;
     }
     applyBestOf(room, parsed.data.bestOf);
+    reply({ ok: true, data: null });
+    ctx.runner.broadcastRoom(room);
+  });
+
+  socket.on("room:pin", (payload, ack) => {
+    const reply = safeAck<null>(ack);
+    const parsed = roomPinSchema.safeParse(payload);
+    if (!parsed.success) {
+      reply({ ok: false, error: parsed.error.issues[0]?.message ?? "Invalid PIN" });
+      return;
+    }
+    const room = socket.data.roomCode === undefined ? undefined : ctx.rooms.get(socket.data.roomCode);
+    if (!room) {
+      reply({ ok: false, error: "You're not in a room" });
+      return;
+    }
+    if (room.hostId !== socket.data.playerId) {
+      reply({ ok: false, error: "Only the host can set a PIN" });
+      return;
+    }
+    if (room.game !== null) {
+      reply({ ok: false, error: "The PIN can only be changed in the lobby" });
+      return;
+    }
+    room.pin = parsed.data.pin === null ? null : hashPin(parsed.data.pin);
     reply({ ok: true, data: null });
     ctx.runner.broadcastRoom(room);
   });

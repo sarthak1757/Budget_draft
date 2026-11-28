@@ -64,3 +64,10 @@ export const REACTION_COOLDOWN_MS = 1000;
 export const CHAT_MAX_LENGTH = 120;
 export const CHAT_COOLDOWN_MS = 1000;
 export const CHAT_HISTORY = 30; // the room keeps the last 30 messages
+
+// Private rooms. These two join errors are matched by the client to ask for the PIN.
+export const PIN_REQUIRED_ERROR = "This room needs a PIN";
+export const WRONG_PIN_ERROR = "Wrong PIN";
+// Wrong PINs from one network for one room before it has to wait.
+export const PIN_MAX_TRIES = 5;
+export const PIN_LOCK_MS = 5 * 60 * 1000;

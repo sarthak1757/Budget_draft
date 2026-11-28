@@ -1,9 +1,10 @@
 import { Eye, RotateCcw } from "lucide-react";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
-import { getCurrentPlayerId, isSeriesOver, type PublicPlayerState, type RoomSnapshot } from "@budget-draft/shared";
+import { getCurrentPlayerId, isSeriesOver, PIN_REQUIRED_ERROR, WRONG_PIN_ERROR, type PublicPlayerState, type RoomSnapshot } from "@budget-draft/shared";
 import { ArrowLink, ICON_STROKE, Label, UrgentNote } from "../components/brand/primitives";
 import { Countdown } from "../components/Countdown";
+import { isFourDigits, PinField } from "../components/PinField";
 import { YourTurnBanner } from "../components/YourTurnBanner";
 import { GameBoard } from "../components/GameBoard";
 import { LobbyView } from "../components/LobbyView";
@@ -63,6 +64,10 @@ export function RoomPage() {
         </div>
       </PageShell>
     );
+  }
+
+  if (store.joinError !== null && isPinError(store.joinError)) {
+    return <PinPrompt code={code} error={store.joinError} onSubmit={store.retryWithPin} />;
   }
 
   if (store.joinError !== null) {
@@ -142,6 +147,8 @@ function RoomContent({ room, playerId, categories, busy, onLeave }: RoomContentP
         busy={busy}
         onChangeSettings={store.updateSettings}
         onBestOf={store.setBestOf}
+        hostPin={store.hostPin}
+        onSetPin={(pin) => void store.setRoomPin(pin)}
         onReady={store.setReady}
         onKick={store.kick}
         onMakeHost={store.makeHost}
@@ -275,6 +282,45 @@ function RoomContent({ room, playerId, categories, busy, onLeave }: RoomContentP
         </Button>
       </div>
     </>
+  );
+}
+
+// The server's answers that mean "this room needs the right PIN" (or a pause after too many wrong ones).
+function isPinError(error: string): boolean {
+  return error === PIN_REQUIRED_ERROR || error === WRONG_PIN_ERROR || error.startsWith("Too many wrong PINs");
+}
+
+// An invite link to a private room: ask for the PIN right here.
+function PinPrompt({ code, error, onSubmit }: { code: string; error: string; onSubmit: (pin: string) => void }) {
+  const [pin, setPin] = useState("");
+  const [shapeError, setShapeError] = useState<string | null>(null);
+  const message = error === PIN_REQUIRED_ERROR ? null : error;
+
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    if (!isFourDigits(pin)) {
+      setShapeError("The PIN is 4 digits");
+      return;
+    }
+    setShapeError(null);
+    onSubmit(pin);
+  }
+
+  return (
+    <PageShell title="Private room" backTo="/">
+      <form onSubmit={handleSubmit} className="grid max-w-md gap-4">
+        <p className="text-mist">Room {code} has a PIN. Ask the host for it.</p>
+        <PinField value={pin} onChange={setPin} autoFocus />
+        {(shapeError ?? message) !== null && (
+          <p role="alert">
+            <UrgentNote>{shapeError ?? message}</UrgentNote>
+          </p>
+        )}
+        <Button type="submit" className="py-4 text-lg">
+          Join
+        </Button>
+      </form>
+    </PageShell>
   );
 }
 

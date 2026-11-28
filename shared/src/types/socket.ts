@@ -11,6 +11,7 @@ import type {
   ChatPayload,
   RoomAvatarPayload,
   RoomJoinPayload,
+  RoomPinPayload,
   RoomSeriesPayload,
   TurnActionPayload,
   VoteCastPayload,
@@ -56,6 +57,7 @@ export interface RoomSnapshot {
   resultId: string | null; // the saved result, once the finished game is stored
   bestOf: SeriesLength; // 1 = single games, 3 = Best of 3
   series: SeriesState | null; // the running (or just finished) series; null for single games
+  hasPin: boolean; // private room: newcomers need the PIN (which is never sent to clients)
 }
 
 // Every client request gets a reply through a Socket.io acknowledgement callback.
@@ -75,6 +77,8 @@ export interface ClientToServerEvents {
   "chat:send": (payload: ChatPayload, ack: Ack<null>) => void;
   // Host only, lobby only: single games or Best of 3.
   "room:series": (payload: RoomSeriesPayload, ack: Ack<null>) => void;
+  // Host only, lobby only: set or remove the room's PIN.
+  "room:pin": (payload: RoomPinPayload, ack: Ack<null>) => void;
   // Lobby only: pick a different avatar.
   "room:avatar": (payload: RoomAvatarPayload, ack: Ack<null>) => void;
   "game:start": (ack: Ack<null>) => void;

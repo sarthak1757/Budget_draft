@@ -1,6 +1,6 @@
-import { Check, Crown, Share2, UserX } from "lucide-react";
+import { Check, Crown, Lock, Share2, UserX } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { MAX_PLAYERS, MAX_SLOTS, MIN_HUMANS_FOR_VOTE, MIN_SLOTS, type AvatarId, type Category, type RoomSnapshot, type SeriesLength } from "@budget-draft/shared";
 import { useLayoutAnimations } from "../lib/layoutAnimations";
 import { DISTANCE, enterTransition, exitTransition, SPRING } from "../lib/motion";
@@ -12,7 +12,8 @@ import { Sheet } from "./Sheet";
 import { Stepper } from "./Stepper";
 import { TimerSettings } from "./TimerSettings";
 import { LobbyChat } from "./LobbyChat";
-import { ICON_STROKE, INPUT_CLASS, Label, PillButton } from "./brand/primitives";
+import { isFourDigits, PinField } from "./PinField";
+import { ICON_STROKE, INPUT_CLASS, Label, PillButton, UrgentNote } from "./brand/primitives";
 import { Button, Card, CardTitle } from "./ui";
 
 interface LobbyViewProps {
@@ -22,6 +23,8 @@ interface LobbyViewProps {
   busy: boolean;
   onChangeSettings: (settings: RoomSnapshot["settings"]) => void;
   onBestOf: (bestOf: SeriesLength) => void;
+  hostPin: string | null; // the PIN this host set in this session, if any
+  onSetPin: (pin: string | null) => void;
   onReady: (ready: boolean) => void;
   onKick: (playerId: string) => void;
   onMakeHost: (playerId: string) => void;
@@ -31,7 +34,7 @@ interface LobbyViewProps {
   onLeave: () => void;
 }
 
-export function LobbyView({ room, playerId, categories, busy, onChangeSettings, onBestOf, onReady, onKick, onMakeHost, onChat, onAvatar, onStart, onLeave }: LobbyViewProps) {
+export function LobbyView({ room, playerId, categories, busy, onChangeSettings, onBestOf, hostPin, onSetPin, onReady, onKick, onMakeHost, onChat, onAvatar, onStart, onLeave }: LobbyViewProps) {
   const [pickingAvatar, setPickingAvatar] = useState(false);
   // The player whose host controls (Make host / Remove) are open.
   const [managingId, setManagingId] = useState<string | null>(null);
@@ -99,6 +102,7 @@ export function LobbyView({ room, playerId, categories, busy, onChangeSettings, 
           )}
           {!copied && !canShare && "Copy invite link"}
         </Button>
+        <RoomPinControl hasPin={room.hasPin} hostPin={hostPin} isHost={isHost} busy={busy} onSetPin={onSetPin} />
       </Card>
       <Sheet open={showingLink} onClose={() => setShowingLink(false)} title="Invite link">
         <p className="text-mist">Copying is blocked here. Press and hold the link to copy it.</p>
@@ -278,6 +282,81 @@ export function LobbyView({ room, playerId, categories, busy, onChangeSettings, 
       <Button variant="ghost" onClick={onLeave}>
         Leave room
       </Button>
+    </div>
+  );
+}
+
+// Private rooms: the host can add a 4-digit PIN. Everyone sees that the room is private.
+function RoomPinControl({
+  hasPin,
+  hostPin,
+  isHost,
+  busy,
+  onSetPin,
+}: {
+  hasPin: boolean;
+  hostPin: string | null;
+  isHost: boolean;
+  busy: boolean;
+  onSetPin: (pin: string | null) => void;
+}) {
+  const [editing, setEditing] = useState(false);
+  const [pin, setPin] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  function save(event: FormEvent) {
+    event.preventDefault();
+    if (!isFourDigits(pin)) {
+      setError("The PIN is 4 digits");
+      return;
+    }
+    onSetPin(pin);
+    setEditing(false);
+    setPin("");
+    setError(null);
+  }
+
+  if (!isHost) {
+    return hasPin ? (
+      <Label className="flex items-center gap-2 text-mist">
+        <Lock size={13} strokeWidth={ICON_STROKE} className="text-gold" aria-hidden />
+        Private room · newcomers need the PIN
+      </Label>
+    ) : null;
+  }
+
+  return (
+    <div className="grid w-full justify-items-center gap-3">
+      {hasPin && (
+        <Label className="flex items-center gap-2 text-ivory">
+          <Lock size={13} strokeWidth={ICON_STROKE} className="text-gold" aria-hidden />
+          Private · PIN {hostPin ?? "set"}
+        </Label>
+      )}
+      <div className="flex flex-wrap justify-center gap-2">
+        <Button variant="ghost" className="py-2 text-sm" disabled={busy} onClick={() => setEditing(true)}>
+          {hasPin ? "Change PIN" : "Make private with a PIN"}
+        </Button>
+        {hasPin && (
+          <Button variant="ghost" className="py-2 text-sm" disabled={busy} onClick={() => onSetPin(null)}>
+            Remove PIN
+          </Button>
+        )}
+      </div>
+      <Sheet open={editing} onClose={() => setEditing(false)} title="Room PIN">
+        <form onSubmit={save} className="grid gap-4 text-left">
+          <p className="text-mist">New players and spectators will need this PIN to get in. Players already here keep their seats.</p>
+          <PinField value={pin} onChange={setPin} label="4-digit PIN" autoFocus />
+          {error !== null && (
+            <p role="alert">
+              <UrgentNote>{error}</UrgentNote>
+            </p>
+          )}
+          <Button type="submit" disabled={busy}>
+            Save PIN
+          </Button>
+        </form>
+      </Sheet>
     </div>
   );
 }
