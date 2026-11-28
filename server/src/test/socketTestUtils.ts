@@ -11,6 +11,7 @@ import { RoomStore } from "../rooms/roomStore";
 import { loadAllSeedFiles } from "../seed/loadSeedFiles";
 import { seedDatabase } from "../seed/seedDatabase";
 import { createGameServer, type RunningGameServer } from "../server";
+import { MongoRoomSnapshotStore } from "../services/liveRooms";
 import { startMemoryMongo } from "./memoryMongo";
 
 export type Client = Socket<ServerToClientEvents, ClientToServerEvents>;
@@ -22,17 +23,35 @@ export class SocketTestHarness {
   private stopMongo: () => Promise<void> = async () => undefined;
   private clients: Client[] = [];
 
-  async start(): Promise<void> {
+  // snapshots: save live rooms to MongoDB, like the real server (restart tests).
+  async start(options: { snapshots?: boolean } = {}): Promise<void> {
     this.stopMongo = await startMemoryMongo();
     await seedDatabase(loadAllSeedFiles());
+    this.snapshots = options.snapshots === true;
+    await this.listen();
+  }
+
+  private snapshots = false;
+
+  private async listen(): Promise<void> {
     this.server = createGameServer({
       clientUrl: "http://localhost:5173",
       adminPassword: "test-admin-password",
       rooms: new RoomStore({ turnSeconds: 1, bidSeconds: 1, voteSeconds: 1 }),
+      ...(this.snapshots ? { snapshots: new MongoRoomSnapshotStore("test"), snapshotThrottleMs: 20 } : {}),
     });
+    await this.server.restoreRooms();
     await new Promise<void>((resolve) => this.server.httpServer.listen(0, resolve));
     const { port } = this.server.httpServer.address() as AddressInfo;
     this.url = `http://localhost:${port}`;
+  }
+
+  // Stops the server (as a deploy would) and starts a fresh one on the same
+  // database. Every client is disconnected; reconnect with newClient().
+  async restart(): Promise<void> {
+    await this.server.close(); // the server goes first, as in a real deploy
+    this.disconnectAll();
+    await this.listen();
   }
 
   async stop(): Promise<void> {

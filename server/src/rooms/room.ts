@@ -28,7 +28,8 @@ import {
 } from "@budget-draft/shared";
 import type { PinHash } from "./pin";
 
-// One online room. Lives only in server memory (see README: lost on restart).
+// One online room. Lives in server memory, with a snapshot in MongoDB so it
+// survives a restart (see roomPersistence.ts).
 // The functions below change the room they're given; the socket handlers
 // call them and then broadcast the new snapshot.
 
@@ -65,6 +66,9 @@ export interface Room {
   lastChatAt: Record<string, number>; // playerId -> when they last sent a chat message
   createdAt: number;
   emptySince: number | null; // when the last connected player left; used for cleanup
+  // Just restored after a restart: until then the host keeps the role even
+  // while offline, so whoever reconnects first doesn't take it from them.
+  hostGraceUntil: number | null;
 }
 
 export function createRoom(
@@ -101,6 +105,7 @@ export function createRoom(
     lastChatAt: {},
     createdAt: now,
     emptySince: now, // nobody is connected yet
+    hostGraceUntil: null,
   };
 }
 
@@ -287,7 +292,7 @@ export function markPlayerConnected(room: Room, playerId: string, isConnected: b
     room.game = setPlayerConnected(room.game, playerId, isConnected);
   }
   markConnectedChange(room, now);
-  passHostIfNeeded(room);
+  passHostIfNeeded(room, now);
 }
 
 // Lobby only: the player leaves for good. (Mid-game we just mark them offline,
@@ -301,14 +306,17 @@ export function removePlayer(room: Room, playerId: string, now: number): void {
   }
   room.players = remaining;
   markConnectedChange(room, now);
-  passHostIfNeeded(room);
+  passHostIfNeeded(room, now);
 }
 
 // In the lobby (and on the results screen) the host must be someone who is
 // actually here, otherwise nobody could press Start or Rematch. Mid-game the
 // server runs everything, so the host doesn't matter and we leave it alone.
-export function passHostIfNeeded(room: Room): void {
+export function passHostIfNeeded(room: Room, now: number): void {
   if (room.game !== null && room.game.phase !== "finished") {
+    return;
+  }
+  if (room.hostGraceUntil !== null && now < room.hostGraceUntil) {
     return;
   }
   const host = room.hostId === null ? undefined : findRoomPlayer(room, room.hostId);
@@ -400,6 +408,13 @@ export function recordReaction(room: Room, playerId: string, now: number): strin
 }
 
 let nextChatId = 1;
+
+// After a restore: new messages get ids after the saved ones.
+export function bumpChatIds(chat: ChatMessage[]): void {
+  for (const message of chat) {
+    nextChatId = Math.max(nextChatId, message.id + 1);
+  }
+}
 
 // Lobby chat. Returns an error message, or null once the message is added.
 export function addChatMessage(room: Room, playerId: string, text: string, now: number): string | null {

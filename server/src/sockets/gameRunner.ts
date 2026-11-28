@@ -26,6 +26,8 @@ export interface GameRunnerDeps {
   loadCategory: (categorySlug: string) => Promise<{ items: Item[]; roles: string[] } | null>;
   saveResult: (state: GameState, results: GameResults, roomCode: string) => Promise<string>; // the saved id
   now: () => number;
+  // Called after every change to a room, so its snapshot can be saved.
+  onRoomChange?: (room: Room) => void;
 }
 
 export type RunnerResult = { ok: true } | { ok: false; error: string };
@@ -48,6 +50,14 @@ export class GameRunner {
 
   broadcastRoom(room: Room): void {
     this.io.to(room.code).emit("room:update", toRoomSnapshot(room));
+    this.deps.onRoomChange?.(room);
+  }
+
+  // After a restore: start the turn or vote clock again.
+  resumeTimers(room: Room): void {
+    if (room.game !== null && room.game.phase !== "finished") {
+      this.scheduleTimers(room);
+    }
   }
 
   async startGame(room: Room): Promise<RunnerResult> {
@@ -205,6 +215,7 @@ export class GameRunner {
     if (game === null) {
       return;
     }
+    this.deps.onRoomChange?.(room);
 
     if (game.phase === "finished") {
       this.finish(room, game);

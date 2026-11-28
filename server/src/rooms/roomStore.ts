@@ -7,8 +7,24 @@ export const EMPTY_ROOM_TTL_MS = 10 * 60 * 1000;
 
 // All live rooms, in memory. A Map is enough for one server process;
 // running several servers would need shared storage (e.g. Redis).
+export interface RoomStoreListener {
+  created: (room: Room) => void;
+  removed: (code: string) => void;
+}
+
 export class RoomStore {
   private rooms = new Map<string, Room>();
+  private listener: RoomStoreListener | null = null;
+
+  // The server saves new rooms and forgets deleted ones (room snapshots).
+  listen(listener: RoomStoreListener): void {
+    this.listener = listener;
+  }
+
+  // A room loaded back from its snapshot after a restart.
+  restore(room: Room): void {
+    this.rooms.set(room.code, room);
+  }
 
   // timerOverride is for tests: short timers so games finish in a second or two.
   constructor(private readonly timerOverride: OnlineTimers | null = null) {}
@@ -17,6 +33,7 @@ export class RoomStore {
     const code = generateRoomCode((candidate) => this.rooms.has(candidate));
     const room = createRoom(code, categorySlug, now, this.timerOverride, customItems);
     this.rooms.set(code, room);
+    this.listener?.created(room);
     return room;
   }
 
@@ -26,6 +43,7 @@ export class RoomStore {
 
   delete(code: string): void {
     this.rooms.delete(code);
+    this.listener?.removed(code);
   }
 
   all(): Room[] {
@@ -42,6 +60,7 @@ export class RoomStore {
     }
     for (const code of removed) {
       this.rooms.delete(code);
+      this.listener?.removed(code);
     }
     return removed;
   }

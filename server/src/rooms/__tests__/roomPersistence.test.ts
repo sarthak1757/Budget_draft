@@ -1,0 +1,79 @@
+import { describe, expect, it, vi } from "vitest";
+import { addPlayer, createRoom, passHostIfNeeded } from "../room";
+import { reviveRoom, RoomSaver, serializeRoom, type RoomSnapshotStore } from "../roomPersistence";
+
+function memoryStore() {
+  const saved = new Map<string, string>();
+  const store: RoomSnapshotStore & { saves: number } = {
+    saves: 0,
+    async save(code, data) {
+      store.saves += 1;
+      saved.set(code, data);
+    },
+    async remove(code) {
+      saved.delete(code);
+    },
+    async loadSince() {
+      return [...saved].map(([code, data]) => ({ code, data }));
+    },
+  };
+  return { store, saved };
+}
+
+describe("room snapshots", () => {
+  it("round-trip a room, Set included, with everyone offline and a host grace period", () => {
+    const room = createRoom("ABCDEF", "football", 0);
+    addPlayer(room, { id: "a", name: "Asha" }, 0);
+    addPlayer(room, { id: "b", name: "Ben" }, 0);
+    room.kickedIds.add("x");
+    room.pin = { salt: "s", hash: "h" };
+
+    const revived = reviveRoom(serializeRoom(room), 1000, 30_000);
+    expect(revived.kickedIds).toEqual(new Set(["x"]));
+    expect(revived.pin).toEqual({ salt: "s", hash: "h" });
+    expect(revived.players.every((player) => !player.isConnected)).toBe(true);
+    expect(revived.emptySince).toBe(1000);
+
+    // Ben comes back first: Asha stays host during the grace period, not after it.
+    const ben = revived.players[1];
+    if (ben) ben.isConnected = true;
+    passHostIfNeeded(revived, 2000);
+    expect(revived.hostId).toBe("a");
+    passHostIfNeeded(revived, 40_000);
+    expect(revived.hostId).toBe("b");
+  });
+
+  it("saves at most once per throttle window, always the latest state", async () => {
+    vi.useFakeTimers();
+    try {
+      const { store, saved } = memoryStore();
+      const saver = new RoomSaver(store, { throttleMs: 1000 });
+      const room = createRoom("ABCDEF", "football", 0);
+      saver.schedule(room);
+      addPlayer(room, { id: "a", name: "Asha" }, 0);
+      saver.schedule(room);
+      expect(store.saves).toBe(0);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(store.saves).toBe(1);
+      expect(JSON.parse(saved.get("ABCDEF") ?? "{}").players).toHaveLength(1);
+
+      saver.remove("ABCDEF");
+      await saver.flush();
+      expect(saved.size).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("writes pending rooms on stop, then ignores changes", async () => {
+    const { store, saved } = memoryStore();
+    const saver = new RoomSaver(store, { throttleMs: 60_000 });
+    const room = createRoom("ABCDEF", "football", 0);
+    saver.schedule(room);
+    await saver.stop();
+    expect(saved.has("ABCDEF")).toBe(true);
+    saver.schedule(createRoom("ZZZZZZ", "football", 0));
+    await saver.flush();
+    expect(saved.has("ZZZZZZ")).toBe(false);
+  });
+});

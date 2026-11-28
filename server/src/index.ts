@@ -3,6 +3,7 @@ import { connectToDatabase } from "./db/connect";
 import { CLIENT_DIST_DIR } from "./paths";
 import { PRODUCTION_LIMITS } from "./security";
 import { createGameServer } from "./server";
+import { MongoRoomSnapshotStore } from "./services/liveRooms";
 
 async function main(): Promise<void> {
   const env = loadEnv();
@@ -19,7 +20,13 @@ async function main(): Promise<void> {
     limits: production ? PRODUCTION_LIMITS : undefined,
     // Render puts a proxy in front of the app.
     behindProxy: production,
+    // Live rooms are saved to MongoDB so a deploy or restart doesn't end them.
+    snapshots: new MongoRoomSnapshotStore(env.NODE_ENV),
   });
+  const restored = await server.restoreRooms();
+  if (restored > 0) {
+    console.log(`Restored ${restored} live room${restored === 1 ? "" : "s"}`);
+  }
   server.httpServer.listen(env.PORT, () => {
     if (production) {
       console.log(`Budget Draft (production) listening on port ${env.PORT}`);

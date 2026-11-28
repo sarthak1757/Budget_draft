@@ -439,13 +439,17 @@ counts. Ratings are a playful opinion for the game, not a real-world ranking.
 
 ## Known limits
 
-- **Live rooms are in memory.** Online rooms live in the server process (`RoomStore`).
-  **If the server restarts, every room in progress is lost**, and players see "No room
-  with that code. It may have expired." Finished games are already saved in MongoDB.
-  Running several server instances would need shared room storage (for example Redis)
-  and the Socket.io Redis adapter.
+- **Live rooms survive a restart, for 30 minutes.** Rooms run in the server's memory, and
+  every change is also saved to MongoDB (`liverooms`, at most once a second per room, and
+  once more on shutdown). On startup the server loads snapshots from the last 30 minutes;
+  older ones are deleted by a TTL index. Players reconnect to their seats automatically,
+  the turn or vote clock restarts with 30 seconds to spare, and the host keeps the role for
+  those 30 seconds. Changes in the last second before a crash (not a normal stop) can be
+  lost. Snapshots are tagged with `NODE_ENV`, so a dev server pointed at the live database
+  never touches the live site's rooms. Running several server instances would still need
+  shared room state (for example Redis) and the Socket.io Redis adapter.
 - **Render's free plan sleeps.** After about 15 minutes without traffic the service
-  stops, which also ends any room in memory. The next visit wakes it, and that first
+  stops; rooms come back when it wakes, if that's within 30 minutes. The next visit wakes it, and that first
   page load can take up to a minute.
 - **Empty rooms are deleted** after 10 minutes with nobody connected.
 - **No accounts.** A player id stored in the browser is what lets you reconnect to your

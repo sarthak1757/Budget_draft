@@ -3,6 +3,8 @@ import { Server } from "socket.io";
 import type { Express } from "express";
 import { createApp } from "./app";
 import { PinGuard } from "./rooms/pin";
+import { LIVE_ROOM_TTL_MS, RESTORE_GRACE_MS, reviveRoom, RoomSaver, type RoomSnapshotStore } from "./rooms/roomPersistence";
+import { passHostIfNeeded } from "./rooms/room";
 import { RoomStore } from "./rooms/roomStore";
 import { categoryExists, loadCategoryForGame } from "./services/catalog";
 import { saveGameResult } from "./services/gameResults";
@@ -22,6 +24,8 @@ export interface GameServerOptions {
   clientDistDir?: string; // production: serve the built React app too
   limits?: SecurityLimits; // REST and socket limits (index.ts passes PRODUCTION_LIMITS)
   behindProxy?: boolean; // Render: the visitor's IP is in X-Forwarded-For
+  snapshots?: RoomSnapshotStore; // saves live rooms so they survive a restart
+  snapshotThrottleMs?: number; // tests: save sooner than once a second
 }
 
 export interface RunningGameServer {
@@ -29,6 +33,8 @@ export interface RunningGameServer {
   httpServer: HttpServer;
   io: GameServer;
   rooms: RoomStore;
+  // Loads the rooms saved before the last restart. Returns how many came back.
+  restoreRooms: () => Promise<number>;
   close: () => Promise<void>;
 }
 
@@ -54,10 +60,23 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     limitSocketsPerIp(io, options.limits.socketsPerIp, options.behindProxy === true);
   }
 
+  const snapshots = options.snapshots;
+  const saver =
+    snapshots === undefined
+      ? null
+      : new RoomSaver(snapshots, {
+          throttleMs: options.snapshotThrottleMs,
+          onError: (error, code) => console.error(`Could not save room ${code}:`, error),
+        });
+  if (saver !== null) {
+    rooms.listen({ created: (room) => saver.schedule(room), removed: (code) => saver.remove(code) });
+  }
+
   const runner = new GameRunner(io, {
     loadCategory: loadCategoryForGame,
     saveResult: saveGameResult,
     now: () => Date.now(),
+    onRoomChange: saver === null ? undefined : (room) => saver.schedule(room),
   });
   const ctx: SocketContext = {
     io,
@@ -84,11 +103,45 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
   }, CLEANUP_INTERVAL_MS);
   cleanup.unref(); // don't keep the process alive just for this
 
+  const graceTimers = new Set<NodeJS.Timeout>();
+
+  async function restoreRooms(): Promise<number> {
+    if (snapshots === undefined) {
+      return 0;
+    }
+    const now = Date.now();
+    const saved = await snapshots.loadSince(new Date(now - LIVE_ROOM_TTL_MS));
+    let restored = 0;
+    for (const { code, data } of saved) {
+      try {
+        const room = reviveRoom(data, now);
+        rooms.restore(room);
+        runner.resumeTimers(room);
+        // When the grace period ends, hand the host role on if the host hasn't come back.
+        const timer = setTimeout(() => {
+          graceTimers.delete(timer);
+          room.hostGraceUntil = null;
+          passHostIfNeeded(room, Date.now());
+          runner.broadcastRoom(room);
+        }, RESTORE_GRACE_MS);
+        timer.unref();
+        graceTimers.add(timer);
+        restored += 1;
+      } catch (error) {
+        console.error(`Could not restore room ${code}:`, error);
+      }
+    }
+    return restored;
+  }
+
   async function close(): Promise<void> {
     clearInterval(cleanup);
+    for (const timer of graceTimers) clearTimeout(timer);
     runner.clearAllTimers();
+    // Save every room as it is now, before closing the sockets changes it.
+    await saver?.stop();
     await io.close(); // also closes the HTTP server
   }
 
-  return { app, httpServer, io, rooms, close };
+  return { app, httpServer, io, rooms, restoreRooms, close };
 }

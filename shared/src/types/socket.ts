@@ -49,7 +49,7 @@ export interface RoomSnapshot {
   hostId: string | null; // null mid-game if the host left (the game keeps running)
   players: LobbyPlayer[];
   spectators: Spectator[];
-  chat: ChatMessage[]; // lobby only, oldest first, never saved
+  chat: ChatMessage[]; // lobby only, oldest first, not stored with results
   settings: GameSettings;
   game: PublicGameState | null;
   results: GameResults | null;
