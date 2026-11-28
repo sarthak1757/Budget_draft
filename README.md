@@ -143,9 +143,16 @@ Run these from the repo root.
 | `npm run typecheck` | Strict TypeScript check of all three packages |
 | `npm run build` | Production build: typechecks `shared`, builds the web app into `client/dist`, bundles the server into `server/dist` |
 | `npm start` | Run the built server (`server/dist/index.js`). Needs `npm run build` first |
+| `npm run lint` | ESLint (with type information) over all three packages; any warning fails it. `lint:fix` fixes what it can |
+| `npm run format` | Prettier over the repo. CI runs `format:check` |
 
 Tests that need a database start a throwaway in-memory MongoDB, so `npm test` doesn't
 need your real database.
+
+ESLint and Prettier live in the `tooling/` workspace. typescript-eslint doesn't support
+TypeScript 7 yet, so `tooling/` has its own TypeScript 6 just for linting
+(`tooling/use-typescript-6.mjs` points the linter at it); the packages themselves still
+build and typecheck with TypeScript 7.
 
 ## Deployment
 

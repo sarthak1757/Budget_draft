@@ -72,8 +72,7 @@ describe("balanced team bonus", () => {
   });
 
   it("createGame only requires roles when the setting is on", () => {
-    const createdWith = (balancedTeam: boolean) =>
-      startGame({ settings: { balancedTeam, slotCount: 4 }, roles: ROLES }).requiredRoles;
+    const createdWith = (balancedTeam: boolean) => startGame({ settings: { balancedTeam, slotCount: 4 }, roles: ROLES }).requiredRoles;
     expect(createdWith(false)).toEqual([]);
     expect(createdWith(true)).toEqual(ROLES);
   });

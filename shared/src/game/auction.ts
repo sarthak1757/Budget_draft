@@ -32,13 +32,7 @@ export function getBidBlockReason(player: PlayerState<PublicItem>, auction: Auct
 }
 
 // Called by applyAction on its private copy of the state, so mutating is fine here.
-export function applyAuctionAction(
-  next: GameState,
-  player: PlayerState,
-  item: Item,
-  action: PlayerAction,
-  now: number,
-): EngineResult {
+export function applyAuctionAction(next: GameState, player: PlayerState, item: Item, action: PlayerAction, now: number): EngineResult {
   const auction = next.auction;
   if (auction === null) {
     return { ok: false, error: "There is no auction running" };

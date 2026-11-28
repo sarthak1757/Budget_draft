@@ -27,7 +27,10 @@ describe("addMyGame", () => {
 
 describe("parseMyGames", () => {
   it("reads what rememberGame writes", () => {
-    const stored = JSON.stringify([{ resultId: id(3), playerId: "p1" }, { resultId: id(4), playerId: null }]);
+    const stored = JSON.stringify([
+      { resultId: id(3), playerId: "p1" },
+      { resultId: id(4), playerId: null },
+    ]);
     expect(parseMyGames(stored)).toEqual([
       { resultId: id(3), playerId: "p1" },
       { resultId: id(4), playerId: null },

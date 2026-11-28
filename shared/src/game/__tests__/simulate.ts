@@ -46,7 +46,14 @@ function loadCategories(): SimCategory[] {
     for (let i = 0; i < seed.items.length; i++) {
       const item = seed.items[i];
       if (item) {
-        items.push({ id: `${seed.slug}-${i}`, name: item.name, category: seed.slug, price: item.price, rating: item.rating, tag: item.tag });
+        items.push({
+          id: `${seed.slug}-${i}`,
+          name: item.name,
+          category: seed.slug,
+          price: item.price,
+          rating: item.rating,
+          tag: item.tag,
+        });
       }
     }
     categories.push({ slug: seed.slug, items, roles: seed.roles });
@@ -106,7 +113,13 @@ export function playBotGame(options: SimOptions): number[] {
 // Plays `games` two-seat games and returns how often `first` beat `second`
 // (a tie counts as half a win). Seats swap every game, so going first
 // doesn't favour either bot.
-export function winRate(first: BotDifficulty, second: BotDifficulty, draftStyle: DraftStyle, games: number, extras?: Partial<GameSettings>): number {
+export function winRate(
+  first: BotDifficulty,
+  second: BotDifficulty,
+  draftStyle: DraftStyle,
+  games: number,
+  extras?: Partial<GameSettings>,
+): number {
   let wins = 0;
   for (let game = 0; game < games; game++) {
     const firstSeat = game % 2;

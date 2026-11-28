@@ -106,5 +106,5 @@ export interface ServerToClientEvents {
   "game:state": (state: PublicGameState) => void;
   "game:end": (payload: { state: PublicGameState; results: GameResults }) => void;
   "server:error": (message: string) => void;
-  "reaction": (reaction: Reaction) => void;
+  reaction: (reaction: Reaction) => void;
 }

@@ -30,7 +30,7 @@ export function DailyPage() {
     // Marked at the start, so quitting a bad game doesn't give a second try.
     saveDailyAttempt({ dateKey, finished: false, shareText: null, total: null });
     startDaily(createDailyGame(dateKey, bundledSeeds, playerName), dateKey);
-    navigate("/play");
+    void navigate("/play");
   }
 
   async function share(text: string) {
@@ -49,8 +49,8 @@ export function DailyPage() {
             </p>
           </div>
           <p className="text-mist">
-            Everyone gets the same items in the same order against the same hard bot. $20, 5 slots, mystery items on.
-            One try per day, so make it count.
+            Everyone gets the same items in the same order against the same hard bot. $20, 5 slots, mystery items on. One try per day, so
+            make it count.
           </p>
 
           {attempt === null && (
@@ -62,9 +62,7 @@ export function DailyPage() {
             </div>
           )}
 
-          {attempt !== null && !attempt.finished && (
-            <p className="text-ivory">You already started today's daily. Come back tomorrow!</p>
-          )}
+          {attempt !== null && !attempt.finished && <p className="text-ivory">You already started today's daily. Come back tomorrow!</p>}
 
           {attempt !== null && attempt.finished && attempt.shareText !== null && (
             <div className="grid gap-4">

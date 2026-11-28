@@ -49,7 +49,9 @@ export function CustomListField({ value, onChange, errors, ref }: CustomListFiel
         placeholder={EXAMPLE}
         className="rounded-2xl border border-mist/40 bg-transparent px-3 py-2 font-mono text-base text-ivory outline-none placeholder:text-mist/50 focus:border-ivory"
       />
-      <p className="text-right"><Label className="text-mist/80">{lineCount} lines</Label></p>
+      <p className="text-right">
+        <Label className="text-mist/80">{lineCount} lines</Label>
+      </p>
       {shown.length > 0 && (
         <ul role="alert" className="grid gap-2">
           {shown.map((message) => (

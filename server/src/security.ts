@@ -87,7 +87,10 @@ export function socketClientIp(request: IncomingMessage, behindProxy: boolean): 
     const forwarded = request.headers["x-forwarded-for"];
     const header = Array.isArray(forwarded) ? forwarded.join(",") : forwarded;
     if (header) {
-      const parts = header.split(",").map((part) => part.trim()).filter((part) => part !== "");
+      const parts = header
+        .split(",")
+        .map((part) => part.trim())
+        .filter((part) => part !== "");
       const last = parts[parts.length - 1];
       if (last) {
         return last;

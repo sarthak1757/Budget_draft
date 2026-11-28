@@ -7,10 +7,7 @@ import type { ServerToClientEvents } from "../types/socket";
 import { toPublicState } from "../game/publicState";
 
 declare const fullState: GameState;
-declare const emit: <E extends keyof ServerToClientEvents>(
-  event: E,
-  ...args: Parameters<ServerToClientEvents[E]>
-) => void;
+declare const emit: <E extends keyof ServerToClientEvents>(event: E, ...args: Parameters<ServerToClientEvents[E]>) => void;
 
 // @ts-expect-error: a full GameState (with itemPool) is not a PublicGameState
 export const leaked: PublicGameState = { ...fullState, itemsRemaining: 0 };

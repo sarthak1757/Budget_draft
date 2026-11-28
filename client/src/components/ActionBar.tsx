@@ -27,12 +27,7 @@ export function ActionBar({ canAct, buyBlockReason, busy = false, onBuy, onPass 
   return (
     <div className="grid gap-3">
       <div className="grid grid-cols-2 gap-3">
-        <PillButton
-          className="py-3.5 text-lg tracking-[0.15em] md:py-4"
-          disabled={!canBuy}
-          onClick={onBuy}
-          aria-keyshortcuts="B"
-        >
+        <PillButton className="py-3.5 text-lg tracking-[0.15em] md:py-4" disabled={!canBuy} onClick={onBuy} aria-keyshortcuts="B">
           BUY
           <KeyHint>B</KeyHint>
         </PillButton>

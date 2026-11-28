@@ -43,9 +43,7 @@ export function HomePage() {
           <Label className="text-ivory">Build the best team with $20</Label>
           <Hairline className="flex-1" />
         </div>
-        <p className="max-w-xl text-mist">
-          Items are revealed one at a time. Buy or pass. Fill every slot without running out of money.
-        </p>
+        <p className="max-w-xl text-mist">Items are revealed one at a time. Buy or pass. Fill every slot without running out of money.</p>
       </section>
 
       <nav aria-label="Game modes" className="mt-14">

@@ -64,10 +64,7 @@ export function CategoryPickerPage() {
             </Link>
           ))}
           {mode === "online" && (
-            <Link
-              to={`/new/online/${CUSTOM_CATEGORY_SLUG}`}
-              className={`${CARD_CLASS} border-dashed border-mist/50 hover:border-gold`}
-            >
+            <Link to={`/new/online/${CUSTOM_CATEGORY_SLUG}`} className={`${CARD_CLASS} border-dashed border-mist/50 hover:border-gold`}>
               <Label className="text-gold">Custom</Label>
               <span className="grid gap-2">
                 <span className="display-serif text-4xl text-ivory">Your own list</span>
@@ -93,7 +90,10 @@ function CategorySkeletons() {
   const cards = [];
   for (let index = 0; index < SKELETON_COUNT; index++) {
     cards.push(
-      <div key={index} className="relative grid min-h-56 content-between gap-8 overflow-hidden rounded-[1.75rem] border border-mist/15 bg-ink-raised p-6">
+      <div
+        key={index}
+        className="relative grid min-h-56 content-between gap-8 overflow-hidden rounded-[1.75rem] border border-mist/15 bg-ink-raised p-6"
+      >
         <span className="flex items-start justify-between">
           <span className="h-3 w-6 rounded-full bg-mist/15" />
           <span className="size-8 rounded-full bg-mist/15" />

@@ -79,9 +79,7 @@ export class GameRunner {
 
     // A custom list has no roles, so Balanced team is switched off for it.
     const category =
-      room.customItems !== null
-        ? { items: room.customItems, roles: [] }
-        : await this.deps.loadCategory(room.settings.categorySlug);
+      room.customItems !== null ? { items: room.customItems, roles: [] } : await this.deps.loadCategory(room.settings.categorySlug);
     if (category === null || category.items.length === 0) {
       return { ok: false, error: "That category has no items" };
     }
@@ -108,7 +106,13 @@ export class GameRunner {
       now: this.deps.now(),
     });
     logger.info(
-      { room: room.code, players: seated.length, category: room.settings.categorySlug, draftStyle: room.settings.draftStyle, series: room.series?.bestOf ?? 1 },
+      {
+        room: room.code,
+        players: seated.length,
+        category: room.settings.categorySlug,
+        draftStyle: room.settings.draftStyle,
+        series: room.series?.bestOf ?? 1,
+      },
       "game started",
     );
     this.broadcastRoom(room);
@@ -242,7 +246,10 @@ export class GameRunner {
     const results = computeResults(game);
     room.results = results;
     if (!room.resultSaved) {
-      logger.info({ room: room.code, players: game.players.length, winners: results.statsWinnerIds.length, votingHeld: results.votingHeld }, "game ended");
+      logger.info(
+        { room: room.code, players: game.players.length, winners: results.statsWinnerIds.length, votingHeld: results.votingHeld },
+        "game ended",
+      );
     }
     this.io.to(room.code).emit("game:end", { state: toPublicState(game), results });
 

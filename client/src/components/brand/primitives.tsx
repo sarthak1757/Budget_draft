@@ -31,8 +31,7 @@ export type PillVariant = "primary" | "secondary" | "ghost";
 
 export const PILL_CLASSES: Record<PillVariant, string> = {
   // ivory fill + ink text (5.77:1), mist on hover (5.86:1).
-  primary:
-    "bg-gold text-ink hover:bg-ivory disabled:bg-transparent disabled:text-mist/50 disabled:ring-1 disabled:ring-mist/15",
+  primary: "bg-gold text-ink hover:bg-ivory disabled:bg-transparent disabled:text-mist/50 disabled:ring-1 disabled:ring-mist/15",
   // 1px mist outline.
   secondary: "ring-1 ring-mist text-mist hover:bg-ink-hover disabled:text-mist/40 disabled:ring-mist/15",
   ghost: "text-mist hover:bg-ink-hover disabled:text-mist/40",
@@ -112,7 +111,11 @@ export function ArrowButton({ onClick, children, className = "" }: { onClick: ()
 
 // The card surface: ink-raised with a thin mist border.
 export function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`[&.grid]:grid-cols-[minmax(0,1fr)] rounded-[1.75rem] border border-mist/15 bg-ink-raised p-6 ${className}`}>{children}</div>;
+  return (
+    <div className={`[&.grid]:grid-cols-[minmax(0,1fr)] rounded-[1.75rem] border border-mist/15 bg-ink-raised p-6 ${className}`}>
+      {children}
+    </div>
+  );
 }
 
 // ---- Game pieces ----

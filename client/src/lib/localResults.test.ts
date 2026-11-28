@@ -9,7 +9,15 @@ function finishedGame(draftStyle: "classic" | "auction" = "classic"): GameState 
   }
   let game = createGame({
     mode: "bot",
-    settings: { ...DEFAULT_SETTINGS, draftStyle, startingBudget: 20, slotCount: 3, turnSeconds: 0, voteSeconds: 0, categorySlug: "football" },
+    settings: {
+      ...DEFAULT_SETTINGS,
+      draftStyle,
+      startingBudget: 20,
+      slotCount: 3,
+      turnSeconds: 0,
+      voteSeconds: 0,
+      categorySlug: "football",
+    },
     players: [
       { id: "human-player", name: "Sam", isBot: false },
       { id: "bot-player-1", name: "RoboScout", isBot: true },

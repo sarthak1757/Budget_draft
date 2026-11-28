@@ -64,8 +64,8 @@ export function CsvPanel({ slug, onImported }: { slug: string; onImported: () =>
     <Card className="grid gap-4">
       <CardTitle>CSV</CardTitle>
       <p className="text-sm text-mist">
-        Columns: <span className="font-mono text-ivory">{ITEM_CSV_COLUMNS.join(",")}</span> (emoji is optional). Items are
-        matched by name: existing ones are updated, new ones added.
+        Columns: <span className="font-mono text-ivory">{ITEM_CSV_COLUMNS.join(",")}</span> (emoji is optional). Items are matched by name:
+        existing ones are updated, new ones added.
       </p>
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" onClick={() => void exportCsv()}>
@@ -74,7 +74,15 @@ export function CsvPanel({ slug, onImported }: { slug: string; onImported: () =>
         <Button variant="secondary" onClick={() => fileInput.current?.click()}>
           Choose a file…
         </Button>
-        <input ref={fileInput} type="file" accept=".csv,text/csv" className="sr-only" tabIndex={-1} aria-hidden onChange={(event) => void readFile(event)} />
+        <input
+          ref={fileInput}
+          type="file"
+          accept=".csv,text/csv"
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden
+          onChange={(event) => void readFile(event)}
+        />
       </div>
       <label className="grid gap-2">
         <Label>CSV to import</Label>

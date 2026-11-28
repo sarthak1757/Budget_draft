@@ -20,10 +20,7 @@ async function loadMyGames(): Promise<MyGamesData> {
     return { games: [], categories: [] };
   }
   const ids = mine.map((game) => game.resultId).join(",");
-  const [saved, categories] = await Promise.all([
-    apiRequest<SavedGame[]>(`/api/results?ids=${ids}`),
-    fetchCategories().catch(() => []),
-  ]);
+  const [saved, categories] = await Promise.all([apiRequest<SavedGame[]>(`/api/results?ids=${ids}`), fetchCategories().catch(() => [])]);
   const games: MyGamesData["games"] = [];
   for (const game of saved) {
     const entry = mine.find((m) => m.resultId === game.id);

@@ -19,8 +19,7 @@ export function StatsPage() {
   return (
     <PageShell title="Stats" backTo="/">
       <p className="mb-8 max-w-2xl text-mist">
-        From ranked online games only (custom lists don't count). Prices are what was really paid, after auctions and
-        discounts.
+        From ranked online games only (custom lists don't count). Prices are what was really paid, after auctions and discounts.
       </p>
       {data.status === "loading" && <Spinner label="Crunching the numbers…" />}
       {data.status === "error" && <ErrorBox message={data.message} onRetry={data.retry} />}
@@ -30,7 +29,9 @@ export function StatsPage() {
           <ArrowLink to="/new/online">Start an online room</ArrowLink>
         </div>
       )}
-      {data.status === "ready" && data.data.stats.gamesCounted > 0 && <StatsBoard stats={data.data.stats} categories={data.data.categories} />}
+      {data.status === "ready" && data.data.stats.gamesCounted > 0 && (
+        <StatsBoard stats={data.data.stats} categories={data.data.categories} />
+      )}
     </PageShell>
   );
 }
@@ -62,16 +63,32 @@ function StatsBoard({ stats, categories }: { stats: GameStats; categories: Categ
   );
 }
 
-function ItemTable({ items, categories, showValue = false }: { items: (ItemStat | BestValueStat)[]; categories: Category[]; showValue?: boolean }) {
+function ItemTable({
+  items,
+  categories,
+  showValue = false,
+}: {
+  items: (ItemStat | BestValueStat)[];
+  categories: Category[];
+  showValue?: boolean;
+}) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[18rem] text-left">
         <thead>
           <tr className="border-b border-mist/15">
-            <th scope="col" className="py-2 pr-3 font-normal"><Label>Item</Label></th>
-            <th scope="col" className="px-2 py-2 text-right font-normal"><Label>Bought</Label></th>
-            <th scope="col" className="px-2 py-2 text-right font-normal"><Label>Avg paid</Label></th>
-            <th scope="col" className="py-2 pl-2 text-right font-normal"><Label>{showValue ? "Per $" : "Rating"}</Label></th>
+            <th scope="col" className="py-2 pr-3 font-normal">
+              <Label>Item</Label>
+            </th>
+            <th scope="col" className="px-2 py-2 text-right font-normal">
+              <Label>Bought</Label>
+            </th>
+            <th scope="col" className="px-2 py-2 text-right font-normal">
+              <Label>Avg paid</Label>
+            </th>
+            <th scope="col" className="py-2 pl-2 text-right font-normal">
+              <Label>{showValue ? "Per $" : "Rating"}</Label>
+            </th>
           </tr>
         </thead>
         <tbody>

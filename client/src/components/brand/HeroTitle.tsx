@@ -104,7 +104,7 @@ function ParallaxBlob() {
       return () => window.removeEventListener("deviceorientation", onTilt);
     }
     return;
-  }, [reduce]);
+  }, [reduce, rawX, rawY]);
 
   return (
     <m.div className="absolute top-[4%] left-[52%] z-0 w-[44vw] max-w-80 sm:left-[50%]" style={{ x, y }}>

@@ -34,9 +34,7 @@ export const roomCodeSchema = z
 
 export const playerIdSchema = z.string().min(8).max(64);
 
-export const categorySlugSchema = z
-  .string()
-  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Slug must be lowercase words joined by dashes");
+export const categorySlugSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Slug must be lowercase words joined by dashes");
 
 export const gameSettingsSchema = z
   .object({
@@ -81,7 +79,10 @@ export const onlineTimersSchema = z.object({
 export const avatarSchema = z.enum(AVATAR_IDS);
 
 // Private rooms: a 4-digit PIN set by the host.
-export const pinSchema = z.string().trim().regex(/^\d{4}$/, "The PIN is 4 digits");
+export const pinSchema = z
+  .string()
+  .trim()
+  .regex(/^\d{4}$/, "The PIN is 4 digits");
 
 export const roomJoinSchema = z.object({
   code: roomCodeSchema,
@@ -137,7 +138,6 @@ export const resultIdsQuerySchema = z
   .string()
   .transform((ids) => ids.split(",").filter((id) => id !== ""))
   .pipe(z.array(resultIdSchema).min(1).max(20));
-
 
 export const voteCastSchema = z.object({
   targetPlayerId: playerIdSchema,

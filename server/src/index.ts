@@ -39,7 +39,7 @@ async function main(): Promise<void> {
   // Ctrl+C / container stop: close sockets cleanly.
   const shutdown = () => {
     logger.info("Shutting down…");
-    server.close().finally(() => process.exit(0));
+    void server.close().finally(() => process.exit(0));
   };
   process.on("SIGINT", shutdown);
   process.on("SIGTERM", shutdown);

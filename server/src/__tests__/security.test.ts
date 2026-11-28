@@ -113,7 +113,10 @@ describe("socket connections per IP", () => {
 
 describe("socketClientIp", () => {
   function fakeRequest(forwarded: string | undefined, remoteAddress: string): IncomingMessage {
-    return { headers: forwarded === undefined ? {} : { "x-forwarded-for": forwarded }, socket: { remoteAddress } } as unknown as IncomingMessage;
+    return {
+      headers: forwarded === undefined ? {} : { "x-forwarded-for": forwarded },
+      socket: { remoteAddress },
+    } as unknown as IncomingMessage;
   }
 
   it("uses the address the proxy saw, not what the visitor claims", () => {

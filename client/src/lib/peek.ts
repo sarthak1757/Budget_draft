@@ -9,10 +9,6 @@ export interface PeekedItem {
   roundNumber: number;
 }
 
-export function isPeekVisible(
-  peek: PeekedItem | null,
-  roundNumber: number,
-  currentPlayerId: string | null,
-): peek is PeekedItem {
+export function isPeekVisible(peek: PeekedItem | null, roundNumber: number, currentPlayerId: string | null): peek is PeekedItem {
   return peek !== null && peek.roundNumber === roundNumber && peek.playerId === currentPlayerId;
 }

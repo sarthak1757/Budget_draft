@@ -39,6 +39,7 @@ export function ConfettiBurst() {
       clearTimeout(timer);
       fire?.reset();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one burst, when it mounts
   }, []);
 
   if (reduce || finished) {

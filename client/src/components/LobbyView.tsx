@@ -1,7 +1,16 @@
 import { Check, Crown, Lock, Share2, UserX } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
 import { useState, type FormEvent } from "react";
-import { MAX_PLAYERS, MAX_SLOTS, MIN_HUMANS_FOR_VOTE, MIN_SLOTS, type AvatarId, type Category, type RoomSnapshot, type SeriesLength } from "@budget-draft/shared";
+import {
+  MAX_PLAYERS,
+  MAX_SLOTS,
+  MIN_HUMANS_FOR_VOTE,
+  MIN_SLOTS,
+  type AvatarId,
+  type Category,
+  type RoomSnapshot,
+  type SeriesLength,
+} from "@budget-draft/shared";
 import { useLayoutAnimations } from "../lib/layoutAnimations";
 import { DISTANCE, enterTransition, exitTransition, SPRING } from "../lib/motion";
 import { isTouchDevice } from "../lib/useMediaQuery";
@@ -34,7 +43,23 @@ interface LobbyViewProps {
   onLeave: () => void;
 }
 
-export function LobbyView({ room, playerId, categories, busy, onChangeSettings, onBestOf, hostPin, onSetPin, onReady, onKick, onMakeHost, onChat, onAvatar, onStart, onLeave }: LobbyViewProps) {
+export function LobbyView({
+  room,
+  playerId,
+  categories,
+  busy,
+  onChangeSettings,
+  onBestOf,
+  hostPin,
+  onSetPin,
+  onReady,
+  onKick,
+  onMakeHost,
+  onChat,
+  onAvatar,
+  onStart,
+  onLeave,
+}: LobbyViewProps) {
   const [pickingAvatar, setPickingAvatar] = useState(false);
   // The player whose host controls (Make host / Remove) are open.
   const [managingId, setManagingId] = useState<string | null>(null);
@@ -106,13 +131,7 @@ export function LobbyView({ room, playerId, categories, busy, onChangeSettings, 
       </Card>
       <Sheet open={showingLink} onClose={() => setShowingLink(false)} title="Invite link">
         <p className="text-mist">Copying is blocked here. Press and hold the link to copy it.</p>
-        <input
-          readOnly
-          value={inviteLink}
-          aria-label="Invite link"
-          onFocus={(event) => event.target.select()}
-          className={INPUT_CLASS}
-        />
+        <input readOnly value={inviteLink} aria-label="Invite link" onFocus={(event) => event.target.select()} className={INPUT_CLASS} />
       </Sheet>
 
       <Card className="grid gap-5">
@@ -367,7 +386,17 @@ const SERIES_CHOICES: { bestOf: SeriesLength; label: string }[] = [
 ];
 
 // Single games, or a Best of 3 series with a running scoreboard.
-function SeriesPicker({ bestOf, isHost, disabled, onPick }: { bestOf: SeriesLength; isHost: boolean; disabled: boolean; onPick: (bestOf: SeriesLength) => void }) {
+function SeriesPicker({
+  bestOf,
+  isHost,
+  disabled,
+  onPick,
+}: {
+  bestOf: SeriesLength;
+  isHost: boolean;
+  disabled: boolean;
+  onPick: (bestOf: SeriesLength) => void;
+}) {
   if (!isHost) {
     return (
       <p className="flex items-baseline justify-between gap-4">

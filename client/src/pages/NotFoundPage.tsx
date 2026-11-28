@@ -12,16 +12,12 @@ export function NotFoundPage() {
         <h1 id="not-found-title" className="display-serif max-w-xl text-6xl text-ivory sm:text-8xl">
           This page went <span className="text-gold">unsold</span>.
         </h1>
-        <p className="max-w-md text-mist">
-          Nobody bid on this address. Check the link, or head back and start a draft.
-        </p>
+        <p className="max-w-md text-mist">Nobody bid on this address. Check the link, or head back and start a draft.</p>
         <div className="flex flex-wrap items-center gap-3">
           <PillLink to="/" variant="primary">
             Go home
           </PillLink>
-          <PillLink to="/join">
-            Join a room
-          </PillLink>
+          <PillLink to="/join">Join a room</PillLink>
         </div>
         <ArrowLink to="/games">See my games</ArrowLink>
       </section>

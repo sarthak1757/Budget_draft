@@ -31,12 +31,7 @@ export interface PowerUpContext {
 
 // Why this player can't use this power-up right now, or null if they can.
 // `itemsLeft` is how many unrevealed items remain (Peek needs at least one).
-export function getPowerUpBlockReason(
-  game: PowerUpContext,
-  playerId: string,
-  powerUp: PowerUp,
-  itemsLeft: number,
-): string | null {
+export function getPowerUpBlockReason(game: PowerUpContext, playerId: string, powerUp: PowerUp, itemsLeft: number): string | null {
   if (!game.settings.powerUps) {
     return "Power-ups are off in this game";
   }

@@ -28,9 +28,7 @@ export function Toggle({ label, description, checked, disabled = false, onChange
         aria-hidden
         className={`relative mt-0.5 h-7 w-12 shrink-0 rounded-full ring-1 transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold ${checked ? "bg-gold ring-gold" : "ring-mist/60"}`}
       >
-        <span
-          className={`absolute top-1 size-5 rounded-full transition-all ${checked ? "left-6 bg-ink-raised" : "left-1 bg-mist"}`}
-        />
+        <span className={`absolute top-1 size-5 rounded-full transition-all ${checked ? "left-6 bg-ink-raised" : "left-1 bg-mist"}`} />
       </span>
     </label>
   );

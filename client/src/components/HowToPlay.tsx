@@ -42,7 +42,12 @@ export function HowToPlay() {
   }
 
   return (
-    <Sheet open={open} onClose={hide} title={`How to play · ${index + 1} / ${HOW_TO_PLAY_CARDS.length}`} className="isolate overflow-hidden">
+    <Sheet
+      open={open}
+      onClose={hide}
+      title={`How to play · ${index + 1} / ${HOW_TO_PLAY_CARDS.length}`}
+      className="isolate overflow-hidden"
+    >
       <div className="relative text-center">
         {/* A different chrome shape for each card, behind the text. */}
         <ChromeBlob

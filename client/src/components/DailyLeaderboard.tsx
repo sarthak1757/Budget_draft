@@ -6,10 +6,7 @@ import { Card, CardTitle, ErrorBox, Spinner } from "./ui";
 
 // Today's top scores. `refreshKey` changes after a submit, to load it again.
 export function DailyLeaderboard({ dateKey, refreshKey = 0 }: { dateKey: string; refreshKey?: number }) {
-  const board = useAsync(
-    () => apiRequest<DailyLeaderboardData>(`/api/daily/leaderboard?date=${dateKey}`),
-    [dateKey, refreshKey],
-  );
+  const board = useAsync(() => apiRequest<DailyLeaderboardData>(`/api/daily/leaderboard?date=${dateKey}`), [dateKey, refreshKey]);
 
   if (board.status === "loading") {
     return <Spinner label="Loading today's scores…" />;

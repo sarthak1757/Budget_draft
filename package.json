@@ -5,7 +5,8 @@
   "workspaces": [
     "shared",
     "server",
-    "client"
+    "client",
+    "tooling"
   ],
   "scripts": {
     "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
@@ -13,7 +14,11 @@
     "start": "npm run start -w server",
     "seed": "npm run seed -w server",
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "node --import ./tooling/use-typescript-6.mjs node_modules/eslint/bin/eslint.js --config tooling/eslint.config.js --max-warnings 0 .",
+    "lint:fix": "node --import ./tooling/use-typescript-6.mjs node_modules/eslint/bin/eslint.js --config tooling/eslint.config.js --fix .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "concurrently": "^10.0.7"

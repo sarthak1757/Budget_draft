@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { createGame } from "@budget-draft/shared";
-import { addChatMessage, addPlayer, createRoom, markPlayerConnected, recordReaction, removePlayer, toRoomInfo, toRoomSnapshot } from "../room";
+import {
+  addChatMessage,
+  addPlayer,
+  createRoom,
+  markPlayerConnected,
+  recordReaction,
+  removePlayer,
+  toRoomInfo,
+  toRoomSnapshot,
+} from "../room";
 import { RoomStore } from "../roomStore";
 
 function lobbyWith(names: string[]) {

@@ -34,9 +34,7 @@ describe("createGame", () => {
   it("rejects too few players and impossible budgets", () => {
     const base = { mode: "local" as const, items: makeItems(5), now: NOW, random: noShuffle };
     expect(() => createGame({ ...base, settings: makeSettings(), players: makePlayers(1) })).toThrow();
-    expect(() =>
-      createGame({ ...base, settings: makeSettings({ startingBudget: 2, slotCount: 3 }), players: makePlayers(2) }),
-    ).toThrow();
+    expect(() => createGame({ ...base, settings: makeSettings({ startingBudget: 2, slotCount: 3 }), players: makePlayers(2) })).toThrow();
   });
 
   it("sets a turn deadline only when there is a timer", () => {

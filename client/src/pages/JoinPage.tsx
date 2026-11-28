@@ -60,7 +60,7 @@ export function JoinPage() {
       }
       useOnlineStore.getState().prepareJoinPin(pinNeeded ? pin : null);
       storeName(parsedName.data);
-      navigate(`/room/${parsedCode.data}`);
+      void navigate(`/room/${parsedCode.data}`);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Couldn't find that room");
       setChecking(false);

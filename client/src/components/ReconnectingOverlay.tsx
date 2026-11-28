@@ -19,7 +19,8 @@ export function ReconnectingOverlay() {
         initial={{ scale: 0.96, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: DURATION.modal, ease: EASE.out }}
-        className="grid justify-items-center gap-4 rounded-[1.75rem] bg-ink-raised px-8 py-7 text-center ring-1 ring-mist/15">
+        className="grid justify-items-center gap-4 rounded-[1.75rem] bg-ink-raised px-8 py-7 text-center ring-1 ring-mist/15"
+      >
         <span className="size-7 animate-spin rounded-full border border-mist/15 border-t-gold" aria-hidden />
         <p className="display-serif text-3xl text-ivory">Reconnecting…</p>
         <Label className="text-mist/80">Catching up with the game</Label>

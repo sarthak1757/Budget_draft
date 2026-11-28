@@ -2,12 +2,12 @@
 
 @theme {
   /* ---- Midnight, ivory and gold (see /style-guide and lib/palette.ts) ---- */
-  --color-ink: #08090B;
+  --color-ink: #08090b;
   --color-ink-raised: #111317;
-  --color-ink-hover: #1A1D22;
-  --color-ivory: #F5F3EF;
-  --color-gold: #FFC900;
-  --color-mist: #C4C1BA;
+  --color-ink-hover: #1a1d22;
+  --color-ivory: #f5f3ef;
+  --color-gold: #ffc900;
+  --color-mist: #c4c1ba;
 
   --font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
   --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;

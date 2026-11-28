@@ -40,9 +40,7 @@ export function CrashScreen() {
         <ChromeBlob shape="ring" className="w-32" float={false} />
         <p className="label-caps text-mist">Something broke</p>
         <h1 className="display-serif text-5xl text-ivory sm:text-6xl">Sorry, that wasn't meant to happen.</h1>
-        <p className="text-mist">
-          Reload the page to carry on. Online games keep your seat, and local games are saved in this browser.
-        </p>
+        <p className="text-mist">Reload the page to carry on. Online games keep your seat, and local games are saved in this browser.</p>
         <div className="flex flex-wrap justify-center gap-3">
           <button
             type="button"

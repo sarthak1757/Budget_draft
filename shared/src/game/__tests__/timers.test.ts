@@ -44,7 +44,14 @@ describe("onlineTimersSchema", () => {
 
   it("rejects anything that isn't a preset, including 0 (no timer)", () => {
     const valid = { turnSeconds: 15, bidSeconds: 7, voteSeconds: 30 };
-    for (const bad of [{ turnSeconds: 0 }, { turnSeconds: 12 }, { turnSeconds: 15.5 }, { bidSeconds: 6 }, { voteSeconds: 120 }, { turnSeconds: "15" }]) {
+    for (const bad of [
+      { turnSeconds: 0 },
+      { turnSeconds: 12 },
+      { turnSeconds: 15.5 },
+      { bidSeconds: 6 },
+      { voteSeconds: 120 },
+      { turnSeconds: "15" },
+    ]) {
       expect(onlineTimersSchema.safeParse({ ...valid, ...bad }).success).toBe(false);
     }
   });

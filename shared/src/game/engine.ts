@@ -38,12 +38,7 @@ export interface CreateGameInput {
 // What a player can do on their turn. "buy" is Classic only, "bid" is Auction only.
 // The UI and bots produce a TurnMove; the engine also needs to know who made it.
 // Veto and Discount are power-ups that act on the current item.
-export type TurnMove =
-  | { type: "buy" }
-  | { type: "pass" }
-  | { type: "bid"; amount: number }
-  | { type: "veto" }
-  | { type: "discount" };
+export type TurnMove = { type: "buy" } | { type: "pass" } | { type: "bid"; amount: number } | { type: "veto" } | { type: "discount" };
 
 export type PlayerAction =
   | { type: "buy"; playerId: string }
@@ -111,10 +106,7 @@ export function createGame(input: CreateGameInput): GameState {
     cantAffordIds: [],
     auction: null,
     requiredRoles,
-    rulesPreset: getRulesPreset(
-      settings,
-      pickRequiredRoles(true, input.roles ?? [], settings.slotCount).length > 0,
-    ),
+    rulesPreset: getRulesPreset(settings, pickRequiredRoles(true, input.roles ?? [], settings.slotCount).length > 0),
     turnDeadline: null,
     votes: {},
     voteDeadline: null,

@@ -50,8 +50,7 @@ export const adminApi = {
     adminRequest<AdminCategoryPayload>(`/categories/${slug}`, { method: "PUT", body }),
   deleteCategory: (slug: string) => adminRequest<void>(`/categories/${slug}`, { method: "DELETE" }),
   listItems: (slug: string) => adminRequest<Item[]>(`/categories/${slug}/items`),
-  createItem: (slug: string, body: AdminItemPayload) =>
-    adminRequest<Item>(`/categories/${slug}/items`, { method: "POST", body }),
+  createItem: (slug: string, body: AdminItemPayload) => adminRequest<Item>(`/categories/${slug}/items`, { method: "POST", body }),
   updateItem: (id: string, body: AdminItemPayload) => adminRequest<Item>(`/items/${id}`, { method: "PUT", body }),
   deleteItem: (id: string) => adminRequest<void>(`/items/${id}`, { method: "DELETE" }),
   importItems: (slug: string, csv: string) =>

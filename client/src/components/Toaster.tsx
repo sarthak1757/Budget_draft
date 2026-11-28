@@ -43,7 +43,7 @@ export function Toaster() {
             exit={{ y: slide, opacity: 0, transition: exitTransition }}
             onClick={() => dismissToast(toast.id)}
             className={`pointer-events-auto max-w-sm rounded-full bg-ink-raised px-5 py-3 text-left text-sm font-medium shadow-xl ring-1 ring-mist/15 ${TONE_CLASSES[toast.tone]}`}
-        >
+          >
             {toast.tone === "warning" ? <UrgentNote>{toast.message}</UrgentNote> : toast.message}
           </m.button>
         ))}

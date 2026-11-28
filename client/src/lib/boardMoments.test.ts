@@ -34,7 +34,15 @@ describe("purchases", () => {
   it("finds the buyer and the slot the item landed in", () => {
     expect(findPurchase([passed, bought])).toEqual({ playerId: "a", itemId: "x", price: 6 });
     expect(findPurchase([passed])).toBeNull();
-    const player: PublicPlayerState = { id: "a", name: "Asha", isBot: false, isConnected: true, budget: 14, team: [null, item, null], usedPowerUps: [] };
+    const player: PublicPlayerState = {
+      id: "a",
+      name: "Asha",
+      isBot: false,
+      isConnected: true,
+      budget: 14,
+      team: [null, item, null],
+      usedPowerUps: [],
+    };
     expect(slotIndexOf(player, "x")).toBe(1);
     expect(slotIndexOf(player, "nope")).toBe(-1);
   });

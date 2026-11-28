@@ -19,7 +19,10 @@ function makeItems(count: number): Item[] {
 // Broadcasts go nowhere; the test reads the room directly.
 const silentIo = { to: () => ({ emit: () => true }) } as unknown as GameServer;
 
-async function startRoom(timers: Partial<OnlineTimers>, draftStyle: "classic" | "auction" = "classic"): Promise<{ room: Room; runner: GameRunner }> {
+async function startRoom(
+  timers: Partial<OnlineTimers>,
+  draftStyle: "classic" | "auction" = "classic",
+): Promise<{ room: Room; runner: GameRunner }> {
   const runner = new GameRunner(silentIo, {
     loadCategory: async () => ({ items: makeItems(20), roles: [] }),
     saveResult: async () => "0123456789abcdef01234567",

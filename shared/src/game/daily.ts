@@ -109,12 +109,7 @@ export type DailyReplay = { ok: true; state: GameState; results: GameResults } |
 // Plays the day's game again: the bot's turns are worked out here, and the
 // player's turns come from `moves`, in order. Any illegal, missing or extra
 // move means the submission doesn't match a real game.
-export function replayDailyGame(
-  dateKey: string,
-  categories: SeedCategory[],
-  playerName: string,
-  moves: TurnMove[],
-): DailyReplay {
+export function replayDailyGame(dateKey: string, categories: SeedCategory[], playerName: string, moves: TurnMove[]): DailyReplay {
   let state = createDailyGame(dateKey, categories, playerName);
   let nextMove = 0;
 

@@ -10,8 +10,7 @@ import { Hairline, Label, PILL_CLASSES, UrgentNote, type PillVariant } from "./b
 type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
 
 // "danger" has no red to use: it's an outlined pill with a gold ring.
-const DANGER_CLASSES =
-  "ring-1 ring-gold text-ivory hover:bg-ink-hover disabled:text-mist/40 disabled:ring-mist/15";
+const DANGER_CLASSES = "ring-1 ring-gold text-ivory hover:bg-ink-hover disabled:text-mist/40 disabled:ring-mist/15";
 
 function variantClasses(variant: ButtonVariant): string {
   if (variant === "danger") {
@@ -52,7 +51,10 @@ export function PageShell({ title, children, backTo }: { title?: string; childre
             <Link to="/daily" className="label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory">
               Daily
             </Link>
-            <Link to="/leaderboard" className="label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory">
+            <Link
+              to="/leaderboard"
+              className="label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory"
+            >
               Leaderboard
             </Link>
             <Link to="/stats" className="label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory">
@@ -85,7 +87,11 @@ export function PageShell({ title, children, backTo }: { title?: string; childre
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`[&.grid]:grid-cols-[minmax(0,1fr)] rounded-[1.75rem] border border-mist/15 bg-ink-raised p-5 sm:p-6 ${className}`}>{children}</div>;
+  return (
+    <div className={`[&.grid]:grid-cols-[minmax(0,1fr)] rounded-[1.75rem] border border-mist/15 bg-ink-raised p-5 sm:p-6 ${className}`}>
+      {children}
+    </div>
+  );
 }
 
 export function Spinner({ label = "Loading…" }: { label?: string }) {

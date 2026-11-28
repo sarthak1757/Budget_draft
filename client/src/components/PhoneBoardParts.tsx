@@ -42,11 +42,7 @@ export function OpponentStrip({ players, badges }: OpponentStripProps) {
 
   return (
     <>
-      <ul
-        aria-label="Other players"
-        className="grid gap-2"
-        style={{ gridTemplateColumns: `repeat(${players.length}, minmax(0, 1fr))` }}
-      >
+      <ul aria-label="Other players" className="grid gap-2" style={{ gridTemplateColumns: `repeat(${players.length}, minmax(0, 1fr))` }}>
         {players.map((player) => (
           <li key={player.id} className="min-w-0">
             <OpponentChip player={player} badges={badges} onOpen={() => setOpenId(player.id)} />

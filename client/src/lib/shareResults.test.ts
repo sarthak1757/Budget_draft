@@ -27,12 +27,32 @@ describe("buildResultsShareText", () => {
   const players = [player("a", "Asha"), player("b", "Ben"), player("c", "Chen")];
 
   it("names the winner and lists everyone else", () => {
-    const text = buildResultsShareText(players, results([["a", 415], ["b", 397], ["c", 380]], ["a"]));
+    const text = buildResultsShareText(
+      players,
+      results(
+        [
+          ["a", 415],
+          ["b", 397],
+          ["c", 380],
+        ],
+        ["a"],
+      ),
+    );
     expect(text).toBe("Budget Draft: Asha won with 415 pts · Ben 397 · Chen 380");
   });
 
   it("says tied when winners share the top score", () => {
-    const text = buildResultsShareText(players, results([["a", 400], ["b", 400], ["c", 380]], ["a", "b"]));
+    const text = buildResultsShareText(
+      players,
+      results(
+        [
+          ["a", 400],
+          ["b", 400],
+          ["c", 380],
+        ],
+        ["a", "b"],
+      ),
+    );
     expect(text).toBe("Budget Draft: Asha & Ben tied with 400 pts · Chen 380");
   });
 });

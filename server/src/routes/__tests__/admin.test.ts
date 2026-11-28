@@ -98,7 +98,13 @@ describe("admin CSV import and export", () => {
 
   it("exports a category's items as a CSV file", async () => {
     await admin().post("/api/admin/categories", games);
-    await admin().post(`/api/admin/categories/${games.slug}/items`, { name: "Chess, the classic", price: 9, rating: 95, tag: "Strategy", emoji: "♟️" });
+    await admin().post(`/api/admin/categories/${games.slug}/items`, {
+      name: "Chess, the classic",
+      price: 9,
+      rating: 95,
+      tag: "Strategy",
+      emoji: "♟️",
+    });
     const res = await admin().get(`/api/admin/categories/${games.slug}/export.csv`);
     expect(res.status).toBe(200);
     expect(res.headers["content-type"]).toMatch(/^text\/csv/);
@@ -108,7 +114,10 @@ describe("admin CSV import and export", () => {
   });
 
   it("adds new items and updates existing ones by name", async () => {
-    const csv = "name,price,rating,tag,emoji\nChess, the classic,8,96,Strategy,\nGo,7,93,Strategy,⚫\n".replace("Chess, the classic", '"Chess, the classic"');
+    const csv = "name,price,rating,tag,emoji\nChess, the classic,8,96,Strategy,\nGo,7,93,Strategy,⚫\n".replace(
+      "Chess, the classic",
+      '"Chess, the classic"',
+    );
     const res = await admin().post(`/api/admin/categories/${games.slug}/import`, { csv });
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ added: 1, updated: 1 });

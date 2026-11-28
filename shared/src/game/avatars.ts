@@ -1,19 +1,6 @@
 // The 12 avatars a player can pick. The client draws each one as an icon on a
 // coloured circle; the server and the engine only ever see the id.
-export const AVATAR_IDS = [
-  "crown",
-  "rocket",
-  "flame",
-  "star",
-  "zap",
-  "ghost",
-  "cat",
-  "dog",
-  "bird",
-  "fish",
-  "leaf",
-  "music",
-] as const;
+export const AVATAR_IDS = ["crown", "rocket", "flame", "star", "zap", "ghost", "cat", "dog", "bird", "fish", "leaf", "music"] as const;
 
 export type AvatarId = (typeof AVATAR_IDS)[number];
 

@@ -81,7 +81,10 @@ describe("GET /api/stats", () => {
   });
 
   it("ranks best value by rating per dollar, among items bought often enough", async () => {
-    await saveGame("cricket", [[pick("Kohli", 8, 90), pick("Pujara", 2, 64)], [pick("Kohli", 10, 90), pick("Pujara", 2, 64)]]);
+    await saveGame("cricket", [
+      [pick("Kohli", 8, 90), pick("Pujara", 2, 64)],
+      [pick("Kohli", 10, 90), pick("Pujara", 2, 64)],
+    ]);
     await saveGame("cricket", [[pick("Kohli", 9, 90), pick("Pujara", 3, 64)], [pick("Steal", 1, 80)]]);
 
     const stats = await getStats();

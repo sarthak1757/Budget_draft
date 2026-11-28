@@ -179,7 +179,13 @@ describe("POST /api/results", () => {
   });
 
   it("rejects online mode and inconsistent budgets", async () => {
-    expect((await request(app).post("/api/results").send({ ...body, mode: "online" })).status).toBe(400);
+    expect(
+      (
+        await request(app)
+          .post("/api/results")
+          .send({ ...body, mode: "online" })
+      ).status,
+    ).toBe(400);
     const broken = structuredClone(body);
     const first = broken.players[0];
     if (first) first.budgetLeft = 19;

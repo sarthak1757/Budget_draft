@@ -64,12 +64,16 @@ function playDaily(minRating: number): TurnMove[] {
 
 describe("POST /api/daily", () => {
   it("scores the moves by replaying them and ranks the player", async () => {
-    const first = await request(app).post("/api/daily").send({ dateKey: today, playerName: "Asha", moves: playDaily(75) });
+    const first = await request(app)
+      .post("/api/daily")
+      .send({ dateKey: today, playerName: "Asha", moves: playDaily(75) });
     expect(first.status).toBe(201);
     expect(first.body.total).toBeGreaterThan(0);
     expect(first.body).toMatchObject({ rank: 1, players: 1 });
 
-    const second = await request(app).post("/api/daily").send({ dateKey: today, playerName: "Ben", moves: playDaily(60) });
+    const second = await request(app)
+      .post("/api/daily")
+      .send({ dateKey: today, playerName: "Ben", moves: playDaily(60) });
     expect(second.status).toBe(201);
     expect(second.body.players).toBe(2);
   });
@@ -83,14 +87,20 @@ describe("POST /api/daily", () => {
 
   it("rejects moves that don't make a real game", async () => {
     const moves = playDaily(70);
-    const short = await request(app).post("/api/daily").send({ dateKey: today, playerName: "Cy", moves: moves.slice(1) });
+    const short = await request(app)
+      .post("/api/daily")
+      .send({ dateKey: today, playerName: "Cy", moves: moves.slice(1) });
     expect(short.status).toBe(400);
-    const bad = await request(app).post("/api/daily").send({ dateKey: today, playerName: "Cy", moves: [{ type: "bid" }] });
+    const bad = await request(app)
+      .post("/api/daily")
+      .send({ dateKey: today, playerName: "Cy", moves: [{ type: "bid" }] });
     expect(bad.status).toBe(400);
   });
 
   it("only accepts today's or yesterday's daily", async () => {
-    const res = await request(app).post("/api/daily").send({ dateKey: "2026-11-23", playerName: "Cy", moves: playDaily(70) });
+    const res = await request(app)
+      .post("/api/daily")
+      .send({ dateKey: "2026-11-23", playerName: "Cy", moves: playDaily(70) });
     expect(res.status).toBe(400);
     const now = new Date("2026-12-01T00:05:00Z");
     expect(isOpenDailyDate("2026-12-01", now)).toBe(true);
@@ -102,8 +112,12 @@ describe("POST /api/daily", () => {
 
 describe("GET /api/daily/leaderboard", () => {
   it("lists today's scores, best first", async () => {
-    await request(app).post("/api/daily").send({ dateKey: today, playerName: "Asha", moves: playDaily(80) });
-    await request(app).post("/api/daily").send({ dateKey: today, playerName: "Ben", moves: playDaily(55) });
+    await request(app)
+      .post("/api/daily")
+      .send({ dateKey: today, playerName: "Asha", moves: playDaily(80) });
+    await request(app)
+      .post("/api/daily")
+      .send({ dateKey: today, playerName: "Ben", moves: playDaily(55) });
     const res = await request(app).get("/api/daily/leaderboard");
     expect(res.status).toBe(200);
     expect(res.body.dateKey).toBe(today);

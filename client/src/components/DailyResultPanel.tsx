@@ -15,10 +15,7 @@ interface DailyResultPanelProps {
 }
 
 type SubmitState =
-  | { status: "idle" }
-  | { status: "sending" }
-  | { status: "done"; response: DailyResultResponse }
-  | { status: "error"; message: string };
+  { status: "idle" } | { status: "sending" } | { status: "done"; response: DailyResultResponse } | { status: "error"; message: string };
 
 // Shown under the results of a Daily Challenge: sends the moves to the
 // server (once), then shows the rank and a share button.

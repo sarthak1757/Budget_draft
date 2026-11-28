@@ -66,6 +66,7 @@ export function ResultsView({ players, results, actions, hideShare = false, view
       buzz("win");
     }
     // Only when the results first appear, not on every update.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the results first appear
   }, []);
   const statsTie = results.statsWinnerIds.length > 1;
   const voteTie = results.voteWinnerIds.length > 1;
@@ -163,9 +164,7 @@ export function ResultsView({ players, results, actions, hideShare = false, view
                   <ScoreRow label="Rating" value={String(score.ratingTotal)} />
                   <ScoreRow label="Leftover" value={`+${score.leftoverBonus}`} />
                   {score.roleBonus > 0 && <ScoreRow label="Balanced team" value={`+${score.roleBonus}`} />}
-                  {results.votingHeld && (
-                    <ScoreRow label="Votes" value={String(score.votesReceived)} />
-                  )}
+                  {results.votingHeld && <ScoreRow label="Votes" value={String(score.votesReceived)} />}
                 </dl>
 
                 <ol className="grid grid-cols-[minmax(0,1fr)]">
@@ -216,7 +215,6 @@ function ScoreRow({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
-
 
 // The achievements a player earned this game, as small gold pills.
 function Badges({ player, requiredRoles, delay }: { player: PublicPlayerState; requiredRoles: string[]; delay: number }) {

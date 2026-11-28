@@ -73,7 +73,12 @@ export function recordSeriesGame(series: SeriesState, players: SeriesGamePlayer[
       if (player.avatar !== undefined) existing.avatar = player.avatar;
       continue;
     }
-    const added: SeriesPlayer = { id: player.id, name: player.name, wins: 0, ...(player.avatar === undefined ? {} : { avatar: player.avatar }) };
+    const added: SeriesPlayer = {
+      id: player.id,
+      name: player.name,
+      wins: 0,
+      ...(player.avatar === undefined ? {} : { avatar: player.avatar }),
+    };
     byId.set(added.id, added);
     ordered.push(added);
   }

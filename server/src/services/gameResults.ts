@@ -1,4 +1,11 @@
-import { CUSTOM_CATEGORY_SLUG, pricePaid, type GameResults, type GameState, type LeaderboardEntry, type SavedGame } from "@budget-draft/shared";
+import {
+  CUSTOM_CATEGORY_SLUG,
+  pricePaid,
+  type GameResults,
+  type GameState,
+  type LeaderboardEntry,
+  type SavedGame,
+} from "@budget-draft/shared";
 import { GameResultModel, type PlayerResult, type TeamItemSnapshot } from "../models/GameResult";
 
 // Turns a finished game into a GameResult document and saves it. Returns its id.
@@ -70,7 +77,13 @@ export async function findSavedGames(ids: string[]): Promise<SavedGame[]> {
         isBot: player.isBot,
         ...(player.avatar === undefined || player.avatar === null ? {} : { avatar: player.avatar }),
         budgetLeft: player.budgetLeft,
-        team: player.team.map((item) => ({ name: item.name, price: item.price, rating: item.rating, tag: item.tag, isBench: item.isBench })),
+        team: player.team.map((item) => ({
+          name: item.name,
+          price: item.price,
+          rating: item.rating,
+          tag: item.tag,
+          isBench: item.isBench,
+        })),
         ratingTotal: player.ratingTotal,
         leftoverBonus: player.leftoverBonus,
         total: player.total,
@@ -95,10 +108,7 @@ export async function findSavedGames(ids: string[]): Promise<SavedGame[]> {
 // change what a score means, so comparing across them wouldn't be fair.
 // Old results have no draftStyle/preset fields, and count as Classic.
 const IS_PLAIN_CLASSIC = {
-  $and: [
-    { $eq: [{ $ifNull: ["$draftStyle", "classic"] }, "classic"] },
-    { $eq: [{ $ifNull: ["$preset", "classic"] }, "classic"] },
-  ],
+  $and: [{ $eq: [{ $ifNull: ["$draftStyle", "classic"] }, "classic"] }, { $eq: [{ $ifNull: ["$preset", "classic"] }, "classic"] }],
 };
 
 // Wins = times a player was the stats winner (a shared win in a tie still counts),

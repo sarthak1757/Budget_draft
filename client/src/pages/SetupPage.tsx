@@ -141,7 +141,7 @@ export function SetupPage() {
         storeAvatar(myAvatar);
       }
       startGame({ mode: gameMode, settings, players, items, roles: categoryRoles });
-      navigate("/play");
+      void navigate("/play");
     } catch (error) {
       setProblems([error instanceof Error ? error.message : "Couldn't load items"]);
       setStarting(false);
@@ -177,10 +177,7 @@ export function SetupPage() {
                 </span>
               </label>
               <Stepper label="Bots" value={botCount} min={1} max={MAX_BOTS} onChange={setBotCount} />
-              <DifficultyPicker
-                value={rules.botDifficulty}
-                onChange={(botDifficulty) => setRules({ ...rules, botDifficulty })}
-              />
+              <DifficultyPicker value={rules.botDifficulty} onChange={(botDifficulty) => setRules({ ...rules, botDifficulty })} />
             </Card>
           )}
 
@@ -202,11 +199,7 @@ export function SetupPage() {
                       className={`${INPUT_CLASS} min-w-0 flex-1`}
                     />
                     {names.length > MIN_PLAYERS && (
-                      <Button
-                        variant="ghost"
-                        onClick={() => removePlayer(index)}
-                        aria-label={`Remove player ${index + 1}`}
-                      >
+                      <Button variant="ghost" onClick={() => removePlayer(index)} aria-label={`Remove player ${index + 1}`}>
                         ×
                       </Button>
                     )}
@@ -225,14 +218,8 @@ export function SetupPage() {
             <CardTitle>Rules</CardTitle>
             <Stepper label="Budget" value={budget} min={5} max={50} format={(v) => `$${v}`} onChange={setBudget} />
             <Stepper label="Slots" value={slots} min={MIN_SLOTS} max={MAX_SLOTS} onChange={setSlots} />
-            <p className="text-sm text-mist">
-              You must always keep at least $1 for each empty slot, so you can't blow it all on one pick.
-            </p>
-            <RulesPanel
-              settings={{ ...rules, slotCount: slots }}
-              categoryRoles={categoryRoles}
-              onChange={setRules}
-            />
+            <p className="text-sm text-mist">You must always keep at least $1 for each empty slot, so you can't blow it all on one pick.</p>
+            <RulesPanel settings={{ ...rules, slotCount: slots }} categoryRoles={categoryRoles} onChange={setRules} />
           </Card>
 
           {problems.length > 0 && (
@@ -248,7 +235,11 @@ export function SetupPage() {
           </PillButton>
         </div>
       )}
-      <Sheet open={pickingFor !== null} onClose={() => setPickingFor(null)} title={`Avatar for ${pickingFor === null ? "" : names[pickingFor]?.trim() || `player ${pickingFor + 1}`}`}>
+      <Sheet
+        open={pickingFor !== null}
+        onClose={() => setPickingFor(null)}
+        title={`Avatar for ${pickingFor === null ? "" : names[pickingFor]?.trim() || `player ${pickingFor + 1}`}`}
+      >
         <AvatarPicker
           value={pickingFor === null ? undefined : avatars[pickingFor]}
           onChange={(avatar) => {
@@ -266,7 +257,17 @@ export function SetupPage() {
 }
 
 // The avatar next to a name field. Tap to pick another.
-function AvatarButton({ name, avatar, index, onOpen }: { name: string; avatar: AvatarId | undefined; index: number; onOpen: (index: number) => void }) {
+function AvatarButton({
+  name,
+  avatar,
+  index,
+  onOpen,
+}: {
+  name: string;
+  avatar: AvatarId | undefined;
+  index: number;
+  onOpen: (index: number) => void;
+}) {
   return (
     <button
       type="button"

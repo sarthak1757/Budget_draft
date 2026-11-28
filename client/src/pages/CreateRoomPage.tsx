@@ -47,7 +47,7 @@ export function CreateRoomPage() {
     try {
       const room = await apiRequest<CreateRoomResponse>("/api/rooms", { method: "POST", body });
       storeName(parsedName.data);
-      navigate(`/room/${room.code}`);
+      void navigate(`/room/${room.code}`);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Couldn't create the room");
       setCreating(false);

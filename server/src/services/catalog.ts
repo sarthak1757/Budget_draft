@@ -9,9 +9,7 @@ export async function listCategories(): Promise<Category[]> {
   const categories = await CategoryModel.find().sort({ name: 1 }).lean();
 
   // Count items per category in one query instead of one query per category.
-  const counts = await ItemModel.aggregate<{ _id: string; count: number }>([
-    { $group: { _id: "$categorySlug", count: { $sum: 1 } } },
-  ]);
+  const counts = await ItemModel.aggregate<{ _id: string; count: number }>([{ $group: { _id: "$categorySlug", count: { $sum: 1 } } }]);
   const countBySlug = new Map<string, number>();
   for (const row of counts) {
     countBySlug.set(row._id, row.count);

@@ -61,14 +61,16 @@ export function makeItems(count: number, price = 2, rating = 50): Item[] {
   return items;
 }
 
-export function startGame(options: {
-  playerCount?: number;
-  items?: Item[];
-  settings?: Partial<GameSettings>;
-  mode?: GameMode;
-  botIds?: string[];
-  roles?: string[];
-} = {}) {
+export function startGame(
+  options: {
+    playerCount?: number;
+    items?: Item[];
+    settings?: Partial<GameSettings>;
+    mode?: GameMode;
+    botIds?: string[];
+    roles?: string[];
+  } = {},
+) {
   return createGame({
     mode: options.mode ?? "local",
     settings: makeSettings(options.settings),

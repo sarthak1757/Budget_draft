@@ -86,9 +86,7 @@ export function Countdown({ deadline, totalSeconds, label, variant = "full" }: C
       {topBar}
       <div className="flex items-baseline justify-between">
         {urgent ? <UrgentNote>Hurry</UrgentNote> : <Label>{label}</Label>}
-        <span
-          className={`display-serif origin-right text-3xl tabular-nums ${urgent ? "animate-urgent text-gold" : "text-ivory"}`}
-        >
+        <span className={`display-serif origin-right text-3xl tabular-nums ${urgent ? "animate-urgent text-gold" : "text-ivory"}`}>
           {secondsLeft}s
         </span>
       </div>

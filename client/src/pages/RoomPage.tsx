@@ -1,7 +1,14 @@
 import { Eye, RotateCcw } from "lucide-react";
 import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
-import { getCurrentPlayerId, isSeriesOver, PIN_REQUIRED_ERROR, WRONG_PIN_ERROR, type PublicPlayerState, type RoomSnapshot } from "@budget-draft/shared";
+import {
+  getCurrentPlayerId,
+  isSeriesOver,
+  PIN_REQUIRED_ERROR,
+  WRONG_PIN_ERROR,
+  type PublicPlayerState,
+  type RoomSnapshot,
+} from "@budget-draft/shared";
 import { ArrowLink, ICON_STROKE, Label, UrgentNote } from "../components/brand/primitives";
 import { Countdown } from "../components/Countdown";
 import { isFourDigits, PinField } from "../components/PinField";
@@ -51,7 +58,7 @@ export function RoomPage() {
 
   async function handleLeave() {
     await store.leaveRoom();
-    navigate("/");
+    void navigate("/");
   }
 
   if (store.kicked) {
@@ -179,7 +186,9 @@ function RoomContent({ room, playerId, categories, busy, onLeave }: RoomContentP
             <SeriesWinner series={series} />
           </div>
         ) : (
-          <h1 className="display-serif mb-10 text-5xl text-ivory sm:text-7xl">{series === null ? "Results" : `Game ${series.gamesPlayed} results`}</h1>
+          <h1 className="display-serif mb-10 text-5xl text-ivory sm:text-7xl">
+            {series === null ? "Results" : `Game ${series.gamesPlayed} results`}
+          </h1>
         )}
         {series !== null && (
           <div className="mb-10">

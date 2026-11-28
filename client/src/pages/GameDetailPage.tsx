@@ -12,16 +12,13 @@ import { categoryLabel, formatPlayedAt } from "./MyGamesPage";
 // One saved game: every player's final team and score.
 export function GameDetailPage() {
   const id = useParams().id ?? "";
-  const data = useAsync(
-    async (): Promise<{ game: SavedGame; categories: Category[] }> => {
-      const [game, categories] = await Promise.all([
-        apiRequest<SavedGame>(`/api/results/${encodeURIComponent(id)}`),
-        fetchCategories().catch(() => []),
-      ]);
-      return { game, categories };
-    },
-    [id],
-  );
+  const data = useAsync(async (): Promise<{ game: SavedGame; categories: Category[] }> => {
+    const [game, categories] = await Promise.all([
+      apiRequest<SavedGame>(`/api/results/${encodeURIComponent(id)}`),
+      fetchCategories().catch(() => []),
+    ]);
+    return { game, categories };
+  }, [id]);
 
   return (
     <PageShell title="Final teams" backTo="/games">

@@ -116,10 +116,7 @@ export function adminRouter(adminPassword: string): Router {
     if (items === null) {
       throw new HttpError(404, "Category not found");
     }
-    res
-      .type("text/csv; charset=utf-8")
-      .attachment(`${slug}-items.csv`)
-      .send(itemsToCsv(items));
+    res.type("text/csv; charset=utf-8").attachment(`${slug}-items.csv`).send(itemsToCsv(items));
   });
 
   // Imports a CSV: items are matched by name, so an existing item is updated
@@ -128,7 +125,7 @@ export function adminRouter(adminPassword: string): Router {
     const slug = parseOrThrow(categorySlugSchema, req.params.slug);
     const csv: unknown = (req.body as { csv?: unknown } | undefined)?.csv;
     if (typeof csv !== "string") {
-      throw new HttpError(400, "Send the file as { csv: \"...\" }");
+      throw new HttpError(400, 'Send the file as { csv: "..." }');
     }
     const roles = await getCategoryRoles(slug);
     if (roles === null) {

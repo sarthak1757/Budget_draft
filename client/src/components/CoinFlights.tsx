@@ -68,6 +68,7 @@ export function CoinFlights({ state }: { state: PublicGameState }) {
     const flight: Flight = { id: nextId.current, x: from.x, y: from.y, dx: to.x - from.x, dy: to.y - from.y, price: purchase.price };
     nextId.current += 1;
     setFlights((current) => [...current, flight]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when a new purchase comes in
   }, [state.roundNumber, state.lastEvents]);
 
   if (flights.length === 0) {

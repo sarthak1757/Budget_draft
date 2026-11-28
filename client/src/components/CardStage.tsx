@@ -116,6 +116,7 @@ function FlyingCard({ item, roundNumber, itemsRemaining, isAuction, highBid, nud
       return;
     }
     animate(nudgeScope.current, { x: [0, DISTANCE.deck, 0], opacity: [1, 0.65, 1] }, { duration: GAME_MOMENT.coin, ease: EASE.inOut });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when someone passes
   }, [nudgeKey]);
 
   const card = (
@@ -150,12 +151,7 @@ function FlyingCard({ item, roundNumber, itemsRemaining, isAuction, highBid, nud
         >
           {card}
         </m.div>
-        {!turned && (
-          <CardBack
-            className="absolute inset-0"
-            style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-          />
-        )}
+        {!turned && <CardBack className="absolute inset-0" style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }} />}
       </m.div>
     );
   }

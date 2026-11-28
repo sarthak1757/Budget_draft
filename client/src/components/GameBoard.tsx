@@ -243,7 +243,17 @@ export function GameBoard({ state, viewerId, canAct, busy = false, turnLabel, pe
 }
 
 // "It's your turn" in big gold serif when you can act; a quiet label otherwise.
-function TurnLine({ label, highlight, centered = false, children }: { label: string; highlight: boolean; centered?: boolean; children?: ReactNode }) {
+function TurnLine({
+  label,
+  highlight,
+  centered = false,
+  children,
+}: {
+  label: string;
+  highlight: boolean;
+  centered?: boolean;
+  children?: ReactNode;
+}) {
   return (
     <div className={`flex min-h-8 items-center gap-3 ${centered ? "justify-center text-center" : "justify-between"}`} aria-live="polite">
       {highlight ? (

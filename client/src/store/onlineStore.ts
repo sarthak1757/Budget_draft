@@ -295,7 +295,17 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
       }
       socket.disconnect();
       droppedConnection = false;
-      set({ code: null, playerId: null, room: null, connection: "idle", joinError: null, reactions: [], kicked: false, joinPin: null, hostPin: null });
+      set({
+        code: null,
+        playerId: null,
+        room: null,
+        connection: "idle",
+        joinError: null,
+        reactions: [],
+        kicked: false,
+        joinPin: null,
+        hostPin: null,
+      });
     },
 
     updateSettings: (settings) => run(() => socket.emitWithAck("room:settings", settings)),

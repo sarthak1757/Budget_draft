@@ -1,9 +1,4 @@
-import {
-  BID_SECONDS_OPTIONS,
-  TURN_SECONDS_OPTIONS,
-  VOTE_SECONDS_OPTIONS,
-  type GameSettings,
-} from "@budget-draft/shared";
+import { BID_SECONDS_OPTIONS, TURN_SECONDS_OPTIONS, VOTE_SECONDS_OPTIONS, type GameSettings } from "@budget-draft/shared";
 import { Label } from "./brand/primitives";
 
 interface TimerSettingsProps {
@@ -23,9 +18,7 @@ export function TimerSettings({ settings, isHost, disabled, showVote, onChange }
     return (
       <div className="grid gap-1">
         <Label>Timers</Label>
-        <p className="text-ivory">
-          ⏱ {isAuction ? `${settings.bidSeconds}s per bid` : `${settings.turnSeconds}s per turn`}
-        </p>
+        <p className="text-ivory">⏱ {isAuction ? `${settings.bidSeconds}s per bid` : `${settings.turnSeconds}s per turn`}</p>
         {showVote && <p className="text-ivory">⏱ {settings.voteSeconds}s to vote</p>}
         <p className="text-sm text-mist">If time runs out, you pass.</p>
       </div>

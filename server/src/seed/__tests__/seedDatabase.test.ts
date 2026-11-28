@@ -41,9 +41,9 @@ describe("seedDatabase", () => {
   it("the unique index rejects a duplicate item in the same category", async () => {
     const existing = await ItemModel.findOne({ categorySlug: "football" }).lean();
     expect(existing).not.toBeNull();
-    await expect(
-      ItemModel.create({ name: existing?.name, categorySlug: "football", price: 1, rating: 1, tag: "Copy" }),
-    ).rejects.toThrow(/duplicate key/);
+    await expect(ItemModel.create({ name: existing?.name, categorySlug: "football", price: 1, rating: 1, tag: "Copy" })).rejects.toThrow(
+      /duplicate key/,
+    );
   });
 
   it("leaves saved game results and daily scores alone", async () => {

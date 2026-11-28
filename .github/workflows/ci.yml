@@ -1,4 +1,4 @@
-# Runs on every push and pull request: install, typecheck, every test, build.
+# Runs on every push and pull request: install, lint, typecheck, every test, build.
 # main deploys straight to Render, so a red run here means "don't ship".
 name: CI
 
@@ -30,6 +30,8 @@ jobs:
           key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
       - run: npm run typecheck
       - run: npm test
       - run: npm run build

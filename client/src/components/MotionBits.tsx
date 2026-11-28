@@ -22,6 +22,7 @@ export function Bump({ trigger, children, className = "" }: { trigger: number | 
       return;
     }
     animate(scope.current, { scale: [1, 1.15, 1] }, { duration: GAME_MOMENT.bump, ease: EASE.out });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the trigger changes
   }, [trigger]);
 
   return (

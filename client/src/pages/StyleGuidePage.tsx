@@ -168,11 +168,21 @@ function ColourSection() {
           </caption>
           <thead>
             <tr className="border-b border-mist/15">
-              <th className="px-6 py-3 font-normal"><Label>Sample</Label></th>
-              <th className="px-3 py-3 font-normal"><Label>Text on background</Label></th>
-              <th className="px-3 py-3 font-normal"><Label>Ratio</Label></th>
-              <th className="px-3 py-3 font-normal"><Label>Grade</Label></th>
-              <th className="px-6 py-3 font-normal"><Label>Used for</Label></th>
+              <th className="px-6 py-3 font-normal">
+                <Label>Sample</Label>
+              </th>
+              <th className="px-3 py-3 font-normal">
+                <Label>Text on background</Label>
+              </th>
+              <th className="px-3 py-3 font-normal">
+                <Label>Ratio</Label>
+              </th>
+              <th className="px-3 py-3 font-normal">
+                <Label>Grade</Label>
+              </th>
+              <th className="px-6 py-3 font-normal">
+                <Label>Used for</Label>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -205,7 +215,7 @@ const TEXT_CLASS: Record<PaletteName, string> = {
   "ink-raised": "text-ink-raised",
   "ink-hover": "text-ink-hover",
   ivory: "text-ivory",
-  "gold": "text-gold",
+  gold: "text-gold",
   mist: "text-mist",
 };
 const BG_CLASS: Record<PaletteName, string> = {
@@ -213,7 +223,7 @@ const BG_CLASS: Record<PaletteName, string> = {
   "ink-raised": "bg-ink-raised",
   "ink-hover": "bg-ink-hover",
   ivory: "bg-ivory",
-  "gold": "bg-gold",
+  gold: "bg-gold",
   mist: "bg-mist",
 };
 
@@ -242,8 +252,8 @@ function TypeSection() {
         </TypeRow>
         <TypeRow name="Body · DM Sans · 16">
           <p className="max-w-prose text-base text-mist">
-            Items are revealed one at a time. Buy or pass, and fill every slot without running out of money. Calm,
-            readable, with plenty of room around it.
+            Items are revealed one at a time. Buy or pass, and fill every slot without running out of money. Calm, readable, with plenty of
+            room around it.
           </p>
         </TypeRow>
         <TypeRow name="Label · DM Sans · 11 · 0.2em">
@@ -358,7 +368,12 @@ function ControlSection() {
       <Panel className="grid content-start gap-4">
         <Label>Draft style</Label>
         <div className="grid grid-cols-2 gap-3">
-          <Choice selected={style === "classic"} onClick={() => setStyle("classic")} title="Classic" text="Buy or pass at the listed price." />
+          <Choice
+            selected={style === "classic"}
+            onClick={() => setStyle("classic")}
+            title="Classic"
+            text="Buy or pass at the listed price."
+          />
           <Choice selected={style === "auction"} onClick={() => setStyle("auction")} title="Auction" text="Bid against each other." />
         </div>
         <Label className="mt-2">Category</Label>
@@ -396,9 +411,7 @@ function Switch({ on, onChange, label }: { on: boolean; onChange: (on: boolean) 
       onClick={() => onChange(!on)}
       className={`relative h-7 w-12 shrink-0 rounded-full ring-1 transition ${on ? "bg-gold ring-gold" : "ring-mist/60"}`}
     >
-      <span
-        className={`absolute top-1 size-5 rounded-full transition-all ${on ? "left-6 bg-ink-raised" : "left-1 bg-mist"}`}
-      />
+      <span className={`absolute top-1 size-5 rounded-full transition-all ${on ? "left-6 bg-ink-raised" : "left-1 bg-mist"}`} />
     </button>
   );
 }
@@ -419,9 +432,7 @@ function Choice({ selected, onClick, title, text }: { selected: boolean; onClick
 
 function Chip({ children, selected = false }: { children: ReactNode; selected?: boolean }) {
   return (
-    <span
-      className={`label-caps rounded-full px-3 py-1.5 ring-1 ${selected ? "bg-gold text-ink ring-gold" : "text-mist ring-mist/50"}`}
-    >
+    <span className={`label-caps rounded-full px-3 py-1.5 ring-1 ${selected ? "bg-gold text-ink ring-gold" : "text-mist ring-mist/50"}`}>
       {children}
     </span>
   );
@@ -499,16 +510,17 @@ function PlayerSection() {
     null,
     null,
   ];
-  const benTeam: (SlotSpecimen | null)[] = [
-    { name: "Kevin De Bruyne", tag: "Midfielder", paid: 8, rating: null },
-    null,
-    null,
-    null,
-    null,
-  ];
+  const benTeam: (SlotSpecimen | null)[] = [{ name: "Kevin De Bruyne", tag: "Midfielder", paid: 8, rating: null }, null, null, null, null];
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <PlayerSpecimen name="Asha" budget={11} canSpend={8} team={ashaTeam} active roles={["Goalkeeper", "Defender", "Midfielder", "Forward"]} />
+      <PlayerSpecimen
+        name="Asha"
+        budget={11}
+        canSpend={8}
+        team={ashaTeam}
+        active
+        roles={["Goalkeeper", "Defender", "Midfielder", "Forward"]}
+      />
       <PlayerSpecimen name="Ben" budget={12} canSpend={8} team={benTeam} highBid />
       <PlayerSpecimen name="Chen (bot)" budget={3} canSpend={0} team={ashaTeam} cantAfford />
     </div>
@@ -526,7 +538,16 @@ interface PlayerSpecimenProps {
   roles?: string[];
 }
 
-function PlayerSpecimen({ name, budget, canSpend, team, active = false, highBid = false, cantAfford = false, roles = [] }: PlayerSpecimenProps) {
+function PlayerSpecimen({
+  name,
+  budget,
+  canSpend,
+  team,
+  active = false,
+  highBid = false,
+  cantAfford = false,
+  roles = [],
+}: PlayerSpecimenProps) {
   const covered = new Set(team.map((slot) => slot?.tag));
   return (
     <section
@@ -538,9 +559,7 @@ function PlayerSpecimen({ name, budget, canSpend, team, active = false, highBid 
         {highBid && <Label className="ml-auto rounded-full bg-gold px-2 py-0.5 text-ink-raised">High bid</Label>}
       </header>
       <p className="display-serif text-7xl text-ivory">${budget}</p>
-      <div className="h-5">
-        {cantAfford ? <UrgentNote>Can't afford this one</UrgentNote> : <Label>Can spend up to ${canSpend}</Label>}
-      </div>
+      <div className="h-5">{cantAfford ? <UrgentNote>Can't afford this one</UrgentNote> : <Label>Can spend up to ${canSpend}</Label>}</div>
       <ol className="grid">
         {team.map((slot, index) => (
           <li key={index} className="flex min-h-12 items-center gap-3 border-t border-mist/15 py-2 last:border-b">

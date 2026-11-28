@@ -29,7 +29,9 @@ describe("parseItemsCsv", () => {
   });
 
   it("lists every problem with its line number", () => {
-    const result = parseItemsCsv("name,price,rating,tag\nChess,9,95,Strategy\n,3,50,Party\nGo,11,90,Strategy\nchess,4,70,Strategy\nRisk,4,abc,War\n");
+    const result = parseItemsCsv(
+      "name,price,rating,tag\nChess,9,95,Strategy\n,3,50,Party\nGo,11,90,Strategy\nchess,4,70,Strategy\nRisk,4,abc,War\n",
+    );
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.errors.map((error) => error.line)).toEqual([3, 4, 5, 6]);

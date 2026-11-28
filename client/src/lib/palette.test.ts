@@ -23,9 +23,10 @@ describe("palette contrast", () => {
 
 describe("theme tokens", () => {
   it("index.css declares exactly the palette's colours", () => {
-    const css = readFileSync(join(import.meta.dirname, "..", "index.css"), "utf8");
+    // Lowercased: Prettier writes hex colours in lowercase.
+    const css = readFileSync(join(import.meta.dirname, "..", "index.css"), "utf8").toLowerCase();
     for (const name of Object.keys(PALETTE) as PaletteName[]) {
-      expect(css).toContain(`--color-${name}: ${PALETTE[name]};`);
+      expect(css).toContain(`--color-${name}: ${PALETTE[name].toLowerCase()};`);
     }
   });
 });

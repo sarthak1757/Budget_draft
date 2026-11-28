@@ -1,0 +1,17 @@
+{
+  "name": "@budget-draft/tooling",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ESLint and Prettier for the whole repo. typescript-eslint needs TypeScript's JS API, which TypeScript 7 doesn't have yet, so this package keeps its own TypeScript 6 just for linting. Builds and typechecks use TypeScript 7.",
+  "type": "module",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.74.0"
+  }
+}

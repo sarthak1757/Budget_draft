@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-export type AsyncState<T> =
-  | { status: "loading" }
-  | { status: "error"; message: string }
-  | { status: "ready"; data: T };
+export type AsyncState<T> = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; data: T };
 
 // Runs an async function when the component mounts (and when `deps` change),
 // and tracks loading / error / ready. `retry` runs it again.
@@ -30,6 +27,7 @@ export function useAsync<T>(load: () => Promise<T>, deps: unknown[]): AsyncState
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the caller lists what `load` depends on
   }, [...deps, attempt]);
 
   const retry = useCallback(() => setAttempt((n) => n + 1), []);

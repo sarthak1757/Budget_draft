@@ -45,7 +45,7 @@ export function LocalResultsPage() {
 
   function playAgain() {
     reset();
-    navigate(`/new/${mode}/${categorySlug}`);
+    void navigate(`/new/${mode}/${categorySlug}`);
   }
 
   return (

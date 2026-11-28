@@ -17,8 +17,8 @@ export function LeaderboardPage() {
   return (
     <PageShell title="Leaderboard" backTo="/">
       <p className="mb-8 max-w-2xl text-mist">
-        Online games only. A win means the best stats score in that game (ties share the win). Best is the top score in
-        a Classic game with no extras, so scores are compared fairly.
+        Online games only. A win means the best stats score in that game (ties share the win). Best is the top score in a Classic game with
+        no extras, so scores are compared fairly.
       </p>
       {leaderboard.status === "loading" && <Spinner label="Loading leaderboard…" />}
       {leaderboard.status === "error" && <ErrorBox message={leaderboard.message} onRetry={leaderboard.retry} />}
@@ -33,11 +33,21 @@ export function LeaderboardPage() {
           <table className="w-full min-w-[22rem] text-left">
             <thead>
               <tr className="border-b border-mist/15">
-                <th className="py-3 pr-3 font-normal"><Label>#</Label></th>
-                <th className="px-3 py-3 font-normal"><Label>Player</Label></th>
-                <th className="px-3 py-3 text-right font-normal"><Label>Wins</Label></th>
-                <th className="px-3 py-3 text-right font-normal"><Label>Games</Label></th>
-                <th className="py-3 pl-3 text-right font-normal"><Label>Best</Label></th>
+                <th className="py-3 pr-3 font-normal">
+                  <Label>#</Label>
+                </th>
+                <th className="px-3 py-3 font-normal">
+                  <Label>Player</Label>
+                </th>
+                <th className="px-3 py-3 text-right font-normal">
+                  <Label>Wins</Label>
+                </th>
+                <th className="px-3 py-3 text-right font-normal">
+                  <Label>Games</Label>
+                </th>
+                <th className="py-3 pl-3 text-right font-normal">
+                  <Label>Best</Label>
+                </th>
               </tr>
             </thead>
             <tbody>

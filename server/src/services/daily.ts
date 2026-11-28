@@ -28,11 +28,7 @@ export function isOpenDailyDate(dateKey: string, now: Date): boolean {
 
 // Replays the moves, then stores the score. Throws a 400 when the moves don't
 // make a real game and a 409 when this name already played today's daily.
-export async function submitDailyResult(
-  payload: DailyResultPayload,
-  seeds: SeedCategory[],
-  now: Date,
-): Promise<DailyResultResponse> {
+export async function submitDailyResult(payload: DailyResultPayload, seeds: SeedCategory[], now: Date): Promise<DailyResultResponse> {
   if (!isOpenDailyDate(payload.dateKey, now)) {
     throw new HttpError(400, "That daily is closed");
   }
@@ -79,10 +75,7 @@ export async function submitDailyResult(
 }
 
 export async function getDailyLeaderboard(dateKey: string): Promise<DailyLeaderboard> {
-  const docs = await DailyResultModel.find({ dateKey })
-    .sort({ total: -1, playedAt: 1 })
-    .limit(DAILY_LEADERBOARD_SIZE)
-    .lean();
+  const docs = await DailyResultModel.find({ dateKey }).sort({ total: -1, playedAt: 1 }).limit(DAILY_LEADERBOARD_SIZE).lean();
   const entries = [];
   for (const doc of docs) {
     entries.push({ name: doc.playerName, total: doc.total, beatBot: doc.total > doc.botTotal });

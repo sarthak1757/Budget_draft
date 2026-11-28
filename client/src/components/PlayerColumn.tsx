@@ -52,7 +52,11 @@ export function PlayerColumn({
         {!player.isConnected && <Label className="ml-auto shrink-0 text-gold">Offline</Label>}
       </header>
 
-      <p className="display-serif self-start text-6xl text-ivory tabular-nums sm:text-7xl" aria-label={`Budget $${player.budget}`} data-budget-for={player.id}>
+      <p
+        className="display-serif self-start text-6xl text-ivory tabular-nums sm:text-7xl"
+        aria-label={`Budget $${player.budget}`}
+        data-budget-for={player.id}
+      >
         ${shownBudget}
       </p>
       <div className="min-h-5">

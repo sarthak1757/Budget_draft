@@ -54,7 +54,7 @@ export function LocalGamePage() {
   function quit() {
     setConfirmingQuit(false);
     reset();
-    navigate("/");
+    void navigate("/");
   }
 
   const quitButton = (
