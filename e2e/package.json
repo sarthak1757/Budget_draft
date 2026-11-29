@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test:e2e": "playwright test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "capture": "CAPTURE=1 playwright test readmeMedia"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -1,5 +1,7 @@
 # 💸 Budget Draft
 
+**▶ Play it: [budget-draft.onrender.com](https://budget-draft.onrender.com)** (free hosting: the first visit after a quiet spell takes ~30s to wake up)
+
 [![CI](https://github.com/sarthak1757/Budget_draft/actions/workflows/ci.yml/badge.svg)](https://github.com/sarthak1757/Budget_draft/actions/workflows/ci.yml)
 
 Who can build the better team with **$20**?
@@ -11,6 +13,31 @@ everyone votes for the team they like best.
 
 Built with the MERN stack and TypeScript everywhere: React + Vite, Express, MongoDB +
 Mongoose and Socket.io.
+
+![A pass-and-play game from the first pick to the results](docs/media/game.gif)
+
+| Desktop | Phone |
+| --- | --- |
+| <img src="docs/media/desktop-board.png" alt="The board on a desktop: three players' teams around the item card, with BUY and PASS" width="560"> | <img src="docs/media/phone-board.png" alt="The board on a phone: the other players in a strip at the top, your team and the buttons pinned to the bottom" width="220"> |
+| <img src="docs/media/desktop-home.png" alt="The home page with the four game modes" width="560"> | <img src="docs/media/phone-results.png" alt="The results on a phone: the winner and every team with its rating" width="220"> |
+
+## Features
+
+- **Four ways to play**: pass & play on one device, online rooms with a 6-letter code,
+  solo against easy/medium/hard bots, and a daily challenge with a shareable score.
+- **Online rooms**: ready-up lobby, host controls, spectators, lobby chat, emoji reactions,
+  host-picked timers, **Best of 3** series, **private rooms with a 4-digit PIN**, and rooms
+  that **survive a server restart** (snapshots in MongoDB).
+- **Two draft styles** (Classic buy/pass, or Auction) and optional extras: balanced team,
+  mystery items, power-ups.
+- **12 categories** of seed data, plus "bring your own list" for a room.
+- **Leaderboard**, a **stats page** built on one MongoDB aggregation, and **My games**.
+- **Admin page** with CSV import/export, checked with the same zod schema as the seed files.
+- **Made for phones** (thumb-reach controls, 44px targets, installable PWA) and for keyboards
+  (shortcuts, skip link, focus that follows the game). axe runs on every page in CI.
+- **Engineering**: one pure game engine shared by browser and server, typed socket events,
+  structured logging with pino, ESLint + Prettier, ~440 unit/integration tests and
+  Playwright end-to-end tests, all in CI before every deploy.
 
 ## Modes
 
@@ -144,6 +171,7 @@ Run these from the repo root.
 | `npm run build` | Production build: typechecks `shared`, builds the web app into `client/dist`, bundles the server into `server/dist` |
 | `npm start` | Run the built server (`server/dist/index.js`). Needs `npm run build` first |
 | `npm run e2e` | Playwright end-to-end tests (Chromium) against the production build, so run `npm run build` first. First time: `npx -w e2e playwright install chromium` |
+| `npm run capture -w e2e` | Re-takes the README screenshots and GIF (`docs/media`, needs a build and ffmpeg) |
 | `npm run lint` | ESLint (with type information) over all three packages; any warning fails it. `lint:fix` fixes what it can |
 | `npm run format` | Prettier over the repo. CI runs `format:check` |
 
@@ -247,25 +275,27 @@ budget-draft/
 
 ```mermaid
 flowchart LR
-  subgraph Browser
-    UI[React pages] --> LS[localGameStore<br/>pass-and-play + bots]
+  subgraph Browser["Browser (React + Vite)"]
+    UI[React pages] --> LS[localGameStore<br/>pass-and-play, bots, daily]
     UI --> OS[onlineStore]
     LS --> ENG1[shared game engine]
-    LS -. no server? .-> BUNDLE[(bundled seed JSON)]
+    LS -. server down? .-> BUNDLE[(bundled seed JSON)]
   end
 
-  subgraph Server["Node server"]
-    API[Express REST<br/>/api/...] --> CAT[catalog service]
+  subgraph Server["Node server (one process on Render)"]
+    API[Express REST /api<br/>catalog, results, stats, admin] --> SVC[services]
     IO[Socket.io handlers<br/>zod-validated] --> RUN[GameRunner<br/>timers + broadcasts]
     RUN --> ENG2[shared game engine]
-    RUN --> ROOMS[(RoomStore<br/>in memory)]
-    RUN --> SAVE[save GameResult]
+    RUN --> ROOMS[(RoomStore<br/>live rooms in memory)]
+    ROOMS -- "throttled snapshots" --> SAVER[RoomSaver]
+    LOG[pino logger]
   end
 
-  OS <-- "room:join, turn:action, vote:cast<br/>game:state, item:reveal, game:end" --> IO
+  OS <-- "room:join, turn:action, vote:cast<br/>game:state, game:end" --> IO
   UI -- "fetch" --> API
-  CAT --> DB[(MongoDB)]
-  SAVE --> DB
+  SVC --> DB[(MongoDB Atlas<br/>categories, items,<br/>game results, live rooms)]
+  RUN -- "save result" --> DB
+  SAVER -- "restore on startup" --> DB
 ```
 
 **One game engine, three modes.** All the rules (budget check, turn order, scoring, the
@@ -514,3 +544,26 @@ test). Set `LOG_LEVEL` (`debug`, `info`, `warn`...) to change how much is writte
   compared in constant time, but there are no user accounts, roles or rate limiting.
 - **Timers use the server's clock.** The countdown on each phone is approximate (it
   never shows more than the full turn length). The server decides when time is up.
+
+## What I learned
+
+- **Put the rules in one pure module.** Writing the engine as `(state, move) => state`
+  in `shared/` meant pass-and-play, bots and online rooms all run the same code, and most
+  of the game is tested without a browser, a socket or a database.
+- **Let the type system guard secrets.** Making every server-to-client event carry
+  `PublicGameState` (where `itemPool` is `never`) turned "don't leak the next items" from
+  a code-review rule into a compile error.
+- **An in-memory server still needs a plan for restarts.** Free hosting restarts on every
+  deploy and after sleeping. Throttled snapshots, a TTL index and a grace period for the
+  clocks (and for the host) were enough to make a restart look like a brief reconnect.
+- **Aggregations beat loading documents.** The stats page is one `$facet` pipeline over
+  indexed fields instead of pulling every game into Node.
+- **Never trust the client, even a friendly one.** The acting player's id comes from the
+  socket, every message goes through zod, and PINs are salted hashes with a lockout.
+- **Phones change the design, not just the layout.** Thumb reach, the home indicator,
+  16px inputs, tabs that sleep and come back: most of the mobile work was behaviour.
+- **Accessibility is easier to keep than to add.** axe in CI catches regressions, but the
+  bugs it can't see (focus falling back to the page when a screen changes) only showed
+  up by going through the game with the keyboard.
+- **Tooling has versions too.** typescript-eslint didn't support TypeScript 7 yet, so the
+  linter gets its own TypeScript 6 in a separate workspace instead of holding the app back.
