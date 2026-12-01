@@ -1,4 +1,5 @@
 import { SPY_MAX_PLAYERS } from "../../lobby/gameTypes";
+import type { SpySettings } from "./types";
 
 export { SPY_MAX_PLAYERS };
 export const SPY_MIN_PLAYERS = 3;
@@ -38,3 +39,12 @@ export const RANDOM_CATEGORY = "random";
 export function maxSpiesFor(playerCount: number): number {
   return Math.max(1, Math.min(SPY_MAX_SPIES, Math.floor(playerCount / 3)));
 }
+
+export const DEFAULT_SPY_SETTINGS: SpySettings = {
+  categorySlug: RANDOM_CATEGORY,
+  spyCount: 1,
+  undercover: false,
+  cluesPerVote: DEFAULT_CLUES_PER_VOTE,
+  clueSeconds: DEFAULT_CLUE_SECONDS,
+  discussionMinutes: null,
+};

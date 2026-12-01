@@ -1,4 +1,5 @@
 import { shuffle } from "../budget-draft/shuffle";
+import type { SpyScoreboardEntry } from "./types";
 import {
   CLUE_MAX_LENGTH,
   CLUES_PER_VOTE_OPTIONS,
@@ -480,13 +481,6 @@ export function applySpyTimeout(state: SpyGameState, now: number): SpyGameState 
 }
 
 // ---- Session scoreboard (across rematches) ----
-
-export interface SpyScoreboardEntry {
-  playerId: string;
-  name: string;
-  points: number;
-  games: number;
-}
 
 export function addToSpyScoreboard(board: readonly SpyScoreboardEntry[], state: SpyGameState): SpyScoreboardEntry[] {
   const next = board.map((entry) => ({ ...entry }));

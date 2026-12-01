@@ -13,6 +13,9 @@ export function roomsRouter(rooms: RoomStore): Router {
   // With customItems the room plays the host's own list instead of a category.
   router.post("/", async (req, res) => {
     const body = parseOrThrow(createRoomSchema, req.body);
+    if (body.gameType === "spy") {
+      throw new HttpError(400, "Spy rooms aren't available yet");
+    }
     if (body.customItems !== undefined) {
       const items = itemsFromSeedItems(CUSTOM_CATEGORY_SLUG, body.customItems);
       const room = rooms.create(CUSTOM_CATEGORY_SLUG, Date.now(), items);

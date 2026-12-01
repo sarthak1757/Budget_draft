@@ -398,6 +398,7 @@ export function toRoomSnapshot(room: Room): RoomSnapshot {
     bestOf: room.bestOf,
     series: room.series,
     hasPin: room.pin !== null,
+    spy: null,
   };
 }
 

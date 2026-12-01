@@ -2,6 +2,8 @@ import type { GameResults, GameSettings, PublicGameState } from "./game";
 import type { PublicItem } from "./item";
 import type { Ack, ChatMessage, LobbyPlayer, Reaction, Spectator } from "./lobby";
 import type { GameType } from "../lobby/gameTypes";
+import type { SpyPrivateView, SpyRoomSnapshot } from "../games/spy/types";
+import type { SpyCluePayload, SpyGuessPayload, SpySettingsPayload, SpyVotePayload } from "../games/spy/schemas";
 import type { SeriesLength, SeriesState } from "../games/budget-draft/series";
 import type {
   GameSettingsPayload,
@@ -35,6 +37,7 @@ export interface RoomSnapshot {
   bestOf: SeriesLength; // 1 = single games, 3 = Best of 3
   series: SeriesState | null; // the running (or just finished) series; null for single games
   hasPin: boolean; // private room: newcomers need the PIN (which is never sent to clients)
+  spy: SpyRoomSnapshot | null; // Spy rooms only. Public: no secret word, no unrevealed roles
 }
 
 export interface ClientToServerEvents {
@@ -62,6 +65,16 @@ export interface ClientToServerEvents {
   "turn:peek": (payload: PeekPayload, ack: Ack<{ item: PublicItem }>) => void;
   "vote:cast": (payload: VoteCastPayload, ack: Ack<null>) => void;
   "reaction:send": (payload: ReactionPayload, ack: Ack<null>) => void;
+
+  // ---- Spy ----
+  // Host only, lobby only.
+  "spy:settings": (payload: SpySettingsPayload, ack: Ack<null>) => void;
+  // Your turn only: one word.
+  "spy:clue": (payload: SpyCluePayload, ack: Ack<null>) => void;
+  // Secret until everyone has voted.
+  "spy:vote": (payload: SpyVotePayload, ack: Ack<null>) => void;
+  // Only the spy who was just voted out.
+  "spy:guess": (payload: SpyGuessPayload, ack: Ack<null>) => void;
 }
 
 export interface ServerToClientEvents {
@@ -73,4 +86,6 @@ export interface ServerToClientEvents {
   "game:end": (payload: { state: PublicGameState; results: GameResults }) => void;
   "server:error": (message: string) => void;
   reaction: (reaction: Reaction) => void;
+  // Spy: this player's own word or role. Sent only to that player's sockets.
+  "spy:private": (view: SpyPrivateView | null) => void;
 }

@@ -236,10 +236,15 @@ export const customItemsSchema = z
 
 // customItems turns the room into a custom-category room; categorySlug is
 // then ignored.
-export const createRoomSchema = z.object({
-  categorySlug: categorySlugSchema,
-  customItems: customItemsSchema.optional(),
-});
+// Budget Draft rooms (gameType may be left out, as before GameVerse) or Spy rooms.
+export const createRoomSchema = z.union([
+  z.object({
+    gameType: z.literal("budget-draft").optional(),
+    categorySlug: categorySlugSchema,
+    customItems: customItemsSchema.optional(),
+  }),
+  z.object({ gameType: z.literal("spy") }),
+]);
 
 const roleListSchema = z.array(z.string().trim().min(1).max(30)).max(6);
 

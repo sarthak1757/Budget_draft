@@ -138,3 +138,17 @@ export interface SpyPrivateView {
   guessOptions: string[] | null; // only for the eliminated spy, while they guess
   myVote: string | null; // who they voted for this round
 }
+
+// The Spy part of an online room's snapshot.
+export interface SpyRoomSnapshot {
+  settings: SpySettings;
+  game: SpyPublicState | null; // null in the lobby
+  scoreboard: SpyScoreboardEntry[]; // the running total across rematches
+}
+
+export interface SpyScoreboardEntry {
+  playerId: string;
+  name: string;
+  points: number;
+  games: number;
+}
