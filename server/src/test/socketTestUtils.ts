@@ -4,6 +4,7 @@ import {
   getCurrentPlayerId,
   type ClientToServerEvents,
   type GameSettings,
+  type OnlineTimers,
   type PublicGameState,
   type ServerToClientEvents,
 } from "@budget-draft/shared";
@@ -25,7 +26,9 @@ export class SocketTestHarness {
   private clients: Client[] = [];
 
   // snapshots: save live rooms to MongoDB, like the real server (restart tests).
-  async start(options: { snapshots?: boolean } = {}): Promise<void> {
+  // timers: the room timers every game uses (default: 1 second each).
+  async start(options: { snapshots?: boolean; timers?: OnlineTimers } = {}): Promise<void> {
+    this.timers = options.timers ?? this.timers;
     this.stopMongo = await startMemoryMongo();
     await seedDatabase(loadAllSeedFiles());
     await seedSpyWords(loadAllSpySeedFiles());
@@ -34,12 +37,13 @@ export class SocketTestHarness {
   }
 
   private snapshots = false;
+  private timers: OnlineTimers = { turnSeconds: 1, bidSeconds: 1, voteSeconds: 1 };
 
   private async listen(): Promise<void> {
     this.server = createGameServer({
       clientUrl: "http://localhost:5173",
       adminPassword: "test-admin-password",
-      rooms: new RoomStore({ turnSeconds: 1, bidSeconds: 1, voteSeconds: 1 }),
+      rooms: new RoomStore(this.timers),
       ...(this.snapshots ? { snapshots: new MongoRoomSnapshotStore("test"), snapshotThrottleMs: 20 } : {}),
     });
     await this.server.restoreRooms();

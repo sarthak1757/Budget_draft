@@ -14,7 +14,11 @@ export function roomsRouter(rooms: RoomStore): Router {
   router.post("/", async (req, res) => {
     const body = parseOrThrow(createRoomSchema, req.body);
     if (body.gameType === "spy") {
-      throw new HttpError(400, "Spy rooms aren't available yet");
+      // Spy rooms pick their category in the lobby. (The Budget Draft fields keep a placeholder.)
+      const room = rooms.create("spy", Date.now(), null, "spy");
+      const response: CreateRoomResponse = { code: room.code };
+      res.status(201).json(response);
+      return;
     }
     if (body.customItems !== undefined) {
       const items = itemsFromSeedItems(CUSTOM_CATEGORY_SLUG, body.customItems);

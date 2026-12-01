@@ -43,6 +43,7 @@ interface RoomTimers {
 // The server is the only place the real GameState lives; clients just get copies.
 export class GameRunner {
   private timers = new Map<string, RoomTimers>();
+  private broadcastListeners: ((room: Room) => void)[] = [];
 
   constructor(
     private readonly io: GameServer,
@@ -52,6 +53,14 @@ export class GameRunner {
   broadcastRoom(room: Room): void {
     this.io.to(room.code).emit("room:update", toRoomSnapshot(room));
     this.deps.onRoomChange?.(room);
+    for (const listener of this.broadcastListeners) {
+      listener(room);
+    }
+  }
+
+  // Runs after every room broadcast (Spy sends each player's private view here).
+  onBroadcast(listener: (room: Room) => void): void {
+    this.broadcastListeners.push(listener);
   }
 
   // After a restore: start the turn or vote clock again.

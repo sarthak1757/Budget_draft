@@ -1,4 +1,4 @@
-import { setPlayerConnected, type GameState } from "@budget-draft/shared";
+import { setPlayerConnected, setSpyPlayerConnected, type GameState } from "@budget-draft/shared";
 import { bumpChatIds, type Room } from "./room";
 
 // Live rooms survive a server restart (a deploy, or Render waking up):
@@ -30,9 +30,18 @@ export function serializeRoom(room: Room): string {
 // with the old process), the clocks restart with a grace period, and the host
 // keeps the role for that long so they can get back first.
 export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_GRACE_MS): Room {
-  const saved = JSON.parse(data) as Omit<Room, "kickedIds" | "gameType"> & { kickedIds: string[]; gameType?: Room["gameType"] };
+  const saved = JSON.parse(data) as Omit<Room, "kickedIds" | "gameType" | "spy"> & {
+    kickedIds: string[];
+    gameType?: Room["gameType"];
+    spy?: Room["spy"];
+  };
   // Snapshots written before GameVerse have no gameType: they're all Budget Draft rooms.
-  const room: Room = { ...saved, gameType: saved.gameType ?? "budget-draft", kickedIds: new Set(saved.kickedIds) };
+  const room: Room = {
+    ...saved,
+    gameType: saved.gameType ?? "budget-draft",
+    spy: saved.spy ?? null,
+    kickedIds: new Set(saved.kickedIds),
+  };
   for (const player of room.players) {
     player.isConnected = false;
   }
@@ -41,6 +50,13 @@ export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_
   }
   if (room.game !== null) {
     room.game = restartClocks(disconnectAll(room.game), now + graceMs);
+  }
+  if (room.spy?.game) {
+    let spyGame = room.spy.game;
+    for (const player of spyGame.players) {
+      spyGame = setSpyPlayerConnected(spyGame, player.id, false);
+    }
+    room.spy.game = { ...spyGame, deadline: spyGame.deadline === null ? null : now + graceMs };
   }
   room.emptySince = now;
   room.hostGraceUntil = now + graceMs;

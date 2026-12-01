@@ -1,4 +1,4 @@
-import type { Item, OnlineTimers } from "@budget-draft/shared";
+import type { GameType, Item, OnlineTimers } from "@budget-draft/shared";
 import { createRoom, type Room } from "./room";
 import { generateRoomCode } from "./roomCode";
 
@@ -29,9 +29,9 @@ export class RoomStore {
   // timerOverride is for tests: short timers so games finish in a second or two.
   constructor(private readonly timerOverride: OnlineTimers | null = null) {}
 
-  create(categorySlug: string, now: number, customItems: Item[] | null = null): Room {
+  create(categorySlug: string, now: number, customItems: Item[] | null = null, gameType: GameType = "budget-draft"): Room {
     const code = generateRoomCode((candidate) => this.rooms.has(candidate));
-    const room = createRoom(code, categorySlug, now, this.timerOverride, customItems);
+    const room = createRoom(code, categorySlug, now, this.timerOverride, customItems, gameType);
     this.rooms.set(code, room);
     this.listener?.created(room);
     return room;

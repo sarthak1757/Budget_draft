@@ -13,6 +13,9 @@ import { PlayerConnections, type SocketContext } from "./sockets/context";
 import { registerGameHandlers } from "./sockets/gameHandlers";
 import { GameRunner } from "./sockets/gameRunner";
 import { registerRoomHandlers } from "./sockets/roomHandlers";
+import { registerSpyHandlers } from "./games/spy/spyHandlers";
+import { SpyRunner } from "./games/spy/spyRunner";
+import { loadSpyCategory } from "./services/spyWords";
 import type { GameServer } from "./sockets/types";
 import { limitSocketsPerIp, socketClientIp, type SecurityLimits } from "./security";
 
@@ -79,11 +82,24 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     now: () => Date.now(),
     onRoomChange: saver === null ? undefined : (room) => saver.schedule(room),
   });
+  const connections = new PlayerConnections();
+  const spy = new SpyRunner(io, {
+    loadCategory: (slug) => loadSpyCategory(slug),
+    now: () => Date.now(),
+    connections,
+    broadcastRoom: (room) => runner.broadcastRoom(room),
+  });
+  runner.onBroadcast((room) => {
+    if (room.gameType === "spy") {
+      spy.sendPrivateViews(room);
+    }
+  });
   const ctx: SocketContext = {
     io,
     rooms,
     runner,
-    connections: new PlayerConnections(),
+    spy,
+    connections,
     now: () => Date.now(),
     categoryExists,
     pinGuard: new PinGuard(),
@@ -98,6 +114,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     });
     registerRoomHandlers(socket, ctx);
     registerGameHandlers(socket, ctx);
+    registerSpyHandlers(socket, ctx);
   });
 
   // Rooms nobody has been connected to for 10 minutes are deleted.
@@ -105,6 +122,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     const removed = rooms.removeAbandoned(Date.now());
     for (const code of removed) {
       runner.clearTimers(code);
+      spy.clearTimers(code);
     }
   }, CLEANUP_INTERVAL_MS);
   cleanup.unref(); // don't keep the process alive just for this
@@ -123,6 +141,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
         const room = reviveRoom(data, now);
         rooms.restore(room);
         runner.resumeTimers(room);
+        spy.resumeTimers(room);
         // When the grace period ends, hand the host role on if the host hasn't come back.
         const timer = setTimeout(() => {
           graceTimers.delete(timer);
@@ -144,6 +163,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     clearInterval(cleanup);
     for (const timer of graceTimers) clearTimeout(timer);
     runner.clearAllTimers();
+    spy.clearAllTimers();
     // Save every room as it is now, before closing the sockets changes it.
     await saver?.stop();
     await io.close(); // also closes the HTTP server

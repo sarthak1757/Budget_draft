@@ -1,5 +1,5 @@
 import { peekSchema, reactionSchema, turnActionSchema, voteCastSchema, type PublicItem } from "@budget-draft/shared";
-import { everyoneReady, findRoomPlayer, recordReaction, type Room } from "../rooms/room";
+import { everyoneReady, findRoomPlayer, hasStarted, recordReaction, type Room } from "../rooms/room";
 import type { SocketContext } from "./context";
 import { safeAck, type GameSocket } from "./types";
 
@@ -32,11 +32,11 @@ export function registerGameHandlers(socket: GameSocket, ctx: SocketContext): vo
       return;
     }
     // Lobby ready check. (A rematch skips it: everyone is on the results screen together.)
-    if (seat.room.game === null && !everyoneReady(seat.room)) {
+    if (!hasStarted(seat.room) && !everyoneReady(seat.room)) {
       reply({ ok: false, error: "Wait until everyone is ready" });
       return;
     }
-    const result = await ctx.runner.startGame(seat.room);
+    const result = seat.room.gameType === "spy" ? await ctx.spy.startGame(seat.room) : await ctx.runner.startGame(seat.room);
     reply(result.ok ? { ok: true, data: null } : result);
   });
 
@@ -51,7 +51,7 @@ export function registerGameHandlers(socket: GameSocket, ctx: SocketContext): vo
       reply({ ok: false, error: "Only the host can start a rematch" });
       return;
     }
-    const result = await ctx.runner.rematch(seat.room);
+    const result = seat.room.gameType === "spy" ? await ctx.spy.rematch(seat.room) : await ctx.runner.rematch(seat.room);
     reply(result.ok ? { ok: true, data: null } : result);
   });
 

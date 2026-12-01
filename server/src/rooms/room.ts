@@ -10,8 +10,11 @@ import {
   ONLINE_TURN_SECONDS,
   ONLINE_VOTE_SECONDS,
   REACTION_COOLDOWN_MS,
+  DEFAULT_SPY_SETTINGS,
   setPlayerConnected,
+  setSpyPlayerConnected,
   toPublicState,
+  toSpyPublicState,
   type AvatarId,
   type ChatMessage,
   type GameResults,
@@ -26,6 +29,9 @@ import {
   type SeriesLength,
   type SeriesState,
   type Spectator,
+  type SpyGameState,
+  type SpyScoreboardEntry,
+  type SpySettings,
 } from "@budget-draft/shared";
 import type { PinHash } from "./pin";
 
@@ -40,6 +46,14 @@ export interface RoomPlayer {
   isConnected: boolean;
   isReady: boolean; // lobby ready check
   avatar: AvatarId;
+}
+
+// A Spy room's own state. The game is the full state (secret word, roles):
+// it never leaves the server as it is (see toRoomSnapshot and the Spy runner).
+export interface SpyRoom {
+  settings: SpySettings;
+  game: SpyGameState | null; // null in the lobby
+  scoreboard: SpyScoreboardEntry[]; // the running total across rematches
 }
 
 export interface Room {
@@ -68,6 +82,7 @@ export interface Room {
   lastChatAt: Record<string, number>; // playerId -> when they last sent a chat message
   createdAt: number;
   emptySince: number | null; // when the last connected player left; used for cleanup
+  spy: SpyRoom | null; // Spy rooms only (the Budget Draft fields above stay at their defaults)
   // Just restored after a restart: until then the host keeps the role even
   // while offline, so whoever reconnects first doesn't take it from them.
   hostGraceUntil: number | null;
@@ -109,6 +124,7 @@ export function createRoom(
     lastChatAt: {},
     createdAt: now,
     emptySince: now, // nobody is connected yet
+    spy: gameType === "spy" ? { settings: { ...DEFAULT_SPY_SETTINGS }, game: null, scoreboard: [] } : null,
     hostGraceUntil: null,
   };
 }
@@ -174,11 +190,18 @@ export function findRoomPlayer(room: Room, playerId: string): RoomPlayer | undef
 
 // True once a game has been dealt (also on its results screen): the lobby is closed.
 export function hasStarted(room: Room): boolean {
+  if (room.gameType === "spy") {
+    return (room.spy?.game ?? null) !== null;
+  }
   return room.game !== null;
 }
 
 // True while a game is being played (not in the lobby, not on the results).
 export function isRunning(room: Room): boolean {
+  if (room.gameType === "spy") {
+    const game = room.spy?.game ?? null;
+    return game !== null && game.phase !== "finished";
+  }
   return room.game !== null && room.game.phase !== "finished";
 }
 
@@ -268,6 +291,9 @@ export function countConnected(room: Room): number {
 }
 
 export function roomPhase(room: Room): RoomInfo["phase"] {
+  if (room.gameType === "spy") {
+    return room.spy?.game?.phase ?? "lobby";
+  }
   if (room.game === null) {
     return "lobby";
   }
@@ -310,6 +336,9 @@ export function markPlayerConnected(room: Room, playerId: string, isConnected: b
   player.isConnected = isConnected;
   if (room.game !== null) {
     room.game = setPlayerConnected(room.game, playerId, isConnected);
+  }
+  if (room.spy?.game) {
+    room.spy.game = setSpyPlayerConnected(room.spy.game, playerId, isConnected);
   }
   markConnectedChange(room, now);
   passHostIfNeeded(room, now);
@@ -398,7 +427,15 @@ export function toRoomSnapshot(room: Room): RoomSnapshot {
     bestOf: room.bestOf,
     series: room.series,
     hasPin: room.pin !== null,
-    spy: null,
+    spy:
+      room.spy === null
+        ? null
+        : {
+            settings: room.spy.settings,
+            // Always the public view: no secret word, no unrevealed roles.
+            game: room.spy.game === null ? null : toSpyPublicState(room.spy.game),
+            scoreboard: room.spy.scoreboard,
+          },
   };
 }
 
@@ -406,7 +443,7 @@ export function toRoomInfo(room: Room): RoomInfo {
   return {
     code: room.code,
     gameType: room.gameType,
-    categorySlug: room.settings.categorySlug,
+    categorySlug: room.spy?.settings.categorySlug ?? room.settings.categorySlug,
     phase: roomPhase(room),
     playerCount: room.players.length,
     maxPlayers: maxPlayers(room),

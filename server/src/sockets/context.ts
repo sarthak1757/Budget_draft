@@ -1,5 +1,6 @@
 import type { PinGuard } from "../rooms/pin";
 import type { RoomStore } from "../rooms/roomStore";
+import type { SpyRunner } from "../games/spy/spyRunner";
 import type { GameRunner } from "./gameRunner";
 import type { GameServer, GameSocket } from "./types";
 
@@ -41,7 +42,8 @@ export class PlayerConnections {
 export interface SocketContext {
   io: GameServer;
   rooms: RoomStore;
-  runner: GameRunner;
+  runner: GameRunner; // Budget Draft, and the broadcast every room uses
+  spy: SpyRunner;
   connections: PlayerConnections;
   now: () => number;
   categoryExists: (slug: string) => Promise<boolean>;

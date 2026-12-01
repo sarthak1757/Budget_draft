@@ -1,0 +1,151 @@
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { DEFAULT_SPY_SETTINGS } from "@budget-draft/shared";
+import { readyAll, SocketTestHarness } from "../../../test/socketTestUtils";
+import {
+  createSpyRoom as createRoomOn,
+  game,
+  playClues,
+  secretOf,
+  seat as seatOn,
+  spiesOf,
+  startSpyGame as startOn,
+  voteAll,
+  waitFor,
+  type Seat,
+} from "./spyTestUtils";
+
+const harness = new SocketTestHarness();
+
+// Long enough that a slow test machine never misses a turn (the timeout test has its own file).
+const createSpyRoom = () => createRoomOn(harness);
+const seat = (code: string, name: string) => seatOn(harness, code, name);
+const startSpyGame = (names: string[], settings?: Parameters<typeof startOn>[2]) => startOn(harness, names, settings);
+
+beforeAll(() => harness.start({ timers: { turnSeconds: 10, bidSeconds: 10, voteSeconds: 10 } }));
+afterEach(() => harness.disconnectAll());
+afterAll(() => harness.stop());
+
+describe("online Spy", () => {
+  it("creates a Spy room with up to 10 seats", async () => {
+    const code = await createSpyRoom();
+    const info = (await (await fetch(`${harness.url}/api/rooms/${code}`)).json()) as { gameType: string; maxPlayers: number };
+    expect(info).toMatchObject({ gameType: "spy", maxPlayers: 10 });
+  });
+
+  it("never sends the secret word or anyone's role to the spy while the game runs", async () => {
+    const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"]);
+    const [spy] = spiesOf(seats);
+    if (!spy) throw new Error("no spy");
+    const secret = secretOf(seats);
+    expect(secret.length).toBeGreaterThan(0);
+    expect(spy.view).toMatchObject({ word: null, role: "spy" });
+
+    // Citizens are voted out until the spy wins, so the spy never gets the guess options.
+    while (game(spy).phase !== "finished") {
+      await playClues(seats);
+      const victim = seats.find((s) => s !== spy && game(spy).players.find((p) => p.id === s.id)?.alive);
+      if (!victim) throw new Error("no victim");
+      await voteAll(seats, (voter) => (voter === victim ? spy.id : victim.id));
+    }
+    expect(game(spy).winner).toBe("spies");
+
+    // Everything the spy received before the final reveal.
+    const finishedAt = spy.events.findIndex((e) => e.event === "room:update" && e.json.includes('"phase":"finished"'));
+    const beforeEnd = spy.events.slice(0, finishedAt);
+    expect(beforeEnd.length).toBeGreaterThan(10);
+    for (const { json } of beforeEnd) {
+      expect(json.toLowerCase()).not.toContain(secret.toLowerCase());
+    }
+    // Other players' roles were never in a snapshot before they were revealed.
+    for (const { event, json } of beforeEnd) {
+      if (event === "room:update") {
+        expect(json).not.toMatch(/"revealedRole":"spy"/);
+      }
+    }
+    // At the end the word and the spy are revealed to everyone.
+    expect(game(spy).secretWord).toBe(secret);
+    expect(spy.room.spy?.scoreboard.find((entry) => entry.playerId === spy.id)?.points).toBe(4);
+  });
+
+  it("rejects an empty clue, or one containing the secret word, and a clue out of turn", async () => {
+    const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"]);
+    const watcher = seats[0] as Seat;
+    const current = seats.find((s) => s.id === game(watcher).currentPlayerId) as Seat;
+    const other = seats.find((s) => s !== current) as Seat;
+    expect(await other.client.emitWithAck("spy:clue", { text: "hello" })).toEqual({ ok: false, error: "It's not your turn" });
+    expect(await current.client.emitWithAck("spy:clue", { text: "   " })).toEqual({ ok: false, error: "Type a clue first" });
+    expect(await current.client.emitWithAck("spy:clue", { text: 42 } as never)).toEqual({ ok: false, error: "Type a one-word clue" });
+    if (current.view?.word) {
+      expect(await current.client.emitWithAck("spy:clue", { text: current.view.word.replace(/\s/g, "").toUpperCase() })).toEqual({
+        ok: false,
+        error: "Your clue can't contain the secret word",
+      });
+    }
+    expect(await current.client.emitWithAck("spy:clue", { text: "Fine" })).toEqual({ ok: true, data: null });
+  });
+
+  it("keeps votes secret until everyone has voted", async () => {
+    const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"]);
+    await playClues(seats);
+    const [a, b] = seats as [Seat, Seat];
+    expect(await a.client.emitWithAck("spy:vote", { targetId: a.id })).toEqual({ ok: false, error: "You can't vote for yourself" });
+    expect(await a.client.emitWithAck("spy:vote", { targetId: "x" })).toEqual({ ok: false, error: "Pick a player" });
+    expect(await a.client.emitWithAck("spy:vote", { targetId: b.id })).toEqual({ ok: true, data: null });
+    await waitFor(() => game(b).votedIds.includes(a.id));
+    expect(game(b).voteResults).toEqual([]);
+    expect(JSON.stringify(b.room)).not.toContain(`"${a.id}":"${b.id}"`);
+    expect(a.view?.myVote).toBe(b.id);
+    expect(b.view?.myVote).toBeNull();
+  });
+
+  it("Undercover with 2 spies: spies get a similar word, nobody is told their role, and only the voted-out spy sees the guess options", async () => {
+    const { seats, host } = await startSpyGame(["Asha", "Ben", "Chen", "Dev", "Esi", "Femi"], { spyCount: 2, undercover: true });
+    for (const s of seats) {
+      expect(s.view?.role).toBeNull();
+      expect(s.view?.word).toBeTruthy();
+    }
+    // Words differ between the two teams; the majority word is the secret.
+    const counts = new Map<string, number>();
+    for (const s of seats) counts.set(s.view?.word ?? "", (counts.get(s.view?.word ?? "") ?? 0) + 1);
+    const secret = [...counts.entries()].sort((x, y) => y[1] - x[1])[0]?.[0] ?? "";
+    const spies = seats.filter((s) => s.view?.word !== secret);
+    expect(spies).toHaveLength(2);
+    const [spy] = spies as [Seat];
+
+    await playClues(seats);
+    await voteAll(seats, (voter) => (voter === spy ? (seats.find((s) => s.view?.word === secret)?.id ?? "") : spy.id));
+    await waitFor(() => game(host).phase === "guess" && (spy.view?.guessOptions ?? null) !== null);
+    expect(spy.view?.role).toBe("spy");
+    expect(spy.view?.guessOptions).toHaveLength(8);
+    expect(spy.view?.guessOptions).toContain(secret);
+    for (const other of seats.filter((s) => s !== spy)) {
+      expect(other.view?.guessOptions).toBeNull();
+    }
+    const wrong = spy.view?.guessOptions?.find((word) => word !== secret) ?? "";
+    const citizen = seats.find((s) => s.view?.word === secret) as Seat;
+    expect(await citizen.client.emitWithAck("spy:guess", { word: secret })).toEqual({
+      ok: false,
+      error: "Only the spy who was voted out can guess",
+    });
+    expect(await spy.client.emitWithAck("spy:guess", { word: wrong })).toEqual({ ok: true, data: null });
+    // One spy is still in: the game goes on.
+    await waitFor(() => game(host).phase === "clues" && game(host).round === 2);
+    expect(game(host).guess).toBeNull();
+  });
+
+  it("checks the spy count when the game starts, and only the host changes settings", async () => {
+    const code = await createSpyRoom();
+    const seats = [await seat(code, "Asha"), await seat(code, "Ben"), await seat(code, "Chen")];
+    const [host, guest] = seats as [Seat, Seat];
+    expect(await guest.client.emitWithAck("spy:settings", DEFAULT_SPY_SETTINGS)).toEqual({
+      ok: false,
+      error: "Only the host can change settings",
+    });
+    expect((await host.client.emitWithAck("spy:settings", { ...DEFAULT_SPY_SETTINGS, clueSeconds: 25 })).ok).toBe(false);
+    expect(await host.client.emitWithAck("spy:settings", { ...DEFAULT_SPY_SETTINGS, spyCount: 2 })).toEqual({ ok: true, data: null });
+    await readyAll(seats.map((s) => s.client));
+    expect(await host.client.emitWithAck("game:start")).toEqual({ ok: false, error: "3 players can only have 1 spy" });
+    // Budget Draft events are refused in a Spy room.
+    expect((await host.client.emitWithAck("room:settings", {} as never)).ok).toBe(false);
+  });
+});

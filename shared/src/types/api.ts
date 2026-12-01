@@ -1,3 +1,4 @@
+import type { SpyPhase } from "../games/spy/types";
 import type { GameType } from "../lobby/gameTypes";
 import type { AvatarId } from "../games/budget-draft/avatars";
 import type { CsvLineError } from "../games/budget-draft/itemCsv";
@@ -27,7 +28,7 @@ export interface RoomInfo {
   code: string;
   gameType: GameType;
   categorySlug: string;
-  phase: "lobby" | Phase;
+  phase: "lobby" | Phase | SpyPhase;
   playerCount: number;
   maxPlayers: number;
   joinable: boolean; // false once the game has started or the room is full
