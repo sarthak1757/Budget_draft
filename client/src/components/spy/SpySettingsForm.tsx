@@ -4,8 +4,6 @@ import {
   MAX_DISCUSSION_MINUTES,
   maxSpiesFor,
   MIN_DISCUSSION_MINUTES,
-  RANDOM_CATEGORY,
-  SPY_CATEGORIES,
   SPY_MAX_SPIES,
   type SpySettings,
 } from "@budget-draft/shared";
@@ -21,40 +19,15 @@ interface SpySettingsFormProps {
   disabled?: boolean;
 }
 
-const CHOICES = [{ slug: RANDOM_CATEGORY, name: "Random", emoji: "🎲" }, ...SPY_CATEGORIES];
-
-// Category and rules, for the pass-and-play setup and the online lobby.
+// The rules, for the pass-and-play setup and the online lobby. There's no
+// category to pick: the word comes from every category, so it's no hint.
 export function SpySettingsForm({ settings, onChange, playerCount, mode, disabled = false }: SpySettingsFormProps) {
   const maxSpies = Math.max(1, maxSpiesFor(playerCount));
   const update = (patch: Partial<SpySettings>) => onChange({ ...settings, ...patch });
 
   return (
     <div className="grid gap-6">
-      <fieldset className="grid gap-3" disabled={disabled}>
-        <legend className="mb-3">
-          <Label>Category</Label>
-        </legend>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {CHOICES.map((category) => {
-            const selected = settings.categorySlug === category.slug;
-            return (
-              <button
-                key={category.slug}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => update({ categorySlug: category.slug })}
-                className={`flex min-w-0 items-center gap-2 rounded-2xl px-3 py-2 text-left transition disabled:opacity-60 ${selected ? "bg-ivory text-ink" : "bg-ink text-ivory ring-1 ring-mist/25 hover:ring-gold"}`}
-              >
-                <span aria-hidden className="text-xl">
-                  {category.emoji}
-                </span>
-                <span className="min-w-0 truncate text-sm">{category.name}</span>
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
-
+      <p className="text-sm text-mist">The secret word can come from any category, and nobody is told which.</p>
       <Stepper
         label="Spies"
         value={Math.min(settings.spyCount, SPY_MAX_SPIES)}

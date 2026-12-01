@@ -14,7 +14,7 @@ import type { SpyPlayerLook } from "../../components/spy/types";
 import { VOTE_REVEAL_MS, VoteReveal } from "../../components/spy/VoteReveal";
 import { VotePicker } from "../../components/spy/VotePicker";
 import { Button, Card, CardTitle, PageShell } from "../../components/ui";
-import { loadSpyWords } from "../../data/spyWords";
+import { loadAllSpyWords } from "../../data/spyWords";
 import { SPY } from "../../lib/routes";
 import { currentVoterId, useSpyLocalStore } from "../../store/spyLocalStore";
 
@@ -41,7 +41,7 @@ export function SpyLocalGamePage() {
     return <Navigate to={SPY} replace />;
   }
   const players = looks(game);
-  const header = `${game.categoryName} · Round ${game.round}`;
+  const header = `Spy · Round ${game.round}`;
 
   return (
     <PageShell title={step.kind === "results" ? "Game over" : header} backTo={SPY}>
@@ -270,8 +270,7 @@ function ResultsStep({ game, players }: { game: SpyGameState; players: SpyPlayer
     }
     setDealing(true);
     try {
-      const loaded = await loadSpyWords(setup.settings.categorySlug);
-      start({ players: setup.players, settings: setup.settings, words: loaded.words, categoryName: loaded.categoryName });
+      start({ players: setup.players, settings: setup.settings, words: await loadAllSpyWords() });
     } catch (dealError) {
       setError(dealError instanceof Error ? dealError.message : "Couldn't load the words");
     } finally {

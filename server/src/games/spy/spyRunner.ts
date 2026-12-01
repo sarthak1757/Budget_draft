@@ -13,15 +13,16 @@ import {
   type SpyClocks,
   type SpyGameState,
   type SpyResult,
+  type SpyWordEntry,
 } from "@budget-draft/shared";
 import { logger } from "../../logger";
 import { seatSpectators, type Room } from "../../rooms/room";
 import type { PlayerConnections } from "../../sockets/context";
 import type { GameServer } from "../../sockets/types";
-import type { SpyCategoryWords } from "../../services/spyWords";
 
 export interface SpyRunnerDeps {
-  loadCategory: (categorySlug: string) => Promise<SpyCategoryWords | null>;
+  // Every word from every category: the secret word can be any of them.
+  loadWords: () => Promise<SpyWordEntry[]>;
   now: () => number;
   connections: PlayerConnections;
   // Sends the room's public snapshot to everyone (and saves it). Spy's private
@@ -67,9 +68,9 @@ export class SpyRunner {
     if (setupError !== null) {
       return { ok: false, error: setupError };
     }
-    const category = await this.deps.loadCategory(spy.settings.categorySlug);
-    if (category === null) {
-      return { ok: false, error: "That category has no words" };
+    const words = await this.deps.loadWords();
+    if (words.length === 0) {
+      return { ok: false, error: "There are no Spy words yet" };
     }
     // Something else may have started the game while we were loading words.
     if (spy.game !== null) {
@@ -81,8 +82,7 @@ export class SpyRunner {
     spy.game = createSpyGame({
       players: seated.map((player) => ({ id: player.id, name: player.name, avatar: player.avatar })),
       settings: spy.settings,
-      words: category.words,
-      categoryName: category.categoryName,
+      words,
       clocks: this.clocksFor(room),
       now: this.deps.now(),
     });

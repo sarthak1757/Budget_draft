@@ -8,11 +8,11 @@ function words(count: number) {
 }
 
 describe("Spy schemas", () => {
-  it("accept the default settings and reject odd timers or categories", () => {
+  it("accept the default settings and reject odd timers", () => {
     expect(spySettingsSchema.safeParse(DEFAULT_SPY_SETTINGS).success).toBe(true);
-    expect(spySettingsSchema.safeParse({ ...DEFAULT_SPY_SETTINGS, categorySlug: "fruits" }).success).toBe(true);
     expect(spySettingsSchema.safeParse({ ...DEFAULT_SPY_SETTINGS, clueSeconds: 25 }).success).toBe(false);
-    expect(spySettingsSchema.safeParse({ ...DEFAULT_SPY_SETTINGS, categorySlug: "cars" }).success).toBe(false);
+    // There's no category to pick: an old client's categorySlug is just dropped.
+    expect(spySettingsSchema.parse({ ...DEFAULT_SPY_SETTINGS, categorySlug: "fruits" })).not.toHaveProperty("categorySlug");
     expect(spySettingsSchema.safeParse({ ...DEFAULT_SPY_SETTINGS, spyCount: 4 }).success).toBe(false);
   });
 

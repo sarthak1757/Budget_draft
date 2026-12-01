@@ -443,7 +443,8 @@ export function toRoomInfo(room: Room): RoomInfo {
   return {
     code: room.code,
     gameType: room.gameType,
-    categorySlug: room.spy?.settings.categorySlug ?? room.settings.categorySlug,
+    // Spy rooms have no category (it would be a hint): their placeholder is "spy".
+    categorySlug: room.settings.categorySlug,
     phase: roomPhase(room),
     playerCount: room.players.length,
     maxPlayers: maxPlayers(room),

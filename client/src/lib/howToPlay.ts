@@ -51,7 +51,7 @@ export const SPY_HOW_TO_PLAY_CARDS: HelpCard[] = [
   {
     Icon: VenetianMask,
     title: "Everyone but the spy knows the word",
-    text: `${SPY_MIN_PLAYERS}–${SPY_MAX_PLAYERS} players. Look at your secret card. The spy only sees the category. With Undercover, spies get a similar word and don't know it.`,
+    text: `${SPY_MIN_PLAYERS}–${SPY_MAX_PLAYERS} players. Look at your secret card. The spy only sees "You are the spy": no word, no category. With Undercover, spies get a similar word and don't know it.`,
   },
   {
     Icon: MessageCircle,

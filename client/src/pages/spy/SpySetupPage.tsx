@@ -18,7 +18,7 @@ import { INPUT_CLASS, PillButton, UrgentNote } from "../../components/brand/prim
 import { Sheet } from "../../components/Sheet";
 import { SpySettingsForm } from "../../components/spy/SpySettingsForm";
 import { Button, Card, CardTitle, PageShell } from "../../components/ui";
-import { loadSpyWords } from "../../data/spyWords";
+import { loadAllSpyWords } from "../../data/spyWords";
 import { SPY } from "../../lib/routes";
 import { useSpyLocalStore } from "../../store/spyLocalStore";
 
@@ -87,13 +87,13 @@ export function SpySetupPage() {
     }
     setStarting(true);
     try {
-      const loaded = await loadSpyWords(settings.categorySlug);
+      const words = await loadAllSpyWords();
       const players: SpyNewPlayer[] = names.map((name, index) => ({
         id: name.trim().toLowerCase(),
         name: name.trim(),
         avatar: avatars[index] ?? AVATAR_IDS[0],
       }));
-      start({ players, settings, words: loaded.words, categoryName: loaded.categoryName });
+      start({ players, settings, words });
       void navigate(`${SPY}/play`);
     } catch (error) {
       setProblems([error instanceof Error ? error.message : "Couldn't load the words"]);

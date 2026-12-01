@@ -4,7 +4,6 @@ export type SpyRole = "citizen" | "spy";
 export type SpyTeam = "citizens" | "spies";
 
 export interface SpySettings {
-  categorySlug: string; // a category slug, or "random"
   spyCount: number; // 1–3, at most a third of the players
   undercover: boolean; // spies get a similar word instead of being told
   cluesPerVote: number; // clue rounds before each vote, 1–3
@@ -68,7 +67,7 @@ export interface SpyClocks {
 export interface SpyGameState {
   phase: SpyPhase;
   settings: SpySettings;
-  categorySlug: string; // the real one, even when the host picked "random"
+  categorySlug: string; // the secret word's category: never shown until the game is over
   categoryName: string;
   secretWord: string;
   guessOptions: string[]; // the 8 words an eliminated spy picks from (never sent to anyone else)
@@ -108,8 +107,8 @@ export interface SpyPublicGuess {
 // Everyone gets this. It never holds the secret word (until the end) or an unrevealed role.
 export interface SpyPublicState {
   phase: SpyPhase;
-  categorySlug: string;
-  categoryName: string;
+  categorySlug: string | null; // only when the game is over
+  categoryName: string | null; // only when the game is over
   undercover: boolean;
   cluesPerVote: number;
   spyCount: number;
@@ -132,8 +131,7 @@ export interface SpyPublicState {
 // With Undercover on, nobody is told their role: a spy gets a similar word and
 // sees exactly what a citizen sees, until they're eliminated or the game ends.
 export interface SpyPrivateView {
-  word: string | null; // null: "You are the spy"
-  categoryName: string;
+  word: string | null; // null: "You are the spy" (no category, no hint)
   role: SpyRole | null; // null while they can't know it (Undercover)
   guessOptions: string[] | null; // only for the eliminated spy, while they guess
   myVote: string | null; // who they voted for this round

@@ -350,7 +350,7 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `GET /api/categories` | All categories with item counts |
 | `GET /api/categories/:slug/items` | Items in a category |
 | `POST /api/rooms` | Create a room → `{ code }`. `{ gameType: "spy" }` makes a Spy room. Optional `customItems` (20–150 `{ name, price, rating, tag }`) plays the host's own Budget Draft list |
-| `GET /api/spy/words/:slug` | A Spy category's words, for pass-and-play (online games never use it: the server deals) |
+| `GET /api/spy/words` | Every Spy word from every category, for pass-and-play (online games never use it: the server deals) |
 | `GET /api/rooms/:code` | Room info (game type, phase, player count, joinable, whether it needs a PIN) |
 | `GET /api/leaderboard` | Wins, games played, best score (online games only; best score from Classic games with no extras) |
 | `GET /api/stats` | Most bought items, average price paid, best value picks (rating per dollar, items bought 3+ times) and most popular categories, from ranked online games, in one `$facet` aggregation |
@@ -378,7 +378,7 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `turn:peek` (Peek: the next item comes back in the ack, to you only) | |
 | `vote:cast` | `reaction` (who sent which emoji) |
 | `reaction:send` (one of 👏 😂 😱 🔥 💸, max 1 per second per player) | |
-| `spy:settings` (host only: category, spies, Undercover, clue rounds, clue timer) | `spy:private` (your own word or role, to your sockets only) |
+| `spy:settings` (host only: spies, Undercover, clue rounds, clue timer) | `spy:private` (your own word or role, to your sockets only) |
 | `spy:clue` (one word, max 20 characters) | |
 | `spy:vote` (a player still in, not yourself) | |
 | `spy:guess` (the caught spy picks one of 8 words) | |
@@ -408,11 +408,14 @@ generated initials avatar.
 ## How Spy works
 
 **Rules.** 3–10 players, 1–3 spies (at most a third of the players). Everyone but the spies
-gets the secret word; spies are told "You are the spy" and the category. With **Undercover**
-on, spies get a similar word instead and nobody is told their role. A random player gives the
+gets the secret word, drawn at random from every category mixed together; spies are told only
+"You are the spy", with no category or hint. With **Undercover** on, spies get a similar word
+from the same category instead and nobody is told their role. Nobody is told the category until
+the results screen. A random player gives the
 first clue, then turns go round the table, 1–3 times before each vote. The most votes is out
-and their role is shown; a tie puts nobody out. A caught spy picks the word from 8 options,
-and a right guess wins it for the spies. Citizens win when every spy is out; spies win once
+and their role is shown; a tie puts nobody out. A caught spy picks the word from 8 shuffled options
+(the real word and 7 words from 7 other categories, so the options don't give the category
+away), and a right guess wins it for the spies. Citizens win when every spy is out; spies win once
 they're as many as the citizens.
 
 **Points** (added up across rematches): citizen +1 for a vote on a spy, spy +2 for every vote
@@ -421,22 +424,23 @@ they survive, +3 for a right guess.
 **Rule details:** a clue is only checked against the word that player was given
 (so a spy is never told they hit the real word); online votes have 60s and anyone who hasn't
 voted abstains; a missed clue shows as "—"; spies don't know each other; an Undercover spy who
-is caught learns their role and still gets the guess; the Random category's name is shown to
-everyone.
+is caught learns their role and still gets the guess; the word and its category are shown on
+the results screen.
 
 **Nobody sees what they shouldn't.** The full Spy game exists only on the server (or on the
-one phone in pass-and-play). Everyone gets `SpyPublicState`, which has no secret word until
-the game is over and no role until a player is out. Each player's own word or role goes in
+one phone in pass-and-play). Everyone gets `SpyPublicState`, which has no secret word or
+category until the game is over and no role until a player is out. Each player's own word or role goes in
 `spy:private`, sent only to that player's sockets; the 8 guess options go only to the caught
 spy. A socket test plays a whole game and checks that the spy's socket never receives the
-word before the end. Every Spy event is checked with zod, and clues that are empty, longer
+word or its category before the end. Every Spy event is checked with zod, and clues that are empty, longer
 than one word or contain your own word are refused.
 
 **Word data.** `server/seed/spy/*.json`: 14 categories (Animals, Fruits, Food, Indian Food,
 Places, Countries, Indian Cities, Sports, Objects, Transport, Professions, Movies (Bollywood),
 Brands, School Things), 50+ words each with 3+ similar words, checked by a seed test.
-Pass-and-play asks the API and falls back to the same files bundled into the app, one small
-chunk per category.
+Categories are never shown during play; they pick Undercover's similar words and spread the
+guess options. Pass-and-play asks the API and falls back to the same files bundled into the
+app, one small chunk per category.
 
 ## How Budget Draft works
 

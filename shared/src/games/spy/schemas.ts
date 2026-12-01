@@ -7,17 +7,16 @@ import {
   MIN_DISCUSSION_MINUTES,
   MIN_SIMILAR_WORDS,
   MIN_WORDS_PER_CATEGORY,
-  RANDOM_CATEGORY,
   SPY_MAX_SPIES,
 } from "./constants";
 import { sameWord } from "./engine";
 
 export const spyCategorySlugSchema = z.enum(SPY_CATEGORY_SLUGS as [string, ...string[]], { message: "Pick one of the categories" });
 
-// The host's lobby settings. Whether the spy count fits the players is checked
+// The host's lobby settings. There's no category: the word comes from every category.
+// Whether the spy count fits the players is checked
 // when the game starts (getSpySetupError), since players come and go in the lobby.
 export const spySettingsSchema = z.object({
-  categorySlug: z.union([z.literal(RANDOM_CATEGORY), spyCategorySlugSchema]),
   spyCount: z.number().int().min(1).max(SPY_MAX_SPIES),
   undercover: z.boolean(),
   cluesPerVote: z.number().int().min(1).max(3),

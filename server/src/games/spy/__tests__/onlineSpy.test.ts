@@ -32,13 +32,14 @@ describe("online Spy", () => {
     expect(info).toMatchObject({ gameType: "spy", maxPlayers: 10 });
   });
 
-  it("never sends the secret word or anyone's role to the spy while the game runs", async () => {
+  it("never sends the secret word, its category or anyone's role to the spy while the game runs", async () => {
     const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"]);
     const [spy] = spiesOf(seats);
     if (!spy) throw new Error("no spy");
     const secret = secretOf(seats);
     expect(secret.length).toBeGreaterThan(0);
-    expect(spy.view).toMatchObject({ word: null, role: "spy" });
+    expect(spy.view).toEqual({ word: null, role: "spy", guessOptions: null, myVote: null });
+    expect(game(spy).categoryName).toBeNull();
 
     // Citizens are voted out until the spy wins, so the spy never gets the guess options.
     while (game(spy).phase !== "finished") {
@@ -53,8 +54,15 @@ describe("online Spy", () => {
     const finishedAt = spy.events.findIndex((e) => e.event === "room:update" && e.json.includes('"phase":"finished"'));
     const beforeEnd = spy.events.slice(0, finishedAt);
     expect(beforeEnd.length).toBeGreaterThan(10);
+    // The category is only known now, at the end; it was never sent before.
+    const category = { name: game(spy).categoryName ?? "", slug: game(spy).categorySlug ?? "" };
+    expect(category.name.length).toBeGreaterThan(0);
+    // Whole words only: a short word like "Bed" can turn up inside a random player id.
+    const wholeWord = (value: string) => new RegExp(`(?<![a-z0-9])${value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z0-9])`, "i");
     for (const { json } of beforeEnd) {
-      expect(json.toLowerCase()).not.toContain(secret.toLowerCase());
+      expect(json).not.toMatch(wholeWord(secret));
+      expect(json).not.toMatch(wholeWord(category.name));
+      expect(json).not.toContain(`"${category.slug}"`);
     }
     // Other players' roles were never in a snapshot before they were revealed.
     for (const { event, json } of beforeEnd) {
@@ -62,8 +70,12 @@ describe("online Spy", () => {
         expect(json).not.toMatch(/"revealedRole":"spy"/);
       }
     }
-    // At the end the word and the spy are revealed to everyone.
+    // At the end the word and the spy are revealed to everyone (and the check above would spot them).
     expect(game(spy).secretWord).toBe(secret);
+    const finished = spy.events[finishedAt]?.json ?? "";
+    expect(finished).toMatch(wholeWord(secret));
+    expect(finished).toMatch(wholeWord(category.name));
+    expect(spy.events.some((e) => e.json.includes(`"categoryName":"${category.name}"`))).toBe(true);
     expect(spy.room.spy?.scoreboard.find((entry) => entry.playerId === spy.id)?.points).toBe(4);
   });
 

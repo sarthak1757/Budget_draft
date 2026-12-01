@@ -52,6 +52,15 @@ describe("room snapshots", () => {
     expect(revived.players[0]?.name).toBe("Ana");
   });
 
+  it("drops the category from Spy settings saved before Spy stopped using one", () => {
+    const room = createRoom("SPY123", "spy", 1000, null, null, "spy");
+    const saved = JSON.parse(serializeRoom(room)) as { spy: { settings: Record<string, unknown> } };
+    saved.spy.settings.categorySlug = "animals";
+    const revived = reviveRoom(JSON.stringify(saved), 5000);
+    expect(revived.spy?.settings).not.toHaveProperty("categorySlug");
+    expect(serializeRoom(revived)).not.toContain("animals");
+  });
+
   it("saves at most once per throttle window, always the latest state", async () => {
     vi.useFakeTimers();
     try {

@@ -14,9 +14,8 @@ const WORDS: SpyWordEntry[] = [
 function game(undercover: boolean): SpyGameState {
   return createSpyGame({
     players: ["a", "b", "c", "d", "e", "f"].map((id) => ({ id, name: id.toUpperCase(), avatar: "cat" as const })),
-    settings: { categorySlug: "fruits", spyCount: 2, undercover, cluesPerVote: 1, clueSeconds: 30, discussionMinutes: null },
+    settings: { spyCount: 2, undercover, cluesPerVote: 1, clueSeconds: 30, discussionMinutes: null },
     words: WORDS,
-    categoryName: "Fruits",
     clocks: null,
     now: 0,
     random: createSeededRandom(11),
@@ -56,14 +55,28 @@ describe("toSpyPublicState", () => {
   });
 });
 
+describe("the category", () => {
+  it("is hidden from everyone during the game, and shown with the word at the end", () => {
+    const state = game(false);
+    const during = toSpyPublicState(state);
+    expect(during.categoryName).toBeNull();
+    expect(during.categorySlug).toBeNull();
+    expect(JSON.stringify(during).toLowerCase()).not.toContain("fruits");
+    for (const player of state.players) {
+      expect(JSON.stringify(toSpyPrivateView(state, player.id)).toLowerCase()).not.toContain("fruits");
+    }
+    const after = toSpyPublicState({ ...state, phase: "finished", winner: "citizens" });
+    expect(after).toMatchObject({ categoryName: "Fruits", categorySlug: "fruits", secretWord: state.secretWord });
+  });
+});
+
 describe("toSpyPrivateView", () => {
-  it("tells a spy only that they're the spy, and the category", () => {
+  it("tells a spy only that they're the spy: no word, no category", () => {
     const state = game(false);
     const spy = state.players.find((player) => player.role === "spy");
     const citizen = state.players.find((player) => player.role === "citizen");
     expect(toSpyPrivateView(state, spy?.id ?? "")).toEqual({
       word: null,
-      categoryName: "Fruits",
       role: "spy",
       guessOptions: null,
       myVote: null,

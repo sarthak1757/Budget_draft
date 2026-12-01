@@ -15,7 +15,7 @@ import { GameRunner } from "./sockets/gameRunner";
 import { registerRoomHandlers } from "./sockets/roomHandlers";
 import { registerSpyHandlers } from "./games/spy/spyHandlers";
 import { SpyRunner } from "./games/spy/spyRunner";
-import { loadSpyCategory } from "./services/spyWords";
+import { loadAllSpyWords } from "./services/spyWords";
 import type { GameServer } from "./sockets/types";
 import { limitSocketsPerIp, socketClientIp, type SecurityLimits } from "./security";
 
@@ -84,7 +84,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
   });
   const connections = new PlayerConnections();
   const spy = new SpyRunner(io, {
-    loadCategory: (slug) => loadSpyCategory(slug),
+    loadWords: loadAllSpyWords,
     now: () => Date.now(),
     connections,
     broadcastRoom: (room) => runner.broadcastRoom(room),

@@ -39,7 +39,7 @@ export function SpyCreateRoomPage() {
       <form onSubmit={(event) => void handleSubmit(event)} className="grid max-w-md gap-4">
         <Card className="grid gap-4">
           <NameField value={name} onChange={setName} />
-          <p className="text-sm text-mist">You'll get a 6-letter code to share. 3–10 players. Pick the category and rules in the lobby.</p>
+          <p className="text-sm text-mist">You'll get a 6-letter code to share. 3–10 players. Pick the rules in the lobby.</p>
         </Card>
         {error && (
           <p role="alert">

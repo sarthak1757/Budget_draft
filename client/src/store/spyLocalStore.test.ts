@@ -24,7 +24,7 @@ const players = ["Asha", "Ben", "Chen", "Dev"].map((name) => ({ id: name.toLower
 describe("Spy pass-and-play store", () => {
   it("hands out cards, takes spoken clues and secret votes, and scores a finished game once", () => {
     const s = () => useSpyLocalStore.getState();
-    s().start({ players, settings: { ...DEFAULT_SPY_SETTINGS, categorySlug: "fruits" }, words, categoryName: "Fruits" });
+    s().start({ players, settings: DEFAULT_SPY_SETTINGS, words });
 
     // Each card: hand over, flip, hide, pass on. "Pass on" needs the card seen and hidden.
     for (let i = 0; i < players.length; i++) {

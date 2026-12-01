@@ -30,8 +30,20 @@ const WORDS: SpyWordEntry[] = [
   { word: "Dragon Fruit", categorySlug: "fruits", similar: ["Lychee", "Pitaya", "Rambutan"] },
 ];
 
+// One word from each of 9 other categories, for the guess options.
+const OTHER_WORDS: SpyWordEntry[] = [
+  ["Tiger", "animals"],
+  ["Pizza", "food"],
+  ["Biryani", "indian-food"],
+  ["Museum", "places"],
+  ["Japan", "countries"],
+  ["Mumbai", "indian-cities"],
+  ["Cricket", "sports"],
+  ["Umbrella", "objects"],
+  ["Papaya", "food"], // a word similar to Mango: never an option for Mango
+].map(([word, categorySlug]) => ({ word: word as string, categorySlug: categorySlug as string, similar: ["A", "B", "C"] }));
+
 const SETTINGS: SpySettings = {
-  categorySlug: "fruits",
   spyCount: 1,
   undercover: false,
   cluesPerVote: 1,
@@ -48,7 +60,6 @@ function newGame(count = 4, settings: Partial<SpySettings> = {}, seed = 7, clock
     players: players(count),
     settings: { ...SETTINGS, ...settings },
     words: WORDS,
-    categoryName: "Fruits",
     clocks,
     now: 1000,
     random: createSeededRandom(seed),
@@ -280,15 +291,38 @@ describe("voting", () => {
 });
 
 describe("guess options", () => {
-  it("are 8 words from the category, the real one included, similar words first", () => {
+  it("are the real word and 7 words from 7 other categories, so they don't give the category away", () => {
     const entry = WORDS[0] as SpyWordEntry;
-    const options = buildGuessOptions(entry, WORDS, createSeededRandom(1));
-    expect(options).toHaveLength(8);
-    expect(new Set(options).size).toBe(8);
-    expect(options).toContain("Mango");
-    for (const similar of entry.similar) {
-      expect(options).toContain(similar);
+    const all = [...WORDS, ...OTHER_WORDS];
+    const categoryOf = new Map(all.map((word) => [word.word, word.categorySlug]));
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const options = buildGuessOptions(entry, all, createSeededRandom(seed));
+      expect(options).toHaveLength(8);
+      expect(options).toContain("Mango");
+      expect(options).not.toContain("Papaya"); // similar to the secret
+      const categories = options.map((word) => categoryOf.get(word));
+      expect(new Set(categories).size).toBe(8); // one word per category, the secret's included
     }
+    // Shuffled: the real word isn't always in the same place.
+    const places = new Set([1, 2, 3, 4, 5, 6].map((seed) => buildGuessOptions(entry, all, createSeededRandom(seed)).indexOf("Mango")));
+    expect(places.size).toBeGreaterThan(1);
+  });
+
+  it("are dealt from every word: the secret can come from any category", () => {
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 40; seed++) {
+      const state = createSpyGame({
+        players: players(4),
+        settings: SETTINGS,
+        words: [...WORDS, ...OTHER_WORDS],
+        clocks: null,
+        now: 0,
+        random: createSeededRandom(seed),
+      });
+      seen.add(state.categorySlug);
+      expect(state.guessOptions).toContain(state.secretWord);
+    }
+    expect(seen.size).toBeGreaterThan(3);
   });
 });
 

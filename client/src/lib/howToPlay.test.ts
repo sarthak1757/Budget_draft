@@ -28,6 +28,7 @@ describe("how to play", () => {
   it("has Spy cards with the real player counts and points", () => {
     expect(HOW_TO_PLAY_BY_GAME.spy).toBe(SPY_HOW_TO_PLAY_CARDS);
     expect(SPY_HOW_TO_PLAY_CARDS[0]?.text).toContain("3–10 players");
+    expect(SPY_HOW_TO_PLAY_CARDS[0]?.text).toContain("no word, no category");
     expect(SPY_HOW_TO_PLAY_CARDS[3]?.text).toContain("+3 for a correct guess");
     for (const card of SPY_HOW_TO_PLAY_CARDS) {
       expect(card.text.length).toBeLessThan(200);

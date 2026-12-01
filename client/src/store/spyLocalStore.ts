@@ -33,8 +33,7 @@ export type SpyLocalStep =
 export interface StartSpyLocalInput {
   players: SpyNewPlayer[];
   settings: SpySettings;
-  words: SpyWordEntry[];
-  categoryName: string;
+  words: SpyWordEntry[]; // every word from every category
 }
 
 interface SpyLocalStore {
@@ -97,8 +96,8 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
         scoreboard: [],
         error: null,
 
-        start: ({ players, settings, words, categoryName }) => {
-          const game = createSpyGame({ players, settings, words, categoryName, clocks: null, now: Date.now() });
+        start: ({ players, settings, words }) => {
+          const game = createSpyGame({ players, settings, words, clocks: null, now: Date.now() });
           set({
             game,
             setup: { players, settings },

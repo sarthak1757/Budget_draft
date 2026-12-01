@@ -78,7 +78,6 @@ test("four players play Spy pass-and-play on one phone", async ({ page }) => {
   for (const [index, name] of ["Asha", "Ben", "Chen", "Dev"].entries()) {
     await page.getByRole("textbox", { name: `Player ${index + 1} name` }).fill(name);
   }
-  await page.getByRole("button", { name: /Fruits/ }).click();
   await page.getByRole("button", { name: "Deal the cards" }).click();
   await expect(page).toHaveURL(/\/spy\/play$/);
 
@@ -111,13 +110,15 @@ test("three players play Spy online, with typed clues and secret votes", async (
     await expect(guest).toHaveURL(new RegExp(`/spy/room/${code}$`));
   }
   await expect(host.getByText("Players (3/10)")).toBeVisible();
-  await host.getByRole("button", { name: /Animals/ }).click();
   for (const page of pages) await page.getByRole("button", { name: "I'm ready" }).click();
   await expect(host.getByText("3 of 3 ready")).toBeVisible();
   await host.getByRole("button", { name: "Start game" }).click();
 
-  // Everyone sees the category; each player has their own card.
-  for (const page of pages) await expect(page.getByRole("heading", { name: "Animals" })).toBeVisible();
+  // Nobody is told the category during the game.
+  for (const page of pages) {
+    await expect(page.getByRole("heading", { name: "Round 1" })).toBeVisible();
+    await expect(page.getByText(/categor/i)).toHaveCount(0);
+  }
 
   await playUntil(pages, (p) => p.getByText(/The (spies|citizens) win/).isVisible());
   for (const page of pages) await expect(page.getByText("The word was")).toBeVisible();

@@ -142,7 +142,7 @@ function SpyGame({
         <SpyResults
           winner={game.winner ?? "citizens"}
           secretWord={game.secretWord ?? ""}
-          categoryName={game.categoryName}
+          categoryName={game.categoryName ?? ""}
           players={players}
           scores={game.scores}
           roleOf={(id) => game.players.find((player) => player.id === id)?.revealedRole ?? null}
@@ -170,11 +170,10 @@ function SpyGame({
   return (
     <div className="mx-auto grid max-w-xl gap-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="display-serif text-4xl text-ivory">{game.categoryName}</h1>
+        <h1 className="display-serif text-4xl text-ivory">Round {game.round}</h1>
         <Label>
-          Round {game.round}
-          {game.cluesPerVote > 1 && game.phase === "clues" && ` · lap ${game.lap}/${game.cluesPerVote}`} · {game.spyCount}{" "}
-          {game.spyCount === 1 ? "spy" : "spies"}
+          {game.cluesPerVote > 1 && game.phase === "clues" && `Lap ${game.lap}/${game.cluesPerVote} · `}
+          {game.spyCount} {game.spyCount === 1 ? "spy" : "spies"}
         </Label>
       </div>
 

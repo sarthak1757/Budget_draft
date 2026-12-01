@@ -8,7 +8,7 @@ import { loadAllSeedFiles } from "../loadSeedFiles";
 import { seedDatabase } from "../seedDatabase";
 import { SpyWordModel } from "../../models/SpyWord";
 import { loadAllSpySeedFiles, seedSpyWords } from "../spyWords";
-import { loadSpyCategory } from "../../services/spyWords";
+import { loadAllSpyWords } from "../../services/spyWords";
 
 let stopMongo: () => Promise<void>;
 
@@ -67,11 +67,9 @@ describe("seedDatabase", () => {
     await seedSpyWords(spyCategories);
     expect(await SpyWordModel.countDocuments()).toBe(total);
 
-    const fruits = await loadSpyCategory("fruits");
-    expect(fruits?.categoryName).toBe("Fruits");
-    expect(fruits?.words.length).toBeGreaterThanOrEqual(50);
-    const random = await loadSpyCategory("random", () => 0);
-    expect(random?.words.length).toBeGreaterThanOrEqual(50);
-    expect(await loadSpyCategory("no-such-category")).toBeNull();
+    // A game deals from every word of every category.
+    const all = await loadAllSpyWords();
+    expect(all).toHaveLength(total);
+    expect(new Set(all.map((entry) => entry.categorySlug)).size).toBe(spyCategories.length);
   });
 });

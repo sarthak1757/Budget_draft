@@ -24,7 +24,7 @@ export function SpyResults({ winner, secretWord, categoryName, players, scores, 
         <Label className="text-gold">{winner === "spies" ? "The spies win" : "The citizens win"}</Label>
         <p className="display-serif text-5xl text-ivory sm:text-7xl">{winner === "spies" ? "Spies 🕵️" : "Citizens 🎉"}</p>
         <p className="text-mist">
-          The word was <span className="display-serif text-2xl text-ivory">{secretWord}</span> ({categoryName})
+          The word was <span className="display-serif text-2xl text-ivory">{secretWord}</span>, from {categoryName}
         </p>
       </div>
       <Card className="grid gap-3">

@@ -1,4 +1,5 @@
 import { shuffle } from "../budget-draft/shuffle";
+import { findSpyCategory } from "./categories";
 import type { SpyScoreboardEntry } from "./types";
 import {
   CLUE_MAX_LENGTH,
@@ -70,8 +71,7 @@ function undercoverWordFor(entry: SpyWordEntry, random: () => number): string {
 export interface NewSpyGame {
   players: SpyNewPlayer[]; // seat order
   settings: SpySettings;
-  words: SpyWordEntry[]; // the chosen category's words (at least 1)
-  categoryName: string;
+  words: SpyWordEntry[]; // every word from every category (at least 1)
   clocks: SpyClocks | null;
   now: number;
   random?: () => number;
@@ -112,7 +112,7 @@ export function createSpyGame(input: NewSpyGame): SpyGameState {
     phase: "clues",
     settings: input.settings,
     categorySlug: entry.categorySlug,
-    categoryName: input.categoryName,
+    categoryName: findSpyCategory(entry.categorySlug)?.name ?? entry.categorySlug,
     secretWord: entry.word,
     guessOptions: buildGuessOptions(entry, input.words, random),
     players,
@@ -364,24 +364,31 @@ function resolveVote(state: SpyGameState, now: number): SpyGameState {
 
 // ---- The eliminated spy's guess ----
 
-// The 8 options: the real word, its similar words first, then other words from
-// the category, shuffled.
-export function buildGuessOptions(
-  secret: SpyWordEntry,
-  categoryWords: readonly SpyWordEntry[],
-  random: () => number = Math.random,
-): string[] {
+// The 8 options: the real word and 7 others, each from a different category
+// (never the secret's own), so the options don't point at the category. Words
+// similar to the secret (an Undercover spy's word among them) are left out.
+export function buildGuessOptions(secret: SpyWordEntry, allWords: readonly SpyWordEntry[], random: () => number = Math.random): string[] {
   const options: string[] = [secret.word];
-  const add = (word: string) => {
-    if (options.length < GUESS_OPTION_COUNT && !options.some((option) => sameWord(option, word))) {
-      options.push(word);
+  const taken = (word: string) => options.some((option) => sameWord(option, word));
+  const near = (word: string) => secret.similar.some((similar) => sameWord(similar, word));
+  const candidates = shuffle(
+    allWords.filter((entry) => !taken(entry.word) && !near(entry.word)),
+    random,
+  );
+  const otherCategories = candidates.filter((entry) => entry.categorySlug !== secret.categorySlug);
+  const usedCategories = new Set<string>();
+  for (const entry of otherCategories) {
+    if (options.length < GUESS_OPTION_COUNT && !usedCategories.has(entry.categorySlug) && !taken(entry.word)) {
+      usedCategories.add(entry.categorySlug);
+      options.push(entry.word);
     }
-  };
-  for (const word of shuffle(secret.similar, random)) {
-    add(word);
   }
-  for (const entry of shuffle(categoryWords, random)) {
-    add(entry.word);
+  // Only with very few categories (tests, an almost empty database): fill up
+  // from other categories, then from anywhere.
+  for (const entry of [...otherCategories, ...candidates]) {
+    if (options.length < GUESS_OPTION_COUNT && !taken(entry.word)) {
+      options.push(entry.word);
+    }
   }
   return shuffle(options, random);
 }

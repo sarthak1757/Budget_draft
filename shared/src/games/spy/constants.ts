@@ -33,15 +33,12 @@ export const POINTS_CORRECT_VOTE = 1; // a citizen voted for a spy
 export const POINTS_SPY_SURVIVED = 2; // a spy is still in after a vote
 export const POINTS_SPY_GUESSED = 3; // the eliminated spy guessed the word
 
-export const RANDOM_CATEGORY = "random";
-
 // At most a third of the players can be spies (always at least 1, never more than 3).
 export function maxSpiesFor(playerCount: number): number {
   return Math.max(1, Math.min(SPY_MAX_SPIES, Math.floor(playerCount / 3)));
 }
 
 export const DEFAULT_SPY_SETTINGS: SpySettings = {
-  categorySlug: RANDOM_CATEGORY,
   spyCount: 1,
   undercover: false,
   cluesPerVote: DEFAULT_CLUES_PER_VOTE,

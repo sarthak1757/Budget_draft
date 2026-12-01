@@ -7,8 +7,9 @@ export function toSpyPublicState(state: SpyGameState): SpyPublicState {
   const over = state.phase === "finished";
   return {
     phase: state.phase,
-    categorySlug: state.categorySlug,
-    categoryName: state.categoryName,
+    // The category would be a hint for the spy, so it stays hidden until the end.
+    categorySlug: over ? state.categorySlug : null,
+    categoryName: over ? state.categoryName : null,
     undercover: state.settings.undercover,
     cluesPerVote: state.settings.cluesPerVote,
     spyCount: state.settings.spyCount,
@@ -47,7 +48,6 @@ export function toSpyPrivateView(state: SpyGameState, playerId: string): SpyPriv
   const guessing = state.phase === "guess" && state.guess?.playerId === playerId;
   return {
     word: player.word,
-    categoryName: state.categoryName,
     role: roleKnown ? player.role : null,
     guessOptions: guessing ? (state.guess?.options ?? null) : null,
     myVote: state.votes[playerId] ?? null,

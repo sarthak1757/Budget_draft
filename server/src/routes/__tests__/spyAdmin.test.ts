@@ -76,10 +76,10 @@ describe("admin Spy words", () => {
     expect(csv.text).toBe("word,similar\r\nCricket,Baseball|Rounders|Softball\r\nTennis,Squash|Badminton|Padel\r\n");
   });
 
-  it("lists a category's words publicly, for pass-and-play", async () => {
-    const response = await request(app).get("/api/spy/words/sports");
+  it("lists every word publicly, for pass-and-play", async () => {
+    const response = await request(app).get("/api/spy/words");
     expect(response.status).toBe(200);
     expect(response.body.map((entry: { word: string }) => entry.word)).toEqual(["Cricket", "Tennis"]);
-    expect((await request(app).get("/api/spy/words/nope")).status).toBe(404);
+    expect(response.body[0]).toMatchObject({ categorySlug: "sports", similar: ["Baseball", "Rounders", "Softball"] });
   });
 });

@@ -1,4 +1,4 @@
-import { setPlayerConnected, setSpyPlayerConnected, type GameState } from "@budget-draft/shared";
+import { setPlayerConnected, setSpyPlayerConnected, type GameState, type SpySettings } from "@budget-draft/shared";
 import { bumpChatIds, type Room } from "./room";
 
 // Live rooms survive a server restart (a deploy, or Render waking up):
@@ -29,6 +29,13 @@ export function serializeRoom(room: Room): string {
 // Brings a saved room back. Nobody is connected yet (their sockets went down
 // with the old process), the clocks restart with a grace period, and the host
 // keeps the role for that long so they can get back first.
+// Spy settings saved before the category was dropped still carry one; it must
+// not reach players in the lobby snapshot.
+function withoutCategory(settings: SpySettings): SpySettings {
+  const { categorySlug: _old, ...rest } = settings as SpySettings & { categorySlug?: string };
+  return rest;
+}
+
 export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_GRACE_MS): Room {
   const saved = JSON.parse(data) as Omit<Room, "kickedIds" | "gameType" | "spy"> & {
     kickedIds: string[];
@@ -39,7 +46,7 @@ export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_
   const room: Room = {
     ...saved,
     gameType: saved.gameType ?? "budget-draft",
-    spy: saved.spy ?? null,
+    spy: saved.spy ? { ...saved.spy, settings: withoutCategory(saved.spy.settings) } : null,
     kickedIds: new Set(saved.kickedIds),
   };
   for (const player of room.players) {
