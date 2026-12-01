@@ -1,0 +1,140 @@
+import type { AvatarId } from "../budget-draft/avatars";
+
+export type SpyRole = "citizen" | "spy";
+export type SpyTeam = "citizens" | "spies";
+
+export interface SpySettings {
+  categorySlug: string; // a category slug, or "random"
+  spyCount: number; // 1–3, at most a third of the players
+  undercover: boolean; // spies get a similar word instead of being told
+  cluesPerVote: number; // clue rounds before each vote, 1–3
+  clueSeconds: number; // online: seconds per clue
+  discussionMinutes: number | null; // pass-and-play: timer before each vote, or none
+}
+
+// One word of the seed data.
+export interface SpyWordEntry {
+  word: string;
+  categorySlug: string;
+  similar: string[];
+}
+
+export interface SpyNewPlayer {
+  id: string;
+  name: string;
+  avatar: AvatarId;
+}
+
+export interface SpyPlayer extends SpyNewPlayer {
+  role: SpyRole;
+  word: string | null; // what they were told: the secret, the undercover word, or nothing (spy)
+  alive: boolean;
+  isConnected: boolean;
+}
+
+export interface SpyClue {
+  playerId: string;
+  text: string | null; // null: their time ran out
+  round: number; // which vote this clue led up to
+}
+
+export type SpyPhase = "clues" | "voting" | "guess" | "finished";
+
+// The result of one vote, revealed once everyone has voted.
+export interface SpyVoteResult {
+  round: number;
+  votes: Record<string, string | null>; // voter -> target (null: didn't vote)
+  tally: Record<string, number>;
+  eliminatedId: string | null; // null on a tie (or nobody voted)
+  eliminatedRole: SpyRole | null;
+}
+
+export interface SpyGuess {
+  playerId: string;
+  options: string[]; // shown only to the guesser
+  guessed: string | null;
+  correct: boolean | null;
+}
+
+// Online timers, in milliseconds. null in pass-and-play (no clocks).
+export interface SpyClocks {
+  clueMs: number;
+  voteMs: number;
+  guessMs: number;
+}
+
+// The full game. Lives only on the server (online) or in the one phone
+// (pass-and-play). Never sent as it is: see toSpyPublicState / toSpyPrivateView.
+export interface SpyGameState {
+  phase: SpyPhase;
+  settings: SpySettings;
+  categorySlug: string; // the real one, even when the host picked "random"
+  categoryName: string;
+  secretWord: string;
+  guessOptions: string[]; // the 8 words an eliminated spy picks from (never sent to anyone else)
+  players: SpyPlayer[]; // seat order
+  round: number; // 1-based, one per vote
+  lap: number; // 1..cluesPerVote within the round
+  starterId: string; // who gave the first clue of the game
+  turnOrder: string[]; // alive players, this round's order
+  turnIndex: number;
+  clues: SpyClue[];
+  votes: Record<string, string>; // this round's votes so far (secret until all are in)
+  voteResults: SpyVoteResult[];
+  guess: SpyGuess | null;
+  winner: SpyTeam | null;
+  scores: Record<string, number>; // this game's points
+  clocks: SpyClocks | null;
+  deadline: number | null; // when the current clue, vote or guess runs out
+}
+
+// ---- What players are sent ----
+
+export interface SpyPublicPlayer {
+  id: string;
+  name: string;
+  avatar: AvatarId;
+  alive: boolean;
+  isConnected: boolean;
+  revealedRole: SpyRole | null; // only once eliminated, or when the game is over
+}
+
+export interface SpyPublicGuess {
+  playerId: string;
+  guessed: string | null;
+  correct: boolean | null;
+}
+
+// Everyone gets this. It never holds the secret word (until the end) or an unrevealed role.
+export interface SpyPublicState {
+  phase: SpyPhase;
+  categorySlug: string;
+  categoryName: string;
+  undercover: boolean;
+  cluesPerVote: number;
+  spyCount: number;
+  players: SpyPublicPlayer[];
+  round: number;
+  lap: number;
+  turnOrder: string[];
+  currentPlayerId: string | null;
+  clues: SpyClue[];
+  votedIds: string[]; // who has voted this round, not for whom
+  voteResults: SpyVoteResult[];
+  guess: SpyPublicGuess | null;
+  winner: SpyTeam | null;
+  secretWord: string | null; // only when the game is over
+  scores: Record<string, number>;
+  deadline: number | null;
+}
+
+// One player's own secret, sent only to them.
+// With Undercover on, nobody is told their role: a spy gets a similar word and
+// sees exactly what a citizen sees, until they're eliminated or the game ends.
+export interface SpyPrivateView {
+  word: string | null; // null: "You are the spy"
+  categoryName: string;
+  role: SpyRole | null; // null while they can't know it (Undercover)
+  guessOptions: string[] | null; // only for the eliminated spy, while they guess
+  myVote: string | null; // who they voted for this round
+}

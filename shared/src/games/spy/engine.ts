@@ -1,0 +1,505 @@
+import { shuffle } from "../budget-draft/shuffle";
+import {
+  CLUE_MAX_LENGTH,
+  CLUES_PER_VOTE_OPTIONS,
+  GUESS_OPTION_COUNT,
+  MAX_DISCUSSION_MINUTES,
+  MIN_DISCUSSION_MINUTES,
+  POINTS_CORRECT_VOTE,
+  POINTS_SPY_GUESSED,
+  POINTS_SPY_SURVIVED,
+  SPY_MAX_PLAYERS,
+  SPY_MIN_PLAYERS,
+  maxSpiesFor,
+} from "./constants";
+import type { SpyClocks, SpyGameState, SpyNewPlayer, SpyPlayer, SpySettings, SpyTeam, SpyVoteResult, SpyWordEntry } from "./types";
+
+// Spy ("find the impostor"), as pure functions: each takes a state and returns
+// a new one, so the server, pass-and-play and the tests all run the same rules.
+// `random` and `now` are parameters so tests are repeatable.
+
+export type SpyResult = { ok: true; state: SpyGameState } | { ok: false; error: string };
+
+function fail(error: string): SpyResult {
+  return { ok: false, error };
+}
+
+// ---- Setup ----
+
+// Returns why these settings can't start a game with this many players, or null.
+export function getSpySetupError(playerCount: number, settings: SpySettings): string | null {
+  if (playerCount < SPY_MIN_PLAYERS) {
+    return `Spy needs at least ${SPY_MIN_PLAYERS} players`;
+  }
+  if (playerCount > SPY_MAX_PLAYERS) {
+    return `Spy takes at most ${SPY_MAX_PLAYERS} players`;
+  }
+  const maxSpies = maxSpiesFor(playerCount);
+  if (!Number.isInteger(settings.spyCount) || settings.spyCount < 1 || settings.spyCount > maxSpies) {
+    return maxSpies === 1 ? `${playerCount} players can only have 1 spy` : `${playerCount} players can have 1–${maxSpies} spies`;
+  }
+  if (!(CLUES_PER_VOTE_OPTIONS as readonly number[]).includes(settings.cluesPerVote)) {
+    return "Clue rounds per vote must be 1, 2 or 3";
+  }
+  if (
+    settings.discussionMinutes !== null &&
+    (!Number.isInteger(settings.discussionMinutes) ||
+      settings.discussionMinutes < MIN_DISCUSSION_MINUTES ||
+      settings.discussionMinutes > MAX_DISCUSSION_MINUTES)
+  ) {
+    return `The discussion timer must be ${MIN_DISCUSSION_MINUTES}–${MAX_DISCUSSION_MINUTES} minutes`;
+  }
+  return null;
+}
+
+function pick<T>(items: readonly T[], random: () => number): T {
+  const item = items[Math.floor(random() * items.length)];
+  if (item === undefined) {
+    throw new Error("pick() from an empty list");
+  }
+  return item;
+}
+
+// The undercover word: one of the secret's similar words (one that isn't the secret itself).
+function undercoverWordFor(entry: SpyWordEntry, random: () => number): string {
+  const candidates = entry.similar.filter((word) => sameWord(word, entry.word) === false);
+  return candidates.length > 0 ? pick(candidates, random) : entry.word;
+}
+
+export interface NewSpyGame {
+  players: SpyNewPlayer[]; // seat order
+  settings: SpySettings;
+  words: SpyWordEntry[]; // the chosen category's words (at least 1)
+  categoryName: string;
+  clocks: SpyClocks | null;
+  now: number;
+  random?: () => number;
+}
+
+// Deals a new game: picks the word, the spies and who starts.
+export function createSpyGame(input: NewSpyGame): SpyGameState {
+  const random = input.random ?? Math.random;
+  const error = getSpySetupError(input.players.length, input.settings);
+  if (error !== null) {
+    throw new Error(error);
+  }
+  const entry = pick(input.words, random);
+  const spyIds = new Set(
+    shuffle(input.players, random)
+      .slice(0, input.settings.spyCount)
+      .map((player) => player.id),
+  );
+  const undercoverWord = input.settings.undercover ? undercoverWordFor(entry, random) : null;
+
+  const players: SpyPlayer[] = input.players.map((player) => {
+    const isSpy = spyIds.has(player.id);
+    return {
+      ...player,
+      role: isSpy ? "spy" : "citizen",
+      word: isSpy ? undercoverWord : entry.word,
+      alive: true,
+      isConnected: true,
+    };
+  });
+  const starter = pick(players, random);
+  const scores: Record<string, number> = {};
+  for (const player of players) {
+    scores[player.id] = 0;
+  }
+
+  const state: SpyGameState = {
+    phase: "clues",
+    settings: input.settings,
+    categorySlug: entry.categorySlug,
+    categoryName: input.categoryName,
+    secretWord: entry.word,
+    guessOptions: buildGuessOptions(entry, input.words, random),
+    players,
+    round: 1,
+    lap: 1,
+    starterId: starter.id,
+    turnOrder: [],
+    turnIndex: 0,
+    clues: [],
+    votes: {},
+    voteResults: [],
+    guess: null,
+    winner: null,
+    scores,
+    clocks: input.clocks,
+    deadline: null,
+  };
+  return withDeadline({ ...state, turnOrder: turnOrderFrom(state, starter.id) }, input.now);
+}
+
+// Alive players, going round the table from `startId` (or the next alive player after it).
+function turnOrderFrom(state: SpyGameState, startId: string): string[] {
+  const seats = state.players;
+  const start = Math.max(
+    0,
+    seats.findIndex((player) => player.id === startId),
+  );
+  const order: string[] = [];
+  for (let offset = 0; offset < seats.length; offset++) {
+    const player = seats[(start + offset) % seats.length];
+    if (player && player.alive) {
+      order.push(player.id);
+    }
+  }
+  return order;
+}
+
+// Sets the deadline for the phase the game is now in (online only).
+function withDeadline(state: SpyGameState, now: number): SpyGameState {
+  if (state.clocks === null || state.phase === "finished") {
+    return { ...state, deadline: null };
+  }
+  const ms = state.phase === "clues" ? state.clocks.clueMs : state.phase === "voting" ? state.clocks.voteMs : state.clocks.guessMs;
+  return { ...state, deadline: now + ms };
+}
+
+// ---- Queries ----
+
+export function getSpyPlayer(state: SpyGameState, playerId: string): SpyPlayer | undefined {
+  return state.players.find((player) => player.id === playerId);
+}
+
+export function getCurrentClueGiver(state: SpyGameState): string | null {
+  if (state.phase !== "clues") {
+    return null;
+  }
+  return state.turnOrder[state.turnIndex] ?? null;
+}
+
+export function alivePlayers(state: SpyGameState): SpyPlayer[] {
+  return state.players.filter((player) => player.alive);
+}
+
+function countAlive(state: SpyGameState): { spies: number; citizens: number } {
+  let spies = 0;
+  let citizens = 0;
+  for (const player of alivePlayers(state)) {
+    if (player.role === "spy") {
+      spies += 1;
+    } else {
+      citizens += 1;
+    }
+  }
+  return { spies, citizens };
+}
+
+// ---- Clues ----
+
+// Letters and digits only, so "Ice-Cream" and "ice cream" match "Ice Cream".
+function squash(text: string): string {
+  return text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+export function sameWord(a: string, b: string): boolean {
+  return squash(a) === squash(b);
+}
+
+// Returns why this clue isn't allowed, or null. `ownWord` is the word this
+// player was given: a clue may not contain it. A spy has no word, so nothing
+// they type can be rejected for "containing the word" (that would leak it).
+export function getClueError(text: string, ownWord: string | null): string | null {
+  const clue = text.trim();
+  if (clue.length === 0) {
+    return "Type a clue first";
+  }
+  if (clue.length > CLUE_MAX_LENGTH) {
+    return `Clues are at most ${CLUE_MAX_LENGTH} characters`;
+  }
+  if (!/^[\p{L}\p{N}'’-]+$/u.test(clue)) {
+    return "One word only: letters and numbers, no spaces";
+  }
+  if (ownWord !== null && squash(ownWord).length > 0 && squash(clue).includes(squash(ownWord))) {
+    return "Your clue can't contain the secret word";
+  }
+  return null;
+}
+
+export function submitClue(state: SpyGameState, playerId: string, text: string, now: number): SpyResult {
+  if (state.phase !== "clues") {
+    return fail("It's not time for clues");
+  }
+  if (getCurrentClueGiver(state) !== playerId) {
+    return fail("It's not your turn");
+  }
+  const player = getSpyPlayer(state, playerId);
+  if (!player) {
+    return fail("You're not in this game");
+  }
+  const error = getClueError(text, player.word);
+  if (error !== null) {
+    return fail(error);
+  }
+  return { ok: true, state: advanceClue(state, { playerId, text: text.trim(), round: state.round }, now) };
+}
+
+// Pass-and-play (clues said out loud) and online timeouts: move on without a written clue.
+export function skipClue(state: SpyGameState, now: number): SpyGameState {
+  const playerId = getCurrentClueGiver(state);
+  if (playerId === null) {
+    return state;
+  }
+  return advanceClue(state, { playerId, text: null, round: state.round }, now);
+}
+
+function advanceClue(state: SpyGameState, clue: SpyGameState["clues"][number], now: number): SpyGameState {
+  const clues = [...state.clues, clue];
+  const nextIndex = state.turnIndex + 1;
+  if (nextIndex < state.turnOrder.length) {
+    return withDeadline({ ...state, clues, turnIndex: nextIndex }, now);
+  }
+  if (state.lap < state.settings.cluesPerVote) {
+    return withDeadline({ ...state, clues, turnIndex: 0, lap: state.lap + 1 }, now);
+  }
+  return withDeadline({ ...state, clues, phase: "voting", votes: {} }, now);
+}
+
+// ---- Voting ----
+
+export function getVoteError(state: SpyGameState, voterId: string, targetId: string): string | null {
+  if (state.phase !== "voting") {
+    return "It's not time to vote";
+  }
+  const voter = getSpyPlayer(state, voterId);
+  if (!voter || !voter.alive) {
+    return "Only players still in the game can vote";
+  }
+  if (state.votes[voterId] !== undefined) {
+    return "You've already voted";
+  }
+  if (voterId === targetId) {
+    return "You can't vote for yourself";
+  }
+  const target = getSpyPlayer(state, targetId);
+  if (!target || !target.alive) {
+    return "Vote for someone still in the game";
+  }
+  return null;
+}
+
+export function castSpyVote(state: SpyGameState, voterId: string, targetId: string, now: number): SpyResult {
+  const error = getVoteError(state, voterId, targetId);
+  if (error !== null) {
+    return fail(error);
+  }
+  const next = { ...state, votes: { ...state.votes, [voterId]: targetId } };
+  const everyoneVoted = alivePlayers(next).every((player) => next.votes[player.id] !== undefined);
+  return { ok: true, state: everyoneVoted ? resolveVote(next, now) : next };
+}
+
+// The vote timer ran out: whoever hasn't voted doesn't count.
+export function closeVoting(state: SpyGameState, now: number): SpyGameState {
+  if (state.phase !== "voting") {
+    return state;
+  }
+  return resolveVote(state, now);
+}
+
+function addPoints(scores: Record<string, number>, playerId: string, points: number): void {
+  scores[playerId] = (scores[playerId] ?? 0) + points;
+}
+
+// Counts the votes. The single most-voted player is out; a tie (or no votes) means nobody is.
+function resolveVote(state: SpyGameState, now: number): SpyGameState {
+  const tally: Record<string, number> = {};
+  for (const target of Object.values(state.votes)) {
+    tally[target] = (tally[target] ?? 0) + 1;
+  }
+  let top = 0;
+  let leaders: string[] = [];
+  for (const [playerId, count] of Object.entries(tally)) {
+    if (count > top) {
+      top = count;
+      leaders = [playerId];
+    } else if (count === top) {
+      leaders.push(playerId);
+    }
+  }
+  const eliminatedId = leaders.length === 1 ? (leaders[0] ?? null) : null;
+  const eliminated = eliminatedId === null ? undefined : getSpyPlayer(state, eliminatedId);
+
+  const votes: Record<string, string | null> = {};
+  for (const player of alivePlayers(state)) {
+    votes[player.id] = state.votes[player.id] ?? null;
+  }
+  const result: SpyVoteResult = {
+    round: state.round,
+    votes,
+    tally,
+    eliminatedId: eliminated?.id ?? null,
+    eliminatedRole: eliminated?.role ?? null,
+  };
+
+  // Scores: +1 to each citizen who voted for a spy, +2 to each spy still in afterwards.
+  const scores = { ...state.scores };
+  for (const [voterId, targetId] of Object.entries(state.votes)) {
+    const voter = getSpyPlayer(state, voterId);
+    const target = getSpyPlayer(state, targetId);
+    if (voter?.role === "citizen" && target?.role === "spy") {
+      addPoints(scores, voterId, POINTS_CORRECT_VOTE);
+    }
+  }
+  const players = state.players.map((player) => (player.id === eliminated?.id ? { ...player, alive: false } : player));
+  for (const player of players) {
+    if (player.role === "spy" && player.alive) {
+      addPoints(scores, player.id, POINTS_SPY_SURVIVED);
+    }
+  }
+
+  const next: SpyGameState = { ...state, players, scores, votes: {}, voteResults: [...state.voteResults, result] };
+
+  if (eliminated?.role === "spy") {
+    return withDeadline(
+      { ...next, phase: "guess", guess: { playerId: eliminated.id, options: state.guessOptions, guessed: null, correct: null } },
+      now,
+    );
+  }
+  return afterElimination(next, now);
+}
+
+// ---- The eliminated spy's guess ----
+
+// The 8 options: the real word, its similar words first, then other words from
+// the category, shuffled.
+export function buildGuessOptions(
+  secret: SpyWordEntry,
+  categoryWords: readonly SpyWordEntry[],
+  random: () => number = Math.random,
+): string[] {
+  const options: string[] = [secret.word];
+  const add = (word: string) => {
+    if (options.length < GUESS_OPTION_COUNT && !options.some((option) => sameWord(option, word))) {
+      options.push(word);
+    }
+  };
+  for (const word of shuffle(secret.similar, random)) {
+    add(word);
+  }
+  for (const entry of shuffle(categoryWords, random)) {
+    add(entry.word);
+  }
+  return shuffle(options, random);
+}
+
+export function submitGuess(state: SpyGameState, playerId: string, word: string, now: number): SpyResult {
+  if (state.phase !== "guess" || state.guess === null) {
+    return fail("There's no guess to make");
+  }
+  if (state.guess.playerId !== playerId) {
+    return fail("Only the spy who was voted out can guess");
+  }
+  if (!state.guess.options.some((option) => option === word)) {
+    return fail("Pick one of the options");
+  }
+  return { ok: true, state: finishGuess(state, word, now) };
+}
+
+// The guess timer ran out: it counts as a wrong guess.
+export function skipGuess(state: SpyGameState, now: number): SpyGameState {
+  if (state.phase !== "guess") {
+    return state;
+  }
+  return finishGuess(state, null, now);
+}
+
+function finishGuess(state: SpyGameState, word: string | null, now: number): SpyGameState {
+  const guess = state.guess;
+  if (guess === null) {
+    return state;
+  }
+  const correct = word !== null && sameWord(word, state.secretWord);
+  const next: SpyGameState = { ...state, guess: { ...guess, guessed: word, correct } };
+  if (correct) {
+    const scores = { ...state.scores };
+    addPoints(scores, guess.playerId, POINTS_SPY_GUESSED);
+    return finish({ ...next, scores }, "spies");
+  }
+  return afterElimination(next, now);
+}
+
+// ---- Winning and the next round ----
+
+function finish(state: SpyGameState, winner: SpyTeam): SpyGameState {
+  return { ...state, phase: "finished", winner, deadline: null };
+}
+
+// Citizens win when every spy is out. Spies win once they're as many as the citizens.
+function afterElimination(state: SpyGameState, now: number): SpyGameState {
+  const { spies, citizens } = countAlive(state);
+  if (spies === 0) {
+    return finish(state, "citizens");
+  }
+  if (spies >= citizens) {
+    return finish(state, "spies");
+  }
+  return startNextRound(state, now);
+}
+
+// The next round starts with the next alive player round the table.
+function startNextRound(state: SpyGameState, now: number): SpyGameState {
+  const seats = state.players;
+  const lastStarter = state.turnOrder[0] ?? state.starterId;
+  const lastIndex = seats.findIndex((player) => player.id === lastStarter);
+  let nextStarter = lastStarter;
+  for (let offset = 1; offset <= seats.length; offset++) {
+    const player = seats[(lastIndex + offset) % seats.length];
+    if (player && player.alive) {
+      nextStarter = player.id;
+      break;
+    }
+  }
+  const next: SpyGameState = { ...state, phase: "clues", round: state.round + 1, lap: 1, turnIndex: 0, guess: null };
+  return withDeadline({ ...next, turnOrder: turnOrderFrom(next, nextStarter) }, now);
+}
+
+// ---- Connection and timers ----
+
+export function setSpyPlayerConnected(state: SpyGameState, playerId: string, isConnected: boolean): SpyGameState {
+  return {
+    ...state,
+    players: state.players.map((player) => (player.id === playerId ? { ...player, isConnected } : player)),
+  };
+}
+
+// The clock ran out on whatever the game was waiting for.
+export function applySpyTimeout(state: SpyGameState, now: number): SpyGameState {
+  if (state.phase === "clues") {
+    return skipClue(state, now);
+  }
+  if (state.phase === "voting") {
+    return closeVoting(state, now);
+  }
+  if (state.phase === "guess") {
+    return skipGuess(state, now);
+  }
+  return state;
+}
+
+// ---- Session scoreboard (across rematches) ----
+
+export interface SpyScoreboardEntry {
+  playerId: string;
+  name: string;
+  points: number;
+  games: number;
+}
+
+export function addToSpyScoreboard(board: readonly SpyScoreboardEntry[], state: SpyGameState): SpyScoreboardEntry[] {
+  const next = board.map((entry) => ({ ...entry }));
+  for (const player of state.players) {
+    const points = state.scores[player.id] ?? 0;
+    const entry = next.find((existing) => existing.playerId === player.id);
+    if (entry) {
+      entry.points += points;
+      entry.games += 1;
+      entry.name = player.name;
+    } else {
+      next.push({ playerId: player.id, name: player.name, points, games: 1 });
+    }
+  }
+  return next.sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
+}

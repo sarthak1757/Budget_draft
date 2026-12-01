@@ -1,0 +1,305 @@
+import { describe, expect, it } from "vitest";
+import { createSeededRandom } from "../../budget-draft/seededRandom";
+import { maxSpiesFor, POINTS_CORRECT_VOTE, POINTS_SPY_GUESSED, POINTS_SPY_SURVIVED } from "../constants";
+import {
+  addToSpyScoreboard,
+  applySpyTimeout,
+  buildGuessOptions,
+  castSpyVote,
+  createSpyGame,
+  getClueError,
+  getCurrentClueGiver,
+  getSpySetupError,
+  skipClue,
+  submitClue,
+  submitGuess,
+  type SpyResult,
+} from "../engine";
+import type { SpyGameState, SpySettings, SpyWordEntry } from "../types";
+
+const WORDS: SpyWordEntry[] = [
+  { word: "Mango", categorySlug: "fruits", similar: ["Papaya", "Peach", "Apricot"] },
+  { word: "Banana", categorySlug: "fruits", similar: ["Plantain", "Mango", "Papaya"] },
+  { word: "Apple", categorySlug: "fruits", similar: ["Pear", "Guava", "Peach"] },
+  { word: "Grapes", categorySlug: "fruits", similar: ["Berries", "Cherry", "Olive"] },
+  { word: "Watermelon", categorySlug: "fruits", similar: ["Muskmelon", "Cucumber", "Pumpkin"] },
+  { word: "Orange", categorySlug: "fruits", similar: ["Lemon", "Tangerine", "Grapefruit"] },
+  { word: "Kiwi", categorySlug: "fruits", similar: ["Gooseberry", "Fig", "Lime"] },
+  { word: "Pineapple", categorySlug: "fruits", similar: ["Jackfruit", "Coconut", "Mango"] },
+  { word: "Jackfruit", categorySlug: "fruits", similar: ["Durian", "Breadfruit", "Pineapple"] },
+  { word: "Dragon Fruit", categorySlug: "fruits", similar: ["Lychee", "Pitaya", "Rambutan"] },
+];
+
+const SETTINGS: SpySettings = {
+  categorySlug: "fruits",
+  spyCount: 1,
+  undercover: false,
+  cluesPerVote: 1,
+  clueSeconds: 30,
+  discussionMinutes: null,
+};
+
+function players(count: number) {
+  return Array.from({ length: count }, (_, index) => ({ id: `p${index + 1}`, name: `Player ${index + 1}`, avatar: "crown" as const }));
+}
+
+function newGame(count = 4, settings: Partial<SpySettings> = {}, seed = 7, clocks: SpyGameState["clocks"] = null): SpyGameState {
+  return createSpyGame({
+    players: players(count),
+    settings: { ...SETTINGS, ...settings },
+    words: WORDS,
+    categoryName: "Fruits",
+    clocks,
+    now: 1000,
+    random: createSeededRandom(seed),
+  });
+}
+
+function ok(result: SpyResult): SpyGameState {
+  if (!result.ok) {
+    throw new Error(result.error);
+  }
+  return result.state;
+}
+
+// Everyone gives a harmless clue until the vote starts.
+function playClues(state: SpyGameState): SpyGameState {
+  let current = state;
+  let guard = 0;
+  while (current.phase === "clues" && guard++ < 100) {
+    const playerId = getCurrentClueGiver(current);
+    if (playerId === null) {
+      break;
+    }
+    current = ok(submitClue(current, playerId, `clue${guard}`, 2000));
+  }
+  return current;
+}
+
+// Every alive player votes for `targetFor(voterId)`.
+function voteAll(state: SpyGameState, targetFor: (voterId: string) => string): SpyGameState {
+  let current = state;
+  for (const player of state.players.filter((p) => p.alive)) {
+    if (current.phase !== "voting") {
+      break;
+    }
+    current = ok(castSpyVote(current, player.id, targetFor(player.id), 3000));
+  }
+  return current;
+}
+
+const spiesOf = (state: SpyGameState) => state.players.filter((p) => p.role === "spy");
+const citizensOf = (state: SpyGameState) => state.players.filter((p) => p.role === "citizen");
+
+describe("Spy setup", () => {
+  it("allows at most a third of the players to be spies (1–3)", () => {
+    expect([3, 4, 5, 6, 8, 9, 10].map(maxSpiesFor)).toEqual([1, 1, 1, 2, 2, 3, 3]);
+  });
+
+  it("checks the player count and the spy count", () => {
+    expect(getSpySetupError(2, SETTINGS)).toMatch(/at least 3/);
+    expect(getSpySetupError(11, SETTINGS)).toMatch(/at most 10/);
+    expect(getSpySetupError(5, { ...SETTINGS, spyCount: 2 })).toMatch(/only have 1 spy/);
+    expect(getSpySetupError(6, { ...SETTINGS, spyCount: 2 })).toBeNull();
+    expect(getSpySetupError(9, { ...SETTINGS, spyCount: 4 })).toMatch(/1–3 spies/);
+    expect(getSpySetupError(4, { ...SETTINGS, cluesPerVote: 4 })).toMatch(/1, 2 or 3/);
+    expect(getSpySetupError(4, { ...SETTINGS, discussionMinutes: 11 })).toMatch(/1–10 minutes/);
+    expect(getSpySetupError(4, { ...SETTINGS, discussionMinutes: 5 })).toBeNull();
+  });
+
+  it("deals the word to citizens and nothing to the spies", () => {
+    const state = newGame(6, { spyCount: 2 });
+    expect(spiesOf(state)).toHaveLength(2);
+    for (const spy of spiesOf(state)) {
+      expect(spy.word).toBeNull();
+    }
+    for (const citizen of citizensOf(state)) {
+      expect(citizen.word).toBe(state.secretWord);
+    }
+    expect(WORDS.map((entry) => entry.word)).toContain(state.secretWord);
+  });
+
+  it("Undercover: spies get a similar word from the same category instead", () => {
+    for (let seed = 1; seed < 20; seed++) {
+      const state = newGame(6, { spyCount: 2, undercover: true }, seed);
+      const entry = WORDS.find((word) => word.word === state.secretWord);
+      for (const spy of spiesOf(state)) {
+        expect(spy.word).not.toBe(state.secretWord);
+        expect(entry?.similar).toContain(spy.word);
+      }
+    }
+  });
+
+  it("starts with a random player and goes round the table", () => {
+    const starters = new Set<string>();
+    for (let seed = 1; seed < 30; seed++) {
+      const state = newGame(5, {}, seed);
+      starters.add(state.starterId);
+      const start = Number(state.starterId.slice(1)) - 1;
+      expect(state.turnOrder).toEqual([0, 1, 2, 3, 4].map((offset) => `p${((start + offset) % 5) + 1}`));
+    }
+    expect(starters.size).toBeGreaterThan(2);
+  });
+});
+
+describe("clues", () => {
+  it("must be one word of 1–20 characters", () => {
+    expect(getClueError("  ", "Mango")).toMatch(/Type a clue/);
+    expect(getClueError("two words", "Mango")).toMatch(/One word/);
+    expect(getClueError("a".repeat(21), "Mango")).toMatch(/at most 20/);
+    expect(getClueError("yellow", "Mango")).toBeNull();
+    expect(getClueError("don't", "Mango")).toBeNull();
+  });
+
+  it("can't contain the player's own word, whatever the case or spacing", () => {
+    expect(getClueError("MANGO", "Mango")).toMatch(/secret word/);
+    expect(getClueError("mangoes", "Mango")).toMatch(/secret word/);
+    expect(getClueError("dragon-fruit", "Dragon Fruit")).toMatch(/secret word/);
+    expect(getClueError("dragon", "Dragon Fruit")).toBeNull();
+  });
+
+  it("never rejects a spy's clue for containing the word (that would give it away)", () => {
+    expect(getClueError("Mango", null)).toBeNull();
+  });
+
+  it("goes in turn order, and only the current player can give one", () => {
+    let state = newGame(4);
+    const first = getCurrentClueGiver(state);
+    const other = state.turnOrder[1] ?? "";
+    expect(submitClue(state, other, "sweet", 1500)).toEqual({ ok: false, error: "It's not your turn" });
+    state = ok(submitClue(state, first ?? "", "  sweet ", 1500));
+    expect(state.clues).toEqual([{ playerId: first, text: "sweet", round: 1 }]);
+    expect(getCurrentClueGiver(state)).toBe(other);
+  });
+
+  it("moves to the vote after the host's number of clue rounds", () => {
+    expect(playClues(newGame(4)).clues).toHaveLength(4);
+    const twoLaps = playClues(newGame(4, { cluesPerVote: 3 }));
+    expect(twoLaps.phase).toBe("voting");
+    expect(twoLaps.clues).toHaveLength(12);
+  });
+
+  it("records a missed clue as empty and moves on", () => {
+    const state = skipClue(newGame(4), 1500);
+    expect(state.clues[0]?.text).toBeNull();
+    expect(state.turnIndex).toBe(1);
+  });
+});
+
+describe("voting", () => {
+  it("can't vote for yourself or twice", () => {
+    const state = playClues(newGame(4));
+    expect(castSpyVote(state, "p1", "p1", 3000)).toEqual({ ok: false, error: "You can't vote for yourself" });
+    const voted = ok(castSpyVote(state, "p1", "p2", 3000));
+    expect(castSpyVote(voted, "p1", "p3", 3000)).toEqual({ ok: false, error: "You've already voted" });
+  });
+
+  it("a tie eliminates nobody, and the next round starts with the next player", () => {
+    const state = playClues(newGame(4));
+    // p1->p2, p2->p1, p3->p1, p4->p2: 2 votes each.
+    const targets: Record<string, string> = { p1: "p2", p2: "p1", p3: "p1", p4: "p2" };
+    const after = voteAll(state, (voter) => targets[voter] ?? "");
+    expect(after.voteResults[0]?.eliminatedId).toBeNull();
+    expect(after.phase).toBe("clues");
+    expect(after.round).toBe(2);
+    expect(after.players.every((p) => p.alive)).toBe(true);
+    expect(after.turnOrder[0]).not.toBe(state.turnOrder[0]);
+  });
+
+  it("citizens win when the only spy is out and misses the guess", () => {
+    const state = playClues(newGame(4));
+    const spy = spiesOf(state)[0]?.id ?? "";
+    const someCitizen = citizensOf(state)[0]?.id ?? "";
+    const afterVote = voteAll(state, (voter) => (voter === spy ? someCitizen : spy));
+    expect(afterVote.phase).toBe("guess");
+    expect(afterVote.guess?.playerId).toBe(spy);
+
+    const wrong = afterVote.guessOptions.find((option) => option !== state.secretWord) ?? "";
+    expect(submitGuess(afterVote, someCitizen, wrong, 4000)).toEqual({ ok: false, error: "Only the spy who was voted out can guess" });
+    const done = ok(submitGuess(afterVote, spy, wrong, 4000));
+    expect(done.phase).toBe("finished");
+    expect(done.winner).toBe("citizens");
+    // Each citizen voted for the spy: +1 each. The spy didn't survive the vote.
+    for (const citizen of citizensOf(state)) {
+      expect(done.scores[citizen.id]).toBe(POINTS_CORRECT_VOTE);
+    }
+    expect(done.scores[spy]).toBe(0);
+  });
+
+  it("spies win when the voted-out spy guesses the word (+3)", () => {
+    const state = playClues(newGame(4));
+    const spy = spiesOf(state)[0]?.id ?? "";
+    const afterVote = voteAll(state, (voter) => (voter === spy ? (citizensOf(state)[0]?.id ?? "") : spy));
+    const done = ok(submitGuess(afterVote, spy, state.secretWord, 4000));
+    expect(done.winner).toBe("spies");
+    expect(done.guess?.correct).toBe(true);
+    expect(done.scores[spy]).toBe(POINTS_SPY_GUESSED);
+  });
+
+  it("spies win once they're as many as the citizens left", () => {
+    const state = playClues(newGame(3));
+    const spy = spiesOf(state)[0]?.id ?? "";
+    const [victim, other] = citizensOf(state);
+    // Both the spy and the other citizen vote out a citizen: 1 spy vs 1 citizen left.
+    const done = voteAll(state, (voter) => (voter === victim?.id ? spy : (victim?.id ?? "")));
+    expect(done.voteResults[0]?.eliminatedId).toBe(victim?.id);
+    expect(done.phase).toBe("finished");
+    expect(done.winner).toBe("spies");
+    expect(done.scores[spy]).toBe(POINTS_SPY_SURVIVED);
+    expect(done.scores[other?.id ?? ""]).toBe(0);
+  });
+
+  it("with 2 spies, the game goes on after the first one is caught", () => {
+    let state = playClues(newGame(7, { spyCount: 2 }, 3));
+    const [first, second] = spiesOf(state);
+    state = voteAll(state, (voter) => (voter === first?.id ? (citizensOf(state)[0]?.id ?? "") : (first?.id ?? "")));
+    const wrong = state.guessOptions.find((option) => option !== state.secretWord) ?? "";
+    state = ok(submitGuess(state, first?.id ?? "", wrong, 4000));
+    expect(state.phase).toBe("clues");
+    expect(state.round).toBe(2);
+    expect(state.turnOrder).not.toContain(first?.id);
+    // The second spy survived round 1.
+    expect(state.scores[second?.id ?? ""]).toBe(POINTS_SPY_SURVIVED);
+  });
+
+  it("a vote timeout counts only the votes cast", () => {
+    let state = playClues(newGame(4, {}, 7, { clueMs: 30_000, voteMs: 60_000, guessMs: 30_000 }));
+    expect(state.deadline).toBe(2000 + 60_000);
+    const spy = spiesOf(state)[0]?.id ?? "";
+    const citizen = citizensOf(state)[0]?.id ?? "";
+    state = ok(castSpyVote(state, citizen, spy, 3000));
+    state = applySpyTimeout(state, 70_000);
+    expect(state.voteResults[0]?.eliminatedId).toBe(spy);
+    expect(state.voteResults[0]?.votes).toMatchObject({ [citizen]: spy });
+    expect(state.phase).toBe("guess");
+    // The spy's guess runs out too: a miss.
+    state = applySpyTimeout(state, 100_000);
+    expect(state.winner).toBe("citizens");
+    expect(state.guess?.guessed).toBeNull();
+  });
+});
+
+describe("guess options", () => {
+  it("are 8 words from the category, the real one included, similar words first", () => {
+    const entry = WORDS[0] as SpyWordEntry;
+    const options = buildGuessOptions(entry, WORDS, createSeededRandom(1));
+    expect(options).toHaveLength(8);
+    expect(new Set(options).size).toBe(8);
+    expect(options).toContain("Mango");
+    for (const similar of entry.similar) {
+      expect(options).toContain(similar);
+    }
+  });
+});
+
+describe("session scoreboard", () => {
+  it("adds every game's points, highest first", () => {
+    const state = playClues(newGame(4));
+    const spy = spiesOf(state)[0]?.id ?? "";
+    const afterVote = voteAll(state, (voter) => (voter === spy ? (citizensOf(state)[0]?.id ?? "") : spy));
+    const done = ok(submitGuess(afterVote, spy, state.secretWord, 4000));
+    const board = addToSpyScoreboard(addToSpyScoreboard([], done), done);
+    expect(board[0]).toMatchObject({ playerId: spy, points: 2 * POINTS_SPY_GUESSED, games: 2 });
+    expect(board).toHaveLength(4);
+  });
+});

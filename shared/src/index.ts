@@ -28,3 +28,4 @@ export * from "./games/budget-draft/pricing";
 export * from "./games/budget-draft/achievements";
 export * from "./games/budget-draft/series";
 export * from "./games/budget-draft/itemCsv";
+export * from "./games/spy";

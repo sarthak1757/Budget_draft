@@ -1,0 +1,40 @@
+import { SPY_MAX_PLAYERS } from "../../lobby/gameTypes";
+
+export { SPY_MAX_PLAYERS };
+export const SPY_MIN_PLAYERS = 3;
+export const SPY_RECOMMENDED_PLAYERS = 4;
+export const SPY_MAX_SPIES = 3;
+
+// Clue rounds before each vote (host setting).
+export const CLUES_PER_VOTE_OPTIONS = [1, 2, 3] as const;
+export const DEFAULT_CLUES_PER_VOTE = 1;
+
+// Online: seconds for one clue (host setting), and for the vote and the spy's guess.
+export const CLUE_SECONDS_OPTIONS = [20, 30, 45, 60] as const;
+export const DEFAULT_CLUE_SECONDS = 30;
+export const SPY_VOTE_SECONDS = 60;
+export const SPY_GUESS_SECONDS = 30;
+
+// Pass-and-play: an optional discussion timer before each vote.
+export const MIN_DISCUSSION_MINUTES = 1;
+export const MAX_DISCUSSION_MINUTES = 10;
+
+export const CLUE_MAX_LENGTH = 20;
+// The eliminated spy picks the word from this many options.
+export const GUESS_OPTION_COUNT = 8;
+
+// Seed data rules (checked by the seed test and the admin page).
+export const MIN_WORDS_PER_CATEGORY = 50;
+export const MIN_SIMILAR_WORDS = 3;
+
+// Session scoring.
+export const POINTS_CORRECT_VOTE = 1; // a citizen voted for a spy
+export const POINTS_SPY_SURVIVED = 2; // a spy is still in after a vote
+export const POINTS_SPY_GUESSED = 3; // the eliminated spy guessed the word
+
+export const RANDOM_CATEGORY = "random";
+
+// At most a third of the players can be spies (always at least 1, never more than 3).
+export function maxSpiesFor(playerCount: number): number {
+  return Math.max(1, Math.min(SPY_MAX_SPIES, Math.floor(playerCount / 3)));
+}
