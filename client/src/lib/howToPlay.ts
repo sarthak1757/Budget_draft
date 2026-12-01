@@ -1,6 +1,18 @@
-import { Scale, ShoppingBag, Trophy, Wallet, type LucideIcon } from "lucide-react";
+import { MessageCircle, Scale, ShoppingBag, Trophy, VenetianMask, Vote, Wallet, type LucideIcon } from "lucide-react";
 import type { GameType } from "@budget-draft/shared";
-import { BENCH_RATING, DEFAULT_SETTINGS, LEFTOVER_POINTS_PER_DOLLAR, MAX_PRICE, MIN_PRICE } from "@budget-draft/shared";
+import {
+  BENCH_RATING,
+  DEFAULT_SETTINGS,
+  GUESS_OPTION_COUNT,
+  LEFTOVER_POINTS_PER_DOLLAR,
+  MAX_PRICE,
+  MIN_PRICE,
+  POINTS_CORRECT_VOTE,
+  POINTS_SPY_GUESSED,
+  POINTS_SPY_SURVIVED,
+  SPY_MAX_PLAYERS,
+  SPY_MIN_PLAYERS,
+} from "@budget-draft/shared";
 
 export interface HelpCard {
   Icon: LucideIcon;
@@ -35,9 +47,33 @@ export const HOW_TO_PLAY_CARDS: HelpCard[] = [
   },
 ];
 
+export const SPY_HOW_TO_PLAY_CARDS: HelpCard[] = [
+  {
+    Icon: VenetianMask,
+    title: "Everyone but the spy knows the word",
+    text: `${SPY_MIN_PLAYERS}–${SPY_MAX_PLAYERS} players. Look at your secret card. The spy only sees the category. With Undercover, spies get a similar word and don't know it.`,
+  },
+  {
+    Icon: MessageCircle,
+    title: "One-word clues",
+    text: "Take turns giving one word that hints at the secret. Too obvious and the spy catches on; too vague and you look like the spy.",
+  },
+  {
+    Icon: Vote,
+    title: "Vote out the spy",
+    text: `Everyone votes for who they suspect. The most votes is out and their role is revealed; a tie means nobody is. A caught spy can still win by guessing the word from ${GUESS_OPTION_COUNT}.`,
+  },
+  {
+    Icon: Trophy,
+    title: "Who wins",
+    text: `Citizens win once every spy is out. Spies win if they equal the citizens. Points: +${POINTS_CORRECT_VOTE} per right vote, +${POINTS_SPY_SURVIVED} per vote a spy survives, +${POINTS_SPY_GUESSED} for a correct guess.`,
+  },
+];
+
 // Each game's cards. A game without its own yet has none.
 export const HOW_TO_PLAY_BY_GAME: Partial<Record<GameType, HelpCard[]>> = {
   "budget-draft": HOW_TO_PLAY_CARDS,
+  spy: SPY_HOW_TO_PLAY_CARDS,
 };
 
 // Kept in a separate module (see howToPlaySeen.ts); re-exported for convenience.
