@@ -77,7 +77,7 @@ function TopNav() {
   return (
     <header className="border-b border-mist/15 bg-ink-raised">
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-4 sm:px-8">
-        <span className="display-serif text-2xl text-ivory">Budget Draft</span>
+        <span className="display-serif text-2xl text-ivory">GameVerse</span>
         <nav className="ml-auto hidden items-center gap-6 sm:flex" aria-label="Main">
           <Label>Play</Label>
           <Label>Daily</Label>

@@ -30,9 +30,9 @@ async function main(): Promise<void> {
   }
   server.httpServer.listen(env.PORT, () => {
     if (production) {
-      logger.info({ port: env.PORT }, "Budget Draft (production) listening");
+      logger.info({ port: env.PORT }, "GameVerse (production) listening");
     } else {
-      logger.info({ port: env.PORT }, `Budget Draft server on http://localhost:${env.PORT}`);
+      logger.info({ port: env.PORT }, `GameVerse server on http://localhost:${env.PORT}`);
     }
   });
 

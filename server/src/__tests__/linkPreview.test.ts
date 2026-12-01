@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { renderIndexHtml, roomCodeFromPath, ROOM_INVITE_TITLE } from "../linkPreview";
+import { renderIndexHtml, roomCodeFromPath } from "../linkPreview";
 import { SERVER_ROOT } from "../paths";
 
 // The real client/index.html, so the test breaks if its meta tags change shape.
 const template = readFileSync(join(SERVER_ROOT, "..", "client", "index.html"), "utf8");
-const ORIGIN = "https://budget-draft.example.com";
+const ORIGIN = "https://gameverse.example.com";
 
 function meta(html: string, attr: string, key: string): string | undefined {
   const match = new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`).exec(html);
@@ -33,15 +33,21 @@ describe("renderIndexHtml", () => {
     expect(meta(html, "name", "twitter:image")).toBe(`${ORIGIN}/og.png`);
     expect(meta(html, "property", "og:url")).toBe(`${ORIGIN}/daily`);
     expect(meta(html, "name", "twitter:card")).toBe("summary_large_image");
-    expect(meta(html, "property", "og:title")).toBe("Budget Draft");
-    expect(html).toContain("<title>Budget Draft</title>");
+    expect(meta(html, "property", "og:title")).toBe("GameVerse");
+    expect(html).toContain("<title>GameVerse</title>");
   });
 
-  it("turns a room link into an invitation", () => {
+  it("turns a room link into an invitation to that game", () => {
+    const spy = renderIndexHtml(template, ORIGIN, "/spy/room/abc123");
+    expect(spy).toContain("<title>Join my Spy room</title>");
+    expect(meta(spy, "property", "og:description")).toContain("find the spy");
+    const old = renderIndexHtml(template, ORIGIN, "/room/abc123");
+    expect(meta(old, "property", "og:title")).toBe("Join my Budget Draft room");
+
     const html = renderIndexHtml(template, ORIGIN, "/join/abc123");
-    expect(html).toContain(`<title>${ROOM_INVITE_TITLE}</title>`);
-    expect(meta(html, "property", "og:title")).toBe("Join my Budget Draft room");
-    expect(meta(html, "name", "twitter:title")).toBe("Join my Budget Draft room");
+    expect(html).toContain("<title>Join my GameVerse room</title>");
+    expect(meta(html, "property", "og:title")).toBe("Join my GameVerse room");
+    expect(meta(html, "name", "twitter:title")).toBe("Join my GameVerse room");
     expect(meta(html, "property", "og:description")).toContain("Room ABC123 is open");
     expect(meta(html, "name", "description")).toContain("ABC123");
     expect(meta(html, "property", "og:url")).toBe(`${ORIGIN}/join/abc123`);

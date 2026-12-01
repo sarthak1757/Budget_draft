@@ -125,7 +125,7 @@ function serveClient(app: Express, clientDistDir: string, publicOrigin: string):
     }
     template ??= readFileSync(join(clientDistDir, "index.html"), "utf8");
     res.setHeader("Cache-Control", "no-cache");
-    // Link previews: absolute image URLs, and "Join my Budget Draft room" for invites.
+    // Link previews: absolute image URLs, and an invitation to the right game for room links.
     res.type("html").send(renderIndexHtml(template, publicOrigin, req.path));
   });
 }

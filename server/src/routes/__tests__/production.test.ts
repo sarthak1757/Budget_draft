@@ -58,7 +58,7 @@ describe("serving the built client", () => {
   it("titles invite links for link previews", async () => {
     const res = await request(app).get("/join/ABC123");
     expect(res.status).toBe(200);
-    expect(res.text).toContain("<title>Join my Budget Draft room</title>");
+    expect(res.text).toContain("<title>Join my GameVerse room</title>");
   });
 
   it("serves built files, and lets browsers cache hashed assets for a long time", async () => {

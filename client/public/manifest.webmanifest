@@ -1,7 +1,7 @@
 {
-  "name": "Budget Draft",
-  "short_name": "Budget Draft",
-  "description": "Build the best team with $20. Items are revealed one at a time: buy or pass.",
+  "name": "GameVerse",
+  "short_name": "GameVerse",
+  "description": "Party games for one phone or many: Budget Draft and Spy.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
