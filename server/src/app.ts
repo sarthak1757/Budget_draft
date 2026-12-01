@@ -9,6 +9,7 @@ import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
 import type { RoomStore } from "./rooms/roomStore";
 import { loadAllSeedFiles } from "./seed/loadSeedFiles";
 import { adminRouter } from "./routes/admin";
+import { spyWordsRouter } from "./routes/spyWords";
 import { categoriesRouter } from "./routes/categories";
 import { dailyRouter } from "./routes/daily";
 import { leaderboardRouter } from "./routes/leaderboard";
@@ -90,6 +91,7 @@ export function createApp(options: AppOptions): Express {
   });
   app.use("/api/categories", categoriesRouter());
   app.use("/api/rooms", roomsRouter(options.rooms));
+  app.use("/api/spy/words", spyWordsRouter());
   app.use("/api/leaderboard", leaderboardRouter());
   app.use("/api/stats", statsRouter());
   app.use("/api/results", resultsRouter());

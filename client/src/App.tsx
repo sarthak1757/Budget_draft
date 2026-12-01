@@ -9,7 +9,7 @@ import { Toaster } from "./components/Toaster";
 import { CategoryPickerPage } from "./pages/CategoryPickerPage";
 import { HomePage } from "./pages/HomePage";
 import { HubPage } from "./pages/HubPage";
-import { BD, gameFromPath, LEGACY_BUDGET_DRAFT_PATHS } from "./lib/routes";
+import { BD, gameFromPath, LEGACY_BUDGET_DRAFT_PATHS, SPY } from "./lib/routes";
 import { LocalGamePage } from "./pages/LocalGamePage";
 import { JoinPage } from "./pages/JoinPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -25,6 +25,9 @@ const StatsPage = lazyNamed(() => import("./pages/StatsPage"), "StatsPage");
 const LocalResultsPage = lazyNamed(loadLocalResultsPage, "LocalResultsPage");
 const MyGamesPage = lazyNamed(() => import("./pages/MyGamesPage"), "MyGamesPage");
 const StyleGuidePage = lazyNamed(() => import("./pages/StyleGuidePage"), "StyleGuidePage");
+const SpyHomePage = lazyNamed(() => import("./pages/spy/SpyHomePage"), "SpyHomePage");
+const SpySetupPage = lazyNamed(() => import("./pages/spy/SpySetupPage"), "SpySetupPage");
+const SpyLocalGamePage = lazyNamed(() => import("./pages/spy/SpyLocalGamePage"), "SpyLocalGamePage");
 const HowToPlay = lazyNamed(() => import("./components/HowToPlay"), "HowToPlay");
 
 export function App() {
@@ -64,6 +67,11 @@ export function App() {
                 <Route path="stats" element={<StatsPage />} />
                 <Route path="games" element={<MyGamesPage />} />
                 <Route path="games/:id" element={<GameDetailPage />} />
+              </Route>
+              <Route path={SPY}>
+                <Route index element={<SpyHomePage />} />
+                <Route path="setup" element={<SpySetupPage />} />
+                <Route path="play" element={<SpyLocalGamePage />} />
               </Route>
               {LEGACY_BUDGET_DRAFT_PATHS.map((path) => (
                 <Route key={path} path={path} element={<LegacyRedirect />} />

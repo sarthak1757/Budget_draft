@@ -1,4 +1,4 @@
-import { BD } from "./routes";
+import { BD, SPY } from "./routes";
 
 export interface HubGame {
   to: string;
@@ -16,5 +16,12 @@ export const HUB_GAMES: HubGame[] = [
     emoji: "💸",
     description: "Build the best team with $20. Items are revealed one at a time: buy or pass.",
     tags: ["2–4 players", "Online", "Pass & play", "Bots"],
+  },
+  {
+    to: SPY,
+    title: "Spy",
+    emoji: "🕵️",
+    description: "Everyone knows the secret word except the spy. Give one-word clues, then vote out the faker.",
+    tags: ["3–10 players", "Online", "Pass & play"],
   },
 ];
