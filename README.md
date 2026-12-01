@@ -42,7 +42,7 @@ Mongoose and Socket.io.
   (typed one-word clues with a 20/30/45/60s timer, votes hidden until everyone's in).
   1–3 spies, an **Undercover** mode, 1–3 clue rounds per vote, a dramatic vote reveal, the
   caught spy's 8-word guess, and a running scoreboard across rematches.
-  **14 word categories** (with Hindi names), 50+ words each.
+  **14 word categories**, 50+ words each.
 - **Budget Draft — four ways to play**: pass & play on one device, online rooms with a 6-letter code,
   solo against easy/medium/hard bots, and a daily challenge with a shareable score.
 - **Online rooms**: ready-up lobby, host controls, spectators, lobby chat, emoji reactions,

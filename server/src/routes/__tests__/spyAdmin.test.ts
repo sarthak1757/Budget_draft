@@ -44,7 +44,7 @@ describe("admin Spy words", () => {
 
     const categories = await admin().get("/api/admin/spy/categories");
     expect(categories.body).toHaveLength(14);
-    expect(categories.body.find((c: { slug: string }) => c.slug === "fruits")).toMatchObject({ wordCount: 1, nameHi: "फल" });
+    expect(categories.body.find((c: { slug: string }) => c.slug === "fruits")).toMatchObject({ name: "Fruits", wordCount: 1 });
 
     const edited = await admin().put(`/api/admin/spy/words/${id}`, { word: "Mango", similar: ["Papaya", "Guava", "Peach"] });
     expect(edited.status).toBe(200);

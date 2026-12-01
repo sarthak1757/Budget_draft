@@ -57,12 +57,7 @@ export function SpyWordsAdmin({ onAuthError }: { onAuthError: () => void }) {
                 className={`flex w-full items-center gap-3 border-t border-mist/15 px-2 py-3 text-left transition hover:bg-ink-hover/40 ${category.slug === selectedSlug ? "bg-ink" : ""}`}
               >
                 <span aria-hidden>{category.emoji}</span>
-                <span className="min-w-0 flex-1">
-                  <span className="display-serif block truncate text-xl text-ivory">{category.name}</span>
-                  <span className="block truncate text-xs text-mist" lang="hi">
-                    {category.nameHi}
-                  </span>
-                </span>
+                <span className="display-serif min-w-0 flex-1 truncate text-xl text-ivory">{category.name}</span>
                 <Label className={category.wordCount < MIN_WORDS_PER_CATEGORY ? "text-gold" : "text-mist/80"}>{category.wordCount}</Label>
               </button>
             </li>
@@ -78,9 +73,6 @@ export function SpyWordsAdmin({ onAuthError }: { onAuthError: () => void }) {
               <h2 className="display-serif text-4xl text-ivory">
                 {selected.emoji} {selected.name}
               </h2>
-              <p className="text-sm text-mist" lang="hi">
-                {selected.nameHi}
-              </p>
               {selected.wordCount < MIN_WORDS_PER_CATEGORY && (
                 <p className="text-sm text-gold">Fewer than {MIN_WORDS_PER_CATEGORY} words: games still work, but words repeat sooner.</p>
               )}

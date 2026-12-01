@@ -53,7 +53,6 @@ export function spyAdminRouter(): Router {
     const categories: SpyAdminCategory[] = SPY_CATEGORIES.map((category) => ({
       slug: category.slug,
       name: category.name,
-      nameHi: category.nameHi,
       emoji: category.emoji,
       wordCount: bySlug.get(category.slug) ?? 0,
     }));

@@ -158,7 +158,6 @@ export interface SpyScoreboardEntry {
 export interface SpyAdminCategory {
   slug: string;
   name: string;
-  nameHi: string;
   emoji: string;
   wordCount: number;
 }

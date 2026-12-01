@@ -21,7 +21,7 @@ interface SpySettingsFormProps {
   disabled?: boolean;
 }
 
-const CHOICES = [{ slug: RANDOM_CATEGORY, name: "Random", nameHi: "कुछ भी", emoji: "🎲" }, ...SPY_CATEGORIES];
+const CHOICES = [{ slug: RANDOM_CATEGORY, name: "Random", emoji: "🎲" }, ...SPY_CATEGORIES];
 
 // Category and rules, for the pass-and-play setup and the online lobby.
 export function SpySettingsForm({ settings, onChange, playerCount, mode, disabled = false }: SpySettingsFormProps) {
@@ -48,12 +48,7 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
                 <span aria-hidden className="text-xl">
                   {category.emoji}
                 </span>
-                <span className="min-w-0">
-                  <span className="block truncate text-sm">{category.name}</span>
-                  <span lang="hi" className={`block truncate text-xs ${selected ? "text-ink/60" : "text-mist"}`}>
-                    {category.nameHi}
-                  </span>
-                </span>
+                <span className="min-w-0 truncate text-sm">{category.name}</span>
               </button>
             );
           })}
