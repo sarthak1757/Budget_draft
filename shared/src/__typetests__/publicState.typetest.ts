@@ -4,7 +4,7 @@
 // "unused @ts-expect-error" and the test run fails.
 import type { GameState, PublicGameState } from "../types/game";
 import type { ServerToClientEvents } from "../types/socket";
-import { toPublicState } from "../game/publicState";
+import { toPublicState } from "../games/budget-draft/publicState";
 
 declare const fullState: GameState;
 declare const emit: <E extends keyof ServerToClientEvents>(event: E, ...args: Parameters<ServerToClientEvents[E]>) => void;

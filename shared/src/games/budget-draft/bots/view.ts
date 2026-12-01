@@ -1,5 +1,5 @@
-import type { PublicItem } from "../../types/item";
-import type { GameState, PublicGameState, PublicPlayerState } from "../../types/game";
+import type { PublicItem } from "../../../types/item";
+import type { GameState, PublicGameState, PublicPlayerState } from "../../../types/game";
 import { minimumBid } from "../auction";
 import { MAX_PRICE, MIN_PRICE } from "../constants";
 import { toPublicState } from "../publicState";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { GameState } from "../../types/game";
+import type { GameState } from "../../../types/game";
 import { ONLINE_VOTE_SECONDS } from "../constants";
 import { applyAction, castVote, createGame, endVoting, getCurrentPlayerId, type EngineResult } from "../engine";
 import { makeItem, makeItems, makePlayers, makeSettings, noShuffle, NOW, startGame } from "./helpers";

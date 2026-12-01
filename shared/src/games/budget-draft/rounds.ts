@@ -1,4 +1,4 @@
-import type { GameEvent, GameState, PlayerState } from "../types/game";
+import type { GameEvent, GameState, PlayerState } from "../../types/game";
 import { secondsPerTurn } from "./timers";
 import { fillEmptySlotsWithBench } from "./bench";
 import { discountedPrice, hasPowerUp } from "./powerUps";

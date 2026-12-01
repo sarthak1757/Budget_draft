@@ -1,5 +1,5 @@
-import type { PublicItem } from "../types/item";
-import type { AuctionState, GameSettings, Phase, PlayerState, PowerUp } from "../types/game";
+import type { PublicItem } from "../../types/item";
+import type { AuctionState, GameSettings, Phase, PlayerState, PowerUp } from "../../types/game";
 import { DISCOUNT_AMOUNT } from "./constants";
 import { getSpendBlockReason } from "./rules";
 

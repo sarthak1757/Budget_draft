@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { AVATAR_IDS } from "../game/avatars";
+import { AVATAR_IDS } from "../games/budget-draft/avatars";
 import {
   BID_SECONDS_OPTIONS,
   CHAT_MAX_LENGTH,
@@ -18,7 +18,7 @@ import {
   REACTION_EMOJIS,
   TURN_SECONDS_OPTIONS,
   VOTE_SECONDS_OPTIONS,
-} from "../game/constants";
+} from "../games/budget-draft/constants";
 
 // Every payload that arrives from the outside world (sockets, admin forms,
 // seed files) is checked with one of these schemas before we trust it.

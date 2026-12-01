@@ -1,4 +1,4 @@
-import type { GameSettings } from "../types/game";
+import type { GameSettings } from "../../types/game";
 
 // "classic" = no extras, "chaos" = every extra on, "custom" = anything in between.
 // The draft style (classic/auction) is separate and stored on its own.

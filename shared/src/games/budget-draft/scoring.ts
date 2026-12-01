@@ -1,4 +1,4 @@
-import type { FinalScore, GameResults, GameState, PlayerState } from "../types/game";
+import type { FinalScore, GameResults, GameState, PlayerState } from "../../types/game";
 import { BALANCED_TEAM_BONUS, LEFTOVER_POINTS_PER_DOLLAR, MIN_HUMANS_FOR_VOTE } from "./constants";
 import { coversAllRoles } from "./roles";
 

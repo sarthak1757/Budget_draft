@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Item } from "../../types/item";
+import type { Item } from "../../../types/item";
 import { createBenchItem } from "../bench";
 import { BALANCED_TEAM_BONUS } from "../constants";
 import { coversAllRoles, findMissingRoles, pickRequiredRoles } from "../roles";

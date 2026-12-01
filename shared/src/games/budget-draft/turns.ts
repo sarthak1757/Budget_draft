@@ -1,4 +1,4 @@
-import type { PlayerState } from "../types/game";
+import type { PlayerState } from "../../types/game";
 import { canSpend, isTeamFull } from "./rules";
 
 export interface TurnQueueResult {

@@ -1,4 +1,4 @@
-import { customItemsSchema, seedItemSchema, type CustomItem } from "../schemas";
+import { customItemsSchema, seedItemSchema, type CustomItem } from "../../schemas";
 import { CUSTOM_MAX_ITEMS, CUSTOM_MIN_ITEMS } from "./constants";
 
 // Turns the text a host pastes into a list of items. One item per line:

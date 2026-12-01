@@ -1,6 +1,6 @@
 import type { AvatarId } from "./avatars";
-import type { Item } from "../types/item";
-import type { GameMode, GameSettings, GameState, PlayerState } from "../types/game";
+import type { Item } from "../../types/item";
+import type { GameMode, GameSettings, GameState, PlayerState } from "../../types/game";
 import { applyAuctionAction } from "./auction";
 import { MAX_PLAYERS, MIN_PLAYERS, MYSTERY_CHANCE } from "./constants";
 import { discountedPrice, getPowerUpBlockReason } from "./powerUps";

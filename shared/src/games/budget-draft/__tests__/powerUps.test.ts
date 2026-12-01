@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { GameState } from "../../types/game";
+import type { GameState } from "../../../types/game";
 import { applyAction, peekNextItem, type EngineResult } from "../engine";
 import { discountedPrice, getPowerUpBlockReason } from "../powerUps";
 import { toPublicState } from "../publicState";

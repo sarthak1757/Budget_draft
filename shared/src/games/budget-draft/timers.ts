@@ -1,4 +1,4 @@
-import type { GameSettings } from "../types/game";
+import type { GameSettings } from "../../types/game";
 
 // How long one turn lasts: Classic uses the turn timer, Auction the bid timer.
 // 0 means no timer (pass-and-play and games against bots).

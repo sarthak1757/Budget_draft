@@ -1,7 +1,7 @@
 import type { GameResults, GameSettings, PublicGameState } from "./game";
 import type { PublicItem } from "./item";
-import type { AvatarId } from "../game/avatars";
-import type { SeriesLength, SeriesState } from "../game/series";
+import type { AvatarId } from "../games/budget-draft/avatars";
+import type { SeriesLength, SeriesState } from "../games/budget-draft/series";
 import type {
   GameSettingsPayload,
   PeekPayload,

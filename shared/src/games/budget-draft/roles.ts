@@ -1,4 +1,4 @@
-import type { Item } from "../types/item";
+import type { Item } from "../../types/item";
 
 // Balanced team: a category can list roles (football: Goalkeeper, Defender,
 // Midfielder, Forward). An item's tag is its role. A team that has at least

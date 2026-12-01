@@ -1,4 +1,4 @@
-import { seedItemSchema } from "../schemas";
+import { seedItemSchema } from "../../schemas";
 import type { z } from "zod";
 
 // CSV import and export for the admin page. One row per item:

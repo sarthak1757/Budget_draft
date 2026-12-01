@@ -1,5 +1,5 @@
-import type { PublicItem } from "../types/item";
-import type { PlayerState } from "../types/game";
+import type { PublicItem } from "../../types/item";
+import type { PlayerState } from "../../types/game";
 
 // These work on both full and public players: they only look at budgets,
 // prices and which slots are empty, never at (possibly hidden) ratings.

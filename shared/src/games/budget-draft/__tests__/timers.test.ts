@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { onlineTimersSchema } from "../../schemas";
+import { onlineTimersSchema } from "../../../schemas";
 import { BID_SECONDS_OPTIONS, TURN_SECONDS_OPTIONS, VOTE_SECONDS_OPTIONS } from "../constants";
 import { applyAction } from "../engine";
 import { secondsPerTurn } from "../timers";

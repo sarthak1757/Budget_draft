@@ -1,18 +1,18 @@
 // Plays whole bot-vs-bot games on the real seed categories, for the
 // difficulty tests. Everything is seeded, so results are the same every run.
-import animeCharacters from "../../../../server/seed/anime-characters.json";
-import bollywoodActors from "../../../../server/seed/bollywood-actors.json";
-import cricket from "../../../../server/seed/cricket.json";
-import f1Drivers from "../../../../server/seed/f1-drivers.json";
-import fastFood from "../../../../server/seed/fast-food.json";
-import football from "../../../../server/seed/football.json";
-import nba from "../../../../server/seed/nba.json";
-import rappers from "../../../../server/seed/rappers.json";
-import superheroes from "../../../../server/seed/superheroes.json";
-import techCeos from "../../../../server/seed/tech-ceos.json";
-import type { Item } from "../../types/item";
-import type { BotDifficulty, DraftStyle, GameSettings } from "../../types/game";
-import { seedCategorySchema, type SeedCategory } from "../../schemas";
+import animeCharacters from "../../../../../server/seed/anime-characters.json";
+import bollywoodActors from "../../../../../server/seed/bollywood-actors.json";
+import cricket from "../../../../../server/seed/cricket.json";
+import f1Drivers from "../../../../../server/seed/f1-drivers.json";
+import fastFood from "../../../../../server/seed/fast-food.json";
+import football from "../../../../../server/seed/football.json";
+import nba from "../../../../../server/seed/nba.json";
+import rappers from "../../../../../server/seed/rappers.json";
+import superheroes from "../../../../../server/seed/superheroes.json";
+import techCeos from "../../../../../server/seed/tech-ceos.json";
+import type { Item } from "../../../types/item";
+import type { BotDifficulty, DraftStyle, GameSettings } from "../../../types/game";
+import { seedCategorySchema, type SeedCategory } from "../../../schemas";
 import { decideBotMoveAt } from "../bot";
 import { DEFAULT_SETTINGS } from "../constants";
 import { applyAction, createGame, getCurrentPlayerId } from "../engine";

@@ -299,7 +299,7 @@ flowchart LR
 ```
 
 **One game engine, three modes.** All the rules (budget check, turn order, scoring, the
-bot) are pure functions in `shared/src/game/`. They take a state and return a new state,
+bot) are pure functions in `shared/src/games/budget-draft/`. They take a state and return a new state,
 with no network, database or timers. The browser runs them for pass-and-play and bot
 games, and the server runs exactly the same code for online rooms.
 
@@ -383,7 +383,7 @@ So when you buy something, **you must keep at least $1 for each of your other em
 | $5, 3 empty slots | $5 − 2 = **$3** (a $4 item is blocked) |
 | $3, 1 empty slot (the last one) | **$3**: spend it all |
 
-The server enforces this (`getBuyBlockReason` in `shared/src/game/rules.ts`), and the
+The server enforces this (`getBuyBlockReason` in `shared/src/games/budget-draft/rules.ts`), and the
 UI uses the same function to grey out BUY and explain why.
 
 ### Turn order
@@ -444,7 +444,7 @@ mystery item's rating from its price.
 | Medium | Compares the item with the average rating still to come. Below average only as a bargain, above average up to its per-slot budget, and a fair price plus $2 for a star. |
 | Hard | Plans its budget across all its empty slots: is "this item now + the best plan for my other slots" better than "the best plan without it"? The plan is a small knapsack over the items still to come, thinned out for the other players. The same sum gives its highest auction bid. With Balanced team on, it values roles it still needs. |
 
-`shared/src/game/__tests__/botDifficulty.test.ts` plays 200 seeded games per check on the
+`shared/src/games/budget-draft/__tests__/botDifficulty.test.ts` plays 200 seeded games per check on the
 real seed categories, swapping seats each game. Hard must beat easy in at least 70% of
 games (it wins about 98% in Classic and Auction), and easy vs easy must stay between 40% and
 60% so neither seat is favoured.

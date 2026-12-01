@@ -1,4 +1,4 @@
-import type { GameSettings } from "../types/game";
+import type { GameSettings } from "../../types/game";
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 4;

@@ -1,5 +1,5 @@
-import type { Item, PublicItem } from "../types/item";
-import type { GameEvent, GameState, PlayerState, PublicGameEvent, PublicGameState, PublicPlayerState } from "../types/game";
+import type { Item, PublicItem } from "../../types/item";
+import type { GameEvent, GameState, PlayerState, PublicGameEvent, PublicGameState, PublicPlayerState } from "../../types/game";
 
 // What players are allowed to see of an item. While the draft is running a
 // mystery item's rating is hidden; once it ends, everything is revealed.

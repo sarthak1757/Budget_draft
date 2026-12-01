@@ -1,7 +1,7 @@
-import type { Item } from "../../types/item";
-import type { GameSettings, PlayerState } from "../../types/game";
+import type { Item } from "../../../types/item";
+import type { GameSettings, PlayerState } from "../../../types/game";
 import { createGame, type NewPlayer } from "../engine";
-import type { GameMode } from "../../types/game";
+import type { GameMode } from "../../../types/game";
 
 // With Fisher–Yates, a random() that always returns just under 1 swaps every
 // element with itself, so the pool keeps the order we wrote it in.

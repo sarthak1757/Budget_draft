@@ -1,5 +1,5 @@
-import type { AvatarId } from "../game/avatars";
-import type { RulesPreset } from "../game/presets";
+import type { AvatarId } from "../games/budget-draft/avatars";
+import type { RulesPreset } from "../games/budget-draft/presets";
 import type { CategorySlug, Item, PublicItem } from "./item";
 
 export type GameMode = "local" | "online" | "bot";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { GameState } from "../../types/game";
+import type { GameState } from "../../../types/game";
 import { computeResults, scoreTeam, tallyVotes } from "../scoring";
 import { makeItem, makePlayer, startGame } from "./helpers";
 

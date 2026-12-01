@@ -1,4 +1,4 @@
-import type { BotDifficulty, GameState } from "../types/game";
+import type { BotDifficulty, GameState } from "../../types/game";
 import { decideEasy } from "./bots/easy";
 import { decideHard } from "./bots/hard";
 import { decideMedium } from "./bots/medium";

@@ -1,6 +1,6 @@
-import type { Item, PublicItem } from "../types/item";
-import type { GameResults, GameSettings, GameState } from "../types/game";
-import type { SeedCategory } from "../schemas";
+import type { Item, PublicItem } from "../../types/item";
+import type { GameResults, GameSettings, GameState } from "../../types/game";
+import type { SeedCategory } from "../../schemas";
 import { decideBotAction } from "./bot";
 import { DEFAULT_SETTINGS } from "./constants";
 import { applyAction, createGame, getCurrentPlayerId, type TurnMove } from "./engine";

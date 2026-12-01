@@ -1,5 +1,5 @@
-import type { CategorySlug, Item } from "../types/item";
-import type { PlayerState } from "../types/game";
+import type { CategorySlug, Item } from "../../types/item";
+import type { PlayerState } from "../../types/game";
 import { BENCH_RATING } from "./constants";
 
 export function createBenchItem(category: CategorySlug, playerId: string, slotIndex: number): Item {

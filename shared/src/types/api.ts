@@ -1,5 +1,5 @@
-import type { AvatarId } from "../game/avatars";
-import type { CsvLineError } from "../game/itemCsv";
+import type { AvatarId } from "../games/budget-draft/avatars";
+import type { CsvLineError } from "../games/budget-draft/itemCsv";
 import type { DraftStyle, GameMode, Phase } from "./game";
 
 // Response shapes for the REST API, shared so the client and server agree.

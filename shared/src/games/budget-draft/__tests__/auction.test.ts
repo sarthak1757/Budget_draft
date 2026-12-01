@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { GameState } from "../../types/game";
+import type { GameState } from "../../../types/game";
 import { getBidBlockReason, minimumBid } from "../auction";
 import { applyAction, getCurrentPlayerId, type EngineResult } from "../engine";
 import { makeItem, makePlayer, NOW, startGame } from "./helpers";

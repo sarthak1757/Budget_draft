@@ -1,4 +1,4 @@
-import type { PublicItem } from "../../types/item";
+import type { PublicItem } from "../../../types/item";
 import { BALANCED_TEAM_BONUS } from "../constants";
 import type { TurnMove } from "../engine";
 import { findMissingRoles } from "../roles";
