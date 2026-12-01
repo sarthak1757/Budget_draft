@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import type { AdminCategoryPayload, AdminItemPayload, Category, Item } from "@budget-draft/shared";
+import { ITEM_CSV_COLUMNS, type AdminCategoryPayload, type AdminItemPayload, type Category, type Item } from "@budget-draft/shared";
 import { CategoryForm } from "../components/admin/CategoryForm";
 import { CsvPanel } from "../components/admin/CsvPanel";
 import { ItemForm } from "../components/admin/ItemForm";
+import { SpyWordsAdmin } from "../components/admin/SpyWordsAdmin";
 import { Avatar } from "../components/Avatar";
 import { INPUT_CLASS, Label, UrgentNote } from "../components/brand/primitives";
 import { Button, Card, CardTitle, ErrorBox, PageShell, Spinner } from "../components/ui";
@@ -18,8 +19,42 @@ export function AdminPage() {
 
   return (
     <PageShell title="Admin" backTo="/">
-      {loggedIn ? <AdminDashboard onLogOut={logOut} /> : <AdminLogin onSuccess={() => setLoggedIn(true)} />}
+      {loggedIn ? <AdminSections onLogOut={logOut} /> : <AdminLogin onSuccess={() => setLoggedIn(true)} />}
     </PageShell>
+  );
+}
+
+const SECTIONS = [
+  { id: "budget-draft", label: "Budget Draft" },
+  { id: "spy", label: "Spy words" },
+] as const;
+type Section = (typeof SECTIONS)[number]["id"];
+
+function AdminSections({ onLogOut }: { onLogOut: () => void }) {
+  const [section, setSection] = useState<Section>("budget-draft");
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <div role="tablist" aria-label="Admin sections" className="flex gap-1 rounded-full border border-mist/30 p-1">
+          {SECTIONS.map((entry) => (
+            <button
+              key={entry.id}
+              type="button"
+              role="tab"
+              aria-selected={section === entry.id}
+              onClick={() => setSection(entry.id)}
+              className={`rounded-full px-4 py-1.5 text-sm transition ${section === entry.id ? "bg-ivory text-ink" : "text-mist hover:text-ivory"}`}
+            >
+              {entry.label}
+            </button>
+          ))}
+        </div>
+        <Button variant="ghost" className="ml-auto py-2" onClick={onLogOut}>
+          Log out
+        </Button>
+      </div>
+      {section === "budget-draft" ? <AdminDashboard onLogOut={onLogOut} /> : <SpyWordsAdmin onAuthError={onLogOut} />}
+    </div>
   );
 }
 
@@ -156,9 +191,6 @@ function AdminDashboard({ onLogOut }: { onLogOut: () => void }) {
           <CardTitle>New category</CardTitle>
           <CategoryForm onSave={createCategory} />
         </Card>
-        <Button variant="ghost" onClick={onLogOut}>
-          Log out
-        </Button>
       </aside>
 
       <section className="grid grid-cols-[minmax(0,1fr)] content-start gap-4">
@@ -244,7 +276,16 @@ function ItemsEditor({ slug, onItemsChanged }: { slug: string; onItemsChanged: (
         <ItemForm onSave={createItem} />
       </Card>
       <CsvPanel
-        slug={slug}
+        fileName={`${slug}-items.csv`}
+        help={
+          <>
+            Columns: <span className="font-mono text-ivory">{ITEM_CSV_COLUMNS.join(",")}</span> (emoji is optional). Items are matched by
+            name: existing ones are updated, new ones added.
+          </>
+        }
+        placeholder={"name,price,rating,tag,emoji\nChess,9,95,Strategy,♟️"}
+        exportCsv={() => adminApi.exportItems(slug)}
+        importCsv={(csv) => adminApi.importItems(slug, csv)}
         onImported={() => {
           void loadItems();
           onItemsChanged();

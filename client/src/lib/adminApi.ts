@@ -5,6 +5,9 @@ import type {
   Category,
   ImportItemsResponse,
   Item,
+  SpyAdminCategory,
+  SpyAdminWord,
+  SpyWordPayload,
 } from "@budget-draft/shared";
 import { apiRequest, SERVER_URL } from "./api";
 
@@ -55,14 +58,25 @@ export const adminApi = {
   deleteItem: (id: string) => adminRequest<void>(`/items/${id}`, { method: "DELETE" }),
   importItems: (slug: string, csv: string) =>
     adminRequest<ImportItemsResponse>(`/categories/${slug}/import`, { method: "POST", body: { csv } }),
-  // The CSV as text. A plain link can't send the password header, so it's fetched here.
-  exportItems: async (slug: string): Promise<string> => {
-    const response = await fetch(`${SERVER_URL}/api/admin/categories/${slug}/export.csv`, {
-      headers: { "x-admin-password": getAdminPassword() },
-    });
-    if (!response.ok) {
-      throw new Error(`Export failed (${response.status})`);
-    }
-    return response.text();
-  },
+  exportItems: (slug: string) => fetchCsv(`/categories/${slug}/export.csv`),
+
+  // Spy words: the 14 categories are fixed, their words are edited here.
+  listSpyCategories: () => adminRequest<SpyAdminCategory[]>("/spy/categories"),
+  listSpyWords: (slug: string) => adminRequest<SpyAdminWord[]>(`/spy/categories/${slug}/words`),
+  createSpyWord: (slug: string, body: SpyWordPayload) =>
+    adminRequest<SpyAdminWord>(`/spy/categories/${slug}/words`, { method: "POST", body }),
+  updateSpyWord: (id: string, body: SpyWordPayload) => adminRequest<SpyAdminWord>(`/spy/words/${id}`, { method: "PUT", body }),
+  deleteSpyWord: (id: string) => adminRequest<void>(`/spy/words/${id}`, { method: "DELETE" }),
+  importSpyWords: (slug: string, csv: string) =>
+    adminRequest<ImportItemsResponse>(`/spy/categories/${slug}/import`, { method: "POST", body: { csv } }),
+  exportSpyWords: (slug: string) => fetchCsv(`/spy/categories/${slug}/export.csv`),
 };
+
+// A CSV as text. A plain link can't send the password header, so it's fetched here.
+async function fetchCsv(path: string): Promise<string> {
+  const response = await fetch(`${SERVER_URL}/api/admin${path}`, { headers: { "x-admin-password": getAdminPassword() } });
+  if (!response.ok) {
+    throw new Error(`Export failed (${response.status})`);
+  }
+  return response.text();
+}

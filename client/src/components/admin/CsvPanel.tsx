@@ -1,13 +1,22 @@
-import { useRef, useState, type ChangeEvent } from "react";
-import { ITEM_CSV_COLUMNS, type CsvLineError } from "@budget-draft/shared";
-import { adminApi } from "../../lib/adminApi";
+import { useRef, useState, type ChangeEvent, type ReactNode } from "react";
+import type { CsvLineError, ImportItemsResponse } from "@budget-draft/shared";
 import { ApiRequestError } from "../../lib/api";
 import { Label, UrgentNote } from "../brand/primitives";
 import { Button, Card, CardTitle } from "../ui";
 
-// Export a category's items as CSV, or import a CSV (from a file or pasted).
+interface CsvPanelProps {
+  fileName: string;
+  help: ReactNode; // the columns, and how rows are matched
+  placeholder: string;
+  exportCsv: () => Promise<string>;
+  importCsv: (csv: string) => Promise<ImportItemsResponse>;
+  onImported: () => void;
+}
+
+// Export a category as CSV, or import a CSV (from a file or pasted).
 // The server checks every line with the seed schema; one bad line and nothing is saved.
-export function CsvPanel({ slug, onImported }: { slug: string; onImported: () => void }) {
+// Used for Budget Draft items and Spy words.
+export function CsvPanel({ fileName, help, placeholder, exportCsv: fetchCsv, importCsv: sendCsv, onImported }: CsvPanelProps) {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -18,11 +27,11 @@ export function CsvPanel({ slug, onImported }: { slug: string; onImported: () =>
   async function exportCsv() {
     setError(null);
     try {
-      const csv = await adminApi.exportItems(slug);
+      const csv = await fetchCsv();
       const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${slug}-items.csv`;
+      link.download = fileName;
       link.click();
       URL.revokeObjectURL(url);
     } catch (exportError) {
@@ -46,7 +55,7 @@ export function CsvPanel({ slug, onImported }: { slug: string; onImported: () =>
     setError(null);
     setLineErrors([]);
     try {
-      const result = await adminApi.importItems(slug, text);
+      const result = await sendCsv(text);
       setMessage(`Imported: ${result.added} added, ${result.updated} updated.`);
       setText("");
       onImported();
@@ -63,10 +72,7 @@ export function CsvPanel({ slug, onImported }: { slug: string; onImported: () =>
   return (
     <Card className="grid gap-4">
       <CardTitle>CSV</CardTitle>
-      <p className="text-sm text-mist">
-        Columns: <span className="font-mono text-ivory">{ITEM_CSV_COLUMNS.join(",")}</span> (emoji is optional). Items are matched by name:
-        existing ones are updated, new ones added.
-      </p>
+      <p className="text-sm text-mist">{help}</p>
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" onClick={() => void exportCsv()}>
           Export CSV
@@ -91,7 +97,7 @@ export function CsvPanel({ slug, onImported }: { slug: string; onImported: () =>
           onChange={(event) => setText(event.target.value)}
           rows={6}
           spellCheck={false}
-          placeholder={"name,price,rating,tag,emoji\nChess,9,95,Strategy,♟️"}
+          placeholder={placeholder}
           className="rounded-2xl border border-mist/40 bg-transparent px-3 py-2 font-mono text-sm text-ivory outline-none placeholder:text-mist/50 focus:border-ivory"
         />
       </label>

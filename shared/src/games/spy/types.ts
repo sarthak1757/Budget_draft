@@ -152,3 +152,19 @@ export interface SpyScoreboardEntry {
   points: number;
   games: number;
 }
+
+// ---- Admin ----
+
+export interface SpyAdminCategory {
+  slug: string;
+  name: string;
+  nameHi: string;
+  emoji: string;
+  wordCount: number;
+}
+
+export interface SpyAdminWord {
+  id: string;
+  word: string;
+  similar: string[];
+}

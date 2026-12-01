@@ -16,6 +16,7 @@ import { parseOrThrow } from "../middleware/validate";
 import { CategoryModel } from "../models/Category";
 import { ItemModel } from "../models/Item";
 import { getCategoryItems, getCategoryRoles, listCategories } from "../services/catalog";
+import { spyAdminRouter } from "./spyAdmin";
 
 // MongoDB reports a broken unique index (e.g. a repeated item name) with code 11000.
 function isDuplicateKeyError(error: unknown): boolean {
@@ -32,6 +33,7 @@ function parseItemId(value: unknown): string {
 export function adminRouter(adminPassword: string): Router {
   const router = Router();
   router.use(requireAdmin(adminPassword));
+  router.use("/spy", spyAdminRouter());
 
   // Lets the admin page check a password before showing anything.
   router.get("/check", (_req, res) => {
