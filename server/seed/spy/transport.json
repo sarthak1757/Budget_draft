@@ -1,0 +1,225 @@
+{
+  "slug": "transport",
+  "words": [
+    {
+      "word": "Car",
+      "similar": ["Taxi", "Jeep", "Van"]
+    },
+    {
+      "word": "Bus",
+      "similar": ["Coach", "Tram", "Train"]
+    },
+    {
+      "word": "Train",
+      "similar": ["Metro", "Tram", "Bus"]
+    },
+    {
+      "word": "Metro",
+      "similar": ["Train", "Tram", "Monorail"]
+    },
+    {
+      "word": "Aeroplane",
+      "similar": ["Helicopter", "Jet", "Glider"]
+    },
+    {
+      "word": "Helicopter",
+      "similar": ["Aeroplane", "Drone", "Jet"]
+    },
+    {
+      "word": "Bicycle",
+      "similar": ["Motorcycle", "Scooter", "Tricycle"]
+    },
+    {
+      "word": "Motorcycle",
+      "similar": ["Scooter", "Bicycle", "Moped"]
+    },
+    {
+      "word": "Scooter",
+      "similar": ["Motorcycle", "Moped", "Bicycle"]
+    },
+    {
+      "word": "Auto Rickshaw",
+      "similar": ["Cycle Rickshaw", "Taxi", "E-Rickshaw"]
+    },
+    {
+      "word": "Cycle Rickshaw",
+      "similar": ["Auto Rickshaw", "Tonga", "Bicycle"]
+    },
+    {
+      "word": "Taxi",
+      "similar": ["Car", "Auto Rickshaw", "Limousine"]
+    },
+    {
+      "word": "Truck",
+      "similar": ["Lorry", "Van", "Tractor"]
+    },
+    {
+      "word": "Tractor",
+      "similar": ["Truck", "Bulldozer", "Harvester"]
+    },
+    {
+      "word": "Ambulance",
+      "similar": ["Fire Engine", "Police Car", "Van"]
+    },
+    {
+      "word": "Fire Engine",
+      "similar": ["Ambulance", "Truck", "Police Car"]
+    },
+    {
+      "word": "Police Car",
+      "similar": ["Ambulance", "Taxi", "Fire Engine"]
+    },
+    {
+      "word": "Ship",
+      "similar": ["Boat", "Ferry", "Submarine"]
+    },
+    {
+      "word": "Boat",
+      "similar": ["Ship", "Canoe", "Raft"]
+    },
+    {
+      "word": "Submarine",
+      "similar": ["Ship", "Boat", "Hovercraft"]
+    },
+    {
+      "word": "Ferry",
+      "similar": ["Ship", "Boat", "Cruise Ship"]
+    },
+    {
+      "word": "Cruise Ship",
+      "similar": ["Ferry", "Yacht", "Ship"]
+    },
+    {
+      "word": "Yacht",
+      "similar": ["Sailboat", "Cruise Ship", "Speedboat"]
+    },
+    {
+      "word": "Speedboat",
+      "similar": ["Jet Ski", "Yacht", "Boat"]
+    },
+    {
+      "word": "Jet Ski",
+      "similar": ["Speedboat", "Motorcycle", "Surfboard"]
+    },
+    {
+      "word": "Canoe",
+      "similar": ["Kayak", "Raft", "Boat"]
+    },
+    {
+      "word": "Kayak",
+      "similar": ["Canoe", "Raft", "Rowboat"]
+    },
+    {
+      "word": "Hot Air Balloon",
+      "similar": ["Airship", "Parachute", "Glider"]
+    },
+    {
+      "word": "Rocket",
+      "similar": ["Spaceship", "Aeroplane", "Missile"]
+    },
+    {
+      "word": "Spaceship",
+      "similar": ["Rocket", "Space Shuttle", "UFO"]
+    },
+    {
+      "word": "Tram",
+      "similar": ["Train", "Bus", "Metro"]
+    },
+    {
+      "word": "Cable Car",
+      "similar": ["Ski Lift", "Tram", "Elevator"]
+    },
+    {
+      "word": "Elevator",
+      "similar": ["Escalator", "Cable Car", "Stairs"]
+    },
+    {
+      "word": "Escalator",
+      "similar": ["Elevator", "Travelator", "Stairs"]
+    },
+    {
+      "word": "Skateboard",
+      "similar": ["Roller Skates", "Scooter", "Surfboard"]
+    },
+    {
+      "word": "Roller Skates",
+      "similar": ["Skateboard", "Ice Skates", "Scooter"]
+    },
+    {
+      "word": "Horse Cart",
+      "similar": ["Bullock Cart", "Tonga", "Chariot"]
+    },
+    {
+      "word": "Bullock Cart",
+      "similar": ["Horse Cart", "Tonga", "Tractor"]
+    },
+    {
+      "word": "Chariot",
+      "similar": ["Horse Cart", "Carriage", "Tonga"]
+    },
+    {
+      "word": "Limousine",
+      "similar": ["Car", "Taxi", "Bus"]
+    },
+    {
+      "word": "Jeep",
+      "similar": ["Car", "Van", "Truck"]
+    },
+    {
+      "word": "Van",
+      "similar": ["Bus", "Jeep", "Truck"]
+    },
+    {
+      "word": "Bulldozer",
+      "similar": ["Tractor", "Crane", "Excavator"]
+    },
+    {
+      "word": "Crane",
+      "similar": ["Bulldozer", "Forklift", "Excavator"]
+    },
+    {
+      "word": "Forklift",
+      "similar": ["Crane", "Tractor", "Trolley"]
+    },
+    {
+      "word": "Sledge",
+      "similar": ["Snowmobile", "Toboggan", "Skis"]
+    },
+    {
+      "word": "Snowmobile",
+      "similar": ["Sledge", "Jet Ski", "Quad Bike"]
+    },
+    {
+      "word": "Quad Bike",
+      "similar": ["Motorcycle", "Go-Kart", "Jeep"]
+    },
+    {
+      "word": "Go-Kart",
+      "similar": ["Quad Bike", "Car", "Bumper Car"]
+    },
+    {
+      "word": "Drone",
+      "similar": ["Helicopter", "Aeroplane", "Kite"]
+    },
+    {
+      "word": "Parachute",
+      "similar": ["Hot Air Balloon", "Paraglider", "Glider"]
+    },
+    {
+      "word": "Glider",
+      "similar": ["Aeroplane", "Paraglider", "Kite"]
+    },
+    {
+      "word": "Double-Decker Bus",
+      "similar": ["Bus", "Tram", "Coach"]
+    },
+    {
+      "word": "Bullet Train",
+      "similar": ["Metro", "Train", "Monorail"]
+    },
+    {
+      "word": "Hovercraft",
+      "similar": ["Boat", "Speedboat", "Ferry"]
+    }
+  ]
+}

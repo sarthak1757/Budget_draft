@@ -1,0 +1,233 @@
+{
+  "slug": "sports",
+  "words": [
+    {
+      "word": "Cricket",
+      "similar": ["Baseball", "Softball", "Rounders"]
+    },
+    {
+      "word": "Football",
+      "similar": ["Futsal", "Rugby", "Hockey"]
+    },
+    {
+      "word": "Hockey",
+      "similar": ["Ice Hockey", "Football", "Polo"]
+    },
+    {
+      "word": "Tennis",
+      "similar": ["Badminton", "Squash", "Table Tennis"]
+    },
+    {
+      "word": "Badminton",
+      "similar": ["Tennis", "Squash", "Table Tennis"]
+    },
+    {
+      "word": "Table Tennis",
+      "similar": ["Tennis", "Badminton", "Squash"]
+    },
+    {
+      "word": "Squash",
+      "similar": ["Tennis", "Badminton", "Racquetball"]
+    },
+    {
+      "word": "Basketball",
+      "similar": ["Netball", "Volleyball", "Handball"]
+    },
+    {
+      "word": "Volleyball",
+      "similar": ["Beach Volleyball", "Throwball", "Basketball"]
+    },
+    {
+      "word": "Kabaddi",
+      "similar": ["Kho Kho", "Wrestling", "Rugby"]
+    },
+    {
+      "word": "Kho Kho",
+      "similar": ["Kabaddi", "Tag", "Dodgeball"]
+    },
+    {
+      "word": "Chess",
+      "similar": ["Checkers", "Carrom", "Ludo"]
+    },
+    {
+      "word": "Carrom",
+      "similar": ["Pool", "Snooker", "Chess"]
+    },
+    {
+      "word": "Snooker",
+      "similar": ["Pool", "Billiards", "Carrom"]
+    },
+    {
+      "word": "Golf",
+      "similar": ["Mini Golf", "Croquet", "Polo"]
+    },
+    {
+      "word": "Boxing",
+      "similar": ["Kickboxing", "Wrestling", "Karate"]
+    },
+    {
+      "word": "Wrestling",
+      "similar": ["Judo", "Sumo", "Boxing"]
+    },
+    {
+      "word": "Judo",
+      "similar": ["Karate", "Taekwondo", "Wrestling"]
+    },
+    {
+      "word": "Karate",
+      "similar": ["Taekwondo", "Judo", "Kung Fu"]
+    },
+    {
+      "word": "Swimming",
+      "similar": ["Diving", "Water Polo", "Surfing"]
+    },
+    {
+      "word": "Diving",
+      "similar": ["Swimming", "Snorkelling", "Surfing"]
+    },
+    {
+      "word": "Surfing",
+      "similar": ["Skateboarding", "Snowboarding", "Windsurfing"]
+    },
+    {
+      "word": "Skateboarding",
+      "similar": ["Surfing", "Roller Skating", "Snowboarding"]
+    },
+    {
+      "word": "Skiing",
+      "similar": ["Snowboarding", "Ice Skating", "Sledding"]
+    },
+    {
+      "word": "Ice Skating",
+      "similar": ["Roller Skating", "Skiing", "Ice Hockey"]
+    },
+    {
+      "word": "Cycling",
+      "similar": ["Mountain Biking", "BMX", "Running"]
+    },
+    {
+      "word": "Running",
+      "similar": ["Marathon", "Sprinting", "Cycling"]
+    },
+    {
+      "word": "Marathon",
+      "similar": ["Running", "Triathlon", "Race Walking"]
+    },
+    {
+      "word": "Archery",
+      "similar": ["Shooting", "Darts", "Javelin"]
+    },
+    {
+      "word": "Shooting",
+      "similar": ["Archery", "Darts", "Paintball"]
+    },
+    {
+      "word": "Darts",
+      "similar": ["Archery", "Bowling", "Shooting"]
+    },
+    {
+      "word": "Bowling",
+      "similar": ["Darts", "Curling", "Skittles"]
+    },
+    {
+      "word": "Baseball",
+      "similar": ["Cricket", "Softball", "Rounders"]
+    },
+    {
+      "word": "Rugby",
+      "similar": ["American Football", "Football", "Kabaddi"]
+    },
+    {
+      "word": "Polo",
+      "similar": ["Horse Riding", "Hockey", "Golf"]
+    },
+    {
+      "word": "Horse Riding",
+      "similar": ["Polo", "Horse Racing", "Show Jumping"]
+    },
+    {
+      "word": "Formula 1",
+      "similar": ["Go-Karting", "MotoGP", "Rally"]
+    },
+    {
+      "word": "Rowing",
+      "similar": ["Kayaking", "Canoeing", "Sailing"]
+    },
+    {
+      "word": "Sailing",
+      "similar": ["Rowing", "Surfing", "Kayaking"]
+    },
+    {
+      "word": "Gymnastics",
+      "similar": ["Acrobatics", "Yoga", "Trampoline"]
+    },
+    {
+      "word": "Yoga",
+      "similar": ["Pilates", "Gymnastics", "Meditation"]
+    },
+    {
+      "word": "Weightlifting",
+      "similar": ["Powerlifting", "Bodybuilding", "Wrestling"]
+    },
+    {
+      "word": "Fencing",
+      "similar": ["Kendo", "Boxing", "Archery"]
+    },
+    {
+      "word": "Handball",
+      "similar": ["Basketball", "Netball", "Volleyball"]
+    },
+    {
+      "word": "Netball",
+      "similar": ["Basketball", "Handball", "Volleyball"]
+    },
+    {
+      "word": "Rock Climbing",
+      "similar": ["Mountaineering", "Bouldering", "Hiking"]
+    },
+    {
+      "word": "Hiking",
+      "similar": ["Trekking", "Mountaineering", "Camping"]
+    },
+    {
+      "word": "Javelin",
+      "similar": ["Shot Put", "Discus", "Archery"]
+    },
+    {
+      "word": "High Jump",
+      "similar": ["Long Jump", "Pole Vault", "Hurdles"]
+    },
+    {
+      "word": "Long Jump",
+      "similar": ["High Jump", "Triple Jump", "Hurdles"]
+    },
+    {
+      "word": "Pole Vault",
+      "similar": ["High Jump", "Long Jump", "Gymnastics"]
+    },
+    {
+      "word": "Hurdles",
+      "similar": ["Sprinting", "High Jump", "Steeplechase"]
+    },
+    {
+      "word": "Kite Flying",
+      "similar": ["Frisbee", "Paragliding", "Kite Surfing"]
+    },
+    {
+      "word": "Frisbee",
+      "similar": ["Dodgeball", "Kite Flying", "Netball"]
+    },
+    {
+      "word": "Dodgeball",
+      "similar": ["Frisbee", "Kho Kho", "Handball"]
+    },
+    {
+      "word": "Paragliding",
+      "similar": ["Skydiving", "Hang Gliding", "Kite Flying"]
+    },
+    {
+      "word": "Skydiving",
+      "similar": ["Paragliding", "Bungee Jumping", "Hang Gliding"]
+    }
+  ]
+}

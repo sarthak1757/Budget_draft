@@ -1,0 +1,233 @@
+{
+  "slug": "objects",
+  "words": [
+    {
+      "word": "Chair",
+      "similar": ["Stool", "Sofa", "Bench"]
+    },
+    {
+      "word": "Table",
+      "similar": ["Desk", "Stool", "Counter"]
+    },
+    {
+      "word": "Bed",
+      "similar": ["Sofa", "Hammock", "Mattress"]
+    },
+    {
+      "word": "Sofa",
+      "similar": ["Bed", "Chair", "Bench"]
+    },
+    {
+      "word": "Lamp",
+      "similar": ["Torch", "Candle", "Lantern"]
+    },
+    {
+      "word": "Candle",
+      "similar": ["Lamp", "Lantern", "Torch"]
+    },
+    {
+      "word": "Clock",
+      "similar": ["Watch", "Timer", "Calendar"]
+    },
+    {
+      "word": "Watch",
+      "similar": ["Clock", "Bracelet", "Fitness Band"]
+    },
+    {
+      "word": "Mirror",
+      "similar": ["Window", "Glass", "Photo Frame"]
+    },
+    {
+      "word": "Umbrella",
+      "similar": ["Raincoat", "Hat", "Tent"]
+    },
+    {
+      "word": "Pillow",
+      "similar": ["Cushion", "Blanket", "Mattress"]
+    },
+    {
+      "word": "Blanket",
+      "similar": ["Quilt", "Pillow", "Towel"]
+    },
+    {
+      "word": "Towel",
+      "similar": ["Napkin", "Blanket", "Tissue"]
+    },
+    {
+      "word": "Toothbrush",
+      "similar": ["Comb", "Hairbrush", "Paintbrush"]
+    },
+    {
+      "word": "Comb",
+      "similar": ["Hairbrush", "Toothbrush", "Scissors"]
+    },
+    {
+      "word": "Scissors",
+      "similar": ["Knife", "Blade", "Nail Cutter"]
+    },
+    {
+      "word": "Knife",
+      "similar": ["Scissors", "Fork", "Sword"]
+    },
+    {
+      "word": "Spoon",
+      "similar": ["Fork", "Ladle", "Chopsticks"]
+    },
+    {
+      "word": "Fork",
+      "similar": ["Spoon", "Chopsticks", "Knife"]
+    },
+    {
+      "word": "Plate",
+      "similar": ["Bowl", "Tray", "Saucer"]
+    },
+    {
+      "word": "Bowl",
+      "similar": ["Plate", "Cup", "Pot"]
+    },
+    {
+      "word": "Cup",
+      "similar": ["Mug", "Glass", "Bowl"]
+    },
+    {
+      "word": "Bottle",
+      "similar": ["Flask", "Jar", "Glass"]
+    },
+    {
+      "word": "Bucket",
+      "similar": ["Tub", "Basket", "Jar"]
+    },
+    {
+      "word": "Basket",
+      "similar": ["Bag", "Box", "Bucket"]
+    },
+    {
+      "word": "Bag",
+      "similar": ["Backpack", "Purse", "Suitcase"]
+    },
+    {
+      "word": "Suitcase",
+      "similar": ["Backpack", "Bag", "Trunk"]
+    },
+    {
+      "word": "Wallet",
+      "similar": ["Purse", "Bag", "Card Holder"]
+    },
+    {
+      "word": "Key",
+      "similar": ["Lock", "Card", "Remote"]
+    },
+    {
+      "word": "Lock",
+      "similar": ["Key", "Chain", "Safe"]
+    },
+    {
+      "word": "Phone",
+      "similar": ["Tablet", "Laptop", "Remote"]
+    },
+    {
+      "word": "Laptop",
+      "similar": ["Computer", "Tablet", "Phone"]
+    },
+    {
+      "word": "Television",
+      "similar": ["Computer", "Projector", "Radio"]
+    },
+    {
+      "word": "Remote",
+      "similar": ["Phone", "Controller", "Key"]
+    },
+    {
+      "word": "Radio",
+      "similar": ["Speaker", "Television", "Walkie-Talkie"]
+    },
+    {
+      "word": "Headphones",
+      "similar": ["Earphones", "Speaker", "Microphone"]
+    },
+    {
+      "word": "Camera",
+      "similar": ["Phone", "Binoculars", "Telescope"]
+    },
+    {
+      "word": "Fan",
+      "similar": ["Air Conditioner", "Cooler", "Heater"]
+    },
+    {
+      "word": "Refrigerator",
+      "similar": ["Freezer", "Oven", "Cupboard"]
+    },
+    {
+      "word": "Oven",
+      "similar": ["Microwave", "Toaster", "Stove"]
+    },
+    {
+      "word": "Kettle",
+      "similar": ["Teapot", "Pressure Cooker", "Flask"]
+    },
+    {
+      "word": "Iron",
+      "similar": ["Hair Straightener", "Steamer", "Kettle"]
+    },
+    {
+      "word": "Broom",
+      "similar": ["Mop", "Vacuum Cleaner", "Brush"]
+    },
+    {
+      "word": "Mop",
+      "similar": ["Broom", "Sponge", "Vacuum Cleaner"]
+    },
+    {
+      "word": "Hammer",
+      "similar": ["Mallet", "Spanner", "Screwdriver"]
+    },
+    {
+      "word": "Screwdriver",
+      "similar": ["Spanner", "Hammer", "Drill"]
+    },
+    {
+      "word": "Ladder",
+      "similar": ["Stairs", "Stool", "Rope"]
+    },
+    {
+      "word": "Rope",
+      "similar": ["Chain", "Thread", "Ladder"]
+    },
+    {
+      "word": "Balloon",
+      "similar": ["Ball", "Bubble", "Kite"]
+    },
+    {
+      "word": "Kite",
+      "similar": ["Balloon", "Paper Plane", "Flag"]
+    },
+    {
+      "word": "Shoe",
+      "similar": ["Sandal", "Boot", "Slipper"]
+    },
+    {
+      "word": "Hat",
+      "similar": ["Cap", "Helmet", "Turban"]
+    },
+    {
+      "word": "Glasses",
+      "similar": ["Sunglasses", "Goggles", "Binoculars"]
+    },
+    {
+      "word": "Ring",
+      "similar": ["Bracelet", "Necklace", "Earring"]
+    },
+    {
+      "word": "Door",
+      "similar": ["Window", "Gate", "Curtain"]
+    },
+    {
+      "word": "Window",
+      "similar": ["Door", "Mirror", "Curtain"]
+    },
+    {
+      "word": "Curtain",
+      "similar": ["Blind", "Door", "Bedsheet"]
+    }
+  ]
+}

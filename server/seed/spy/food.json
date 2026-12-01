@@ -1,0 +1,225 @@
+{
+  "slug": "food",
+  "words": [
+    {
+      "word": "Pizza",
+      "similar": ["Burger", "Pasta", "Calzone"]
+    },
+    {
+      "word": "Burger",
+      "similar": ["Sandwich", "Hot Dog", "Pizza"]
+    },
+    {
+      "word": "Pasta",
+      "similar": ["Noodles", "Pizza", "Lasagna"]
+    },
+    {
+      "word": "Noodles",
+      "similar": ["Pasta", "Ramen", "Spaghetti"]
+    },
+    {
+      "word": "Sandwich",
+      "similar": ["Burger", "Wrap", "Toast"]
+    },
+    {
+      "word": "Hot Dog",
+      "similar": ["Burger", "Sausage", "Sandwich"]
+    },
+    {
+      "word": "Sushi",
+      "similar": ["Sashimi", "Rice Ball", "Spring Roll"]
+    },
+    {
+      "word": "Taco",
+      "similar": ["Burrito", "Wrap", "Nachos"]
+    },
+    {
+      "word": "Burrito",
+      "similar": ["Taco", "Wrap", "Quesadilla"]
+    },
+    {
+      "word": "Nachos",
+      "similar": ["Chips", "Taco", "Fries"]
+    },
+    {
+      "word": "French Fries",
+      "similar": ["Chips", "Wedges", "Hash Browns"]
+    },
+    {
+      "word": "Ice Cream",
+      "similar": ["Gelato", "Frozen Yogurt", "Kulfi"]
+    },
+    {
+      "word": "Chocolate",
+      "similar": ["Candy", "Brownie", "Fudge"]
+    },
+    {
+      "word": "Cake",
+      "similar": ["Pastry", "Cupcake", "Muffin"]
+    },
+    {
+      "word": "Cupcake",
+      "similar": ["Muffin", "Cake", "Donut"]
+    },
+    {
+      "word": "Donut",
+      "similar": ["Bagel", "Muffin", "Cupcake"]
+    },
+    {
+      "word": "Pancake",
+      "similar": ["Waffle", "Crepe", "French Toast"]
+    },
+    {
+      "word": "Waffle",
+      "similar": ["Pancake", "Crepe", "Toast"]
+    },
+    {
+      "word": "Omelette",
+      "similar": ["Scrambled Eggs", "Pancake", "Frittata"]
+    },
+    {
+      "word": "Soup",
+      "similar": ["Stew", "Broth", "Curry"]
+    },
+    {
+      "word": "Salad",
+      "similar": ["Coleslaw", "Sandwich", "Soup"]
+    },
+    {
+      "word": "Steak",
+      "similar": ["Roast", "Chop", "Burger"]
+    },
+    {
+      "word": "Fried Chicken",
+      "similar": ["Chicken Wings", "Nuggets", "Roast Chicken"]
+    },
+    {
+      "word": "Popcorn",
+      "similar": ["Chips", "Nachos", "Peanuts"]
+    },
+    {
+      "word": "Cookie",
+      "similar": ["Biscuit", "Brownie", "Cracker"]
+    },
+    {
+      "word": "Brownie",
+      "similar": ["Cake", "Cookie", "Fudge"]
+    },
+    {
+      "word": "Bread",
+      "similar": ["Toast", "Bun", "Bagel"]
+    },
+    {
+      "word": "Cheese",
+      "similar": ["Butter", "Paneer", "Yogurt"]
+    },
+    {
+      "word": "Yogurt",
+      "similar": ["Cheese", "Milk", "Ice Cream"]
+    },
+    {
+      "word": "Cereal",
+      "similar": ["Oats", "Muesli", "Cornflakes"]
+    },
+    {
+      "word": "Oats",
+      "similar": ["Porridge", "Cereal", "Muesli"]
+    },
+    {
+      "word": "Spring Roll",
+      "similar": ["Dumpling", "Samosa", "Egg Roll"]
+    },
+    {
+      "word": "Dumpling",
+      "similar": ["Momo", "Spring Roll", "Ravioli"]
+    },
+    {
+      "word": "Lasagna",
+      "similar": ["Pasta", "Pizza", "Moussaka"]
+    },
+    {
+      "word": "Ramen",
+      "similar": ["Noodles", "Pho", "Udon"]
+    },
+    {
+      "word": "Fried Rice",
+      "similar": ["Biryani", "Pilaf", "Noodles"]
+    },
+    {
+      "word": "Kebab",
+      "similar": ["Shawarma", "Tikka", "Skewer"]
+    },
+    {
+      "word": "Shawarma",
+      "similar": ["Kebab", "Wrap", "Gyro"]
+    },
+    {
+      "word": "Falafel",
+      "similar": ["Croquette", "Pakora", "Meatball"]
+    },
+    {
+      "word": "Hummus",
+      "similar": ["Guacamole", "Tahini", "Dip"]
+    },
+    {
+      "word": "Meatball",
+      "similar": ["Kebab", "Sausage", "Falafel"]
+    },
+    {
+      "word": "Sausage",
+      "similar": ["Hot Dog", "Salami", "Bacon"]
+    },
+    {
+      "word": "Bacon",
+      "similar": ["Ham", "Sausage", "Salami"]
+    },
+    {
+      "word": "Croissant",
+      "similar": ["Bread", "Danish", "Puff"]
+    },
+    {
+      "word": "Muffin",
+      "similar": ["Cupcake", "Scone", "Donut"]
+    },
+    {
+      "word": "Pie",
+      "similar": ["Tart", "Quiche", "Pastry"]
+    },
+    {
+      "word": "Popsicle",
+      "similar": ["Ice Cream", "Kulfi", "Slushie"]
+    },
+    {
+      "word": "Milkshake",
+      "similar": ["Smoothie", "Lassi", "Ice Cream"]
+    },
+    {
+      "word": "Smoothie",
+      "similar": ["Milkshake", "Juice", "Lassi"]
+    },
+    {
+      "word": "Toast",
+      "similar": ["Bread", "Sandwich", "Croissant"]
+    },
+    {
+      "word": "Mashed Potato",
+      "similar": ["Fries", "Baked Potato", "Hash Browns"]
+    },
+    {
+      "word": "Macaroni",
+      "similar": ["Pasta", "Noodles", "Lasagna"]
+    },
+    {
+      "word": "Cheesecake",
+      "similar": ["Cake", "Pie", "Tart"]
+    },
+    {
+      "word": "Jelly",
+      "similar": ["Pudding", "Custard", "Jam"]
+    },
+    {
+      "word": "Pudding",
+      "similar": ["Custard", "Jelly", "Kheer"]
+    }
+  ]
+}

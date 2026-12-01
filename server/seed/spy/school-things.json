@@ -1,0 +1,233 @@
+{
+  "slug": "school-things",
+  "words": [
+    {
+      "word": "Pencil",
+      "similar": ["Pen", "Crayon", "Marker"]
+    },
+    {
+      "word": "Pen",
+      "similar": ["Pencil", "Marker", "Sketch Pen"]
+    },
+    {
+      "word": "Eraser",
+      "similar": ["Sharpener", "Correction Pen", "Pencil"]
+    },
+    {
+      "word": "Sharpener",
+      "similar": ["Eraser", "Pencil", "Cutter"]
+    },
+    {
+      "word": "Ruler",
+      "similar": ["Protractor", "Set Square", "Measuring Tape"]
+    },
+    {
+      "word": "Protractor",
+      "similar": ["Compass", "Set Square", "Ruler"]
+    },
+    {
+      "word": "Compass",
+      "similar": ["Divider", "Protractor", "Ruler"]
+    },
+    {
+      "word": "Notebook",
+      "similar": ["Diary", "Textbook", "Register"]
+    },
+    {
+      "word": "Textbook",
+      "similar": ["Notebook", "Workbook", "Dictionary"]
+    },
+    {
+      "word": "Dictionary",
+      "similar": ["Encyclopedia", "Textbook", "Atlas"]
+    },
+    {
+      "word": "Atlas",
+      "similar": ["Globe", "Map", "Dictionary"]
+    },
+    {
+      "word": "Globe",
+      "similar": ["Atlas", "Map", "Ball"]
+    },
+    {
+      "word": "Blackboard",
+      "similar": ["Whiteboard", "Notice Board", "Slate"]
+    },
+    {
+      "word": "Whiteboard",
+      "similar": ["Blackboard", "Projector", "Notice Board"]
+    },
+    {
+      "word": "Chalk",
+      "similar": ["Crayon", "Marker", "Duster"]
+    },
+    {
+      "word": "Duster",
+      "similar": ["Chalk", "Eraser", "Sponge"]
+    },
+    {
+      "word": "School Bag",
+      "similar": ["Lunch Box", "Pencil Box", "Suitcase"]
+    },
+    {
+      "word": "Lunch Box",
+      "similar": ["Tiffin Carrier", "Pencil Box", "Water Bottle"]
+    },
+    {
+      "word": "Water Bottle",
+      "similar": ["Flask", "Lunch Box", "Sipper"]
+    },
+    {
+      "word": "Pencil Box",
+      "similar": ["Pouch", "Lunch Box", "Geometry Box"]
+    },
+    {
+      "word": "Geometry Box",
+      "similar": ["Pencil Box", "Compass", "Protractor"]
+    },
+    {
+      "word": "Crayon",
+      "similar": ["Colour Pencil", "Pastel", "Chalk"]
+    },
+    {
+      "word": "Paintbrush",
+      "similar": ["Crayon", "Palette", "Sponge"]
+    },
+    {
+      "word": "Glue",
+      "similar": ["Tape", "Fevicol", "Stapler"]
+    },
+    {
+      "word": "Stapler",
+      "similar": ["Paper Clip", "Punch Machine", "Glue"]
+    },
+    {
+      "word": "Calculator",
+      "similar": ["Abacus", "Computer", "Ruler"]
+    },
+    {
+      "word": "Abacus",
+      "similar": ["Calculator", "Beads", "Slate"]
+    },
+    {
+      "word": "Uniform",
+      "similar": ["Tie", "Blazer", "Shoes"]
+    },
+    {
+      "word": "Tie",
+      "similar": ["Belt", "Badge", "Uniform"]
+    },
+    {
+      "word": "Badge",
+      "similar": ["Medal", "Tie", "ID Card"]
+    },
+    {
+      "word": "ID Card",
+      "similar": ["Badge", "Library Card", "Report Card"]
+    },
+    {
+      "word": "Report Card",
+      "similar": ["Exam Paper", "Certificate", "ID Card"]
+    },
+    {
+      "word": "Exam Paper",
+      "similar": ["Answer Sheet", "Report Card", "Homework"]
+    },
+    {
+      "word": "Homework",
+      "similar": ["Assignment", "Project", "Exam Paper"]
+    },
+    {
+      "word": "Bench",
+      "similar": ["Desk", "Stool", "Chair"]
+    },
+    {
+      "word": "Desk",
+      "similar": ["Bench", "Table", "Shelf"]
+    },
+    {
+      "word": "School Bus",
+      "similar": ["Van", "Auto Rickshaw", "Bus"]
+    },
+    {
+      "word": "Bell",
+      "similar": ["Whistle", "Alarm", "Siren"]
+    },
+    {
+      "word": "Whistle",
+      "similar": ["Bell", "Horn", "Flute"]
+    },
+    {
+      "word": "Microscope",
+      "similar": ["Telescope", "Magnifying Glass", "Test Tube"]
+    },
+    {
+      "word": "Test Tube",
+      "similar": ["Beaker", "Flask", "Microscope"]
+    },
+    {
+      "word": "Magnifying Glass",
+      "similar": ["Microscope", "Glasses", "Lens"]
+    },
+    {
+      "word": "Library Card",
+      "similar": ["ID Card", "Bookmark", "Report Card"]
+    },
+    {
+      "word": "Bookmark",
+      "similar": ["Sticky Note", "Library Card", "Paper Clip"]
+    },
+    {
+      "word": "Sticky Note",
+      "similar": ["Bookmark", "Notepad", "Index Card"]
+    },
+    {
+      "word": "Highlighter",
+      "similar": ["Marker", "Sketch Pen", "Crayon"]
+    },
+    {
+      "word": "Marker",
+      "similar": ["Highlighter", "Sketch Pen", "Chalk"]
+    },
+    {
+      "word": "Sketch Pen",
+      "similar": ["Marker", "Crayon", "Highlighter"]
+    },
+    {
+      "word": "Chart Paper",
+      "similar": ["Drawing Book", "Poster", "Graph Paper"]
+    },
+    {
+      "word": "Graph Paper",
+      "similar": ["Chart Paper", "Notebook", "Ruler"]
+    },
+    {
+      "word": "Drawing Book",
+      "similar": ["Notebook", "Colouring Book", "Chart Paper"]
+    },
+    {
+      "word": "Projector",
+      "similar": ["Whiteboard", "Screen", "Television"]
+    },
+    {
+      "word": "Trophy",
+      "similar": ["Medal", "Cup", "Certificate"]
+    },
+    {
+      "word": "Medal",
+      "similar": ["Trophy", "Badge", "Certificate"]
+    },
+    {
+      "word": "Certificate",
+      "similar": ["Report Card", "Medal", "Trophy"]
+    },
+    {
+      "word": "Timetable",
+      "similar": ["Calendar", "Diary", "Planner"]
+    },
+    {
+      "word": "Diary",
+      "similar": ["Notebook", "Planner", "Timetable"]
+    }
+  ]
+}

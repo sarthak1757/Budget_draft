@@ -1,0 +1,233 @@
+{
+  "slug": "professions",
+  "words": [
+    {
+      "word": "Doctor",
+      "similar": ["Nurse", "Surgeon", "Dentist"]
+    },
+    {
+      "word": "Nurse",
+      "similar": ["Doctor", "Paramedic", "Caretaker"]
+    },
+    {
+      "word": "Teacher",
+      "similar": ["Professor", "Tutor", "Principal"]
+    },
+    {
+      "word": "Engineer",
+      "similar": ["Architect", "Mechanic", "Technician"]
+    },
+    {
+      "word": "Lawyer",
+      "similar": ["Judge", "Notary", "Politician"]
+    },
+    {
+      "word": "Judge",
+      "similar": ["Lawyer", "Referee", "Jury"]
+    },
+    {
+      "word": "Police Officer",
+      "similar": ["Detective", "Soldier", "Security Guard"]
+    },
+    {
+      "word": "Firefighter",
+      "similar": ["Police Officer", "Paramedic", "Lifeguard"]
+    },
+    {
+      "word": "Soldier",
+      "similar": ["Commando", "Sailor", "Police Officer"]
+    },
+    {
+      "word": "Pilot",
+      "similar": ["Astronaut", "Air Hostess", "Captain"]
+    },
+    {
+      "word": "Astronaut",
+      "similar": ["Pilot", "Scientist", "Cosmonaut"]
+    },
+    {
+      "word": "Scientist",
+      "similar": ["Researcher", "Professor", "Chemist"]
+    },
+    {
+      "word": "Chef",
+      "similar": ["Cook", "Baker", "Waiter"]
+    },
+    {
+      "word": "Baker",
+      "similar": ["Chef", "Confectioner", "Cook"]
+    },
+    {
+      "word": "Waiter",
+      "similar": ["Chef", "Bartender", "Cashier"]
+    },
+    {
+      "word": "Farmer",
+      "similar": ["Gardener", "Shepherd", "Fisherman"]
+    },
+    {
+      "word": "Fisherman",
+      "similar": ["Sailor", "Farmer", "Diver"]
+    },
+    {
+      "word": "Carpenter",
+      "similar": ["Plumber", "Mason", "Blacksmith"]
+    },
+    {
+      "word": "Plumber",
+      "similar": ["Electrician", "Carpenter", "Mechanic"]
+    },
+    {
+      "word": "Electrician",
+      "similar": ["Plumber", "Engineer", "Technician"]
+    },
+    {
+      "word": "Mechanic",
+      "similar": ["Engineer", "Electrician", "Driver"]
+    },
+    {
+      "word": "Driver",
+      "similar": ["Pilot", "Conductor", "Mechanic"]
+    },
+    {
+      "word": "Tailor",
+      "similar": ["Fashion Designer", "Weaver", "Cobbler"]
+    },
+    {
+      "word": "Barber",
+      "similar": ["Hairdresser", "Beautician", "Tailor"]
+    },
+    {
+      "word": "Photographer",
+      "similar": ["Cameraman", "Painter", "Journalist"]
+    },
+    {
+      "word": "Journalist",
+      "similar": ["Writer", "News Anchor", "Photographer"]
+    },
+    {
+      "word": "Writer",
+      "similar": ["Poet", "Journalist", "Editor"]
+    },
+    {
+      "word": "Painter",
+      "similar": ["Sculptor", "Photographer", "Designer"]
+    },
+    {
+      "word": "Singer",
+      "similar": ["Musician", "Rapper", "Dancer"]
+    },
+    {
+      "word": "Dancer",
+      "similar": ["Singer", "Actor", "Choreographer"]
+    },
+    {
+      "word": "Actor",
+      "similar": ["Model", "Dancer", "Comedian"]
+    },
+    {
+      "word": "Comedian",
+      "similar": ["Actor", "Magician", "Clown"]
+    },
+    {
+      "word": "Magician",
+      "similar": ["Comedian", "Clown", "Juggler"]
+    },
+    {
+      "word": "Dentist",
+      "similar": ["Doctor", "Orthodontist", "Surgeon"]
+    },
+    {
+      "word": "Pharmacist",
+      "similar": ["Doctor", "Chemist", "Nurse"]
+    },
+    {
+      "word": "Accountant",
+      "similar": ["Banker", "Cashier", "Auditor"]
+    },
+    {
+      "word": "Banker",
+      "similar": ["Accountant", "Cashier", "Investor"]
+    },
+    {
+      "word": "Cashier",
+      "similar": ["Accountant", "Shopkeeper", "Banker"]
+    },
+    {
+      "word": "Shopkeeper",
+      "similar": ["Cashier", "Vendor", "Salesman"]
+    },
+    {
+      "word": "Postman",
+      "similar": ["Courier", "Delivery Person", "Milkman"]
+    },
+    {
+      "word": "Architect",
+      "similar": ["Engineer", "Interior Designer", "Builder"]
+    },
+    {
+      "word": "Lifeguard",
+      "similar": ["Swimmer", "Firefighter", "Coast Guard"]
+    },
+    {
+      "word": "Security Guard",
+      "similar": ["Police Officer", "Bouncer", "Watchman"]
+    },
+    {
+      "word": "Librarian",
+      "similar": ["Teacher", "Archivist", "Bookseller"]
+    },
+    {
+      "word": "Veterinarian",
+      "similar": ["Doctor", "Zookeeper", "Farmer"]
+    },
+    {
+      "word": "Zookeeper",
+      "similar": ["Veterinarian", "Farmer", "Shepherd"]
+    },
+    {
+      "word": "Gardener",
+      "similar": ["Farmer", "Florist", "Landscaper"]
+    },
+    {
+      "word": "Florist",
+      "similar": ["Gardener", "Shopkeeper", "Decorator"]
+    },
+    {
+      "word": "Detective",
+      "similar": ["Investigator", "Police Officer", "Lawyer"]
+    },
+    {
+      "word": "Priest",
+      "similar": ["Monk", "Pandit", "Preacher"]
+    },
+    {
+      "word": "Coach",
+      "similar": ["Teacher", "Referee", "Trainer"]
+    },
+    {
+      "word": "Referee",
+      "similar": ["Judge", "Umpire", "Coach"]
+    },
+    {
+      "word": "Programmer",
+      "similar": ["Software Tester", "Data Scientist", "Engineer"]
+    },
+    {
+      "word": "YouTuber",
+      "similar": ["Influencer", "Blogger", "Actor"]
+    },
+    {
+      "word": "Cricketer",
+      "similar": ["Footballer", "Athlete", "Coach"]
+    },
+    {
+      "word": "Sculptor",
+      "similar": ["Painter", "Potter", "Carpenter"]
+    },
+    {
+      "word": "Potter",
+      "similar": ["Sculptor", "Carpenter", "Weaver"]
+    }
+  ]
+}

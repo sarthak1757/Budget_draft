@@ -1,0 +1,233 @@
+{
+  "slug": "places",
+  "words": [
+    {
+      "word": "Beach",
+      "similar": ["Island", "Coast", "Lake"]
+    },
+    {
+      "word": "Hospital",
+      "similar": ["Clinic", "Nursing Home", "Pharmacy"]
+    },
+    {
+      "word": "School",
+      "similar": ["College", "University", "Library"]
+    },
+    {
+      "word": "Library",
+      "similar": ["Bookstore", "School", "Museum"]
+    },
+    {
+      "word": "Museum",
+      "similar": ["Art Gallery", "Library", "Zoo"]
+    },
+    {
+      "word": "Zoo",
+      "similar": ["Safari", "Aquarium", "Farm"]
+    },
+    {
+      "word": "Airport",
+      "similar": ["Railway Station", "Bus Stand", "Harbour"]
+    },
+    {
+      "word": "Railway Station",
+      "similar": ["Airport", "Bus Stand", "Metro Station"]
+    },
+    {
+      "word": "Cinema Hall",
+      "similar": ["Theatre", "Auditorium", "Drive-in"]
+    },
+    {
+      "word": "Restaurant",
+      "similar": ["Cafe", "Dhaba", "Canteen"]
+    },
+    {
+      "word": "Cafe",
+      "similar": ["Restaurant", "Bakery", "Tea Stall"]
+    },
+    {
+      "word": "Bank",
+      "similar": ["ATM", "Post Office", "Office"]
+    },
+    {
+      "word": "Post Office",
+      "similar": ["Bank", "Courier Office", "Office"]
+    },
+    {
+      "word": "Temple",
+      "similar": ["Church", "Mosque", "Gurudwara"]
+    },
+    {
+      "word": "Church",
+      "similar": ["Temple", "Mosque", "Cathedral"]
+    },
+    {
+      "word": "Park",
+      "similar": ["Garden", "Playground", "Forest"]
+    },
+    {
+      "word": "Garden",
+      "similar": ["Park", "Farm", "Greenhouse"]
+    },
+    {
+      "word": "Gym",
+      "similar": ["Stadium", "Yoga Studio", "Swimming Pool"]
+    },
+    {
+      "word": "Swimming Pool",
+      "similar": ["Beach", "Water Park", "Gym"]
+    },
+    {
+      "word": "Stadium",
+      "similar": ["Arena", "Playground", "Gym"]
+    },
+    {
+      "word": "Mall",
+      "similar": ["Market", "Supermarket", "Bazaar"]
+    },
+    {
+      "word": "Supermarket",
+      "similar": ["Grocery Store", "Mall", "Market"]
+    },
+    {
+      "word": "Hotel",
+      "similar": ["Motel", "Resort", "Hostel"]
+    },
+    {
+      "word": "Hostel",
+      "similar": ["Hotel", "Dormitory", "Guest House"]
+    },
+    {
+      "word": "Office",
+      "similar": ["Bank", "Co-working Space", "Factory"]
+    },
+    {
+      "word": "Factory",
+      "similar": ["Warehouse", "Workshop", "Office"]
+    },
+    {
+      "word": "Farm",
+      "similar": ["Garden", "Ranch", "Barn"]
+    },
+    {
+      "word": "Forest",
+      "similar": ["Jungle", "Park", "Mountain"]
+    },
+    {
+      "word": "Mountain",
+      "similar": ["Hill", "Volcano", "Cliff"]
+    },
+    {
+      "word": "Desert",
+      "similar": ["Beach", "Savanna", "Canyon"]
+    },
+    {
+      "word": "Island",
+      "similar": ["Beach", "Peninsula", "Lagoon"]
+    },
+    {
+      "word": "Waterfall",
+      "similar": ["River", "Lake", "Fountain"]
+    },
+    {
+      "word": "Lake",
+      "similar": ["Pond", "River", "Reservoir"]
+    },
+    {
+      "word": "River",
+      "similar": ["Lake", "Canal", "Stream"]
+    },
+    {
+      "word": "Cave",
+      "similar": ["Tunnel", "Mine", "Cliff"]
+    },
+    {
+      "word": "Police Station",
+      "similar": ["Court", "Jail", "Fire Station"]
+    },
+    {
+      "word": "Fire Station",
+      "similar": ["Police Station", "Hospital", "Garage"]
+    },
+    {
+      "word": "Court",
+      "similar": ["Police Station", "Parliament", "Office"]
+    },
+    {
+      "word": "Jail",
+      "similar": ["Police Station", "Court", "Fort"]
+    },
+    {
+      "word": "Fort",
+      "similar": ["Palace", "Castle", "Jail"]
+    },
+    {
+      "word": "Palace",
+      "similar": ["Fort", "Castle", "Mansion"]
+    },
+    {
+      "word": "Castle",
+      "similar": ["Fort", "Palace", "Tower"]
+    },
+    {
+      "word": "Lighthouse",
+      "similar": ["Tower", "Harbour", "Beach"]
+    },
+    {
+      "word": "Harbour",
+      "similar": ["Port", "Dock", "Marina"]
+    },
+    {
+      "word": "Bus Stop",
+      "similar": ["Railway Station", "Metro Station", "Taxi Stand"]
+    },
+    {
+      "word": "Petrol Pump",
+      "similar": ["Garage", "Car Wash", "Charging Station"]
+    },
+    {
+      "word": "Hair Salon",
+      "similar": ["Spa", "Barber Shop", "Beauty Parlour"]
+    },
+    {
+      "word": "Spa",
+      "similar": ["Hair Salon", "Gym", "Resort"]
+    },
+    {
+      "word": "Bakery",
+      "similar": ["Cafe", "Sweet Shop", "Restaurant"]
+    },
+    {
+      "word": "Pharmacy",
+      "similar": ["Hospital", "Clinic", "Grocery Store"]
+    },
+    {
+      "word": "Circus",
+      "similar": ["Carnival", "Theatre", "Zoo"]
+    },
+    {
+      "word": "Amusement Park",
+      "similar": ["Water Park", "Carnival", "Zoo"]
+    },
+    {
+      "word": "Aquarium",
+      "similar": ["Zoo", "Museum", "Swimming Pool"]
+    },
+    {
+      "word": "Classroom",
+      "similar": ["Library", "Laboratory", "Staff Room"]
+    },
+    {
+      "word": "Kitchen",
+      "similar": ["Restaurant", "Bakery", "Canteen"]
+    },
+    {
+      "word": "Space Station",
+      "similar": ["Rocket", "Observatory", "Airport"]
+    },
+    {
+      "word": "Market",
+      "similar": ["Bazaar", "Mall", "Supermarket"]
+    }
+  ]
+}

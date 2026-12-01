@@ -1,0 +1,249 @@
+{
+  "slug": "indian-food",
+  "words": [
+    {
+      "word": "Biryani",
+      "similar": ["Pulao", "Fried Rice", "Khichdi"]
+    },
+    {
+      "word": "Pulao",
+      "similar": ["Biryani", "Jeera Rice", "Khichdi"]
+    },
+    {
+      "word": "Samosa",
+      "similar": ["Kachori", "Pakora", "Spring Roll"]
+    },
+    {
+      "word": "Kachori",
+      "similar": ["Samosa", "Puri", "Mathri"]
+    },
+    {
+      "word": "Pakora",
+      "similar": ["Bhajji", "Samosa", "Vada"]
+    },
+    {
+      "word": "Dosa",
+      "similar": ["Uttapam", "Appam", "Chilla"]
+    },
+    {
+      "word": "Idli",
+      "similar": ["Dhokla", "Appam", "Vada"]
+    },
+    {
+      "word": "Vada",
+      "similar": ["Idli", "Pakora", "Bonda"]
+    },
+    {
+      "word": "Uttapam",
+      "similar": ["Dosa", "Chilla", "Pizza"]
+    },
+    {
+      "word": "Dhokla",
+      "similar": ["Idli", "Khandvi", "Handvo"]
+    },
+    {
+      "word": "Paneer Tikka",
+      "similar": ["Tandoori Chicken", "Kebab", "Malai Tikka"]
+    },
+    {
+      "word": "Butter Chicken",
+      "similar": ["Chicken Tikka Masala", "Kadai Chicken", "Korma"]
+    },
+    {
+      "word": "Dal Makhani",
+      "similar": ["Rajma", "Chole", "Dal Tadka"]
+    },
+    {
+      "word": "Rajma",
+      "similar": ["Chole", "Dal Makhani", "Lobia"]
+    },
+    {
+      "word": "Chole",
+      "similar": ["Rajma", "Dal Makhani", "Lobia"]
+    },
+    {
+      "word": "Pav Bhaji",
+      "similar": ["Vada Pav", "Misal Pav", "Dabeli"]
+    },
+    {
+      "word": "Vada Pav",
+      "similar": ["Dabeli", "Pav Bhaji", "Burger"]
+    },
+    {
+      "word": "Pani Puri",
+      "similar": ["Bhel Puri", "Sev Puri", "Dahi Puri"]
+    },
+    {
+      "word": "Bhel Puri",
+      "similar": ["Sev Puri", "Pani Puri", "Jhalmuri"]
+    },
+    {
+      "word": "Chaat",
+      "similar": ["Bhel Puri", "Dahi Vada", "Sev Puri"]
+    },
+    {
+      "word": "Aloo Paratha",
+      "similar": ["Gobi Paratha", "Kulcha", "Thepla"]
+    },
+    {
+      "word": "Naan",
+      "similar": ["Kulcha", "Roti", "Bhatura"]
+    },
+    {
+      "word": "Roti",
+      "similar": ["Naan", "Paratha", "Phulka"]
+    },
+    {
+      "word": "Puri",
+      "similar": ["Bhatura", "Kachori", "Luchi"]
+    },
+    {
+      "word": "Chole Bhature",
+      "similar": ["Puri Bhaji", "Kulcha", "Pav Bhaji"]
+    },
+    {
+      "word": "Khichdi",
+      "similar": ["Pongal", "Pulao", "Dal Rice"]
+    },
+    {
+      "word": "Pongal",
+      "similar": ["Khichdi", "Upma", "Bisi Bele Bath"]
+    },
+    {
+      "word": "Upma",
+      "similar": ["Poha", "Pongal", "Sheera"]
+    },
+    {
+      "word": "Poha",
+      "similar": ["Upma", "Chivda", "Sabudana Khichdi"]
+    },
+    {
+      "word": "Gulab Jamun",
+      "similar": ["Rasgulla", "Kala Jamun", "Jalebi"]
+    },
+    {
+      "word": "Rasgulla",
+      "similar": ["Rasmalai", "Gulab Jamun", "Sandesh"]
+    },
+    {
+      "word": "Jalebi",
+      "similar": ["Imarti", "Gulab Jamun", "Malpua"]
+    },
+    {
+      "word": "Kheer",
+      "similar": ["Payasam", "Phirni", "Rabri"]
+    },
+    {
+      "word": "Halwa",
+      "similar": ["Sheera", "Kheer", "Barfi"]
+    },
+    {
+      "word": "Ladoo",
+      "similar": ["Barfi", "Peda", "Modak"]
+    },
+    {
+      "word": "Barfi",
+      "similar": ["Ladoo", "Kaju Katli", "Peda"]
+    },
+    {
+      "word": "Kaju Katli",
+      "similar": ["Barfi", "Soan Papdi", "Peda"]
+    },
+    {
+      "word": "Modak",
+      "similar": ["Ladoo", "Karanji", "Peda"]
+    },
+    {
+      "word": "Kulfi",
+      "similar": ["Ice Cream", "Falooda", "Rabri"]
+    },
+    {
+      "word": "Lassi",
+      "similar": ["Chaas", "Milkshake", "Falooda"]
+    },
+    {
+      "word": "Masala Chai",
+      "similar": ["Filter Coffee", "Kahwa", "Lemon Tea"]
+    },
+    {
+      "word": "Filter Coffee",
+      "similar": ["Masala Chai", "Cold Coffee", "Espresso"]
+    },
+    {
+      "word": "Momos",
+      "similar": ["Dumplings", "Spring Roll", "Dim Sum"]
+    },
+    {
+      "word": "Thali",
+      "similar": ["Meals", "Bento", "Platter"]
+    },
+    {
+      "word": "Sambar",
+      "similar": ["Rasam", "Dal", "Kadhi"]
+    },
+    {
+      "word": "Rasam",
+      "similar": ["Sambar", "Soup", "Kadhi"]
+    },
+    {
+      "word": "Kadhi",
+      "similar": ["Sambar", "Dal", "Raita"]
+    },
+    {
+      "word": "Raita",
+      "similar": ["Curd", "Kadhi", "Chutney"]
+    },
+    {
+      "word": "Pickle",
+      "similar": ["Chutney", "Murabba", "Papad"]
+    },
+    {
+      "word": "Papad",
+      "similar": ["Chips", "Pickle", "Khakhra"]
+    },
+    {
+      "word": "Tandoori Chicken",
+      "similar": ["Chicken Tikka", "Kebab", "Butter Chicken"]
+    },
+    {
+      "word": "Rogan Josh",
+      "similar": ["Mutton Curry", "Korma", "Nihari"]
+    },
+    {
+      "word": "Fish Curry",
+      "similar": ["Prawn Curry", "Fish Fry", "Mutton Curry"]
+    },
+    {
+      "word": "Misal Pav",
+      "similar": ["Usal", "Pav Bhaji", "Vada Pav"]
+    },
+    {
+      "word": "Dabeli",
+      "similar": ["Vada Pav", "Burger", "Pav Bhaji"]
+    },
+    {
+      "word": "Thepla",
+      "similar": ["Paratha", "Roti", "Khakhra"]
+    },
+    {
+      "word": "Malai Kofta",
+      "similar": ["Paneer Butter Masala", "Kadai Paneer", "Shahi Paneer"]
+    },
+    {
+      "word": "Palak Paneer",
+      "similar": ["Saag", "Paneer Butter Masala", "Malai Kofta"]
+    },
+    {
+      "word": "Sarson Ka Saag",
+      "similar": ["Palak Paneer", "Saag", "Methi"]
+    },
+    {
+      "word": "Aloo Gobi",
+      "similar": ["Aloo Matar", "Bhindi Masala", "Baingan Bharta"]
+    },
+    {
+      "word": "Baingan Bharta",
+      "similar": ["Aloo Gobi", "Bhindi Masala", "Aloo Matar"]
+    }
+  ]
+}

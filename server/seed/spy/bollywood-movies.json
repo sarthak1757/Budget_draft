@@ -1,0 +1,265 @@
+{
+  "slug": "bollywood-movies",
+  "words": [
+    {
+      "word": "Sholay",
+      "similar": ["Deewaar", "Don", "Zanjeer"]
+    },
+    {
+      "word": "Deewaar",
+      "similar": ["Sholay", "Zanjeer", "Trishul"]
+    },
+    {
+      "word": "Don",
+      "similar": ["Sholay", "Agneepath", "Zanjeer"]
+    },
+    {
+      "word": "Zanjeer",
+      "similar": ["Deewaar", "Don", "Sholay"]
+    },
+    {
+      "word": "Dilwale Dulhania Le Jayenge",
+      "similar": ["Kuch Kuch Hota Hai", "Kabhi Khushi Kabhie Gham", "Dil To Pagal Hai"]
+    },
+    {
+      "word": "Kuch Kuch Hota Hai",
+      "similar": ["Dilwale Dulhania Le Jayenge", "Kabhi Khushi Kabhie Gham", "Kal Ho Naa Ho"]
+    },
+    {
+      "word": "Kabhi Khushi Kabhie Gham",
+      "similar": ["Kuch Kuch Hota Hai", "Hum Saath-Saath Hain", "Kal Ho Naa Ho"]
+    },
+    {
+      "word": "Kal Ho Naa Ho",
+      "similar": ["Kuch Kuch Hota Hai", "Veer-Zaara", "Kabhi Alvida Naa Kehna"]
+    },
+    {
+      "word": "Veer-Zaara",
+      "similar": ["Kal Ho Naa Ho", "Mohabbatein", "Dilwale Dulhania Le Jayenge"]
+    },
+    {
+      "word": "Mohabbatein",
+      "similar": ["Veer-Zaara", "Dil To Pagal Hai", "Kabhi Khushi Kabhie Gham"]
+    },
+    {
+      "word": "Lagaan",
+      "similar": ["Chak De! India", "Dangal", "Swades"]
+    },
+    {
+      "word": "Chak De! India",
+      "similar": ["Lagaan", "Dangal", "Bhaag Milkha Bhaag"]
+    },
+    {
+      "word": "Dangal",
+      "similar": ["Sultan", "Chak De! India", "Bhaag Milkha Bhaag"]
+    },
+    {
+      "word": "Sultan",
+      "similar": ["Dangal", "Bhaag Milkha Bhaag", "Mary Kom"]
+    },
+    {
+      "word": "Bhaag Milkha Bhaag",
+      "similar": ["Mary Kom", "Dangal", "M.S. Dhoni: The Untold Story"]
+    },
+    {
+      "word": "Mary Kom",
+      "similar": ["Bhaag Milkha Bhaag", "Dangal", "Saina"]
+    },
+    {
+      "word": "3 Idiots",
+      "similar": ["Taare Zameen Par", "Munna Bhai M.B.B.S.", "Chhichhore"]
+    },
+    {
+      "word": "Taare Zameen Par",
+      "similar": ["3 Idiots", "Stanley Ka Dabba", "I Am Kalam"]
+    },
+    {
+      "word": "Munna Bhai M.B.B.S.",
+      "similar": ["Lage Raho Munna Bhai", "3 Idiots", "PK"]
+    },
+    {
+      "word": "Lage Raho Munna Bhai",
+      "similar": ["Munna Bhai M.B.B.S.", "PK", "3 Idiots"]
+    },
+    {
+      "word": "PK",
+      "similar": ["3 Idiots", "OMG – Oh My God!", "Lage Raho Munna Bhai"]
+    },
+    {
+      "word": "Zindagi Na Milegi Dobara",
+      "similar": ["Dil Chahta Hai", "Yeh Jawaani Hai Deewani", "Queen"]
+    },
+    {
+      "word": "Dil Chahta Hai",
+      "similar": ["Zindagi Na Milegi Dobara", "Rang De Basanti", "Wake Up Sid"]
+    },
+    {
+      "word": "Yeh Jawaani Hai Deewani",
+      "similar": ["Zindagi Na Milegi Dobara", "Wake Up Sid", "Jab We Met"]
+    },
+    {
+      "word": "Jab We Met",
+      "similar": ["Yeh Jawaani Hai Deewani", "Love Aaj Kal", "Queen"]
+    },
+    {
+      "word": "Queen",
+      "similar": ["Jab We Met", "English Vinglish", "Piku"]
+    },
+    {
+      "word": "Rang De Basanti",
+      "similar": ["Dil Chahta Hai", "Lakshya", "Swades"]
+    },
+    {
+      "word": "Swades",
+      "similar": ["Lagaan", "Rang De Basanti", "Pad Man"]
+    },
+    {
+      "word": "Gully Boy",
+      "similar": ["Rock On!!", "Dil Dhadakne Do", "Udaan"]
+    },
+    {
+      "word": "Rock On!!",
+      "similar": ["Gully Boy", "Dil Chahta Hai", "Rockstar"]
+    },
+    {
+      "word": "Rockstar",
+      "similar": ["Rock On!!", "Aashiqui 2", "Tamasha"]
+    },
+    {
+      "word": "Aashiqui 2",
+      "similar": ["Rockstar", "Ek Villain", "Kabir Singh"]
+    },
+    {
+      "word": "Kabir Singh",
+      "similar": ["Aashiqui 2", "Animal", "Ek Villain"]
+    },
+    {
+      "word": "Bajrangi Bhaijaan",
+      "similar": ["PK", "Sultan", "Ek Tha Tiger"]
+    },
+    {
+      "word": "Ek Tha Tiger",
+      "similar": ["Tiger Zinda Hai", "War", "Pathaan"]
+    },
+    {
+      "word": "Tiger Zinda Hai",
+      "similar": ["Ek Tha Tiger", "War", "Pathaan"]
+    },
+    {
+      "word": "War",
+      "similar": ["Pathaan", "Bang Bang!", "Dhoom"]
+    },
+    {
+      "word": "Pathaan",
+      "similar": ["War", "Jawan", "Tiger Zinda Hai"]
+    },
+    {
+      "word": "Jawan",
+      "similar": ["Pathaan", "Chennai Express", "Don"]
+    },
+    {
+      "word": "Dhoom",
+      "similar": ["Dhoom 2", "Race", "War"]
+    },
+    {
+      "word": "Chennai Express",
+      "similar": ["Jawan", "Dilwale", "Happy New Year"]
+    },
+    {
+      "word": "Om Shanti Om",
+      "similar": ["Main Hoon Na", "Happy New Year", "Chennai Express"]
+    },
+    {
+      "word": "Main Hoon Na",
+      "similar": ["Om Shanti Om", "Kal Ho Naa Ho", "Chennai Express"]
+    },
+    {
+      "word": "Andhadhun",
+      "similar": ["Drishyam", "Kahaani", "Badla"]
+    },
+    {
+      "word": "Drishyam",
+      "similar": ["Andhadhun", "Kahaani", "Talaash"]
+    },
+    {
+      "word": "Kahaani",
+      "similar": ["Drishyam", "Andhadhun", "Talaash"]
+    },
+    {
+      "word": "Gangs of Wasseypur",
+      "similar": ["Omkara", "Haider", "Satya"]
+    },
+    {
+      "word": "Omkara",
+      "similar": ["Haider", "Maqbool", "Gangs of Wasseypur"]
+    },
+    {
+      "word": "Haider",
+      "similar": ["Omkara", "Maqbool", "Rang De Basanti"]
+    },
+    {
+      "word": "Padmaavat",
+      "similar": ["Bajirao Mastani", "Jodhaa Akbar", "Devdas"]
+    },
+    {
+      "word": "Bajirao Mastani",
+      "similar": ["Padmaavat", "Jodhaa Akbar", "Devdas"]
+    },
+    {
+      "word": "Jodhaa Akbar",
+      "similar": ["Bajirao Mastani", "Mughal-e-Azam", "Padmaavat"]
+    },
+    {
+      "word": "Devdas",
+      "similar": ["Bajirao Mastani", "Mughal-e-Azam", "Hum Dil De Chuke Sanam"]
+    },
+    {
+      "word": "Mughal-e-Azam",
+      "similar": ["Jodhaa Akbar", "Devdas", "Pakeezah"]
+    },
+    {
+      "word": "Hum Dil De Chuke Sanam",
+      "similar": ["Devdas", "Kuch Kuch Hota Hai", "Hum Aapke Hain Koun..!"]
+    },
+    {
+      "word": "Hum Aapke Hain Koun..!",
+      "similar": ["Hum Saath-Saath Hain", "Maine Pyar Kiya", "Vivah"]
+    },
+    {
+      "word": "Maine Pyar Kiya",
+      "similar": ["Hum Aapke Hain Koun..!", "Qayamat Se Qayamat Tak", "Dilwale Dulhania Le Jayenge"]
+    },
+    {
+      "word": "Hera Pheri",
+      "similar": ["Phir Hera Pheri", "Welcome", "Golmaal"]
+    },
+    {
+      "word": "Golmaal",
+      "similar": ["Hera Pheri", "Dhamaal", "Welcome"]
+    },
+    {
+      "word": "Welcome",
+      "similar": ["Hera Pheri", "Golmaal", "Housefull"]
+    },
+    {
+      "word": "Stree",
+      "similar": ["Bhool Bhulaiyaa", "Bhediya", "Go Goa Gone"]
+    },
+    {
+      "word": "Bhool Bhulaiyaa",
+      "similar": ["Stree", "Raaz", "Bhediya"]
+    },
+    {
+      "word": "Chhichhore",
+      "similar": ["3 Idiots", "Kai Po Che!", "Student of the Year"]
+    },
+    {
+      "word": "Krrish",
+      "similar": ["Koi... Mil Gaya", "Ra.One", "Mr. India"]
+    },
+    {
+      "word": "Mr. India",
+      "similar": ["Krrish", "Ra.One", "Koi... Mil Gaya"]
+    }
+  ]
+}

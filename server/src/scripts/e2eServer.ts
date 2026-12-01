@@ -6,6 +6,7 @@ import { connectToDatabase, disconnectFromDatabase } from "../db/connect";
 import { CLIENT_DIST_DIR } from "../paths";
 import { loadAllSeedFiles } from "../seed/loadSeedFiles";
 import { seedDatabase } from "../seed/seedDatabase";
+import { loadAllSpySeedFiles, seedSpyWords } from "../seed/spyWords";
 import { createGameServer } from "../server";
 import { MongoRoomSnapshotStore } from "../services/liveRooms";
 
@@ -15,6 +16,7 @@ async function main(): Promise<void> {
   const mongo = await MongoMemoryServer.create();
   await connectToDatabase(mongo.getUri("budget-draft-e2e"));
   await seedDatabase(loadAllSeedFiles());
+  await seedSpyWords(loadAllSpySeedFiles());
 
   const server = createGameServer({
     clientUrl: `http://localhost:${PORT}`,

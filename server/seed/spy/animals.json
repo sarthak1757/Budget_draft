@@ -1,0 +1,237 @@
+{
+  "slug": "animals",
+  "words": [
+    {
+      "word": "Dog",
+      "similar": ["Wolf", "Fox", "Cat"]
+    },
+    {
+      "word": "Cat",
+      "similar": ["Tiger", "Lion", "Dog"]
+    },
+    {
+      "word": "Lion",
+      "similar": ["Tiger", "Leopard", "Cheetah"]
+    },
+    {
+      "word": "Tiger",
+      "similar": ["Lion", "Leopard", "Jaguar"]
+    },
+    {
+      "word": "Elephant",
+      "similar": ["Rhinoceros", "Hippopotamus", "Mammoth"]
+    },
+    {
+      "word": "Giraffe",
+      "similar": ["Camel", "Zebra", "Deer"]
+    },
+    {
+      "word": "Zebra",
+      "similar": ["Horse", "Donkey", "Giraffe"]
+    },
+    {
+      "word": "Horse",
+      "similar": ["Donkey", "Zebra", "Camel"]
+    },
+    {
+      "word": "Donkey",
+      "similar": ["Horse", "Mule", "Zebra"]
+    },
+    {
+      "word": "Cow",
+      "similar": ["Buffalo", "Ox", "Goat"]
+    },
+    {
+      "word": "Monkey",
+      "similar": ["Gorilla", "Chimpanzee", "Lemur"]
+    },
+    {
+      "word": "Gorilla",
+      "similar": ["Chimpanzee", "Orangutan", "Monkey"]
+    },
+    {
+      "word": "Kangaroo",
+      "similar": ["Wallaby", "Koala", "Rabbit"]
+    },
+    {
+      "word": "Koala",
+      "similar": ["Panda", "Sloth", "Kangaroo"]
+    },
+    {
+      "word": "Panda",
+      "similar": ["Bear", "Koala", "Raccoon"]
+    },
+    {
+      "word": "Bear",
+      "similar": ["Panda", "Wolf", "Gorilla"]
+    },
+    {
+      "word": "Wolf",
+      "similar": ["Dog", "Fox", "Hyena"]
+    },
+    {
+      "word": "Fox",
+      "similar": ["Wolf", "Dog", "Jackal"]
+    },
+    {
+      "word": "Rabbit",
+      "similar": ["Hare", "Squirrel", "Guinea Pig"]
+    },
+    {
+      "word": "Squirrel",
+      "similar": ["Chipmunk", "Rabbit", "Rat"]
+    },
+    {
+      "word": "Rat",
+      "similar": ["Mouse", "Squirrel", "Hamster"]
+    },
+    {
+      "word": "Snake",
+      "similar": ["Lizard", "Eel", "Worm"]
+    },
+    {
+      "word": "Crocodile",
+      "similar": ["Alligator", "Lizard", "Komodo Dragon"]
+    },
+    {
+      "word": "Turtle",
+      "similar": ["Tortoise", "Crab", "Snail"]
+    },
+    {
+      "word": "Frog",
+      "similar": ["Toad", "Lizard", "Salamander"]
+    },
+    {
+      "word": "Eagle",
+      "similar": ["Hawk", "Falcon", "Vulture"]
+    },
+    {
+      "word": "Owl",
+      "similar": ["Eagle", "Bat", "Hawk"]
+    },
+    {
+      "word": "Parrot",
+      "similar": ["Macaw", "Cockatoo", "Peacock"]
+    },
+    {
+      "word": "Peacock",
+      "similar": ["Parrot", "Swan", "Rooster"]
+    },
+    {
+      "word": "Penguin",
+      "similar": ["Seal", "Puffin", "Duck"]
+    },
+    {
+      "word": "Duck",
+      "similar": ["Goose", "Swan", "Penguin"]
+    },
+    {
+      "word": "Swan",
+      "similar": ["Goose", "Duck", "Flamingo"]
+    },
+    {
+      "word": "Flamingo",
+      "similar": ["Swan", "Crane", "Stork"]
+    },
+    {
+      "word": "Shark",
+      "similar": ["Whale", "Dolphin", "Barracuda"]
+    },
+    {
+      "word": "Whale",
+      "similar": ["Shark", "Dolphin", "Walrus"]
+    },
+    {
+      "word": "Dolphin",
+      "similar": ["Whale", "Shark", "Seal"]
+    },
+    {
+      "word": "Octopus",
+      "similar": ["Squid", "Jellyfish", "Starfish"]
+    },
+    {
+      "word": "Jellyfish",
+      "similar": ["Octopus", "Starfish", "Squid"]
+    },
+    {
+      "word": "Crab",
+      "similar": ["Lobster", "Prawn", "Scorpion"]
+    },
+    {
+      "word": "Butterfly",
+      "similar": ["Moth", "Bee", "Dragonfly"]
+    },
+    {
+      "word": "Bee",
+      "similar": ["Wasp", "Butterfly", "Ant"]
+    },
+    {
+      "word": "Ant",
+      "similar": ["Termite", "Bee", "Spider"]
+    },
+    {
+      "word": "Spider",
+      "similar": ["Scorpion", "Ant", "Crab"]
+    },
+    {
+      "word": "Camel",
+      "similar": ["Horse", "Llama", "Giraffe"]
+    },
+    {
+      "word": "Goat",
+      "similar": ["Sheep", "Cow", "Deer"]
+    },
+    {
+      "word": "Sheep",
+      "similar": ["Goat", "Lamb", "Llama"]
+    },
+    {
+      "word": "Pig",
+      "similar": ["Boar", "Hippopotamus", "Cow"]
+    },
+    {
+      "word": "Deer",
+      "similar": ["Antelope", "Goat", "Moose"]
+    },
+    {
+      "word": "Hippopotamus",
+      "similar": ["Rhinoceros", "Elephant", "Pig"]
+    },
+    {
+      "word": "Rhinoceros",
+      "similar": ["Hippopotamus", "Elephant", "Buffalo"]
+    },
+    {
+      "word": "Cheetah",
+      "similar": ["Leopard", "Tiger", "Lion"]
+    },
+    {
+      "word": "Leopard",
+      "similar": ["Cheetah", "Jaguar", "Tiger"]
+    },
+    {
+      "word": "Bat",
+      "similar": ["Owl", "Moth", "Flying Squirrel"]
+    },
+    {
+      "word": "Hen",
+      "similar": ["Rooster", "Duck", "Turkey"]
+    },
+    {
+      "word": "Mosquito",
+      "similar": ["Fly", "Bee", "Ant"]
+    },
+    {
+      "word": "Seal",
+      "similar": ["Walrus", "Sea Lion", "Penguin"]
+    },
+    {
+      "word": "Hedgehog",
+      "similar": ["Porcupine", "Hamster", "Mole"]
+    },
+    {
+      "word": "Sloth",
+      "similar": ["Koala", "Monkey", "Turtle"]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "slug": "indian-cities",
+  "words": [
+    {
+      "word": "Mumbai",
+      "similar": ["Pune", "Delhi", "Kolkata"]
+    },
+    {
+      "word": "Delhi",
+      "similar": ["Gurugram", "Noida", "Mumbai"]
+    },
+    {
+      "word": "Bengaluru",
+      "similar": ["Chennai", "Hyderabad", "Mysuru"]
+    },
+    {
+      "word": "Chennai",
+      "similar": ["Bengaluru", "Puducherry", "Madurai"]
+    },
+    {
+      "word": "Kolkata",
+      "similar": ["Howrah", "Bhubaneswar", "Guwahati"]
+    },
+    {
+      "word": "Hyderabad",
+      "similar": ["Secunderabad", "Bengaluru", "Vijayawada"]
+    },
+    {
+      "word": "Pune",
+      "similar": ["Mumbai", "Nashik", "Nagpur"]
+    },
+    {
+      "word": "Ahmedabad",
+      "similar": ["Surat", "Vadodara", "Rajkot"]
+    },
+    {
+      "word": "Surat",
+      "similar": ["Ahmedabad", "Vadodara", "Rajkot"]
+    },
+    {
+      "word": "Jaipur",
+      "similar": ["Udaipur", "Jodhpur", "Ajmer"]
+    },
+    {
+      "word": "Udaipur",
+      "similar": ["Jaipur", "Jodhpur", "Mount Abu"]
+    },
+    {
+      "word": "Jodhpur",
+      "similar": ["Jaipur", "Udaipur", "Bikaner"]
+    },
+    {
+      "word": "Lucknow",
+      "similar": ["Kanpur", "Varanasi", "Prayagraj"]
+    },
+    {
+      "word": "Varanasi",
+      "similar": ["Prayagraj", "Lucknow", "Haridwar"]
+    },
+    {
+      "word": "Agra",
+      "similar": ["Mathura", "Delhi", "Jaipur"]
+    },
+    {
+      "word": "Amritsar",
+      "similar": ["Ludhiana", "Chandigarh", "Jalandhar"]
+    },
+    {
+      "word": "Chandigarh",
+      "similar": ["Mohali", "Panchkula", "Amritsar"]
+    },
+    {
+      "word": "Shimla",
+      "similar": ["Manali", "Mussoorie", "Dharamshala"]
+    },
+    {
+      "word": "Manali",
+      "similar": ["Shimla", "Kullu", "Leh"]
+    },
+    {
+      "word": "Leh",
+      "similar": ["Manali", "Srinagar", "Kargil"]
+    },
+    {
+      "word": "Srinagar",
+      "similar": ["Leh", "Jammu", "Gulmarg"]
+    },
+    {
+      "word": "Panaji",
+      "similar": ["Margao", "Mangaluru", "Puducherry"]
+    },
+    {
+      "word": "Kochi",
+      "similar": ["Thiruvananthapuram", "Kozhikode", "Mangaluru"]
+    },
+    {
+      "word": "Thiruvananthapuram",
+      "similar": ["Kochi", "Kollam", "Madurai"]
+    },
+    {
+      "word": "Mysuru",
+      "similar": ["Bengaluru", "Mangaluru", "Ooty"]
+    },
+    {
+      "word": "Ooty",
+      "similar": ["Kodaikanal", "Munnar", "Mysuru"]
+    },
+    {
+      "word": "Puducherry",
+      "similar": ["Chennai", "Panaji", "Mahabalipuram"]
+    },
+    {
+      "word": "Madurai",
+      "similar": ["Coimbatore", "Tiruchirappalli", "Chennai"]
+    },
+    {
+      "word": "Coimbatore",
+      "similar": ["Madurai", "Tiruppur", "Salem"]
+    },
+    {
+      "word": "Visakhapatnam",
+      "similar": ["Vijayawada", "Bhubaneswar", "Chennai"]
+    },
+    {
+      "word": "Bhubaneswar",
+      "similar": ["Cuttack", "Konark", "Kolkata"]
+    },
+    {
+      "word": "Patna",
+      "similar": ["Gaya", "Ranchi", "Varanasi"]
+    },
+    {
+      "word": "Ranchi",
+      "similar": ["Jamshedpur", "Patna", "Dhanbad"]
+    },
+    {
+      "word": "Guwahati",
+      "similar": ["Shillong", "Dibrugarh", "Siliguri"]
+    },
+    {
+      "word": "Shillong",
+      "similar": ["Guwahati", "Gangtok", "Darjeeling"]
+    },
+    {
+      "word": "Darjeeling",
+      "similar": ["Gangtok", "Shimla", "Siliguri"]
+    },
+    {
+      "word": "Gangtok",
+      "similar": ["Darjeeling", "Shillong", "Siliguri"]
+    },
+    {
+      "word": "Bhopal",
+      "similar": ["Indore", "Jabalpur", "Gwalior"]
+    },
+    {
+      "word": "Indore",
+      "similar": ["Bhopal", "Ujjain", "Nagpur"]
+    },
+    {
+      "word": "Nagpur",
+      "similar": ["Pune", "Indore", "Raipur"]
+    },
+    {
+      "word": "Nashik",
+      "similar": ["Pune", "Aurangabad", "Shirdi"]
+    },
+    {
+      "word": "Aurangabad",
+      "similar": ["Nashik", "Pune", "Nagpur"]
+    },
+    {
+      "word": "Raipur",
+      "similar": ["Bilaspur", "Nagpur", "Bhopal"]
+    },
+    {
+      "word": "Dehradun",
+      "similar": ["Mussoorie", "Haridwar", "Rishikesh"]
+    },
+    {
+      "word": "Rishikesh",
+      "similar": ["Haridwar", "Dehradun", "Varanasi"]
+    },
+    {
+      "word": "Haridwar",
+      "similar": ["Rishikesh", "Varanasi", "Dehradun"]
+    },
+    {
+      "word": "Kanpur",
+      "similar": ["Lucknow", "Prayagraj", "Agra"]
+    },
+    {
+      "word": "Prayagraj",
+      "similar": ["Varanasi", "Kanpur", "Lucknow"]
+    },
+    {
+      "word": "Mangaluru",
+      "similar": ["Udupi", "Kochi", "Mysuru"]
+    },
+    {
+      "word": "Udupi",
+      "similar": ["Mangaluru", "Manipal", "Kochi"]
+    },
+    {
+      "word": "Vijayawada",
+      "similar": ["Visakhapatnam", "Guntur", "Hyderabad"]
+    },
+    {
+      "word": "Gurugram",
+      "similar": ["Noida", "Delhi", "Faridabad"]
+    },
+    {
+      "word": "Noida",
+      "similar": ["Gurugram", "Ghaziabad", "Delhi"]
+    },
+    {
+      "word": "Ludhiana",
+      "similar": ["Amritsar", "Jalandhar", "Chandigarh"]
+    },
+    {
+      "word": "Jammu",
+      "similar": ["Srinagar", "Pathankot", "Udhampur"]
+    },
+    {
+      "word": "Dwarka",
+      "similar": ["Somnath", "Porbandar", "Udupi"]
+    },
+    {
+      "word": "Mussoorie",
+      "similar": ["Shimla", "Nainital", "Dehradun"]
+    },
+    {
+      "word": "Nainital",
+      "similar": ["Mussoorie", "Almora", "Shimla"]
+    }
+  ]
+}

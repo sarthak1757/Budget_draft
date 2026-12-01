@@ -1,0 +1,249 @@
+{
+  "slug": "brands",
+  "words": [
+    {
+      "word": "Nike",
+      "similar": ["Adidas", "Puma", "Reebok"]
+    },
+    {
+      "word": "Adidas",
+      "similar": ["Nike", "Puma", "Reebok"]
+    },
+    {
+      "word": "Puma",
+      "similar": ["Adidas", "Nike", "Skechers"]
+    },
+    {
+      "word": "Samsung",
+      "similar": ["Sony", "LG", "OnePlus"]
+    },
+    {
+      "word": "Sony",
+      "similar": ["Samsung", "LG", "Panasonic"]
+    },
+    {
+      "word": "LG",
+      "similar": ["Samsung", "Sony", "Whirlpool"]
+    },
+    {
+      "word": "OnePlus",
+      "similar": ["Xiaomi", "Samsung", "Oppo"]
+    },
+    {
+      "word": "Xiaomi",
+      "similar": ["OnePlus", "Realme", "Oppo"]
+    },
+    {
+      "word": "Google",
+      "similar": ["Microsoft", "Amazon", "Yahoo"]
+    },
+    {
+      "word": "Microsoft",
+      "similar": ["Google", "IBM", "Intel"]
+    },
+    {
+      "word": "Amazon",
+      "similar": ["Flipkart", "eBay", "Walmart"]
+    },
+    {
+      "word": "Flipkart",
+      "similar": ["Amazon", "Myntra", "Meesho"]
+    },
+    {
+      "word": "Myntra",
+      "similar": ["Flipkart", "Ajio", "Nykaa"]
+    },
+    {
+      "word": "Nykaa",
+      "similar": ["Myntra", "Sephora", "Lakme"]
+    },
+    {
+      "word": "Facebook",
+      "similar": ["Instagram", "Twitter", "Snapchat"]
+    },
+    {
+      "word": "Instagram",
+      "similar": ["Facebook", "Snapchat", "TikTok"]
+    },
+    {
+      "word": "WhatsApp",
+      "similar": ["Telegram", "Signal", "Messenger"]
+    },
+    {
+      "word": "YouTube",
+      "similar": ["Netflix", "Instagram", "TikTok"]
+    },
+    {
+      "word": "Netflix",
+      "similar": ["Amazon Prime Video", "Hotstar", "YouTube"]
+    },
+    {
+      "word": "Spotify",
+      "similar": ["Apple Music", "JioSaavn", "YouTube Music"]
+    },
+    {
+      "word": "Coca-Cola",
+      "similar": ["Pepsi", "Thums Up", "Sprite"]
+    },
+    {
+      "word": "Pepsi",
+      "similar": ["Coca-Cola", "Thums Up", "Sprite"]
+    },
+    {
+      "word": "Thums Up",
+      "similar": ["Coca-Cola", "Pepsi", "Limca"]
+    },
+    {
+      "word": "Maggi",
+      "similar": ["Yippee", "Top Ramen", "Knorr"]
+    },
+    {
+      "word": "Amul",
+      "similar": ["Mother Dairy", "Nestle", "Britannia"]
+    },
+    {
+      "word": "Britannia",
+      "similar": ["Parle", "Sunfeast", "Amul"]
+    },
+    {
+      "word": "Parle",
+      "similar": ["Britannia", "Sunfeast", "Haldiram's"]
+    },
+    {
+      "word": "Cadbury",
+      "similar": ["Nestle", "Ferrero Rocher", "Amul"]
+    },
+    {
+      "word": "Nestle",
+      "similar": ["Cadbury", "Amul", "Britannia"]
+    },
+    {
+      "word": "Haldiram's",
+      "similar": ["Bikanervala", "Lay's", "Bikaji"]
+    },
+    {
+      "word": "Lay's",
+      "similar": ["Kurkure", "Pringles", "Bingo!"]
+    },
+    {
+      "word": "Kurkure",
+      "similar": ["Lay's", "Bingo!", "Uncle Chipps"]
+    },
+    {
+      "word": "McDonald's",
+      "similar": ["Burger King", "KFC", "Subway"]
+    },
+    {
+      "word": "KFC",
+      "similar": ["McDonald's", "Burger King", "Domino's"]
+    },
+    {
+      "word": "Domino's",
+      "similar": ["Pizza Hut", "KFC", "McDonald's"]
+    },
+    {
+      "word": "Pizza Hut",
+      "similar": ["Domino's", "Papa John's", "KFC"]
+    },
+    {
+      "word": "Starbucks",
+      "similar": ["Cafe Coffee Day", "Costa Coffee", "Barista"]
+    },
+    {
+      "word": "Cafe Coffee Day",
+      "similar": ["Starbucks", "Barista", "Costa Coffee"]
+    },
+    {
+      "word": "Toyota",
+      "similar": ["Honda", "Hyundai", "Suzuki"]
+    },
+    {
+      "word": "Honda",
+      "similar": ["Toyota", "Hyundai", "Yamaha"]
+    },
+    {
+      "word": "Hyundai",
+      "similar": ["Kia", "Toyota", "Maruti Suzuki"]
+    },
+    {
+      "word": "Maruti Suzuki",
+      "similar": ["Hyundai", "Tata Motors", "Toyota"]
+    },
+    {
+      "word": "Tata",
+      "similar": ["Reliance", "Mahindra", "Birla"]
+    },
+    {
+      "word": "Mahindra",
+      "similar": ["Tata", "Maruti Suzuki", "Bajaj"]
+    },
+    {
+      "word": "BMW",
+      "similar": ["Mercedes-Benz", "Audi", "Lexus"]
+    },
+    {
+      "word": "Mercedes-Benz",
+      "similar": ["BMW", "Audi", "Jaguar"]
+    },
+    {
+      "word": "Audi",
+      "similar": ["BMW", "Mercedes-Benz", "Volkswagen"]
+    },
+    {
+      "word": "Tesla",
+      "similar": ["Ather", "BYD", "BMW"]
+    },
+    {
+      "word": "Royal Enfield",
+      "similar": ["Harley-Davidson", "Bajaj", "Yamaha"]
+    },
+    {
+      "word": "Bajaj",
+      "similar": ["Hero", "TVS", "Royal Enfield"]
+    },
+    {
+      "word": "Hero",
+      "similar": ["Bajaj", "TVS", "Honda"]
+    },
+    {
+      "word": "Lego",
+      "similar": ["Hot Wheels", "Barbie", "Funskool"]
+    },
+    {
+      "word": "Barbie",
+      "similar": ["Lego", "Hot Wheels", "Disney"]
+    },
+    {
+      "word": "Disney",
+      "similar": ["Pixar", "Marvel", "Warner Bros"]
+    },
+    {
+      "word": "Zomato",
+      "similar": ["Swiggy", "Uber Eats", "Zepto"]
+    },
+    {
+      "word": "Swiggy",
+      "similar": ["Zomato", "Zepto", "Blinkit"]
+    },
+    {
+      "word": "Uber",
+      "similar": ["Ola", "Rapido", "Lyft"]
+    },
+    {
+      "word": "Ola",
+      "similar": ["Uber", "Rapido", "Meru"]
+    },
+    {
+      "word": "Paytm",
+      "similar": ["PhonePe", "Google Pay", "Amazon Pay"]
+    },
+    {
+      "word": "Dettol",
+      "similar": ["Lifebuoy", "Savlon", "Dove"]
+    },
+    {
+      "word": "Colgate",
+      "similar": ["Pepsodent", "Close-Up", "Sensodyne"]
+    }
+  ]
+}

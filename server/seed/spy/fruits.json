@@ -1,0 +1,225 @@
+{
+  "slug": "fruits",
+  "words": [
+    {
+      "word": "Mango",
+      "similar": ["Papaya", "Peach", "Apricot"]
+    },
+    {
+      "word": "Apple",
+      "similar": ["Pear", "Guava", "Peach"]
+    },
+    {
+      "word": "Banana",
+      "similar": ["Plantain", "Mango", "Papaya"]
+    },
+    {
+      "word": "Orange",
+      "similar": ["Tangerine", "Lemon", "Grapefruit"]
+    },
+    {
+      "word": "Grapes",
+      "similar": ["Blueberry", "Cherry", "Gooseberry"]
+    },
+    {
+      "word": "Watermelon",
+      "similar": ["Muskmelon", "Cantaloupe", "Pumpkin"]
+    },
+    {
+      "word": "Papaya",
+      "similar": ["Mango", "Melon", "Jackfruit"]
+    },
+    {
+      "word": "Pineapple",
+      "similar": ["Jackfruit", "Coconut", "Kiwi"]
+    },
+    {
+      "word": "Strawberry",
+      "similar": ["Raspberry", "Cherry", "Blackberry"]
+    },
+    {
+      "word": "Cherry",
+      "similar": ["Strawberry", "Plum", "Grapes"]
+    },
+    {
+      "word": "Pomegranate",
+      "similar": ["Lychee", "Cranberry", "Apple"]
+    },
+    {
+      "word": "Guava",
+      "similar": ["Apple", "Pear", "Feijoa"]
+    },
+    {
+      "word": "Lemon",
+      "similar": ["Lime", "Orange", "Grapefruit"]
+    },
+    {
+      "word": "Lime",
+      "similar": ["Lemon", "Orange", "Kiwi"]
+    },
+    {
+      "word": "Kiwi",
+      "similar": ["Gooseberry", "Lime", "Guava"]
+    },
+    {
+      "word": "Pear",
+      "similar": ["Apple", "Guava", "Quince"]
+    },
+    {
+      "word": "Peach",
+      "similar": ["Apricot", "Plum", "Nectarine"]
+    },
+    {
+      "word": "Plum",
+      "similar": ["Peach", "Cherry", "Apricot"]
+    },
+    {
+      "word": "Apricot",
+      "similar": ["Peach", "Plum", "Mango"]
+    },
+    {
+      "word": "Coconut",
+      "similar": ["Pineapple", "Jackfruit", "Durian"]
+    },
+    {
+      "word": "Jackfruit",
+      "similar": ["Durian", "Breadfruit", "Pineapple"]
+    },
+    {
+      "word": "Lychee",
+      "similar": ["Longan", "Rambutan", "Grapes"]
+    },
+    {
+      "word": "Blueberry",
+      "similar": ["Blackberry", "Grapes", "Raspberry"]
+    },
+    {
+      "word": "Raspberry",
+      "similar": ["Strawberry", "Blackberry", "Blueberry"]
+    },
+    {
+      "word": "Blackberry",
+      "similar": ["Raspberry", "Blueberry", "Mulberry"]
+    },
+    {
+      "word": "Fig",
+      "similar": ["Date", "Apricot", "Plum"]
+    },
+    {
+      "word": "Date",
+      "similar": ["Fig", "Raisin", "Prune"]
+    },
+    {
+      "word": "Custard Apple",
+      "similar": ["Jackfruit", "Guava", "Lychee"]
+    },
+    {
+      "word": "Chikoo",
+      "similar": ["Date", "Fig", "Kiwi"]
+    },
+    {
+      "word": "Jamun",
+      "similar": ["Grapes", "Blueberry", "Plum"]
+    },
+    {
+      "word": "Amla",
+      "similar": ["Gooseberry", "Lemon", "Grapes"]
+    },
+    {
+      "word": "Dragon Fruit",
+      "similar": ["Kiwi", "Lychee", "Passion Fruit"]
+    },
+    {
+      "word": "Passion Fruit",
+      "similar": ["Pomegranate", "Kiwi", "Dragon Fruit"]
+    },
+    {
+      "word": "Avocado",
+      "similar": ["Pear", "Olive", "Mango"]
+    },
+    {
+      "word": "Olive",
+      "similar": ["Grapes", "Avocado", "Date"]
+    },
+    {
+      "word": "Tangerine",
+      "similar": ["Orange", "Lemon", "Grapefruit"]
+    },
+    {
+      "word": "Grapefruit",
+      "similar": ["Orange", "Lemon", "Pomelo"]
+    },
+    {
+      "word": "Muskmelon",
+      "similar": ["Watermelon", "Papaya", "Cucumber"]
+    },
+    {
+      "word": "Cranberry",
+      "similar": ["Cherry", "Raspberry", "Pomegranate"]
+    },
+    {
+      "word": "Mulberry",
+      "similar": ["Blackberry", "Raspberry", "Jamun"]
+    },
+    {
+      "word": "Starfruit",
+      "similar": ["Kiwi", "Lime", "Dragon Fruit"]
+    },
+    {
+      "word": "Durian",
+      "similar": ["Jackfruit", "Coconut", "Pineapple"]
+    },
+    {
+      "word": "Persimmon",
+      "similar": ["Tomato", "Peach", "Apricot"]
+    },
+    {
+      "word": "Quince",
+      "similar": ["Pear", "Apple", "Guava"]
+    },
+    {
+      "word": "Nectarine",
+      "similar": ["Peach", "Plum", "Apricot"]
+    },
+    {
+      "word": "Tomato",
+      "similar": ["Cherry", "Apple", "Persimmon"]
+    },
+    {
+      "word": "Wood Apple",
+      "similar": ["Coconut", "Guava", "Custard Apple"]
+    },
+    {
+      "word": "Gooseberry",
+      "similar": ["Amla", "Grapes", "Kiwi"]
+    },
+    {
+      "word": "Plantain",
+      "similar": ["Banana", "Jackfruit", "Breadfruit"]
+    },
+    {
+      "word": "Pomelo",
+      "similar": ["Grapefruit", "Orange", "Lime"]
+    },
+    {
+      "word": "Rambutan",
+      "similar": ["Lychee", "Longan", "Dragon Fruit"]
+    },
+    {
+      "word": "Longan",
+      "similar": ["Lychee", "Rambutan", "Grapes"]
+    },
+    {
+      "word": "Mangosteen",
+      "similar": ["Lychee", "Pomegranate", "Plum"]
+    },
+    {
+      "word": "Kumquat",
+      "similar": ["Orange", "Lime", "Tangerine"]
+    },
+    {
+      "word": "Cantaloupe",
+      "similar": ["Muskmelon", "Watermelon", "Papaya"]
+    }
+  ]
+}

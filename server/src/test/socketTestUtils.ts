@@ -10,6 +10,7 @@ import {
 import { RoomStore } from "../rooms/roomStore";
 import { loadAllSeedFiles } from "../seed/loadSeedFiles";
 import { seedDatabase } from "../seed/seedDatabase";
+import { loadAllSpySeedFiles, seedSpyWords } from "../seed/spyWords";
 import { createGameServer, type RunningGameServer } from "../server";
 import { MongoRoomSnapshotStore } from "../services/liveRooms";
 import { startMemoryMongo } from "./memoryMongo";
@@ -27,6 +28,7 @@ export class SocketTestHarness {
   async start(options: { snapshots?: boolean } = {}): Promise<void> {
     this.stopMongo = await startMemoryMongo();
     await seedDatabase(loadAllSeedFiles());
+    await seedSpyWords(loadAllSpySeedFiles());
     this.snapshots = options.snapshots === true;
     await this.listen();
   }

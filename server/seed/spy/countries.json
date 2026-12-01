@@ -1,0 +1,233 @@
+{
+  "slug": "countries",
+  "words": [
+    {
+      "word": "India",
+      "similar": ["Nepal", "Bangladesh", "Sri Lanka"]
+    },
+    {
+      "word": "Pakistan",
+      "similar": ["India", "Afghanistan", "Bangladesh"]
+    },
+    {
+      "word": "Nepal",
+      "similar": ["Bhutan", "India", "Sri Lanka"]
+    },
+    {
+      "word": "Bhutan",
+      "similar": ["Nepal", "Myanmar", "Mongolia"]
+    },
+    {
+      "word": "Sri Lanka",
+      "similar": ["Maldives", "India", "Mauritius"]
+    },
+    {
+      "word": "Bangladesh",
+      "similar": ["India", "Myanmar", "Pakistan"]
+    },
+    {
+      "word": "China",
+      "similar": ["Japan", "South Korea", "Mongolia"]
+    },
+    {
+      "word": "Japan",
+      "similar": ["South Korea", "China", "Taiwan"]
+    },
+    {
+      "word": "South Korea",
+      "similar": ["Japan", "North Korea", "China"]
+    },
+    {
+      "word": "Thailand",
+      "similar": ["Vietnam", "Malaysia", "Cambodia"]
+    },
+    {
+      "word": "Vietnam",
+      "similar": ["Thailand", "Cambodia", "Laos"]
+    },
+    {
+      "word": "Malaysia",
+      "similar": ["Singapore", "Indonesia", "Thailand"]
+    },
+    {
+      "word": "Singapore",
+      "similar": ["Malaysia", "Brunei", "Indonesia"]
+    },
+    {
+      "word": "Indonesia",
+      "similar": ["Malaysia", "Philippines", "Singapore"]
+    },
+    {
+      "word": "Philippines",
+      "similar": ["Indonesia", "Vietnam", "Malaysia"]
+    },
+    {
+      "word": "Australia",
+      "similar": ["New Zealand", "Canada", "South Africa"]
+    },
+    {
+      "word": "New Zealand",
+      "similar": ["Australia", "Fiji", "Ireland"]
+    },
+    {
+      "word": "USA",
+      "similar": ["Canada", "Mexico", "United Kingdom"]
+    },
+    {
+      "word": "Canada",
+      "similar": ["USA", "Australia", "Russia"]
+    },
+    {
+      "word": "Mexico",
+      "similar": ["Spain", "Brazil", "USA"]
+    },
+    {
+      "word": "Brazil",
+      "similar": ["Argentina", "Portugal", "Mexico"]
+    },
+    {
+      "word": "Argentina",
+      "similar": ["Brazil", "Chile", "Uruguay"]
+    },
+    {
+      "word": "Chile",
+      "similar": ["Peru", "Argentina", "Bolivia"]
+    },
+    {
+      "word": "Peru",
+      "similar": ["Chile", "Bolivia", "Ecuador"]
+    },
+    {
+      "word": "Colombia",
+      "similar": ["Venezuela", "Peru", "Ecuador"]
+    },
+    {
+      "word": "United Kingdom",
+      "similar": ["Ireland", "Australia", "USA"]
+    },
+    {
+      "word": "Ireland",
+      "similar": ["United Kingdom", "Iceland", "Netherlands"]
+    },
+    {
+      "word": "France",
+      "similar": ["Belgium", "Italy", "Spain"]
+    },
+    {
+      "word": "Germany",
+      "similar": ["Austria", "Switzerland", "Netherlands"]
+    },
+    {
+      "word": "Italy",
+      "similar": ["Spain", "Greece", "France"]
+    },
+    {
+      "word": "Spain",
+      "similar": ["Portugal", "Mexico", "Italy"]
+    },
+    {
+      "word": "Portugal",
+      "similar": ["Spain", "Brazil", "Italy"]
+    },
+    {
+      "word": "Greece",
+      "similar": ["Italy", "Turkey", "Cyprus"]
+    },
+    {
+      "word": "Netherlands",
+      "similar": ["Belgium", "Denmark", "Germany"]
+    },
+    {
+      "word": "Switzerland",
+      "similar": ["Austria", "Germany", "Norway"]
+    },
+    {
+      "word": "Sweden",
+      "similar": ["Norway", "Finland", "Denmark"]
+    },
+    {
+      "word": "Norway",
+      "similar": ["Sweden", "Iceland", "Finland"]
+    },
+    {
+      "word": "Russia",
+      "similar": ["Ukraine", "Canada", "Kazakhstan"]
+    },
+    {
+      "word": "Turkey",
+      "similar": ["Greece", "Iran", "Egypt"]
+    },
+    {
+      "word": "Egypt",
+      "similar": ["Morocco", "Turkey", "Saudi Arabia"]
+    },
+    {
+      "word": "Saudi Arabia",
+      "similar": ["UAE", "Qatar", "Oman"]
+    },
+    {
+      "word": "UAE",
+      "similar": ["Saudi Arabia", "Qatar", "Oman"]
+    },
+    {
+      "word": "Qatar",
+      "similar": ["UAE", "Bahrain", "Kuwait"]
+    },
+    {
+      "word": "Iran",
+      "similar": ["Iraq", "Afghanistan", "Turkey"]
+    },
+    {
+      "word": "Afghanistan",
+      "similar": ["Pakistan", "Iran", "Tajikistan"]
+    },
+    {
+      "word": "South Africa",
+      "similar": ["Kenya", "Zimbabwe", "Australia"]
+    },
+    {
+      "word": "Kenya",
+      "similar": ["Tanzania", "Uganda", "Ethiopia"]
+    },
+    {
+      "word": "Nigeria",
+      "similar": ["Ghana", "Kenya", "Cameroon"]
+    },
+    {
+      "word": "Ghana",
+      "similar": ["Nigeria", "Ivory Coast", "Senegal"]
+    },
+    {
+      "word": "Morocco",
+      "similar": ["Egypt", "Tunisia", "Algeria"]
+    },
+    {
+      "word": "Maldives",
+      "similar": ["Sri Lanka", "Mauritius", "Seychelles"]
+    },
+    {
+      "word": "Mauritius",
+      "similar": ["Maldives", "Seychelles", "Madagascar"]
+    },
+    {
+      "word": "Jamaica",
+      "similar": ["Cuba", "Trinidad and Tobago", "Barbados"]
+    },
+    {
+      "word": "Cuba",
+      "similar": ["Jamaica", "Mexico", "Dominican Republic"]
+    },
+    {
+      "word": "Iceland",
+      "similar": ["Norway", "Ireland", "Finland"]
+    },
+    {
+      "word": "Finland",
+      "similar": ["Sweden", "Estonia", "Norway"]
+    },
+    {
+      "word": "Poland",
+      "similar": ["Czech Republic", "Ukraine", "Germany"]
+    }
+  ]
+}

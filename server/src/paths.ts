@@ -11,5 +11,8 @@ export const SERVER_ROOT = join(import.meta.dirname, "..");
 // The JSON seed files: server/seed
 export const SEED_DIR = join(SERVER_ROOT, "seed");
 
+// The Spy words: server/seed/spy (a subfolder, so Budget Draft never reads them)
+export const SPY_SEED_DIR = join(SEED_DIR, "spy");
+
 // The built React app: client/dist (created by `npm run build`).
 export const CLIENT_DIST_DIR = join(SERVER_ROOT, "..", "client", "dist");
