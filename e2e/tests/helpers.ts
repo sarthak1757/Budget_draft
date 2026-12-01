@@ -4,6 +4,7 @@ import { expect, type Page } from "@playwright/test";
 export async function prepare(page: Page): Promise<void> {
   await page.addInitScript(() => {
     localStorage.setItem("budget-draft:seen-how-to-play", "true");
+    localStorage.setItem("gameverse:spy:seen-how-to-play", "true");
     localStorage.setItem("budget-draft:muted", "true");
   });
 }

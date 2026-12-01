@@ -13,7 +13,7 @@ export function GuessPicker({
   return (
     <div className="grid gap-4">
       <Label className="text-center text-gold">Guess the secret word. Get it right and the spies win.</Label>
-      <ul className="grid grid-cols-2 gap-2">
+      <ul className="grid grid-cols-2 gap-2" aria-label="Guess the word">
         {options.map((word) => (
           <li key={word}>
             <button

@@ -1,8 +1,22 @@
-# 💸 Budget Draft
+# 🎮 GameVerse
 
 **▶ Play it: [budget-draft.onrender.com](https://budget-draft.onrender.com)** (free hosting: the first visit after a quiet spell takes ~30s to wake up)
 
 [![CI](https://github.com/sarthak1757/Budget_draft/actions/workflows/ci.yml/badge.svg)](https://github.com/sarthak1757/Budget_draft/actions/workflows/ci.yml)
+
+A hub of party games for one phone or many. Pick a game on the home page, play it
+passed around one phone, or online with everyone on their own.
+
+| Game | In one line | Players |
+| --- | --- | --- |
+| 💸 [**Budget Draft**](#-budget-draft) (`/budget-draft`) | Build the best team with $20: buy or pass items revealed one at a time. | 2–4, or solo vs bots |
+| 🕵️ [**Spy**](#%EF%B8%8F-spy) (`/spy`) | Everyone knows the secret word except the spy. Give one-word clues, then vote out the faker. | 3–10 |
+
+Both games share one room system (6-letter codes, PINs, ready check, kick, host transfer,
+chat, reconnect, rematch). Links from before GameVerse (`/room/ABC123`, `/daily`…) redirect
+to the same Budget Draft page under `/budget-draft`.
+
+## 💸 Budget Draft
 
 Who can build the better team with **$20**?
 
@@ -23,7 +37,13 @@ Mongoose and Socket.io.
 
 ## Features
 
-- **Four ways to play**: pass & play on one device, online rooms with a 6-letter code,
+- **Spy**: pass-and-play (tap-to-flip role cards, hand-off screens, clues said out loud,
+  one-by-one secret voting, an optional 1–10 minute discussion timer) and online rooms
+  (typed one-word clues with a 20/30/45/60s timer, votes hidden until everyone's in).
+  1–3 spies, an **Undercover** mode, 1–3 clue rounds per vote, a dramatic vote reveal, the
+  caught spy's 8-word guess, and a running scoreboard across rematches.
+  **14 word categories** (with Hindi names), 50+ words each.
+- **Budget Draft — four ways to play**: pass & play on one device, online rooms with a 6-letter code,
   solo against easy/medium/hard bots, and a daily challenge with a shareable score.
 - **Online rooms**: ready-up lobby, host controls, spectators, lobby chat, emoji reactions,
   host-picked timers, **Best of 3** series, **private rooms with a 4-digit PIN**, and rooms
@@ -32,11 +52,12 @@ Mongoose and Socket.io.
   mystery items, power-ups.
 - **12 categories** of seed data, plus "bring your own list" for a room.
 - **Leaderboard**, a **stats page** built on one MongoDB aggregation, and **My games**.
-- **Admin page** with CSV import/export, checked with the same zod schema as the seed files.
+- **Admin page** for Budget Draft items and Spy words: add, edit, delete, CSV import/export,
+  checked with the same zod schemas as the seed files.
 - **Made for phones** (thumb-reach controls, 44px targets, installable PWA) and for keyboards
   (shortcuts, skip link, focus that follows the game). axe runs on every page in CI.
 - **Engineering**: one pure game engine shared by browser and server, typed socket events,
-  structured logging with pino, ESLint + Prettier, ~440 unit/integration tests and
+  structured logging with pino, ESLint + Prettier, ~520 unit/integration tests and
   Playwright end-to-end tests, all in CI before every deploy.
 
 ## Modes
@@ -131,7 +152,7 @@ cp .env.example .env
 # 3. (Optional) start MongoDB with Docker
 docker compose up -d
 
-# 4. Load the 12 categories (585 items) into MongoDB
+# 4. Load Budget Draft's 12 categories (585 items) and Spy's 14 word lists into MongoDB
 npm run seed
 
 # 5. Start the API (port 4000) and the web app (port 5173)
@@ -178,8 +199,9 @@ Run these from the repo root.
 Tests that need a database start a throwaway in-memory MongoDB, so `npm test` doesn't
 need your real database.
 
-The end-to-end tests (`e2e/tests`) play a full pass-and-play game on one page, and a
-2-player online game in two separate browser contexts (like two phones). Playwright
+The end-to-end tests (`e2e/tests`) play a full Budget Draft pass-and-play game on one page,
+a 2-player online game in two separate browser contexts (like two phones), a 4-player Spy
+pass-and-play game, and a 3-player online Spy game with a rematch. Playwright
 starts `server/src/scripts/e2eServer.ts`, which serves the built app on port 4100 with
 its own in-memory MongoDB seeded from `server/seed`; it never reads `.env`.
 
@@ -267,9 +289,14 @@ service's **Logs** tab.
 ## Architecture
 
 ```
-budget-draft/
-├── shared/   Types, zod schemas and the pure game engine. Used by BOTH client and server.
-├── server/   Express REST API, Socket.io rooms, Mongoose models, seed data (server/seed/*.json)
+gameverse/
+├── shared/   Types, zod schemas and the pure game engines. Used by BOTH client and server.
+│   └── src/
+│       ├── games/budget-draft/   Budget Draft rules, bots, scoring
+│       ├── games/spy/            Spy rules, public/private views, word CSV
+│       └── lobby/                game types shared by every room
+├── server/   Express REST API, Socket.io rooms, Mongoose models,
+│             seed data (server/seed/*.json, server/seed/spy/*.json)
 └── client/   React + Vite + Tailwind web app, Zustand stores
 ```
 
@@ -322,8 +349,9 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `GET /api/health` | `{ ok: true, db }`, where `db` is `connected`, `connecting`, `disconnecting` or `disconnected`. Render's health check |
 | `GET /api/categories` | All categories with item counts |
 | `GET /api/categories/:slug/items` | Items in a category |
-| `POST /api/rooms` | Create a room → `{ code }`. Optional `customItems` (20–150 `{ name, price, rating, tag }`) plays the host's own list |
-| `GET /api/rooms/:code` | Room info (phase, player count, joinable, whether it needs a PIN) |
+| `POST /api/rooms` | Create a room → `{ code }`. `{ gameType: "spy" }` makes a Spy room. Optional `customItems` (20–150 `{ name, price, rating, tag }`) plays the host's own Budget Draft list |
+| `GET /api/spy/words/:slug` | A Spy category's words, for pass-and-play (online games never use it: the server deals) |
+| `GET /api/rooms/:code` | Room info (game type, phase, player count, joinable, whether it needs a PIN) |
 | `GET /api/leaderboard` | Wins, games played, best score (online games only; best score from Classic games with no extras) |
 | `GET /api/stats` | Most bought items, average price paid, best value picks (rating per dollar, items bought 3+ times) and most popular categories, from ranked online games, in one `$facet` aggregation |
 | `POST /api/results` | Store a finished local/bot game (never ranked) |
@@ -332,6 +360,8 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `/api/admin/...` | Category and item CRUD, needs the `x-admin-password` header |
 | `GET /api/admin/categories/:slug/export.csv` | A category's items as CSV (`name,price,rating,tag,emoji`); text cells starting with `= + - @` get a leading `'` so spreadsheets don't run them |
 | `POST /api/admin/categories/:slug/import` | `{ csv }`: items matched by name are updated, new ones added. Every line is checked with the seed file zod schema (and the category's roles); any bad line returns 422 with `lineErrors` and nothing is saved |
+
+| `/api/admin/spy/...` | Spy words: `GET categories` (word counts), `GET/POST categories/:slug/words`, `PUT/DELETE words/:id`, `GET categories/:slug/export.csv` (`word,similar` with `\|` between similar words), `POST categories/:slug/import` (all-or-nothing, 422 with `lineErrors`) |
 
 ### Socket events
 
@@ -348,6 +378,10 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `turn:peek` (Peek: the next item comes back in the ack, to you only) | |
 | `vote:cast` | `reaction` (who sent which emoji) |
 | `reaction:send` (one of 👏 😂 😱 🔥 💸, max 1 per second per player) | |
+| `spy:settings` (host only: category, spies, Undercover, clue rounds, clue timer) | `spy:private` (your own word or role, to your sockets only) |
+| `spy:clue` (one word, max 20 characters) | |
+| `spy:vote` (a player still in, not yourself) | |
+| `spy:guess` (the caught spy picks one of 8 words) | |
 
 Every request gets an acknowledgement: `{ ok: true, data }` or `{ ok: false, error }`.
 
@@ -365,10 +399,46 @@ Every request gets an acknowledgement: `{ ok: true, data }` or `{ ok: false, err
 - **DailyResult**: `dateKey`, `playerName`, `total` and `botTotal` (both worked out by the
   server), and the `moves` (so a score can be checked again). Unique per (day, lower-case name).
 
+- **SpyWord**: `word`, `categorySlug`, `similar` (3–12 similar words, used for Undercover and
+  the spy's guess). Unique per (category, word), ignoring case.
+
 No images or logos anywhere: items are names and text, shown with an emoji or a
 generated initials avatar.
 
-## How the game works
+## How Spy works
+
+**Rules.** 3–10 players, 1–3 spies (at most a third of the players). Everyone but the spies
+gets the secret word; spies are told "You are the spy" and the category. With **Undercover**
+on, spies get a similar word instead and nobody is told their role. A random player gives the
+first clue, then turns go round the table, 1–3 times before each vote. The most votes is out
+and their role is shown; a tie puts nobody out. A caught spy picks the word from 8 options,
+and a right guess wins it for the spies. Citizens win when every spy is out; spies win once
+they're as many as the citizens.
+
+**Points** (added up across rematches): citizen +1 for a vote on a spy, spy +2 for every vote
+they survive, +3 for a right guess.
+
+**Rule details:** a clue is only checked against the word that player was given
+(so a spy is never told they hit the real word); online votes have 60s and anyone who hasn't
+voted abstains; a missed clue shows as "—"; spies don't know each other; an Undercover spy who
+is caught learns their role and still gets the guess; the Random category's name is shown to
+everyone.
+
+**Nobody sees what they shouldn't.** The full Spy game exists only on the server (or on the
+one phone in pass-and-play). Everyone gets `SpyPublicState`, which has no secret word until
+the game is over and no role until a player is out. Each player's own word or role goes in
+`spy:private`, sent only to that player's sockets; the 8 guess options go only to the caught
+spy. A socket test plays a whole game and checks that the spy's socket never receives the
+word before the end. Every Spy event is checked with zod, and clues that are empty, longer
+than one word or contain your own word are refused.
+
+**Word data.** `server/seed/spy/*.json`: 14 categories (Animals, Fruits, Food, Indian Food,
+Places, Countries, Indian Cities, Sports, Objects, Transport, Professions, Movies (Bollywood),
+Brands, School Things), 50+ words each with 3+ similar words, checked by a seed test.
+Pass-and-play asks the API and falls back to the same files bundled into the app, one small
+chunk per category.
+
+## How Budget Draft works
 
 ### The budget rule
 
