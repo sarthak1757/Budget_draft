@@ -30,8 +30,9 @@ export function serializeRoom(room: Room): string {
 // with the old process), the clocks restart with a grace period, and the host
 // keeps the role for that long so they can get back first.
 export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_GRACE_MS): Room {
-  const saved = JSON.parse(data) as Omit<Room, "kickedIds"> & { kickedIds: string[] };
-  const room: Room = { ...saved, kickedIds: new Set(saved.kickedIds) };
+  const saved = JSON.parse(data) as Omit<Room, "kickedIds" | "gameType"> & { kickedIds: string[]; gameType?: Room["gameType"] };
+  // Snapshots written before GameVerse have no gameType: they're all Budget Draft rooms.
+  const room: Room = { ...saved, gameType: saved.gameType ?? "budget-draft", kickedIds: new Set(saved.kickedIds) };
   for (const player of room.players) {
     player.isConnected = false;
   }

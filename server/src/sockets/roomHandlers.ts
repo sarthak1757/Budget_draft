@@ -21,6 +21,7 @@ import {
   addSpectator,
   findRoomPlayer,
   findSpectator,
+  hasStarted,
   markPlayerConnected,
   removePlayer,
   removeSpectator,
@@ -88,7 +89,7 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
     } else if (returningSpectator) {
       joinedId = returningSpectator.id;
       setSpectatorConnected(room, joinedId, true);
-    } else if (room.game !== null) {
+    } else if (hasStarted(room)) {
       // The game already started: watch it, and play from the next rematch.
       joinedId = randomUUID();
       const error = addSpectator(room, { id: joinedId, name: playerName, avatar });
@@ -126,11 +127,15 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       reply({ ok: false, error: "You're not in a room" });
       return;
     }
+    if (room.gameType !== "budget-draft") {
+      reply({ ok: false, error: "This room plays a different game" });
+      return;
+    }
     if (room.hostId !== socket.data.playerId) {
       reply({ ok: false, error: "Only the host can change settings" });
       return;
     }
-    if (room.game !== null) {
+    if (hasStarted(room)) {
       reply({ ok: false, error: "Settings are locked once the game starts" });
       return;
     }
@@ -167,11 +172,15 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       reply({ ok: false, error: "You're not in a room" });
       return;
     }
+    if (room.gameType !== "budget-draft") {
+      reply({ ok: false, error: "This room plays a different game" });
+      return;
+    }
     if (room.hostId !== socket.data.playerId) {
       reply({ ok: false, error: "Only the host can change settings" });
       return;
     }
-    if (room.game !== null) {
+    if (hasStarted(room)) {
       reply({ ok: false, error: "Settings are locked once the game starts" });
       return;
     }
@@ -196,7 +205,7 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       reply({ ok: false, error: "Only the host can set a PIN" });
       return;
     }
-    if (room.game !== null) {
+    if (hasStarted(room)) {
       reply({ ok: false, error: "The PIN can only be changed in the lobby" });
       return;
     }
@@ -218,7 +227,7 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       reply({ ok: false, error: "You're not in a room" });
       return;
     }
-    if (room.game !== null) {
+    if (hasStarted(room)) {
       reply({ ok: false, error: "The game has already started" });
       return;
     }
@@ -286,7 +295,7 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       reply({ ok: false, error: "You're not in a room" });
       return;
     }
-    if (room.game !== null) {
+    if (hasStarted(room)) {
       reply({ ok: false, error: "Avatars can only be changed in the lobby" });
       return;
     }
@@ -358,7 +367,7 @@ function leaveCurrentRoom(socket: GameSocket, ctx: SocketContext): void {
   }
   if (findSpectator(room, playerId)) {
     removeSpectator(room, playerId);
-  } else if (room.game === null) {
+  } else if (!hasStarted(room)) {
     removePlayer(room, playerId, ctx.now());
   } else {
     markPlayerConnected(room, playerId, false, ctx.now());
@@ -380,7 +389,7 @@ function hostLobbyTarget(socket: GameSocket, ctx: SocketContext, payload: unknow
   if (room.hostId !== socket.data.playerId) {
     return "Only the host can do that";
   }
-  if (room.game !== null) {
+  if (hasStarted(room)) {
     return "Only in the lobby";
   }
   if (!findRoomPlayer(room, parsed.data.playerId)) {

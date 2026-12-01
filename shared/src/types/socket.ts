@@ -1,6 +1,7 @@
 import type { GameResults, GameSettings, PublicGameState } from "./game";
 import type { PublicItem } from "./item";
-import type { AvatarId } from "../games/budget-draft/avatars";
+import type { Ack, ChatMessage, LobbyPlayer, Reaction, Spectator } from "./lobby";
+import type { GameType } from "../lobby/gameTypes";
 import type { SeriesLength, SeriesState } from "../games/budget-draft/series";
 import type {
   GameSettingsPayload,
@@ -17,35 +18,11 @@ import type {
   VoteCastPayload,
 } from "../schemas";
 
-export interface LobbyPlayer {
-  id: string;
-  name: string;
-  isConnected: boolean;
-  isHost: boolean;
-  isReady: boolean; // tapped "Ready" in the lobby
-  avatar: AvatarId;
-}
-
-export interface ChatMessage {
-  id: number;
-  playerId: string;
-  playerName: string;
-  text: string;
-}
-
-// Someone who joined after the game started. They watch the same public
-// board as the players (no pool, no hidden ratings) and get a seat on Rematch.
-export interface Spectator {
-  id: string;
-  name: string;
-  isConnected: boolean;
-  avatar: AvatarId;
-}
-
 // Everything a client needs to draw the lobby or the game.
 // `game` is PublicGameState, so a full GameState (with the pool) can't be put here.
 export interface RoomSnapshot {
   code: string;
+  gameType: GameType;
   hostId: string | null; // null mid-game if the host left (the game keeps running)
   players: LobbyPlayer[];
   spectators: Spectator[];
@@ -59,10 +36,6 @@ export interface RoomSnapshot {
   series: SeriesState | null; // the running (or just finished) series; null for single games
   hasPin: boolean; // private room: newcomers need the PIN (which is never sent to clients)
 }
-
-// Every client request gets a reply through a Socket.io acknowledgement callback.
-export type AckResponse<T> = { ok: true; data: T } | { ok: false; error: string };
-export type Ack<T> = (response: AckResponse<T>) => void;
 
 export interface ClientToServerEvents {
   "room:join": (payload: RoomJoinPayload, ack: Ack<{ playerId: string; room: RoomSnapshot }>) => void;
@@ -89,13 +62,6 @@ export interface ClientToServerEvents {
   "turn:peek": (payload: PeekPayload, ack: Ack<{ item: PublicItem }>) => void;
   "vote:cast": (payload: VoteCastPayload, ack: Ack<null>) => void;
   "reaction:send": (payload: ReactionPayload, ack: Ack<null>) => void;
-}
-
-export interface Reaction {
-  id: number; // unique per server, so the client can animate each one separately
-  playerId: string;
-  playerName: string;
-  emoji: ReactionPayload["emoji"];
 }
 
 export interface ServerToClientEvents {

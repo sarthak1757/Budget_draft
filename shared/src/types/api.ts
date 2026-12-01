@@ -1,3 +1,4 @@
+import type { GameType } from "../lobby/gameTypes";
 import type { AvatarId } from "../games/budget-draft/avatars";
 import type { CsvLineError } from "../games/budget-draft/itemCsv";
 import type { DraftStyle, GameMode, Phase } from "./game";
@@ -24,6 +25,7 @@ export interface CreateRoomResponse {
 
 export interface RoomInfo {
   code: string;
+  gameType: GameType;
   categorySlug: string;
   phase: "lobby" | Phase;
   playerCount: number;

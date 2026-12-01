@@ -2,7 +2,7 @@ import {
   CUSTOM_CATEGORY_SLUG,
   firstFreeAvatar,
   DEFAULT_SETTINGS,
-  MAX_PLAYERS,
+  MAX_PLAYERS_BY_GAME,
   CHAT_COOLDOWN_MS,
   CHAT_HISTORY,
   MAX_SPECTATORS,
@@ -17,6 +17,7 @@ import {
   type GameResults,
   type GameSettings,
   type GameState,
+  type GameType,
   type Item,
   type LobbyPlayer,
   type OnlineTimers,
@@ -43,6 +44,7 @@ export interface RoomPlayer {
 
 export interface Room {
   code: string;
+  gameType: GameType; // fixed when the room is created
   hostId: string | null;
   players: RoomPlayer[]; // in join order
   spectators: Spectator[]; // joined mid-game; seated on Rematch
@@ -77,9 +79,11 @@ export function createRoom(
   now: number,
   timerOverride: OnlineTimers | null = null,
   customItems: Item[] | null = null,
+  gameType: GameType = "budget-draft",
 ): Room {
   return {
     code,
+    gameType,
     hostId: null, // the first player to join becomes host
     players: [],
     spectators: [],
@@ -166,6 +170,22 @@ export function findRoomPlayer(room: Room, playerId: string): RoomPlayer | undef
   return undefined;
 }
 
+// ---- Game-agnostic state ----
+
+// True once a game has been dealt (also on its results screen): the lobby is closed.
+export function hasStarted(room: Room): boolean {
+  return room.game !== null;
+}
+
+// True while a game is being played (not in the lobby, not on the results).
+export function isRunning(room: Room): boolean {
+  return room.game !== null && room.game.phase !== "finished";
+}
+
+export function maxPlayers(room: Room): number {
+  return MAX_PLAYERS_BY_GAME[room.gameType];
+}
+
 // ---- Spectators ----
 
 export function findSpectator(room: Room, id: string): Spectator | undefined {
@@ -224,7 +244,7 @@ export function removeSpectator(room: Room, id: string): void {
 // Before a rematch: connected spectators take the free seats, in the order
 // they arrived. Whoever doesn't fit keeps watching.
 export function seatSpectators(room: Room): void {
-  let seats = MAX_PLAYERS - countConnected(room);
+  let seats = maxPlayers(room) - countConnected(room);
   const stillWatching: Spectator[] = [];
   for (const spectator of room.spectators) {
     if (spectator.isConnected && seats > 0) {
@@ -256,10 +276,10 @@ export function roomPhase(room: Room): RoomInfo["phase"] {
 
 // Adds a brand-new player in the lobby. Returns an error message, or null on success.
 export function addPlayer(room: Room, player: { id: string; name: string; avatar?: AvatarId | undefined }, now: number): string | null {
-  if (room.game !== null) {
+  if (hasStarted(room)) {
     return "This game has already started";
   }
-  if (room.players.length >= MAX_PLAYERS) {
+  if (room.players.length >= maxPlayers(room)) {
     return "This room is full";
   }
   const taken = nameTaken(room, player.name);
@@ -313,7 +333,7 @@ export function removePlayer(room: Room, playerId: string, now: number): void {
 // actually here, otherwise nobody could press Start or Rematch. Mid-game the
 // server runs everything, so the host doesn't matter and we leave it alone.
 export function passHostIfNeeded(room: Room, now: number): void {
-  if (room.game !== null && room.game.phase !== "finished") {
+  if (isRunning(room)) {
     return;
   }
   if (room.hostGraceUntil !== null && now < room.hostGraceUntil) {
@@ -364,6 +384,7 @@ export function toRoomSnapshot(room: Room): RoomSnapshot {
   }
   return {
     code: room.code,
+    gameType: room.gameType,
     hostId: room.hostId,
     players,
     spectators: room.spectators.map((spectator) => ({ ...spectator })),
@@ -383,12 +404,13 @@ export function toRoomSnapshot(room: Room): RoomSnapshot {
 export function toRoomInfo(room: Room): RoomInfo {
   return {
     code: room.code,
+    gameType: room.gameType,
     categorySlug: room.settings.categorySlug,
     phase: roomPhase(room),
     playerCount: room.players.length,
-    maxPlayers: MAX_PLAYERS,
-    joinable: room.game === null && room.players.length < MAX_PLAYERS,
-    watchable: room.game !== null && room.spectators.length < MAX_SPECTATORS,
+    maxPlayers: maxPlayers(room),
+    joinable: !hasStarted(room) && room.players.length < maxPlayers(room),
+    watchable: hasStarted(room) && room.spectators.length < MAX_SPECTATORS,
     requiresPin: room.pin !== null,
   };
 }
@@ -422,7 +444,7 @@ export function addChatMessage(room: Room, playerId: string, text: string, now: 
   if (!player) {
     return "You're not in this room";
   }
-  if (room.game !== null) {
+  if (hasStarted(room)) {
     return "Chat is only open in the lobby";
   }
   const last = room.lastChatAt[playerId];

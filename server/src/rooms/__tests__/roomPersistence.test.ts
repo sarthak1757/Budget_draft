@@ -43,6 +43,15 @@ describe("room snapshots", () => {
     expect(revived.hostId).toBe("b");
   });
 
+  it("treats a snapshot saved before GameVerse (no gameType) as a Budget Draft room", () => {
+    const room = createRoom("OLD123", "football", 1000);
+    addPlayer(room, { id: "p1", name: "Ana" }, 1000);
+    const { gameType: _dropped, ...legacy } = JSON.parse(serializeRoom(room)) as Record<string, unknown>;
+    const revived = reviveRoom(JSON.stringify(legacy), 5000);
+    expect(revived.gameType).toBe("budget-draft");
+    expect(revived.players[0]?.name).toBe("Ana");
+  });
+
   it("saves at most once per throttle window, always the latest state", async () => {
     vi.useFakeTimers();
     try {

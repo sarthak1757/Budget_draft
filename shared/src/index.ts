@@ -1,6 +1,8 @@
 export * from "./types/item";
 export * from "./types/game";
+export * from "./types/lobby";
 export * from "./types/socket";
+export * from "./lobby/gameTypes";
 export * from "./types/api";
 export * from "./schemas";
 
