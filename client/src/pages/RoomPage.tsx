@@ -2,6 +2,7 @@ import { Eye, RotateCcw } from "lucide-react";
 import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
 import {
+  gamePath,
   getCurrentPlayerId,
   isSeriesOver,
   PIN_REQUIRED_ERROR,
@@ -28,6 +29,7 @@ import { getStoredName } from "../lib/playerStorage";
 import { useAsync } from "../lib/useAsync";
 import { useOnlineStore } from "../store/onlineStore";
 import { BD } from "../lib/routes";
+import { SpyRoomView } from "./spy/SpyRoomView";
 
 export function RoomPage() {
   const code = (useParams().code ?? "").toUpperCase();
@@ -58,8 +60,9 @@ export function RoomPage() {
   }
 
   async function handleLeave() {
+    const home = gamePath(store.room?.gameType ?? "budget-draft");
     await store.leaveRoom();
-    void navigate(BD);
+    void navigate(home);
   }
 
   if (store.kicked) {
@@ -100,19 +103,23 @@ export function RoomPage() {
 
   return (
     <PageShell>
-      <RoomContent
-        room={room}
-        playerId={store.playerId}
-        categories={categories.status === "ready" ? categories.data : []}
-        busy={store.busy}
-        onLeave={handleLeave}
-      />
+      {room.gameType === "spy" ? (
+        <SpyRoomView room={room} playerId={store.playerId} busy={store.busy} onLeave={() => void handleLeave()} />
+      ) : (
+        <RoomContent
+          room={room}
+          playerId={store.playerId}
+          categories={categories.status === "ready" ? categories.data : []}
+          busy={store.busy}
+          onLeave={handleLeave}
+        />
+      )}
       {store.actionError && (
         <p role="alert" className="mt-4 text-center">
           <UrgentNote>{store.actionError}</UrgentNote>
         </p>
       )}
-      {room.game !== null && !isSpectator(room, store.playerId) && (
+      {(room.game !== null || (room.spy?.game ?? null) !== null) && !isSpectator(room, store.playerId) && (
         <div className="mt-6">
           <ReactionBar onReact={store.react} />
         </div>

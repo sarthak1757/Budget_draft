@@ -28,6 +28,7 @@ const StyleGuidePage = lazyNamed(() => import("./pages/StyleGuidePage"), "StyleG
 const SpyHomePage = lazyNamed(() => import("./pages/spy/SpyHomePage"), "SpyHomePage");
 const SpySetupPage = lazyNamed(() => import("./pages/spy/SpySetupPage"), "SpySetupPage");
 const SpyLocalGamePage = lazyNamed(() => import("./pages/spy/SpyLocalGamePage"), "SpyLocalGamePage");
+const SpyCreateRoomPage = lazyNamed(() => import("./pages/spy/SpyCreateRoomPage"), "SpyCreateRoomPage");
 const HowToPlay = lazyNamed(() => import("./components/HowToPlay"), "HowToPlay");
 
 export function App() {
@@ -72,6 +73,8 @@ export function App() {
                 <Route index element={<SpyHomePage />} />
                 <Route path="setup" element={<SpySetupPage />} />
                 <Route path="play" element={<SpyLocalGamePage />} />
+                <Route path="online" element={<SpyCreateRoomPage />} />
+                <Route path="room/:code" element={<RoomPage />} />
               </Route>
               {LEGACY_BUDGET_DRAFT_PATHS.map((path) => (
                 <Route key={path} path={path} element={<LegacyRedirect />} />

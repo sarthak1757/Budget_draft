@@ -7,6 +7,8 @@ import type {
   ReactionPayload,
   RoomSnapshot,
   SeriesLength,
+  SpyPrivateView,
+  SpySettings,
   TurnActionPayload,
   TurnMove,
 } from "@budget-draft/shared";
@@ -47,6 +49,8 @@ interface OnlineStore {
   // and the PIN this host set, so they can read it out to friends.
   joinPin: string | null;
   hostPin: string | null;
+  // Spy: this player's own word or role, sent only to them ("spy:private").
+  spyView: SpyPrivateView | null;
 
   enterRoom: (code: string, name: string) => void;
   // From the join page, before opening the room: the PIN to join with.
@@ -69,6 +73,10 @@ interface OnlineStore {
   vote: (targetPlayerId: string) => Promise<void>;
   react: (emoji: ReactionPayload["emoji"]) => void;
   clearActionError: () => void;
+  spySettings: (settings: SpySettings) => Promise<void>;
+  spyClue: (text: string) => Promise<boolean>; // true once the server accepted it
+  spyVote: (targetId: string) => Promise<void>;
+  spyGuess: (word: string) => Promise<void>;
 }
 
 // The server owns the game. This store just mirrors the latest snapshot it
@@ -221,6 +229,9 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
       set({ kicked: true, room: null, reactions: [] });
     }
   });
+  socket.on("spy:private", (view) => {
+    set({ spyView: view });
+  });
   socket.on("game:state", (game) => {
     const room = get().room;
     if (room) set({ room: { ...room, game } });
@@ -254,6 +265,7 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
     kicked: false,
     joinPin: null,
     hostPin: null,
+    spyView: null,
 
     prepareJoinPin: (pin) => set({ joinPin: pin }),
 
@@ -298,6 +310,7 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
       set({
         code: null,
         playerId: null,
+        spyView: null,
         room: null,
         connection: "idle",
         joinError: null,
@@ -332,6 +345,13 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
     },
     startGame: () => run(() => socket.emitWithAck("game:start")),
     rematch: () => run(() => socket.emitWithAck("game:rematch")),
+    spySettings: (settings) => run(() => socket.emitWithAck("spy:settings", settings)),
+    spyClue: async (text) => {
+      await run(() => socket.emitWithAck("spy:clue", { text }));
+      return get().actionError === null;
+    },
+    spyVote: (targetId) => run(() => socket.emitWithAck("spy:vote", { targetId })),
+    spyGuess: (word) => run(() => socket.emitWithAck("spy:guess", { word })),
     act: (move) => {
       const roundNumber = get().room?.game?.roundNumber ?? 0;
       let payload: TurnActionPayload;

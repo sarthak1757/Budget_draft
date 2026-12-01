@@ -1,13 +1,15 @@
 import { Check, Crown, Lock, Share2, UserX } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import {
-  MAX_PLAYERS,
+  MAX_PLAYERS_BY_GAME,
   MAX_SLOTS,
   MIN_HUMANS_FOR_VOTE,
   MIN_SLOTS,
+  SPY_MIN_PLAYERS,
   type AvatarId,
   type Category,
+  type GameType,
   type RoomSnapshot,
   type SeriesLength,
 } from "@budget-draft/shared";
@@ -41,7 +43,12 @@ interface LobbyViewProps {
   onAvatar: (avatar: AvatarId) => void;
   onStart: () => void;
   onLeave: () => void;
+  // Another game's settings (Spy). When set, it replaces Budget Draft's settings card.
+  gameSettings?: ReactNode;
 }
+
+const GAME_NAMES: Record<GameType, string> = { "budget-draft": "Budget Draft", spy: "Spy" };
+const MIN_TO_START: Record<GameType, number> = { "budget-draft": 2, spy: SPY_MIN_PLAYERS };
 
 export function LobbyView({
   room,
@@ -59,6 +66,7 @@ export function LobbyView({
   onAvatar,
   onStart,
   onLeave,
+  gameSettings,
 }: LobbyViewProps) {
   const [pickingAvatar, setPickingAvatar] = useState(false);
   // The player whose host controls (Make host / Remove) are open.
@@ -75,6 +83,7 @@ export function LobbyView({
   const managing = room.players.find((player) => player.id === managingId);
   const inviteLink = `${window.location.origin}/join/${room.code}`;
   const settings = room.settings;
+  const minToStart = MIN_TO_START[room.gameType];
   // The rows slide up into a gap with a layout animation. RoomPage starts
   // that download; if the rows were already showing when it arrived, they
   // mount again to pick it up (initial={false}: no entrance plays, so it's invisible).
@@ -86,7 +95,8 @@ export function LobbyView({
   async function shareLink() {
     if (canShare) {
       try {
-        await navigator.share({ title: "Budget Draft", text: `Join my Budget Draft room: ${room.code}`, url: inviteLink });
+        const gameName = GAME_NAMES[room.gameType];
+        await navigator.share({ title: gameName, text: `Join my ${gameName} room: ${room.code}`, url: inviteLink });
         return;
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") {
@@ -141,7 +151,7 @@ export function LobbyView({
 
       <Card className="grid gap-5">
         <CardTitle>
-          Players ({room.players.length}/{MAX_PLAYERS})
+          Players ({room.players.length}/{MAX_PLAYERS_BY_GAME[room.gameType]})
         </CardTitle>
         {/* New players slide in; someone who leaves or is removed fades out
             and the rows below slide up into the gap. */}
@@ -220,67 +230,71 @@ export function LobbyView({
 
       <Card className="grid gap-5">
         <CardTitle>Settings{!isHost && " · host decides"}</CardTitle>
-        {room.customItemCount !== null ? (
-          <p className="flex items-baseline justify-between gap-4">
-            <Label>Category</Label>
-            <span className="display-serif text-2xl text-ivory">Custom list · {room.customItemCount} items</span>
-          </p>
-        ) : isHost ? (
-          <label className="flex items-center justify-between gap-4">
-            <Label>Category</Label>
-            <select
-              value={settings.categorySlug}
-              onChange={(event) => onChangeSettings({ ...settings, categorySlug: event.target.value })}
+        {gameSettings ?? (
+          <>
+            {room.customItemCount !== null ? (
+              <p className="flex items-baseline justify-between gap-4">
+                <Label>Category</Label>
+                <span className="display-serif text-2xl text-ivory">Custom list · {room.customItemCount} items</span>
+              </p>
+            ) : isHost ? (
+              <label className="flex items-center justify-between gap-4">
+                <Label>Category</Label>
+                <select
+                  value={settings.categorySlug}
+                  onChange={(event) => onChangeSettings({ ...settings, categorySlug: event.target.value })}
+                  disabled={busy}
+                  className={`${INPUT_CLASS} min-h-11 w-auto bg-ink-raised`}
+                >
+                  {categories.map((c) => (
+                    <option key={c.slug} value={c.slug}>
+                      {c.emoji} {c.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : (
+              <p className="flex items-baseline justify-between gap-4">
+                <Label>Category</Label>
+                <span className="display-serif text-2xl text-ivory">
+                  {category ? `${category.emoji} ${category.name}` : settings.categorySlug}
+                </span>
+              </p>
+            )}
+            <SeriesPicker bestOf={room.bestOf} isHost={isHost} disabled={busy} onPick={onBestOf} />
+            <Stepper
+              label="Budget"
+              value={settings.startingBudget}
+              min={5}
+              max={50}
+              format={(v) => `$${v}`}
+              disabled={!isHost || busy}
+              onChange={(value) => onChangeSettings({ ...settings, startingBudget: value })}
+            />
+            <Stepper
+              label="Slots"
+              value={settings.slotCount}
+              min={MIN_SLOTS}
+              max={MAX_SLOTS}
+              disabled={!isHost || busy}
+              onChange={(value) => onChangeSettings({ ...settings, slotCount: value })}
+            />
+            <RulesPanel
+              settings={settings}
+              categoryRoles={category ? category.roles : []}
+              disabled={!isHost || busy}
+              onChange={onChangeSettings}
+            />
+            <TimerSettings
+              settings={settings}
+              isHost={isHost}
               disabled={busy}
-              className={`${INPUT_CLASS} min-h-11 w-auto bg-ink-raised`}
-            >
-              {categories.map((c) => (
-                <option key={c.slug} value={c.slug}>
-                  {c.emoji} {c.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : (
-          <p className="flex items-baseline justify-between gap-4">
-            <Label>Category</Label>
-            <span className="display-serif text-2xl text-ivory">
-              {category ? `${category.emoji} ${category.name}` : settings.categorySlug}
-            </span>
-          </p>
+              // Online rooms have no bots, so everyone here is a human voter.
+              showVote={room.players.length >= MIN_HUMANS_FOR_VOTE}
+              onChange={onChangeSettings}
+            />
+          </>
         )}
-        <SeriesPicker bestOf={room.bestOf} isHost={isHost} disabled={busy} onPick={onBestOf} />
-        <Stepper
-          label="Budget"
-          value={settings.startingBudget}
-          min={5}
-          max={50}
-          format={(v) => `$${v}`}
-          disabled={!isHost || busy}
-          onChange={(value) => onChangeSettings({ ...settings, startingBudget: value })}
-        />
-        <Stepper
-          label="Slots"
-          value={settings.slotCount}
-          min={MIN_SLOTS}
-          max={MAX_SLOTS}
-          disabled={!isHost || busy}
-          onChange={(value) => onChangeSettings({ ...settings, slotCount: value })}
-        />
-        <RulesPanel
-          settings={settings}
-          categoryRoles={category ? category.roles : []}
-          disabled={!isHost || busy}
-          onChange={onChangeSettings}
-        />
-        <TimerSettings
-          settings={settings}
-          isHost={isHost}
-          disabled={busy}
-          // Online rooms have no bots, so everyone here is a human voter.
-          showVote={room.players.length >= MIN_HUMANS_FOR_VOTE}
-          onChange={onChangeSettings}
-        />
       </Card>
 
       <PillButton
@@ -295,11 +309,11 @@ export function LobbyView({
       <p className="text-center" aria-live="polite">
         <Label>
           {readyCount} of {connectedCount} ready
-          {connectedCount >= 2 && allReady && !isHost && " · waiting for the host to start…"}
+          {connectedCount >= minToStart && allReady && !isHost && " · waiting for the host to start…"}
         </Label>
       </p>
       {isHost && (
-        <PillButton className="py-4 text-lg" disabled={busy || connectedCount < 2 || !allReady} onClick={onStart}>
+        <PillButton className="py-4 text-lg" disabled={busy || connectedCount < minToStart || !allReady} onClick={onStart}>
           {allReady ? "Start game" : "Waiting for everyone to be ready"}
         </PillButton>
       )}

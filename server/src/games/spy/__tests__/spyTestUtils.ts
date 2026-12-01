@@ -82,6 +82,17 @@ export const game = (s: Seat) => {
 export const spiesOf = (seats: Seat[]) => seats.filter((s) => s.view?.word === null || s.view?.role === "spy");
 export const secretOf = (seats: Seat[]) => seats.find((s) => s.view?.role === "citizen")?.view?.word ?? "";
 
+// Every seat has received the same latest state as the first one, so a test
+// can read any seat's snapshot without racing the broadcast.
+function inSync(seats: Seat[]): boolean {
+  const key = (s: Seat) => {
+    const g = s.room.spy?.game;
+    return g ? `${g.phase}|${g.round}|${g.clues.length}|${g.voteResults.length}|${g.votedIds.length}` : "lobby";
+  };
+  const first = key(seats[0] as Seat);
+  return seats.every((s) => key(s) === first);
+}
+
 // Everyone gives a clue in turn until the vote starts.
 export async function playClues(seats: Seat[]): Promise<void> {
   const watcher = seats[0] as Seat;
@@ -94,6 +105,7 @@ export async function playClues(seats: Seat[]): Promise<void> {
     if (!res.ok) throw new Error(res.error);
     await waitFor(() => game(watcher).clues.length > before);
   }
+  await waitFor(() => inSync(seats));
 }
 
 export async function voteAll(seats: Seat[], targetFor: (voter: Seat) => string): Promise<void> {
@@ -107,4 +119,5 @@ export async function voteAll(seats: Seat[], targetFor: (voter: Seat) => string)
     if (!res.ok) throw new Error(res.error);
   }
   await waitFor(() => game(watcher).voteResults.length > results || game(watcher).round > round);
+  await waitFor(() => inSync(seats));
 }
