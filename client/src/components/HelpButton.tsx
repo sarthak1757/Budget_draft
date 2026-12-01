@@ -1,11 +1,13 @@
 import { CircleHelp } from "lucide-react";
+import type { GameType } from "@budget-draft/shared";
 import { useShortcuts } from "../lib/shortcuts";
 import { useHelpStore } from "../store/helpStore";
 import { ICON_STROKE } from "./brand/primitives";
 
 // The "?" in the header. Pressing ? on a keyboard opens it too.
-export function HelpButton() {
-  const show = useHelpStore((store) => store.show);
+export function HelpButton({ game }: { game: GameType }) {
+  const showCards = useHelpStore((store) => store.show);
+  const show = () => showCards(game);
   useShortcuts({ "?": show });
   return (
     <button

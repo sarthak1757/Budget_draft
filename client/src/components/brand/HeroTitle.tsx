@@ -10,9 +10,10 @@ const WORD_CLASS =
 // not every time you come back to it.
 let lettersHavePlayed = false;
 
-// "Budget" / "Draft" split around a chrome blob. The blob sits BEHIND the
+// Two words (default "Budget" / "Draft") split around a chrome blob. The blob sits BEHIND the
 // letters (z-0) and peeks out to the right, so every letter stays readable.
-export function HeroTitle() {
+export function HeroTitle({ words = ["Budget", "Draft"] }: { words?: [string, string] }) {
+  const [first, second] = words;
   const [riseIn] = useState(() => !lettersHavePlayed);
   useEffect(() => {
     lettersHavePlayed = true;
@@ -22,12 +23,12 @@ export function HeroTitle() {
     <div className="relative">
       <ParallaxBlob />
       <h1>
-        <span className="sr-only">Budget Draft</span>
+        <span className="sr-only">{`${first} ${second}`}</span>
         <span aria-hidden className={WORD_CLASS}>
-          <Letters word="Budget" startAt={0} riseIn={riseIn} />
+          <Letters word={first} startAt={0} riseIn={riseIn} />
         </span>
         <span aria-hidden className={`${WORD_CLASS} pl-[18vw] sm:pl-56`}>
-          <Letters word="Draft" startAt={6} riseIn={riseIn} />
+          <Letters word={second} startAt={first.length} riseIn={riseIn} />
         </span>
       </h1>
     </div>

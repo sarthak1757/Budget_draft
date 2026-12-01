@@ -8,6 +8,7 @@ import { apiRequest } from "../lib/api";
 import { fetchCategories } from "../lib/categories";
 import { useAsync } from "../lib/useAsync";
 import { categoryLabel, formatPlayedAt } from "./MyGamesPage";
+import { BD } from "../lib/routes";
 
 // One saved game: every player's final team and score.
 export function GameDetailPage() {
@@ -21,7 +22,7 @@ export function GameDetailPage() {
   }, [id]);
 
   return (
-    <PageShell title="Final teams" backTo="/games">
+    <PageShell title="Final teams" backTo={`${BD}/games`}>
       {data.status === "loading" && <Spinner label="Loading the game…" />}
       {data.status === "error" && <ErrorBox message={data.message} onRetry={data.retry} />}
       {data.status === "ready" && <GameDetail game={data.data.game} categories={data.data.categories} />}

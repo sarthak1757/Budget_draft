@@ -1,4 +1,5 @@
 import { Scale, ShoppingBag, Trophy, Wallet, type LucideIcon } from "lucide-react";
+import type { GameType } from "@budget-draft/shared";
 import { BENCH_RATING, DEFAULT_SETTINGS, LEFTOVER_POINTS_PER_DOLLAR, MAX_PRICE, MIN_PRICE } from "@budget-draft/shared";
 
 export interface HelpCard {
@@ -33,6 +34,11 @@ export const HOW_TO_PLAY_CARDS: HelpCard[] = [
     text: `Your score is the total rating of your team, plus ${LEFTOVER_POINTS_PER_DOLLAR} point per dollar left over. Slots still empty at the end get a bench player rated ${BENCH_RATING}.`,
   },
 ];
+
+// Each game's cards. A game without its own yet has none.
+export const HOW_TO_PLAY_BY_GAME: Partial<Record<GameType, HelpCard[]>> = {
+  "budget-draft": HOW_TO_PLAY_CARDS,
+};
 
 // Kept in a separate module (see howToPlaySeen.ts); re-exported for convenience.
 export { hasSeenHowToPlay, markHowToPlaySeen } from "./howToPlaySeen";

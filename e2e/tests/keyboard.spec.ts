@@ -35,10 +35,10 @@ test("the lobby and the board work from the keyboard, in a sensible order", asyn
   await prepare(host);
   await prepare(guest);
 
-  await host.goto("/new/online/fast-food");
+  await host.goto("/budget-draft/new/online/fast-food");
   await host.getByRole("textbox", { name: "Your name" }).fill("Host");
   await host.keyboard.press("Enter"); // submits the form
-  await expect(host).toHaveURL(/\/room\/[A-Z0-9]{6}$/);
+  await expect(host).toHaveURL(/\/budget-draft\/room\/[A-Z0-9]{6}$/);
   const code = host.url().split("/").pop() ?? "";
   await guest.goto(`/join/${code}`);
   await guest.getByRole("textbox", { name: "Your name" }).fill("Guest");
@@ -95,7 +95,7 @@ test("the lobby and the board work from the keyboard, in a sensible order", asyn
 
 test("pass and play hands the device over with the focus in the right place", async ({ page }) => {
   await prepare(page);
-  await page.goto("/new/local/fast-food");
+  await page.goto("/budget-draft/new/local/fast-food");
   await page.getByRole("textbox", { name: "Player 1 name" }).fill("Asha");
   await page.getByRole("textbox", { name: "Player 2 name" }).fill("Ben");
   await page.getByRole("button", { name: "Start draft" }).focus();

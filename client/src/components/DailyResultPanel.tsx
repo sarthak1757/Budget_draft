@@ -5,6 +5,7 @@ import { buildShareText, copyToClipboard, saveDailyAttempt, submitDaily } from "
 import { showToast } from "../store/toastStore";
 import { ICON_STROKE, Label, PillButton, PillLink, UrgentNote } from "./brand/primitives";
 import { Card } from "./ui";
+import { BD } from "../lib/routes";
 
 interface DailyResultPanelProps {
   game: GameState;
@@ -65,7 +66,7 @@ export function DailyResultPanel({ game, daily, total, alreadySubmitted, onSubmi
           <Share2 size={16} strokeWidth={ICON_STROKE} aria-hidden />
           Copy result
         </PillButton>
-        <PillLink to="/daily">Today's leaderboard</PillLink>
+        <PillLink to={`${BD}/daily`}>Today's leaderboard</PillLink>
       </div>
     </Card>
   );

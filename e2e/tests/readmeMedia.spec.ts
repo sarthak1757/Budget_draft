@@ -14,7 +14,7 @@ test.setTimeout(180_000);
 
 async function startGame(page: Page, names: string[]): Promise<void> {
   await prepare(page);
-  await page.goto("/new/local/fast-food");
+  await page.goto("/budget-draft/new/local/fast-food");
   for (let i = 2; i < names.length; i++) {
     await page.getByRole("button", { name: "+ Add player" }).click();
   }

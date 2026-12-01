@@ -26,6 +26,7 @@ import { getStoredAvatar, getStoredName, storeAvatar, storeName } from "../lib/p
 import { useAsync } from "../lib/useAsync";
 import { validateSetup } from "../lib/validateSetup";
 import { useLocalGameStore } from "../store/localGameStore";
+import { BD } from "../lib/routes";
 
 // Friendly names for bots, so the board doesn't read "Bot 1, Bot 2".
 const BOT_NAMES = ["RoboScout", "Moneyball", "Bargain Bot"];
@@ -58,7 +59,7 @@ export function SetupPage() {
   const [starting, setStarting] = useState(false);
 
   if (mode !== "local" && mode !== "bot") {
-    return <Navigate to="/" replace />;
+    return <Navigate to={BD} replace />;
   }
   // Saved after the check above, so TypeScript knows it's "local" or "bot" inside handleStart.
   const gameMode: "local" | "bot" = mode;
@@ -69,7 +70,7 @@ export function SetupPage() {
     const match = categories.data.find((category) => category.slug === categorySlug);
     if (!match) {
       return (
-        <PageShell title="Category not found" backTo={`/new/${mode}`}>
+        <PageShell title="Category not found" backTo={`${BD}/new/${mode}`}>
           <ErrorBox message={`There's no category called "${categorySlug}".`} />
         </PageShell>
       );
@@ -141,7 +142,7 @@ export function SetupPage() {
         storeAvatar(myAvatar);
       }
       startGame({ mode: gameMode, settings, players, items, roles: categoryRoles });
-      void navigate("/play");
+      void navigate(`${BD}/play`);
     } catch (error) {
       setProblems([error instanceof Error ? error.message : "Couldn't load items"]);
       setStarting(false);
@@ -149,7 +150,7 @@ export function SetupPage() {
   }
 
   return (
-    <PageShell title={isBotMode ? "Solo vs bots" : "Game setup"} backTo={`/new/${mode}`}>
+    <PageShell title={isBotMode ? "Solo vs bots" : "Game setup"} backTo={`${BD}/new/${mode}`}>
       {categories.status === "loading" && <Spinner />}
       {categories.status === "error" && <ErrorBox message={categories.message} onRetry={categories.retry} />}
       {categories.status === "ready" && (

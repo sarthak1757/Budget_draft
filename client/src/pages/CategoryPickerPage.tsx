@@ -6,6 +6,7 @@ import { fetchCategories } from "../lib/categories";
 import { DURATION } from "../lib/motion";
 import { parseMode } from "../lib/modes";
 import { useAsync } from "../lib/useAsync";
+import { BD } from "../lib/routes";
 
 const CARD_CLASS =
   "group grid min-h-56 content-between gap-8 rounded-[1.75rem] border p-6 transition hover:bg-ink-hover/40 hover:shadow-glow";
@@ -26,11 +27,11 @@ export function CategoryPickerPage() {
   const categories = useAsync(fetchCategories, []);
 
   if (mode === null) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={BD} replace />;
   }
 
   return (
-    <PageShell title="Pick a category" backTo="/">
+    <PageShell title="Pick a category" backTo={BD}>
       {categories.status === "loading" && <CategorySkeletons />}
       {categories.status === "error" && <ErrorBox message={categories.message} onRetry={categories.retry} />}
       {categories.status === "ready" && categories.data.length === 0 && (
@@ -43,7 +44,7 @@ export function CategoryPickerPage() {
           {categories.data.map((category, index) => (
             <Link
               key={category.slug}
-              to={`/new/${mode}/${category.slug}`}
+              to={`${BD}/new/${mode}/${category.slug}`}
               className={`${CARD_CLASS} border-mist/15 bg-ink-raised hover:border-gold`}
             >
               <span className="flex items-start justify-between">
@@ -64,7 +65,10 @@ export function CategoryPickerPage() {
             </Link>
           ))}
           {mode === "online" && (
-            <Link to={`/new/online/${CUSTOM_CATEGORY_SLUG}`} className={`${CARD_CLASS} border-dashed border-mist/50 hover:border-gold`}>
+            <Link
+              to={`${BD}/new/online/${CUSTOM_CATEGORY_SLUG}`}
+              className={`${CARD_CLASS} border-dashed border-mist/50 hover:border-gold`}
+            >
               <Label className="text-gold">Custom</Label>
               <span className="grid gap-2">
                 <span className="display-serif text-4xl text-ivory">Your own list</span>

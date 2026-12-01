@@ -8,6 +8,7 @@ import { apiRequest } from "../lib/api";
 import { fetchCategories } from "../lib/categories";
 import { getMyGames, type MyGame } from "../lib/matchHistory";
 import { useAsync } from "../lib/useAsync";
+import { BD } from "../lib/routes";
 
 interface MyGamesData {
   games: { saved: SavedGame; mine: MyGame }[];
@@ -54,14 +55,14 @@ export function MyGamesPage() {
   const data = useAsync(loadMyGames, []);
 
   return (
-    <PageShell title="My games" backTo="/">
+    <PageShell title="My games" backTo={BD}>
       <p className="mb-8 max-w-2xl text-mist">The last 20 games finished on this device. Tap one to see the final teams.</p>
       {data.status === "loading" && <Spinner label="Loading your games…" />}
       {data.status === "error" && <ErrorBox message={data.message} onRetry={data.retry} />}
       {data.status === "ready" && data.data.games.length === 0 && (
         <div className="grid justify-items-start gap-5 border-y border-mist/15 py-10">
           <p className="display-serif text-5xl text-ivory">No games yet.</p>
-          <ArrowLink to="/">Play your first draft</ArrowLink>
+          <ArrowLink to={BD}>Play your first draft</ArrowLink>
         </div>
       )}
       {data.status === "ready" && data.data.games.length > 0 && (
@@ -87,7 +88,7 @@ function GameRow({ game, mine, categories }: { game: SavedGame; mine: MyGame; ca
 
   return (
     <Link
-      to={`/games/${game.id}`}
+      to={`${BD}/games/${game.id}`}
       className="grid gap-3 rounded-[1.5rem] bg-ink-raised p-4 ring-1 ring-mist/15 transition hover:bg-ink-hover sm:p-5"
     >
       <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

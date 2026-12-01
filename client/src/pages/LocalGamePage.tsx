@@ -13,6 +13,7 @@ import { needsHandoff, whoNeedsDevice } from "../lib/handoff";
 import { loadLocalResultsPage } from "../lib/lazyPages";
 import { useBotTurns } from "../lib/useBotTurns";
 import { useLocalGameStore } from "../store/localGameStore";
+import { BD } from "../lib/routes";
 
 function findPlayer(players: PlayerState[], id: string | null): PlayerState | undefined {
   for (const player of players) {
@@ -45,16 +46,16 @@ export function LocalGamePage() {
   }, []);
 
   if (!game) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={BD} replace />;
   }
   if (game.phase === "finished") {
-    return <Navigate to="/results" replace />;
+    return <Navigate to={`${BD}/results`} replace />;
   }
 
   function quit() {
     setConfirmingQuit(false);
     reset();
-    void navigate("/");
+    void navigate(BD);
   }
 
   const quitButton = (
@@ -99,7 +100,7 @@ export function LocalGamePage() {
   if (game.phase === "voting") {
     const voter = findPlayer(game.players, whoNeedsDevice(game));
     if (!voter) {
-      return <Navigate to="/results" replace />;
+      return <Navigate to={`${BD}/results`} replace />;
     }
     return (
       <PageShell>

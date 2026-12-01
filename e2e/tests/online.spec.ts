@@ -10,17 +10,17 @@ test("two players in separate browsers play an online game", async ({ browser })
   await prepare(host);
   await prepare(guest);
 
-  await host.goto("/new/online/fast-food");
+  await host.goto("/budget-draft/new/online/fast-food");
   await host.getByRole("textbox", { name: "Your name" }).fill("Host");
   await host.getByRole("button", { name: "Create room" }).click();
-  await expect(host).toHaveURL(/\/room\/[A-Z0-9]{6}$/);
+  await expect(host).toHaveURL(/\/budget-draft\/room\/[A-Z0-9]{6}$/);
   const code = host.url().split("/").pop() ?? "";
 
   await guest.goto("/join");
   await guest.getByRole("textbox", { name: "Room code" }).fill(code);
   await guest.getByRole("textbox", { name: "Your name" }).fill("Guest");
   await guest.getByRole("button", { name: "Join", exact: true }).click();
-  await expect(guest).toHaveURL(new RegExp(`/room/${code}$`));
+  await expect(guest).toHaveURL(new RegExp(`/budget-draft/room/${code}$`));
 
   // Both seats show up in both lobbies.
   for (const page of [host, guest]) {

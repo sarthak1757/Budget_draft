@@ -6,7 +6,8 @@
 
 export const ROOM_INVITE_TITLE = "Join my Budget Draft room";
 
-const ROOM_PATH = /^\/(?:join|room)\/([A-Za-z0-9]{6})\/?$/;
+// /join/CODE, /budget-draft/room/CODE, /spy/room/CODE, and the old /room/CODE.
+const ROOM_PATH = /^\/(?:join|room|budget-draft\/room|spy\/room)\/([A-Za-z0-9]{6})\/?$/;
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

@@ -35,6 +35,6 @@ describe("NotFoundPage", () => {
     );
     expect(html).toContain("Error 404");
     expect(html).toContain('href="/join"');
-    expect(html).toContain('href="/games"');
+    expect(html).toContain('href="/budget-draft/games"');
   });
 });

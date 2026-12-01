@@ -2,6 +2,7 @@ import { Navigate, useParams } from "react-router";
 import { parseMode } from "../lib/modes";
 import { CreateRoomPage } from "./CreateRoomPage";
 import { SetupPage } from "./SetupPage";
+import { BD } from "../lib/routes";
 
 // /new/:mode/:categorySlug: local and bot games share a setup screen; online creates a room.
 export function NewGamePage() {
@@ -12,5 +13,5 @@ export function NewGamePage() {
   if (mode === "online") {
     return <CreateRoomPage />;
   }
-  return <Navigate to="/" replace />;
+  return <Navigate to={BD} replace />;
 }

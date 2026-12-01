@@ -7,6 +7,7 @@ import { PillLink } from "../components/brand/primitives";
 import { Button, PageShell } from "../components/ui";
 import { submitLocalResult } from "../lib/localResults";
 import { useLocalGameStore } from "../store/localGameStore";
+import { BD } from "../lib/routes";
 
 export function LocalResultsPage() {
   const navigate = useNavigate();
@@ -26,10 +27,10 @@ export function LocalResultsPage() {
   }, [game, resultSubmitted, markResultSubmitted, daily]);
 
   if (!game) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={BD} replace />;
   }
   if (game.phase !== "finished") {
-    return <Navigate to="/play" replace />;
+    return <Navigate to={`${BD}/play`} replace />;
   }
 
   const results = computeResults(game);
@@ -45,7 +46,7 @@ export function LocalResultsPage() {
 
   function playAgain() {
     reset();
-    void navigate(`/new/${mode}/${categorySlug}`);
+    void navigate(`${BD}/new/${mode}/${categorySlug}`);
   }
 
   return (
@@ -62,7 +63,7 @@ export function LocalResultsPage() {
                 Play again
               </Button>
             )}
-            <PillLink to="/" variant="ghost">
+            <PillLink to={BD} variant="ghost">
               <span onClick={reset}>Home</span>
             </PillLink>
           </>

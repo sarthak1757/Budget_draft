@@ -6,6 +6,7 @@ import { ErrorBox, PageShell, Spinner } from "../components/ui";
 import { apiRequest } from "../lib/api";
 import { DISTANCE, enterTransition, STAGGER } from "../lib/motion";
 import { useAsync } from "../lib/useAsync";
+import { BD } from "../lib/routes";
 
 function fetchLeaderboard(): Promise<LeaderboardEntry[]> {
   return apiRequest<LeaderboardEntry[]>("/api/leaderboard");
@@ -15,7 +16,7 @@ export function LeaderboardPage() {
   const leaderboard = useAsync(fetchLeaderboard, []);
 
   return (
-    <PageShell title="Leaderboard" backTo="/">
+    <PageShell title="Leaderboard" backTo={BD}>
       <p className="mb-8 max-w-2xl text-mist">
         Online games only. A win means the best stats score in that game (ties share the win). Best is the top score in a Classic game with
         no extras, so scores are compared fairly.
@@ -25,7 +26,7 @@ export function LeaderboardPage() {
       {leaderboard.status === "ready" && leaderboard.data.length === 0 && (
         <div className="grid justify-items-start gap-5 border-y border-mist/15 py-10">
           <p className="display-serif text-5xl text-ivory">No online games yet.</p>
-          <ArrowLink to="/new/online">Start an online room</ArrowLink>
+          <ArrowLink to={`${BD}/new/online`}>Start an online room</ArrowLink>
         </div>
       )}
       {leaderboard.status === "ready" && leaderboard.data.length > 0 && (

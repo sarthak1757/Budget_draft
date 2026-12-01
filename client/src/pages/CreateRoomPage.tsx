@@ -8,6 +8,7 @@ import { Sheet } from "../components/Sheet";
 import { Button, Card, PageShell } from "../components/ui";
 import { apiRequest } from "../lib/api";
 import { getStoredName, storeName } from "../lib/playerStorage";
+import { BD } from "../lib/routes";
 
 export function CreateRoomPage() {
   const categorySlug = useParams().categorySlug ?? "";
@@ -47,7 +48,7 @@ export function CreateRoomPage() {
     try {
       const room = await apiRequest<CreateRoomResponse>("/api/rooms", { method: "POST", body });
       storeName(parsedName.data);
-      void navigate(`/room/${room.code}`);
+      void navigate(`${BD}/room/${room.code}`);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Couldn't create the room");
       setCreating(false);
@@ -55,7 +56,7 @@ export function CreateRoomPage() {
   }
 
   return (
-    <PageShell title={isCustom ? "Create a room with your own list" : "Create a room"} backTo="/new/online">
+    <PageShell title={isCustom ? "Create a room with your own list" : "Create a room"} backTo={`${BD}/new/online`}>
       <form onSubmit={handleSubmit} className="grid max-w-md gap-4">
         <Card className="grid gap-4">
           <NameField value={name} onChange={setName} />

@@ -27,6 +27,7 @@ import { loadResultsView } from "../lib/lazyPages";
 import { getStoredName } from "../lib/playerStorage";
 import { useAsync } from "../lib/useAsync";
 import { useOnlineStore } from "../store/onlineStore";
+import { BD } from "../lib/routes";
 
 export function RoomPage() {
   const code = (useParams().code ?? "").toUpperCase();
@@ -58,12 +59,12 @@ export function RoomPage() {
 
   async function handleLeave() {
     await store.leaveRoom();
-    void navigate("/");
+    void navigate(BD);
   }
 
   if (store.kicked) {
     return (
-      <PageShell title="You were removed" backTo="/">
+      <PageShell title="You were removed" backTo={BD}>
         <p className="text-mist">The host removed you from room {code}. You can start your own game or join another room.</p>
         <div className="mt-8 grid gap-3 sm:max-w-sm">
           <Button onClick={handleLeave}>Back to home</Button>
@@ -79,7 +80,7 @@ export function RoomPage() {
 
   if (store.joinError !== null) {
     return (
-      <PageShell title="Couldn't join" backTo="/">
+      <PageShell title="Couldn't join" backTo={BD}>
         <ErrorBox message={store.joinError} />
         <ArrowLink to="/join" className="mt-6">
           Try another code
@@ -316,7 +317,7 @@ function PinPrompt({ code, error, onSubmit }: { code: string; error: string; onS
   }
 
   return (
-    <PageShell title="Private room" backTo="/">
+    <PageShell title="Private room" backTo={BD}>
       <form onSubmit={handleSubmit} className="grid max-w-md gap-4">
         <p className="text-mist">Room {code} has a PIN. Ask the host for it.</p>
         <PinField value={pin} onChange={setPin} autoFocus />

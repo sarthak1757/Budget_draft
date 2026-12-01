@@ -6,6 +6,7 @@ import { apiRequest } from "../lib/api";
 import { fetchCategories } from "../lib/categories";
 import { useAsync } from "../lib/useAsync";
 import { categoryLabel } from "./MyGamesPage";
+import { BD } from "../lib/routes";
 
 async function loadStats(): Promise<{ stats: GameStats; categories: Category[] }> {
   const [stats, categories] = await Promise.all([apiRequest<GameStats>("/api/stats"), fetchCategories().catch(() => [])]);
@@ -17,7 +18,7 @@ export function StatsPage() {
   const data = useAsync(loadStats, []);
 
   return (
-    <PageShell title="Stats" backTo="/">
+    <PageShell title="Stats" backTo={BD}>
       <p className="mb-8 max-w-2xl text-mist">
         From ranked online games only (custom lists don't count). Prices are what was really paid, after auctions and discounts.
       </p>
@@ -26,7 +27,7 @@ export function StatsPage() {
       {data.status === "ready" && data.data.stats.gamesCounted === 0 && (
         <div className="grid justify-items-start gap-5 border-y border-mist/15 py-10">
           <p className="display-serif text-5xl text-ivory">No online games yet.</p>
-          <ArrowLink to="/new/online">Start an online room</ArrowLink>
+          <ArrowLink to={`${BD}/new/online`}>Start an online room</ArrowLink>
         </div>
       )}
       {data.status === "ready" && data.data.stats.gamesCounted > 0 && (

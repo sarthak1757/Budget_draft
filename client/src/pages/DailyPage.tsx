@@ -11,6 +11,7 @@ import { copyToClipboard, getDailyAttempt, saveDailyAttempt } from "../lib/daily
 import { getStoredName, storeName } from "../lib/playerStorage";
 import { showToast } from "../store/toastStore";
 import { useLocalGameStore } from "../store/localGameStore";
+import { BD } from "../lib/routes";
 
 export function DailyPage() {
   const navigate = useNavigate();
@@ -30,7 +31,7 @@ export function DailyPage() {
     // Marked at the start, so quitting a bad game doesn't give a second try.
     saveDailyAttempt({ dateKey, finished: false, shareText: null, total: null });
     startDaily(createDailyGame(dateKey, bundledSeeds, playerName), dateKey);
-    void navigate("/play");
+    void navigate(`${BD}/play`);
   }
 
   async function share(text: string) {
@@ -39,7 +40,7 @@ export function DailyPage() {
   }
 
   return (
-    <PageShell title={`Daily Challenge #${dailyNumber(dateKey)}`} backTo="/">
+    <PageShell title={`Daily Challenge #${dailyNumber(dateKey)}`} backTo={BD}>
       <div className="grid max-w-xl gap-6">
         <Card className="grid gap-5">
           <div className="grid gap-1">

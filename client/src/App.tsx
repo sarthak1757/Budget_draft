@@ -1,6 +1,6 @@
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { Suspense, useState } from "react";
-import { Route, Routes, useLocation } from "react-router";
+import { Suspense, useEffect, useState } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router";
 import { lazyNamed } from "./lib/lazyNamed";
 import { DISTANCE, enterTransition, exitTransition } from "./lib/motion";
 import { useHelpStore } from "./store/helpStore";
@@ -8,6 +8,8 @@ import { loadLocalResultsPage } from "./lib/lazyPages";
 import { Toaster } from "./components/Toaster";
 import { CategoryPickerPage } from "./pages/CategoryPickerPage";
 import { HomePage } from "./pages/HomePage";
+import { HubPage } from "./pages/HubPage";
+import { BD, gameFromPath, LEGACY_BUDGET_DRAFT_PATHS } from "./lib/routes";
 import { LocalGamePage } from "./pages/LocalGamePage";
 import { JoinPage } from "./pages/JoinPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -27,6 +29,7 @@ const HowToPlay = lazyNamed(() => import("./components/HowToPlay"), "HowToPlay")
 
 export function App() {
   const location = useLocation();
+  useFirstVisitHelp(location.pathname);
   const leaveBy = useReducedMotion() === true ? 0 : -DISTANCE.page / 2; // reduce motion: fade only
   return (
     <>
@@ -44,21 +47,27 @@ export function App() {
           {/* While a page's code downloads: an empty page the same height, no flash. */}
           <Suspense fallback={<div className="min-h-dvh" />}>
             <Routes location={location}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/new/:mode" element={<CategoryPickerPage />} />
-              <Route path="/new/:mode/:categorySlug" element={<NewGamePage />} />
-              <Route path="/play" element={<LocalGamePage />} />
-              <Route path="/results" element={<LocalResultsPage />} />
+              <Route path="/" element={<HubPage />} />
               <Route path="/join" element={<JoinPage />} />
               <Route path="/join/:code" element={<JoinPage />} />
-              <Route path="/room/:code" element={<RoomPage />} />
-              <Route path="/daily" element={<DailyPage />} />
-              <Route path="/style-guide" element={<StyleGuidePage />} />
-              <Route path="/leaderboard" element={<LeaderboardPage />} />
-              <Route path="/stats" element={<StatsPage />} />
-              <Route path="/games" element={<MyGamesPage />} />
-              <Route path="/games/:id" element={<GameDetailPage />} />
               <Route path="/admin" element={<AdminPage />} />
+              <Route path="/style-guide" element={<StyleGuidePage />} />
+              <Route path={BD}>
+                <Route index element={<HomePage />} />
+                <Route path="new/:mode" element={<CategoryPickerPage />} />
+                <Route path="new/:mode/:categorySlug" element={<NewGamePage />} />
+                <Route path="play" element={<LocalGamePage />} />
+                <Route path="results" element={<LocalResultsPage />} />
+                <Route path="room/:code" element={<RoomPage />} />
+                <Route path="daily" element={<DailyPage />} />
+                <Route path="leaderboard" element={<LeaderboardPage />} />
+                <Route path="stats" element={<StatsPage />} />
+                <Route path="games" element={<MyGamesPage />} />
+                <Route path="games/:id" element={<GameDetailPage />} />
+              </Route>
+              {LEGACY_BUDGET_DRAFT_PATHS.map((path) => (
+                <Route key={path} path={path} element={<LegacyRedirect />} />
+              ))}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
@@ -66,6 +75,23 @@ export function App() {
       </AnimatePresence>
     </>
   );
+}
+
+// Budget Draft's pages before GameVerse: same page, now under /budget-draft.
+function LegacyRedirect() {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate to={`${BD}${pathname}${search}${hash}`} replace />;
+}
+
+// A game's how-to-play cards open by themselves on the first visit to that game.
+function useFirstVisitHelp(pathname: string) {
+  const showFirstTime = useHelpStore((store) => store.showFirstTime);
+  const game = gameFromPath(pathname);
+  useEffect(() => {
+    if (game !== null) {
+      showFirstTime(game);
+    }
+  }, [game, showFirstTime]);
 }
 
 // The how-to-play cards download the first time they open (on a first visit,

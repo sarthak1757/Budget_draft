@@ -1,6 +1,7 @@
 import { ChromeBlob } from "../components/brand/ChromeBlob";
 import { ArrowLink, Label, PillLink } from "../components/brand/primitives";
 import { PageShell } from "../components/ui";
+import { BD } from "../lib/routes";
 
 // Any address the app doesn't know (a mistyped link, an old bookmark).
 export function NotFoundPage() {
@@ -19,7 +20,7 @@ export function NotFoundPage() {
           </PillLink>
           <PillLink to="/join">Join a room</PillLink>
         </div>
-        <ArrowLink to="/games">See my games</ArrowLink>
+        <ArrowLink to={`${BD}/games`}>See my games</ArrowLink>
       </section>
     </PageShell>
   );

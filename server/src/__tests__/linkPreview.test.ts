@@ -17,6 +17,9 @@ describe("roomCodeFromPath", () => {
   it("finds the code in join and room links only", () => {
     expect(roomCodeFromPath("/join/abc123")).toBe("ABC123");
     expect(roomCodeFromPath("/room/XYZ789/")).toBe("XYZ789");
+    expect(roomCodeFromPath("/budget-draft/room/abc123")).toBe("ABC123");
+    expect(roomCodeFromPath("/spy/room/abc123")).toBe("ABC123");
+    expect(roomCodeFromPath("/budget-draft/daily")).toBeNull();
     expect(roomCodeFromPath("/join")).toBeNull();
     expect(roomCodeFromPath("/join/TOO-LONG1")).toBeNull();
     expect(roomCodeFromPath("/daily")).toBeNull();

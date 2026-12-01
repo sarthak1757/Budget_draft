@@ -8,6 +8,7 @@ import { Button, Card, PageShell } from "../components/ui";
 import { apiRequest } from "../lib/api";
 import { getStoredName, getStoredPlayerId, storeName } from "../lib/playerStorage";
 import { useOnlineStore } from "../store/onlineStore";
+import { roomPath } from "../lib/routes";
 
 // Reached from the home page (/join) or an invite link (/join/ABC123).
 export function JoinPage() {
@@ -60,7 +61,7 @@ export function JoinPage() {
       }
       useOnlineStore.getState().prepareJoinPin(pinNeeded ? pin : null);
       storeName(parsedName.data);
-      void navigate(`/room/${parsedCode.data}`);
+      void navigate(roomPath(info.gameType, parsedCode.data));
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Couldn't find that room");
       setChecking(false);

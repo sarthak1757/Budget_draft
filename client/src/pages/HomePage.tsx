@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { HeroTitle } from "../components/brand/HeroTitle";
 import { Hairline, Label, PillLink } from "../components/brand/primitives";
 import { PageShell } from "../components/ui";
+import { BD } from "../lib/routes";
 
 interface ModeOption {
   to: string;
@@ -12,22 +13,22 @@ interface ModeOption {
 
 const MODES: ModeOption[] = [
   {
-    to: "/new/local",
+    to: `${BD}/new/local`,
     title: "Pass & Play",
     description: "2–4 players on one device. Hand it over when it's someone else's turn.",
   },
   {
-    to: "/new/online",
+    to: `${BD}/new/online`,
     title: "Online Room",
     description: "Create a room and share the code. Everyone plays on their own phone.",
   },
   {
-    to: "/new/bot",
+    to: `${BD}/new/bot`,
     title: "Solo vs Bots",
     description: "Draft against 1–3 bots that hunt for value.",
   },
   {
-    to: "/daily",
+    to: `${BD}/daily`,
     title: "Daily Challenge",
     description: "Same items for everyone today. One try. Share your score.",
     tag: "Today",
@@ -76,9 +77,9 @@ export function HomePage() {
 
       <div className="mt-10 flex flex-wrap gap-3">
         <PillLink to="/join">Join with a code</PillLink>
-        <PillLink to="/leaderboard">Leaderboard</PillLink>
-        <PillLink to="/stats">Stats</PillLink>
-        <PillLink to="/games">My games</PillLink>
+        <PillLink to={`${BD}/leaderboard`}>Leaderboard</PillLink>
+        <PillLink to={`${BD}/stats`}>Stats</PillLink>
+        <PillLink to={`${BD}/games`}>My games</PillLink>
       </div>
     </PageShell>
   );

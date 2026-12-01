@@ -30,16 +30,17 @@ async function violations(page: Page) {
 
 const PAGES = [
   "/",
-  "/new/local",
-  "/new/local/fast-food",
-  "/new/bots/fast-food",
-  "/new/online",
-  "/new/online/fast-food",
+  "/budget-draft",
+  "/budget-draft/new/local",
+  "/budget-draft/new/local/fast-food",
+  "/budget-draft/new/bots/fast-food",
+  "/budget-draft/new/online",
+  "/budget-draft/new/online/fast-food",
   "/join",
-  "/daily",
-  "/leaderboard",
-  "/stats",
-  "/games",
+  "/budget-draft/daily",
+  "/budget-draft/leaderboard",
+  "/budget-draft/stats",
+  "/budget-draft/games",
   "/admin",
   "/style-guide",
   "/no-such-page",
@@ -55,7 +56,7 @@ for (const path of PAGES) {
 }
 
 test("axe: the how-to-play dialog", async ({ page }) => {
-  await page.goto("/"); // first visit: the cards open by themselves
+  await page.goto("/budget-draft"); // first visit to the game: the cards open by themselves
   await expect(page.getByRole("dialog")).toBeVisible();
   expect(await violations(page)).toEqual([]);
 });
@@ -67,7 +68,7 @@ for (const viewport of [
   test(`axe: a pass-and-play game on a ${viewport.name}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await prepare(page);
-    await page.goto("/new/local/fast-food");
+    await page.goto("/budget-draft/new/local/fast-food");
     await page.getByRole("textbox", { name: "Player 1 name" }).fill("Asha");
     await page.getByRole("textbox", { name: "Player 2 name" }).fill("Ben");
     await page.getByRole("button", { name: "Start draft" }).click();
@@ -92,10 +93,10 @@ test("axe: an online lobby, board and results", async ({ browser }) => {
   await prepare(host);
   await prepare(guest);
 
-  await host.goto("/new/online/fast-food");
+  await host.goto("/budget-draft/new/online/fast-food");
   await host.getByRole("textbox", { name: "Your name" }).fill("Host");
   await host.getByRole("button", { name: "Create room" }).click();
-  await expect(host).toHaveURL(/\/room\/[A-Z0-9]{6}$/);
+  await expect(host).toHaveURL(/\/budget-draft\/room\/[A-Z0-9]{6}$/);
   const code = host.url().split("/").pop() ?? "";
   await guest.goto(`/join/${code}`);
   await guest.getByRole("textbox", { name: "Your name" }).fill("Guest");

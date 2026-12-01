@@ -1,8 +1,47 @@
 import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
+import type { GameType } from "@budget-draft/shared";
+import { BD, SPY, gameFromPath } from "../lib/routes";
 import { HelpButton } from "./HelpButton";
 import { MuteButton } from "./MuteButton";
 import { Hairline, Label, PILL_CLASSES, UrgentNote, type PillVariant } from "./brand/primitives";
+
+const NAV_LINK_CLASS = "label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory";
+
+interface NavLinkInfo {
+  to: string;
+  label: string;
+}
+
+const HUB_LINKS: NavLinkInfo[] = [
+  { to: "/", label: "Games" },
+  { to: "/join", label: "Join a room" },
+];
+
+// The header's links for each game, shown on that game's pages.
+const GAME_NAV: Record<GameType, { name: string; home: string; tagline: string; links: NavLinkInfo[] }> = {
+  "budget-draft": {
+    name: "Budget Draft",
+    home: BD,
+    tagline: "Build the best team with $20",
+    links: [
+      { to: BD, label: "Play" },
+      { to: `${BD}/daily`, label: "Daily" },
+      { to: `${BD}/leaderboard`, label: "Leaderboard" },
+      { to: `${BD}/stats`, label: "Stats" },
+      { to: `${BD}/games`, label: "My games" },
+    ],
+  },
+  spy: {
+    name: "Spy",
+    home: SPY,
+    tagline: "One of you doesn't know the word",
+    links: [
+      { to: SPY, label: "Play" },
+      { to: "/join", label: "Join a room" },
+    ],
+  },
+};
 
 // Small building blocks shared by every page, so buttons and cards look the same everywhere.
 // They use the editorial theme tokens (see /style-guide).
@@ -31,6 +70,7 @@ export function Button({ variant = "primary", className = "", ...rest }: ButtonP
 }
 
 export function PageShell({ title, children, backTo }: { title?: string; children: ReactNode; backTo?: string }) {
+  const game = gameFromPath(useLocation().pathname);
   return (
     <div className="flex min-h-dvh flex-col">
       <a
@@ -48,31 +88,23 @@ export function PageShell({ title, children, backTo }: { title?: string; childre
             </Link>
           )}
           <Link to="/" className="display-serif inline-flex min-h-11 items-center text-2xl text-ivory">
-            Budget Draft
+            GameVerse
           </Link>
+          {game !== null && (
+            <Link to={GAME_NAV[game].home} className="label-caps hidden min-h-11 items-center text-gold sm:inline-flex">
+              {GAME_NAV[game].name}
+            </Link>
+          )}
           <nav className="ml-auto hidden items-center gap-6 sm:flex" aria-label="Main">
-            <Link to="/" className="label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory">
-              Play
-            </Link>
-            <Link to="/daily" className="label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory">
-              Daily
-            </Link>
-            <Link
-              to="/leaderboard"
-              className="label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory"
-            >
-              Leaderboard
-            </Link>
-            <Link to="/stats" className="label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory">
-              Stats
-            </Link>
-            <Link to="/games" className="label-caps inline-flex min-h-11 min-w-11 items-center justify-center text-mist hover:text-ivory">
-              My games
-            </Link>
+            {(game === null ? HUB_LINKS : GAME_NAV[game].links).map((link) => (
+              <Link key={link.to} to={link.to} className={NAV_LINK_CLASS}>
+                {link.label}
+              </Link>
+            ))}
           </nav>
           <div className="ml-auto flex items-center gap-2 sm:ml-0">
             <MuteButton />
-            <HelpButton />
+            {game !== null && <HelpButton game={game} />}
           </div>
         </div>
       </header>
@@ -85,7 +117,7 @@ export function PageShell({ title, children, backTo }: { title?: string; childre
 
       <footer className="border-t border-mist/15 bg-ink-raised">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-8">
-          <Label>Build the best team with $20</Label>
+          <Label>{game === null ? "Party games for one phone or many" : GAME_NAV[game].tagline}</Label>
           <Label className="text-mist/70">No. 20</Label>
         </div>
       </footer>

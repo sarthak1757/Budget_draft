@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { HOW_TO_PLAY_CARDS } from "../lib/howToPlay";
+import { HOW_TO_PLAY_BY_GAME } from "../lib/howToPlay";
 import { useHelpStore } from "../store/helpStore";
 import { ChromeBlob, type ChromeShape } from "./brand/ChromeBlob";
 import { ICON_STROKE } from "./brand/primitives";
@@ -13,6 +13,8 @@ const BLOB_SHAPES: ChromeShape[] = ["ring", "pebble", "ribbon", "ring"];
 export function HowToPlay() {
   const open = useHelpStore((store) => store.open);
   const hide = useHelpStore((store) => store.hide);
+  const game = useHelpStore((store) => store.game);
+  const cards = HOW_TO_PLAY_BY_GAME[game] ?? [];
   const [index, setIndex] = useState(0);
   const nextButton = useRef<HTMLButtonElement>(null);
 
@@ -24,13 +26,13 @@ export function HowToPlay() {
     }
     setIndex(0);
     nextButton.current?.focus();
-  }, [open]);
+  }, [open, game]);
 
-  const card = HOW_TO_PLAY_CARDS[index];
+  const card = cards[index];
   if (!card) {
     return null;
   }
-  const isLast = index === HOW_TO_PLAY_CARDS.length - 1;
+  const isLast = index === cards.length - 1;
   const { Icon } = card;
 
   function next() {
@@ -42,12 +44,7 @@ export function HowToPlay() {
   }
 
   return (
-    <Sheet
-      open={open}
-      onClose={hide}
-      title={`How to play · ${index + 1} / ${HOW_TO_PLAY_CARDS.length}`}
-      className="isolate overflow-hidden"
-    >
+    <Sheet open={open} onClose={hide} title={`How to play · ${index + 1} / ${cards.length}`} className="isolate overflow-hidden">
       <div className="relative text-center">
         {/* A different chrome shape for each card, behind the text. */}
         <ChromeBlob
@@ -61,7 +58,7 @@ export function HowToPlay() {
         <p className="mt-4 text-mist">{card.text}</p>
 
         <div className="my-6 flex justify-center gap-2" aria-hidden>
-          {HOW_TO_PLAY_CARDS.map((shown, dot) => (
+          {cards.map((shown, dot) => (
             <span key={shown.title} className={`h-px w-8 ${dot === index ? "bg-ivory" : "bg-mist/15"}`} />
           ))}
         </div>
