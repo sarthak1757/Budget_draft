@@ -25,7 +25,7 @@ jobs:
 
       # The server tests start a throwaway MongoDB (mongodb-memory-server).
       # Cache its download so each run doesn't fetch it again.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/mongodb-binaries
           key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
