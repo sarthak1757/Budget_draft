@@ -1,6 +1,17 @@
 # 🎮 GameVerse
 
-**▶ Play it: [budget-draft.onrender.com](https://budget-draft.onrender.com)** (free hosting: the first visit after a quiet spell takes ~30s to wake up)
+**Tech stack:**
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?logo=socketdotio&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)
+
+**▶ [Play now](https://budget-draft.onrender.com)** (free hosting: the first visit after a quiet spell takes ~30s to wake up)
 
 [![CI](https://github.com/sarthak1757/Budget_draft/actions/workflows/ci.yml/badge.svg)](https://github.com/sarthak1757/Budget_draft/actions/workflows/ci.yml)
 
