@@ -34,6 +34,7 @@ export const spySettingsSchema = z.object({
     .transform((slugs) => [...new Set(slugs)])
     .default([]),
   noRepeats: z.boolean().default(false),
+  imposterHint: z.boolean().default(false),
 });
 
 // Clue rules (one word, the secret word) are checked by the engine with a clear

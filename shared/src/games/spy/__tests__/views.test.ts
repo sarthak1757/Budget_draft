@@ -6,16 +6,16 @@ import type { SpyGameState, SpyWordEntry } from "../types";
 import { toSpyPrivateView, toSpyPublicState } from "../views";
 
 const WORDS: SpyWordEntry[] = [
-  { word: "Mango", categorySlug: "fruits", similar: ["Papaya", "Peach", "Apricot"], clues: [], hint: null },
-  { word: "Banana", categorySlug: "fruits", similar: ["Plantain", "Papaya", "Fig"], clues: [], hint: null },
-  { word: "Apple", categorySlug: "fruits", similar: ["Pear", "Guava", "Quince"], clues: [], hint: null },
-  { word: "Grapes", categorySlug: "fruits", similar: ["Berries", "Cherry", "Olive"], clues: [], hint: null },
+  { word: "Mango", categorySlug: "fruits", similar: ["Papaya", "Peach", "Apricot"], clues: [], hint: "Royal" },
+  { word: "Banana", categorySlug: "fruits", similar: ["Plantain", "Papaya", "Fig"], clues: [], hint: "Curved" },
+  { word: "Apple", categorySlug: "fruits", similar: ["Pear", "Guava", "Quince"], clues: [], hint: "Crunchy" },
+  { word: "Grapes", categorySlug: "fruits", similar: ["Berries", "Cherry", "Olive"], clues: [], hint: "Cluster" },
 ];
 
-function game(undercover: boolean): SpyGameState {
+function game(undercover: boolean, imposterHint = false): SpyGameState {
   return createSpyGame({
     players: ["a", "b", "c", "d", "e", "f"].map((id) => ({ id, name: id.toUpperCase(), avatar: "cat" as const })),
-    settings: { ...DEFAULT_SPY_SETTINGS, spyCount: 2, undercover },
+    settings: { ...DEFAULT_SPY_SETTINGS, spyCount: 2, undercover, imposterHint },
     words: WORDS,
     clocks: null,
     now: 0,
@@ -79,11 +79,31 @@ describe("toSpyPrivateView", () => {
     expect(toSpyPrivateView(state, spy?.id ?? "")).toEqual({
       word: null,
       role: "spy",
+      hint: null,
       guessOptions: null,
       myVote: null,
     });
     expect(toSpyPrivateView(state, citizen?.id ?? "")).toMatchObject({ word: state.secretWord, role: "citizen" });
     expect(toSpyPrivateView(state, "nobody")).toBeNull();
+  });
+
+  it("Imposter hint: only spies get the hint word, never citizens or the public state", () => {
+    const state = game(false, true);
+    expect(state.hint).not.toBeNull();
+    const hint = state.hint ?? "";
+    for (const player of state.players) {
+      const view = toSpyPrivateView(state, player.id);
+      expect(view?.hint).toBe(player.role === "spy" ? hint : null);
+      if (player.role === "citizen") {
+        expect(JSON.stringify(view)).not.toContain(JSON.stringify(hint));
+      }
+    }
+    expect(JSON.stringify(toSpyPublicState(state))).not.toContain(JSON.stringify(hint));
+    // Off by default; and never with Undercover (it would tell a spy they're the spy).
+    expect(game(false).hint).toBeNull();
+    const undercover = game(true, true);
+    expect(undercover.hint).toBeNull();
+    expect(undercover.players.every((player) => toSpyPrivateView(undercover, player.id)?.hint === null)).toBe(true);
   });
 
   it("Undercover: a spy's view looks exactly like a citizen's, with no role", () => {

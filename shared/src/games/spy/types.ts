@@ -11,6 +11,7 @@ export interface SpySettings {
   discussionMinutes: number | null; // pass-and-play: timer before each vote, or none
   excludedPacks: string[]; // word packs (category slugs) the host turned off; [] = every pack
   noRepeats: boolean; // words dealt earlier in the session aren't picked again until all have been
+  imposterHint: boolean; // the spy is told one vague hint word (never with Undercover)
 }
 
 // One word of the seed data.
@@ -74,6 +75,7 @@ export interface SpyGameState {
   categorySlug: string; // the secret word's category: never shown until the game is over
   categoryName: string;
   secretWord: string;
+  hint: string | null; // Imposter hint: the secret's hint word, only ever sent to a spy
   guessOptions: string[]; // the 8 words an eliminated spy picks from (never sent to anyone else)
   players: SpyPlayer[]; // seat order
   round: number; // 1-based, one per vote
@@ -135,8 +137,9 @@ export interface SpyPublicState {
 // With Undercover on, nobody is told their role: a spy gets a similar word and
 // sees exactly what a citizen sees, until they're eliminated or the game ends.
 export interface SpyPrivateView {
-  word: string | null; // null: "You are the spy" (no category, no hint)
+  word: string | null; // null: "You are the spy" (no category)
   role: SpyRole | null; // null while they can't know it (Undercover)
+  hint: string | null; // Imposter hint: a spy's one vague word; always null for citizens
   guessOptions: string[] | null; // only for the eliminated spy, while they guess
   myVote: string | null; // who they voted for this round
 }

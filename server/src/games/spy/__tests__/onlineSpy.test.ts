@@ -39,7 +39,7 @@ describe("online Spy", () => {
     if (!spy) throw new Error("no spy");
     const secret = secretOf(seats);
     expect(secret.length).toBeGreaterThan(0);
-    expect(spy.view).toEqual({ word: null, role: "spy", guessOptions: null, myVote: null });
+    expect(spy.view).toEqual({ word: null, role: "spy", hint: null, guessOptions: null, myVote: null });
     expect(game(spy).categoryName).toBeNull();
 
     // Citizens are voted out until the spy wins, so the spy never gets the guess options.
@@ -146,6 +146,22 @@ describe("online Spy", () => {
     expect(game(host).guess).toBeNull();
   });
 
+  it("Imposter hint: the spy gets one hint word, and no citizen ever receives it", async () => {
+    const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"], { imposterHint: true });
+    const [spy] = spiesOf(seats);
+    if (!spy) throw new Error("no spy");
+    const hint = spy.view?.hint ?? "";
+    expect(hint.length).toBeGreaterThan(0);
+    expect(hint).not.toBe(secretOf(seats));
+    await playClues(seats);
+    for (const citizen of seats.filter((s) => s !== spy)) {
+      expect(citizen.view?.hint).toBeNull();
+      for (const { json } of citizen.events) {
+        expect(json).not.toContain(JSON.stringify(hint));
+      }
+    }
+  });
+
   it("deals only from the packs the host left on, and never says which one", async () => {
     const onlyAnime = SPY_CATEGORY_SLUGS.filter((slug) => slug !== "anime");
     const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"], { excludedPacks: onlyAnime });
@@ -172,11 +188,17 @@ describe("online Spy", () => {
     expect((await spy.client.emitWithAck("spy:guess", { word: wrong })).ok).toBe(true);
     await waitFor(() => game(host).phase === "finished");
 
-    // Wait for each player's new private view (it comes after the snapshot).
-    const privates = (s: Seat) => s.events.filter((e) => e.event === "spy:private").length;
-    const before = seats.map(privates);
+    await waitFor(() => seats.every((s) => game(s).phase === "finished"));
+    // Wait for each player's private view of the new game: the first one after its first snapshot.
+    const marks = seats.map((s) => s.events.length);
     expect(await host.client.emitWithAck("game:rematch")).toEqual({ ok: true, data: null });
-    await waitFor(() => game(host).phase === "clues" && seats.every((s, i) => privates(s) > (before[i] ?? 0)));
+    await waitFor(() =>
+      seats.every((s, i) => {
+        const since = s.events.slice(marks[i]);
+        const dealt = since.findIndex((e) => e.event === "room:update" && e.json.includes('"phase":"clues"'));
+        return dealt !== -1 && since.slice(dealt + 1).some((e) => e.event === "spy:private");
+      }),
+    );
     expect(secretOf(seats)).not.toBe(firstWord);
     for (const s of seats) {
       expect(s.events.some((e) => e.json.includes("usedWords"))).toBe(false);

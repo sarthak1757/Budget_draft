@@ -51,6 +51,17 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
         onChange={(undercover) => update({ undercover })}
       />
       <Toggle
+        label="Imposter hint"
+        description={
+          settings.undercover
+            ? "Off while Undercover is on: spies get a similar word instead."
+            : "The spy gets one vague hint word. Never the pack name."
+        }
+        checked={settings.imposterHint && !settings.undercover}
+        disabled={disabled || settings.undercover}
+        onChange={(imposterHint) => update({ imposterHint })}
+      />
+      <Toggle
         label="No repeats"
         description="Words dealt earlier this session aren't picked again until every word has had a turn."
         checked={settings.noRepeats}

@@ -46,9 +46,12 @@ export function toSpyPrivateView(state: SpyGameState, playerId: string): SpyPriv
   // Undercover: nobody knows their role until they're out or the game ends.
   const roleKnown = !state.settings.undercover || !player.alive || state.phase === "finished";
   const guessing = state.phase === "guess" && state.guess?.playerId === playerId;
+  // The hint goes to spies only, and only while they know they're the spy.
+  const hint = player.role === "spy" && !state.settings.undercover ? state.hint : null;
   return {
     word: player.word,
     role: roleKnown ? player.role : null,
+    hint,
     guessOptions: guessing ? (state.guess?.options ?? null) : null,
     myVote: state.votes[playerId] ?? null,
   };

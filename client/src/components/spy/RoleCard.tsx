@@ -5,6 +5,7 @@ import { ICON_STROKE, Label } from "../brand/primitives";
 export interface RoleCardSecret {
   word: string | null; // null: the spy, with no word (and no category: that would be a hint)
   role: "spy" | "citizen" | null; // null: Undercover, nobody knows their role
+  hint?: string | null; // Imposter hint: one vague word, for the spy only
 }
 
 interface RoleCardProps {
@@ -53,6 +54,12 @@ export function RoleCard({ secret, shown, onToggle }: RoleCardProps) {
                   <Label className="text-ink/60">Your word</Label>
                   <span className="display-serif text-5xl leading-none break-words">{secret.word}</span>
                 </>
+              )}
+              {isSpy && secret.hint && (
+                <span className="grid justify-items-center gap-1">
+                  <Label className="text-ink/60">Your hint</Label>
+                  <span className="display-serif text-3xl leading-none">{secret.hint}</span>
+                </span>
               )}
               {isSpy && <span className="text-sm text-ink/80">Blend in. Work out the word from everyone's clues.</span>}
               {secret.role === "citizen" && !isSpy && (

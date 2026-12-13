@@ -157,6 +157,8 @@ export function createSpyGame(input: NewSpyGame): SpyGameState {
     categorySlug: entry.categorySlug,
     categoryName: findSpyCategory(entry.categorySlug)?.name ?? entry.categorySlug,
     secretWord: entry.word,
+    // Undercover spies get a word instead (a hint would tell them they're the spy).
+    hint: input.settings.imposterHint && !input.settings.undercover ? entry.hint : null,
     guessOptions: buildGuessOptions(entry, pool, random),
     players,
     round: 1,

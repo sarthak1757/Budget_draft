@@ -51,4 +51,5 @@ export const DEFAULT_SPY_SETTINGS: SpySettings = {
   discussionMinutes: null,
   excludedPacks: [],
   noRepeats: false,
+  imposterHint: false,
 };
