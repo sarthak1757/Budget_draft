@@ -88,6 +88,13 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
         onChange={(noRepeats) => update({ noRepeats })}
       />
       <Toggle
+        label="Emergency meeting"
+        description="Once per game, anyone still in can stop the clues and call an early vote."
+        checked={settings.emergencyMeeting}
+        disabled={disabled}
+        onChange={(emergencyMeeting) => update({ emergencyMeeting })}
+      />
+      <Toggle
         label="Speed Round"
         description={`${SPEED_ROUND.clueSeconds}-second clues, a ${SPEED_ROUND.discussionSeconds}-second talk, ${SPEED_ROUND.voteSeconds}-second votes, and one clue round before each vote.`}
         checked={settings.speedRound}

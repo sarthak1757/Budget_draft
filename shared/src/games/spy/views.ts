@@ -31,6 +31,8 @@ export function toSpyPublicState(state: SpyGameState): SpyPublicState {
     votedIds: Object.keys(state.votes),
     voteResults: state.voteResults,
     guess: state.guess === null ? null : { playerId: state.guess.playerId, guessed: state.guess.guessed, correct: state.guess.correct },
+    emergencyMeeting: state.settings.emergencyMeeting,
+    emergency: state.emergency ?? null,
     winner: state.winner,
     secretWord: over ? state.secretWord : null,
     scores: state.scores,

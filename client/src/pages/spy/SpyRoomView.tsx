@@ -73,7 +73,12 @@ export function SpyRoomView({ room, playerId, busy, onLeave }: SpyRoomViewProps)
       view={store.spyView}
       playerId={playerId}
       busy={busy}
-      actions={{ clue: store.spyClue, vote: (id) => void store.spyVote(id), guess: (word) => void store.spyGuess(word) }}
+      actions={{
+        clue: store.spyClue,
+        vote: (id) => void store.spyVote(id),
+        guess: (word) => void store.spyGuess(word),
+        emergency: () => void store.spyEmergency(),
+      }}
       scoreboard={spy.scoreboard}
       timers={spyTimers(spy.settings)}
       discussionChat={

@@ -58,6 +58,7 @@ export const DEFAULT_SPY_SETTINGS: SpySettings = {
   imposterHint: false,
   speedRound: false,
   chaos: false,
+  emergencyMeeting: false,
 };
 
 // Chaos: the vote's "No imposter" option (no player's id can be this).

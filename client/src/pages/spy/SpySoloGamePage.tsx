@@ -75,7 +75,7 @@ export function SpySoloGamePage() {
         view={view}
         playerId={SOLO_HUMAN_ID}
         busy={false}
-        actions={{ clue: store.clue, vote: store.vote, guess: store.guess }}
+        actions={{ clue: store.clue, vote: store.vote, guess: store.guess, emergency: store.emergency }}
         scoreboard={store.scoreboard}
         timers={spyTimers(game.settings)}
         thinkingId={action?.kind === "clue" ? action.playerId : null}

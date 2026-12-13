@@ -78,6 +78,7 @@ interface OnlineStore {
   spyCustomWords: (words: CustomSpyWord[] | null) => Promise<boolean>; // true once the server accepted it
   spyClue: (text: string) => Promise<boolean>; // true once the server accepted it
   spyEndDiscussion: () => Promise<void>;
+  spyEmergency: () => Promise<void>;
   spyVote: (targetId: string) => Promise<void>;
   spyGuess: (word: string) => Promise<void>;
 }
@@ -358,6 +359,7 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
       return get().actionError === null;
     },
     spyEndDiscussion: () => run(() => socket.emitWithAck("spy:endDiscussion")),
+    spyEmergency: () => run(() => socket.emitWithAck("spy:emergency")),
     spyVote: (targetId) => run(() => socket.emitWithAck("spy:vote", { targetId })),
     spyGuess: (word) => run(() => socket.emitWithAck("spy:guess", { word })),
     act: (move) => {

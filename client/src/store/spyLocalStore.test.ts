@@ -118,4 +118,25 @@ describe("Spy pass-and-play store", () => {
       vi.useRealTimers();
     }
   });
+
+  it("Emergency meeting: whoever calls it stops the clues, and it goes to the talk before the vote", () => {
+    const s = () => useSpyLocalStore.getState();
+    s().start({ players, settings: { ...DEFAULT_SPY_SETTINGS, emergencyMeeting: true }, words });
+    for (let i = 0; i < players.length; i++) {
+      s().handOver();
+      s().toggleCard();
+      s().toggleCard();
+      s().nextReveal();
+    }
+    s().nextClue();
+    s().emergency("chen");
+    expect(s().game?.emergency).toEqual({ playerId: "chen", round: 1 });
+    expect(s().step).toEqual({ kind: "discussion", endsAt: null });
+    s().startVoting();
+    expect(s().step).toEqual({ kind: "vote", index: 0, handedOver: false });
+    s().quit();
+    s().start({ players, settings: DEFAULT_SPY_SETTINGS, words });
+    s().emergency("chen");
+    expect(s().error).toBe("Emergency meetings are off in this game");
+  });
 });

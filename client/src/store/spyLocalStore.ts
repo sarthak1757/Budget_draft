@@ -3,6 +3,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import {
   addToSpyScoreboard,
   alivePlayers,
+  callEmergency,
   castSpyVote,
   closeVoting,
   endDiscussion,
@@ -67,6 +68,7 @@ interface SpyLocalStore {
   guess: (word: string) => void;
   afterGuessResult: () => void;
   timeUp: () => void; // Speed Round: the screen's timer ran out
+  emergency: (playerId: string) => void; // someone calls the emergency meeting
   clearError: () => void;
   resetScores: () => void;
   quit: () => void;
@@ -257,6 +259,19 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
             const next = skipGuess(game, now);
             set({ game: next, step: { kind: "guessResult", guess }, ...withScore(next) });
           }
+        },
+
+        emergency: (playerId) => {
+          const game = get().game;
+          if (!game) {
+            return;
+          }
+          const result = callEmergency(game, playerId, Date.now());
+          if (!result.ok) {
+            set({ error: result.error });
+            return;
+          }
+          set({ game: result.state, step: stepAfter(result.state), error: null });
         },
 
         clearError: () => set({ error: null }),

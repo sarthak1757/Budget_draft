@@ -7,6 +7,7 @@ import {
   applySpyTimeout,
   aiGuessFor,
   aiVoteFor,
+  callEmergency,
   castSpyVote,
   createSpyGame,
   customWordEntries,
@@ -69,6 +70,7 @@ interface SpySoloStore {
   guess: (word: string) => void;
   aiStep: (random?: () => number) => void;
   timeUp: () => void; // Speed Round: your time ran out
+  emergency: () => void; // you call the emergency meeting
   clearError: () => void;
   resetScores: () => void;
   quit: () => void;
@@ -221,6 +223,15 @@ export const useSpySoloStore = create<SpySoloStore>()(
           if (game && game.deadline !== null && game.deadline <= Date.now()) {
             set(advance(applySpyTimeout(game, Date.now())));
           }
+        },
+
+        emergency: () => {
+          const game = get().game;
+          if (!game) {
+            return;
+          }
+          const result = callEmergency(game, SOLO_HUMAN_ID, Date.now());
+          set(result.ok ? { ...advance(result.state), error: null } : { error: result.error });
         },
 
         clearError: () => set({ error: null }),

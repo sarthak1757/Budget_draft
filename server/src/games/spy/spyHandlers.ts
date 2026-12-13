@@ -113,6 +113,18 @@ export function registerSpyHandlers(socket: GameSocket, ctx: SocketContext): voi
     reply(result.ok ? { ok: true, data: null } : result);
   });
 
+  // Once per game, anyone still in stops the clues for an early vote.
+  socket.on("spy:emergency", (ack) => {
+    const reply = safeAck<null>(ack);
+    const seat = spySeat(socket, ctx);
+    if (typeof seat === "string") {
+      reply({ ok: false, error: seat });
+      return;
+    }
+    const result = ctx.spy.handleEmergency(seat.room, seat.playerId);
+    reply(result.ok ? { ok: true, data: null } : result);
+  });
+
   // The host starts the vote before the discussion time is up.
   socket.on("spy:endDiscussion", (ack) => {
     const reply = safeAck<null>(ack);

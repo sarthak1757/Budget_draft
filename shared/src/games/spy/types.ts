@@ -16,6 +16,7 @@ export interface SpySettings {
   imposterHint: boolean; // the spy is told one vague hint word (never with Undercover)
   speedRound: boolean; // 10s clues, 30s discussion, 15s votes and guesses, one clue round
   chaos: boolean; // a random number of spies (0 up to the most allowed), and nobody is told how many
+  emergencyMeeting: boolean; // once per game, any player still in can call an early vote during the clues
 }
 
 // One word of the seed data.
@@ -58,6 +59,11 @@ export interface SpyVoteResult {
   noImposter: boolean; // Chaos: "No imposter" got the most votes, which ends the game
 }
 
+export interface SpyEmergency {
+  playerId: string; // who called it
+  round: number; // the round it cut short
+}
+
 export interface SpyGuess {
   playerId: string;
   options: string[]; // shown only to the guesser
@@ -92,6 +98,7 @@ export interface SpyGameState {
   votes: Record<string, string>; // this round's votes so far (secret until all are in)
   voteResults: SpyVoteResult[];
   guess: SpyGuess | null;
+  emergency: SpyEmergency | null; // this game's emergency meeting, once called (once per game)
   winner: SpyWinner | null;
   scores: Record<string, number>; // this game's points
   clocks: SpyClocks | null;
@@ -133,6 +140,8 @@ export interface SpyPublicState {
   votedIds: string[]; // who has voted this round, not for whom
   voteResults: SpyVoteResult[];
   guess: SpyPublicGuess | null;
+  emergencyMeeting: boolean; // the setting is on
+  emergency: SpyEmergency | null;
   winner: SpyWinner | null;
   secretWord: string | null; // only when the game is over
   scores: Record<string, number>;

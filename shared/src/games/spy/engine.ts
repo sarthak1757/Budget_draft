@@ -189,6 +189,7 @@ export function createSpyGame(input: NewSpyGame): SpyGameState {
     votes: {},
     voteResults: [],
     guess: null,
+    emergency: null,
     winner: null,
     scores,
     clocks: input.clocks,
@@ -323,6 +324,37 @@ function advanceClue(state: SpyGameState, clue: SpyGameState["clues"][number], n
 function toDiscussionOrVote(state: SpyGameState, now: number): SpyGameState {
   const phase = discussionMsFor(state.settings) === null ? "voting" : "discussion";
   return withDeadline({ ...state, phase, votes: {} }, now);
+}
+
+// ---- Emergency meeting ----
+
+export function getEmergencyError(state: SpyGameState, playerId: string): string | null {
+  if (!state.settings.emergencyMeeting) {
+    return "Emergency meetings are off in this game";
+  }
+  if ((state.emergency ?? null) !== null) {
+    return "The emergency meeting has already been called";
+  }
+  if (state.phase !== "clues") {
+    return "Call it while the clues are going round";
+  }
+  const player = getSpyPlayer(state, playerId);
+  if (!player || !player.alive) {
+    return "Only players still in the game can call it";
+  }
+  if (!state.clues.some((clue) => clue.round === state.round)) {
+    return "Wait for the first clue of the round";
+  }
+  return null;
+}
+
+// Once per game: stop the clues and go to the discussion (if it's on) or the vote now.
+export function callEmergency(state: SpyGameState, playerId: string, now: number): SpyResult {
+  const error = getEmergencyError(state, playerId);
+  if (error !== null) {
+    return fail(error);
+  }
+  return { ok: true, state: toDiscussionOrVote({ ...state, emergency: { playerId, round: state.round } }, now) };
 }
 
 // ---- Discussion ----

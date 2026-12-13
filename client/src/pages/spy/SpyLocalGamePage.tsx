@@ -6,6 +6,7 @@ import { HandoffScreen } from "../../components/HandoffScreen";
 import { Avatar } from "../../components/Avatar";
 import { Label, PillButton, UrgentNote } from "../../components/brand/primitives";
 import { ClueChain } from "../../components/spy/ClueChain";
+import { EmergencyBanner, EmergencyButton } from "../../components/spy/EmergencyMeeting";
 import { GuessPicker } from "../../components/spy/GuessPicker";
 import { RoleCard } from "../../components/spy/RoleCard";
 import { SpyResults } from "../../components/spy/SpyResults";
@@ -101,6 +102,7 @@ function RevealStep({ game }: { game: SpyGameState }) {
 
 function CluesStep({ game, players }: { game: SpyGameState; players: SpyPlayerLook[] }) {
   const nextClue = useSpyLocalStore((store) => store.nextClue);
+  const emergency = useSpyLocalStore((store) => store.emergency);
   const timeUp = useSpyLocalStore((store) => store.timeUp);
   const endsAt = useSpyLocalStore((store) => (store.step?.kind === "clues" ? (store.step.endsAt ?? null) : null));
   useTimeUp(endsAt, timeUp);
@@ -125,6 +127,14 @@ function CluesStep({ game, players }: { game: SpyGameState; players: SpyPlayerLo
           Next →
         </PillButton>
       </div>
+      {game.settings.emergencyMeeting && game.emergency === null && game.clues.some((clue) => clue.round === game.round) && (
+        <EmergencyButton
+          callers={players.filter((player) => player.alive)}
+          onCall={(playerId) => {
+            if (playerId !== null) emergency(playerId);
+          }}
+        />
+      )}
       <Card className="grid gap-3">
         <CardTitle>Clue order</CardTitle>
         <ClueChain clues={game.clues} players={players} round={game.round} spoken currentPlayerId={currentId} />
@@ -144,6 +154,7 @@ function DiscussionStep({ game, players, endsAt }: { game: SpyGameState; players
       : game.settings.discussionMinutes * 60;
   return (
     <>
+      {game.emergency !== null && game.emergency.round === game.round && <EmergencyBanner emergency={game.emergency} players={players} />}
       <div className="grid justify-items-center gap-4 py-6 text-center">
         <p className="display-serif text-5xl text-ivory">Talk it over</p>
         <p className="text-mist">Who sounded unsure? Then vote, one at a time, in secret.</p>

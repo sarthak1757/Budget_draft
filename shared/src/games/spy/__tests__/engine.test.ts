@@ -15,6 +15,7 @@ import {
   addToSpyScoreboard,
   applySpyTimeout,
   buildGuessOptions,
+  callEmergency,
   castSpyVote,
   createSpyGame,
   endDiscussion,
@@ -346,6 +347,55 @@ describe("Chaos", () => {
     expect(toSpyPublicState(newGame(6, { spyCount: 2 })).spyCount).toBe(2);
   });
 });
+
+describe("emergency meeting", () => {
+  it("is off by default", () => {
+    const game = submitClueOrThrow(newGame(4));
+    expect(callEmergency(game, "p1", 0)).toEqual({ ok: false, error: "Emergency meetings are off in this game" });
+  });
+
+  it("once per game, after a clue: stops the clues and goes to the vote (or the discussion)", () => {
+    const fresh = newGame(4, { emergencyMeeting: true });
+    expect(callEmergency(fresh, "p2", 0)).toEqual({ ok: false, error: "Wait for the first clue of the round" });
+    const game = submitClueOrThrow(fresh);
+    const called = callEmergency(game, "p3", 0);
+    if (!called.ok) throw new Error(called.error);
+    expect(called.state.phase).toBe("voting");
+    expect(called.state.emergency).toEqual({ playerId: "p3", round: 1 });
+    expect(called.state.clues).toHaveLength(1);
+    expect(toSpyPublicState(called.state).emergency).toEqual({ playerId: "p3", round: 1 });
+    expect(callEmergency(called.state, "p1", 0)).toEqual({ ok: false, error: "The emergency meeting has already been called" });
+
+    const withTalk = callEmergency(submitClueOrThrow(newGame(4, { emergencyMeeting: true, discussionMinutes: 1 })), "p1", 0);
+    expect(withTalk.ok && withTalk.state.phase).toBe("discussion");
+  });
+
+  it("only from a player still in, and never twice, even in a later round", () => {
+    let game = submitClueOrThrow(newGame(5, { emergencyMeeting: true }));
+    expect(callEmergency(game, "nobody", 0)).toEqual({ ok: false, error: "Only players still in the game can call it" });
+    const called = callEmergency(game, "p1", 0);
+    if (!called.ok) throw new Error(called.error);
+    game = called.state;
+    // Vote out a citizen, so the game goes on to round 2.
+    const citizen = game.players.find((player) => player.role === "citizen")?.id ?? "";
+    for (const player of game.players) {
+      const target = player.id === citizen ? (game.players.find((p) => p.id !== citizen)?.id ?? "") : citizen;
+      const result = castSpyVote(game, player.id, target, 0);
+      if (!result.ok) throw new Error(result.error);
+      game = result.state;
+    }
+    expect(game.round).toBe(2);
+    game = submitClueOrThrow(game);
+    expect(callEmergency(game, "p2", 0)).toEqual({ ok: false, error: "The emergency meeting has already been called" });
+  });
+});
+
+function submitClueOrThrow(game: SpyGameState): SpyGameState {
+  const id = getCurrentClueGiver(game) ?? "";
+  const result = submitClue(game, id, "Clue", 0);
+  if (!result.ok) throw new Error(result.error);
+  return result.state;
+}
 
 describe("discussion", () => {
   it("is off by default: the clues go straight to the vote", () => {

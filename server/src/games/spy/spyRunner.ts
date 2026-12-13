@@ -1,5 +1,6 @@
 import {
   addToSpyScoreboard,
+  callEmergency,
   customWordEntries,
   endDiscussion,
   applySpyTimeout,
@@ -133,6 +134,10 @@ export class SpyRunner {
 
   handleVote(room: Room, playerId: string, targetId: string): SpyRunnerResult {
     return this.apply(room, (game) => castSpyVote(game, playerId, targetId, this.deps.now()));
+  }
+
+  handleEmergency(room: Room, playerId: string): SpyRunnerResult {
+    return this.apply(room, (game) => callEmergency(game, playerId, this.deps.now()));
   }
 
   handleEndDiscussion(room: Room): SpyRunnerResult {

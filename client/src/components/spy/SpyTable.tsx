@@ -19,6 +19,7 @@ import { SpyScoreboard } from "./SpyScoreboard";
 import type { SpyPlayerLook } from "./types";
 import { VoteReveal } from "./VoteReveal";
 import { VotePicker } from "./VotePicker";
+import { canCallEmergency, EmergencyBanner, EmergencyButton } from "./EmergencyMeeting";
 
 function looks(game: SpyPublicState): SpyPlayerLook[] {
   return game.players.map(({ id, name, avatar, alive, revealedRole }) => ({ id, name, avatar, alive, revealedRole }));
@@ -28,6 +29,7 @@ export interface SpyTableActions {
   clue: (text: string) => Promise<boolean> | boolean; // true once the clue was accepted
   vote: (targetId: string) => void;
   guess: (word: string) => void;
+  emergency: () => void;
 }
 
 interface SpyTableProps {
@@ -165,6 +167,14 @@ export function SpyTable({
         <p role="status" className="text-center text-gold">
           {guessNote}
         </p>
+      )}
+
+      {game.emergency !== null && game.emergency.round === game.round && (game.phase === "discussion" || game.phase === "voting") && (
+        <EmergencyBanner emergency={game.emergency} players={players} />
+      )}
+
+      {game.phase === "clues" && me?.alive === true && canCallEmergency(game) && (
+        <EmergencyButton onCall={actions.emergency} disabled={busy} />
       )}
 
       {game.phase === "clues" && (

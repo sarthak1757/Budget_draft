@@ -172,6 +172,20 @@ describe("online Spy", () => {
     });
   });
 
+  it("Emergency meeting: once per game, anyone still in calls an early vote", async () => {
+    const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"], { emergencyMeeting: true });
+    const [a] = seats as [Seat];
+    const caller = seats.find((s) => s.id !== game(a).currentPlayerId) as Seat;
+    expect(await caller.client.emitWithAck("spy:emergency")).toEqual({ ok: false, error: "Wait for the first clue of the round" });
+    const first = seats.find((s) => s.id === game(a).currentPlayerId) as Seat;
+    expect((await first.client.emitWithAck("spy:clue", { text: "Hmm" })).ok).toBe(true);
+    await waitFor(() => game(a).clues.length === 1);
+    expect(await caller.client.emitWithAck("spy:emergency")).toEqual({ ok: true, data: null });
+    await waitFor(() => seats.every((s) => game(s).phase === "voting"));
+    expect(game(a).emergency).toEqual({ playerId: caller.id, round: 1 });
+    expect(await first.client.emitWithAck("spy:emergency")).toEqual({ ok: false, error: "The emergency meeting has already been called" });
+  });
+
   it("keeps votes secret until everyone has voted", async () => {
     const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"]);
     await playClues(seats);
