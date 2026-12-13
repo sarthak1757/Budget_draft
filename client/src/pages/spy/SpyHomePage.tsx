@@ -7,7 +7,7 @@ import { SPY } from "../../lib/routes";
 import { useSpyLocalStore } from "../../store/spyLocalStore";
 
 const MODES = [
-  { to: `${SPY}/setup`, title: "Pass & Play", description: "3–10 players, one phone. Clues are said out loud." },
+  { to: `${SPY}/setup`, title: "Pass & Play", description: "3–20 players, one phone. Clues are said out loud." },
   { to: `${SPY}/online`, title: "Online Room", description: "Everyone on their own phone. Clues are typed, votes are secret." },
 ];
 

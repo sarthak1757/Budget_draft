@@ -26,10 +26,10 @@ afterEach(() => harness.disconnectAll());
 afterAll(() => harness.stop());
 
 describe("online Spy", () => {
-  it("creates a Spy room with up to 10 seats", async () => {
+  it("creates a Spy room with up to 20 seats", async () => {
     const code = await createSpyRoom();
     const info = (await (await fetch(`${harness.url}/api/rooms/${code}`)).json()) as { gameType: string; maxPlayers: number };
-    expect(info).toMatchObject({ gameType: "spy", maxPlayers: 10 });
+    expect(info).toMatchObject({ gameType: "spy", maxPlayers: 20 });
   });
 
   it("never sends the secret word, its category or anyone's role to the spy while the game runs", async () => {

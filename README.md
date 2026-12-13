@@ -21,7 +21,7 @@ passed around one phone, or online with everyone on their own.
 | Game | In one line | Players |
 | --- | --- | --- |
 | 💸 [**Budget Draft**](#-budget-draft) (`/budget-draft`) | Build the best team with $20: buy or pass items revealed one at a time. | 2–4, or solo vs bots |
-| 🕵️ [**Spy**](#%EF%B8%8F-spy) (`/spy`) | Everyone knows the secret word except the spy. Give one-word clues, then vote out the faker. | 3–10 |
+| 🕵️ [**Spy**](#%EF%B8%8F-spy) (`/spy`) | Everyone knows the secret word except the spy. Give one-word clues, then vote out the faker. | 3–20 |
 
 Both games share one room system (6-letter codes, PINs, ready check, kick, host transfer,
 chat, reconnect, rematch). Links from before GameVerse (`/room/ABC123`, `/daily`…) redirect
@@ -418,7 +418,7 @@ generated initials avatar.
 
 ## How Spy works
 
-**Rules.** 3–10 players, 1–3 spies (at most a third of the players). Everyone but the spies
+**Rules.** 3–20 players, 1–5 spies (at most a third of the players). Everyone but the spies
 gets the secret word, drawn at random from every category mixed together; spies are told only
 "You are the spy", with no category or hint. With **Undercover** on, spies get a similar word
 from the same category instead and nobody is told their role. Nobody is told the category until

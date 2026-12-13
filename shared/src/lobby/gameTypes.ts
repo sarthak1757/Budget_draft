@@ -7,7 +7,7 @@ export type GameType = (typeof GAME_TYPES)[number];
 export const gameTypeSchema = z.enum(GAME_TYPES);
 
 // Seats in one online room.
-export const SPY_MAX_PLAYERS = 10;
+export const SPY_MAX_PLAYERS = 20;
 export const MAX_PLAYERS_BY_GAME: Record<GameType, number> = {
   "budget-draft": MAX_PLAYERS,
   spy: SPY_MAX_PLAYERS,

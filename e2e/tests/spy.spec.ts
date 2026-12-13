@@ -109,7 +109,7 @@ test("three players play Spy online, with typed clues and secret votes", async (
     await guest.getByRole("button", { name: "Join", exact: true }).click();
     await expect(guest).toHaveURL(new RegExp(`/spy/room/${code}$`));
   }
-  await expect(host.getByText("Players (3/10)")).toBeVisible();
+  await expect(host.getByText("Players (3/20)")).toBeVisible();
   for (const page of pages) await page.getByRole("button", { name: "I'm ready" }).click();
   await expect(host.getByText("3 of 3 ready")).toBeVisible();
   await host.getByRole("button", { name: "Start game" }).click();

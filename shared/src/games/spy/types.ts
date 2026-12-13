@@ -4,7 +4,7 @@ export type SpyRole = "citizen" | "spy";
 export type SpyTeam = "citizens" | "spies";
 
 export interface SpySettings {
-  spyCount: number; // 1–3, at most a third of the players
+  spyCount: number; // 1–5, at most a third of the players
   undercover: boolean; // spies get a similar word instead of being told
   cluesPerVote: number; // clue rounds before each vote, 1–3
   clueSeconds: number; // online: seconds per clue

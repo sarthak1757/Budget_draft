@@ -103,16 +103,19 @@ const spiesOf = (state: SpyGameState) => state.players.filter((p) => p.role === 
 const citizensOf = (state: SpyGameState) => state.players.filter((p) => p.role === "citizen");
 
 describe("Spy setup", () => {
-  it("allows at most a third of the players to be spies (1–3)", () => {
-    expect([3, 4, 5, 6, 8, 9, 10].map(maxSpiesFor)).toEqual([1, 1, 1, 2, 2, 3, 3]);
+  it("allows at most a third of the players to be spies (1–5)", () => {
+    expect([3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20].map(maxSpiesFor)).toEqual([1, 1, 1, 2, 2, 3, 3, 4, 5, 5, 5]);
   });
 
   it("checks the player count and the spy count", () => {
     expect(getSpySetupError(2, SETTINGS)).toMatch(/at least 3/);
-    expect(getSpySetupError(11, SETTINGS)).toMatch(/at most 10/);
+    expect(getSpySetupError(20, SETTINGS)).toBeNull();
+    expect(getSpySetupError(21, SETTINGS)).toMatch(/at most 20/);
     expect(getSpySetupError(5, { ...SETTINGS, spyCount: 2 })).toMatch(/only have 1 spy/);
     expect(getSpySetupError(6, { ...SETTINGS, spyCount: 2 })).toBeNull();
     expect(getSpySetupError(9, { ...SETTINGS, spyCount: 4 })).toMatch(/1–3 spies/);
+    expect(getSpySetupError(20, { ...SETTINGS, spyCount: 5 })).toBeNull();
+    expect(getSpySetupError(20, { ...SETTINGS, spyCount: 6 })).toMatch(/1–5 spies/);
     expect(getSpySetupError(4, { ...SETTINGS, cluesPerVote: 4 })).toMatch(/1, 2 or 3/);
     expect(getSpySetupError(4, { ...SETTINGS, discussionMinutes: 11 })).toMatch(/1–10 minutes/);
     expect(getSpySetupError(4, { ...SETTINGS, discussionMinutes: 5 })).toBeNull();

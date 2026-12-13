@@ -13,7 +13,8 @@ describe("Spy schemas", () => {
     expect(spySettingsSchema.safeParse({ ...DEFAULT_SPY_SETTINGS, clueSeconds: 25 }).success).toBe(false);
     // There's no category to pick: an old client's categorySlug is just dropped.
     expect(spySettingsSchema.parse({ ...DEFAULT_SPY_SETTINGS, categorySlug: "fruits" })).not.toHaveProperty("categorySlug");
-    expect(spySettingsSchema.safeParse({ ...DEFAULT_SPY_SETTINGS, spyCount: 4 }).success).toBe(false);
+    expect(spySettingsSchema.safeParse({ ...DEFAULT_SPY_SETTINGS, spyCount: 5 }).success).toBe(true);
+    expect(spySettingsSchema.safeParse({ ...DEFAULT_SPY_SETTINGS, spyCount: 6 }).success).toBe(false);
   });
 
   it("need 3+ different similar words, none of them the word itself", () => {
