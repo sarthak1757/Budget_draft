@@ -189,11 +189,11 @@ describe("Spy setup", () => {
     expect(getSpySetupError(2, SETTINGS)).toMatch(/at least 3/);
     expect(getSpySetupError(20, SETTINGS)).toBeNull();
     expect(getSpySetupError(21, SETTINGS)).toMatch(/at most 20/);
-    expect(getSpySetupError(5, { ...SETTINGS, spyCount: 2 })).toMatch(/only have 1 spy/);
+    expect(getSpySetupError(5, { ...SETTINGS, spyCount: 2 })).toMatch(/only have 1 imposter/);
     expect(getSpySetupError(6, { ...SETTINGS, spyCount: 2 })).toBeNull();
-    expect(getSpySetupError(9, { ...SETTINGS, spyCount: 4 })).toMatch(/1–3 spies/);
+    expect(getSpySetupError(9, { ...SETTINGS, spyCount: 4 })).toMatch(/1–3 imposters/);
     expect(getSpySetupError(20, { ...SETTINGS, spyCount: 5 })).toBeNull();
-    expect(getSpySetupError(20, { ...SETTINGS, spyCount: 6 })).toMatch(/1–5 spies/);
+    expect(getSpySetupError(20, { ...SETTINGS, spyCount: 6 })).toMatch(/1–5 imposters/);
     expect(getSpySetupError(4, { ...SETTINGS, cluesPerVote: 4 })).toMatch(/1, 2 or 3/);
     expect(getSpySetupError(4, { ...SETTINGS, discussionMinutes: 6 })).toMatch(/1–5 minutes/);
     expect(getSpySetupError(4, { ...SETTINGS, discussionMinutes: 5 })).toBeNull();
@@ -499,7 +499,7 @@ describe("voting", () => {
     expect(afterVote.guess?.playerId).toBe(spy);
 
     const wrong = afterVote.guessOptions.find((option) => option !== state.secretWord) ?? "";
-    expect(submitGuess(afterVote, someCitizen, wrong, 4000)).toEqual({ ok: false, error: "Only the spy who was voted out can guess" });
+    expect(submitGuess(afterVote, someCitizen, wrong, 4000)).toEqual({ ok: false, error: "Only the imposter who was voted out can guess" });
     const done = ok(submitGuess(afterVote, spy, wrong, 4000));
     expect(done.phase).toBe("finished");
     expect(done.winner).toBe("citizens");

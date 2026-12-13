@@ -29,7 +29,7 @@ import { useSpySoloStore } from "../../store/spySoloStore";
 const DIFFICULTY_NOTES: Record<SpyAiDifficulty, string> = {
   easy: "The AI gives obvious clues and often votes at random.",
   medium: "The AI plays fair: clear clues, sensible votes.",
-  hard: "Subtle clues, sharp votes, and a spy that blends right in.",
+  hard: "Subtle clues, sharp votes, and an imposter that blends right in.",
 };
 
 // Solo vs AI setup: your name, how many AI players and how good they are, and the rules.

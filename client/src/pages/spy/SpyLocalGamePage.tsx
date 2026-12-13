@@ -223,7 +223,7 @@ function VoteStep({ game, players }: { game: SpyGameState; players: SpyPlayerLoo
         playerName={nameOf(game, voterId)}
         purpose="vote"
         recentActivity={[`Vote ${step.index + 1} of ${voters.length}`]}
-        message="Vote in secret for who you think is the spy."
+        message="Vote in secret for who you think is the imposter."
         onReady={() => {
           setSelected(null);
           handOver();
@@ -235,7 +235,7 @@ function VoteStep({ game, players }: { game: SpyGameState; players: SpyPlayerLoo
     <div className="grid gap-5">
       <div className="grid gap-1 text-center">
         <Label>{nameOf(game, voterId)}, your vote</Label>
-        <p className="display-serif text-4xl text-ivory">Who is the spy?</p>
+        <p className="display-serif text-4xl text-ivory">Who is the imposter?</p>
       </div>
       {step.endsAt !== null && step.endsAt !== undefined && (
         <Countdown key={step.endsAt} deadline={step.endsAt} totalSeconds={SPEED_ROUND.voteSeconds} label="Vote" />
@@ -273,7 +273,7 @@ function VoteRevealStep({ game, players }: { game: SpyGameState; players: SpyPla
       <p className="display-serif text-center text-5xl text-ivory">The votes are in</p>
       <VoteReveal result={result} players={players} />
       <PillButton className="py-4 text-lg" disabled={!ready} onClick={afterVoteReveal}>
-        {game.phase === "guess" ? "The spy gets one guess →" : game.phase === "finished" ? "See who won →" : "Next round →"}
+        {game.phase === "guess" ? "The imposter gets one guess →" : game.phase === "finished" ? "See who won →" : "Next round →"}
       </PillButton>
     </div>
   );
@@ -322,7 +322,7 @@ function GuessResultStep({ game }: { game: SpyGameState }) {
       </Label>
       <p className="display-serif text-6xl text-ivory">{guess.guessed ?? "No guess"}</p>
       <p className={`display-serif text-3xl ${guess.correct === true ? "text-gold" : "text-mist"}`}>
-        {guess.correct === true ? "Correct! The spies win." : guess.guessed === null ? "Too slow!" : "Wrong!"}
+        {guess.correct === true ? "Correct! The imposters win." : guess.guessed === null ? "Too slow!" : "Wrong!"}
       </p>
       <PillButton className="px-10 py-4 text-lg" onClick={afterGuessResult}>
         {game.phase === "finished" ? "See who won →" : "Next round →"}

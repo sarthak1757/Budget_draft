@@ -227,7 +227,7 @@ describe("online Spy", () => {
     const citizen = seats.find((s) => s.view?.word === secret) as Seat;
     expect(await citizen.client.emitWithAck("spy:guess", { word: secret })).toEqual({
       ok: false,
-      error: "Only the spy who was voted out can guess",
+      error: "Only the imposter who was voted out can guess",
     });
     expect(await spy.client.emitWithAck("spy:guess", { word: wrong })).toEqual({ ok: true, data: null });
     // One spy is still in: the game goes on.
@@ -366,7 +366,7 @@ describe("online Spy", () => {
     expect((await host.client.emitWithAck("spy:settings", { ...DEFAULT_SPY_SETTINGS, clueSeconds: 25 })).ok).toBe(false);
     expect(await host.client.emitWithAck("spy:settings", { ...DEFAULT_SPY_SETTINGS, spyCount: 2 })).toEqual({ ok: true, data: null });
     await readyAll(seats.map((s) => s.client));
-    expect(await host.client.emitWithAck("game:start")).toEqual({ ok: false, error: "3 players can only have 1 spy" });
+    expect(await host.client.emitWithAck("game:start")).toEqual({ ok: false, error: "3 players can only have 1 imposter" });
     // Budget Draft events are refused in a Spy room.
     expect((await host.client.emitWithAck("room:settings", {} as never)).ok).toBe(false);
   });

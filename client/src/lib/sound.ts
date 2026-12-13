@@ -4,7 +4,7 @@ import type { PublicGameEvent } from "@budget-draft/shared";
 // download. Each sound is a few short notes. An oscillator makes a tone, a
 // gain node is its volume; we fade the volume out so notes don't click.
 
-export type SoundName = "buy" | "pass" | "tick" | "win";
+export type SoundName = "buy" | "pass" | "tick" | "win" | "suspense" | "imposter" | "citizen" | "alarm";
 
 interface Note {
   frequency: number; // Hz
@@ -27,6 +27,33 @@ export const SOUNDS: Record<SoundName, Note[]> = {
   ],
   // A very short, quiet click for the last seconds of a timer.
   tick: [{ frequency: 1200, start: 0, duration: 0.03, wave: "square", volume: 0.06 }],
+  // Spy: a low heartbeat while the votes are counted.
+  suspense: [
+    { frequency: 98, start: 0, duration: 0.12, wave: "sine", volume: 0.3 },
+    { frequency: 98, start: 0.18, duration: 0.12, wave: "sine", volume: 0.24 },
+    { frequency: 98, start: 0.6, duration: 0.12, wave: "sine", volume: 0.3 },
+    { frequency: 98, start: 0.78, duration: 0.12, wave: "sine", volume: 0.24 },
+  ],
+  // Spy: the stamp lands on an imposter. A low hit, then a sharp minor chord.
+  imposter: [
+    { frequency: 82, start: 0, duration: 0.25, wave: "square", volume: 0.12 },
+    { frequency: 440, start: 0.05, duration: 0.5, wave: "sawtooth", volume: 0.08 },
+    { frequency: 523, start: 0.05, duration: 0.5, wave: "sawtooth", volume: 0.08 },
+    { frequency: 659, start: 0.05, duration: 0.5, wave: "triangle", volume: 0.12 },
+  ],
+  // Spy: the stamp lands on a citizen. A soft falling "oh no".
+  citizen: [
+    { frequency: 392, start: 0, duration: 0.18, wave: "triangle", volume: 0.2 },
+    { frequency: 330, start: 0.18, duration: 0.18, wave: "triangle", volume: 0.2 },
+    { frequency: 262, start: 0.36, duration: 0.4, wave: "triangle", volume: 0.2 },
+  ],
+  // Spy: emergency meeting. Two-tone siren.
+  alarm: [
+    { frequency: 880, start: 0, duration: 0.18, wave: "square", volume: 0.07 },
+    { frequency: 660, start: 0.2, duration: 0.18, wave: "square", volume: 0.07 },
+    { frequency: 880, start: 0.4, duration: 0.18, wave: "square", volume: 0.07 },
+    { frequency: 660, start: 0.6, duration: 0.18, wave: "square", volume: 0.07 },
+  ],
   // C-E-G-C arpeggio.
   win: [
     { frequency: 523, start: 0, duration: 0.12, wave: "triangle", volume: 0.25 },

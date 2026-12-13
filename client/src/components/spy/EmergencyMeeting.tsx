@@ -1,7 +1,8 @@
 import { Siren } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SpyEmergency } from "@budget-draft/shared";
+import { playSound } from "../../store/soundStore";
 import { Avatar } from "../Avatar";
 import { ICON_STROKE, Label } from "../brand/primitives";
 import { Button } from "../ui";
@@ -60,6 +61,9 @@ export function EmergencyButton({
 export function EmergencyBanner({ emergency, players }: { emergency: SpyEmergency; players: SpyPlayerLook[] }) {
   const reduce = useReducedMotion() === true;
   const caller = players.find((player) => player.id === emergency.playerId);
+  useEffect(() => {
+    playSound("alarm");
+  }, []);
   return (
     <m.div
       role="status"

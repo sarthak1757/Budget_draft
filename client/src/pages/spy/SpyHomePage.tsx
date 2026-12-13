@@ -27,7 +27,7 @@ export function SpyHomePage() {
           <Hairline className="flex-1" />
         </div>
         <p className="max-w-xl text-mist">
-          Everyone gets the secret word except the spy. Take turns giving one-word clues, then vote out who you think is faking it.
+          Everyone gets the secret word except the imposter. Take turns giving one-word clues, then vote out who you think is faking it.
         </p>
       </section>
 

@@ -16,8 +16,8 @@ interface SpyResultsProps {
 }
 
 // The end of a game: who won, the word, and everyone's role.
-const WINNER_LABEL: Record<SpyWinner, string> = { spies: "The spies win", citizens: "The citizens win", nobody: "Nobody wins" };
-const WINNER_TITLE: Record<SpyWinner, string> = { spies: "Spies 🕵️", citizens: "Citizens 🎉", nobody: "Nobody 🤷" };
+const WINNER_LABEL: Record<SpyWinner, string> = { spies: "The imposters win", citizens: "The citizens win", nobody: "Nobody wins" };
+const WINNER_TITLE: Record<SpyWinner, string> = { spies: "Imposters 🕵️", citizens: "Citizens 🎉", nobody: "Nobody 🤷" };
 
 export function SpyResults({ winner, secretWord, categoryName, players, scores, roleOf, wordOf }: SpyResultsProps) {
   return (
@@ -43,7 +43,7 @@ export function SpyResults({ winner, secretWord, categoryName, players, scores, 
                 <span className={`min-w-0 flex-1 truncate ${player.alive ? "text-ivory" : "text-mist line-through"}`}>{player.name}</span>
                 {role === "spy" && word !== null && <span className="text-xs text-mist">had “{word}”</span>}
                 <Label className={role === "spy" ? "rounded-full bg-gold px-2 py-0.5 text-ink" : "text-mist"}>
-                  {role === "spy" ? "Spy" : "Citizen"}
+                  {role === "spy" ? "Imposter" : "Citizen"}
                 </Label>
                 <span className="display-serif w-10 text-right text-2xl text-ivory tabular-nums">+{scores[player.id] ?? 0}</span>
               </li>

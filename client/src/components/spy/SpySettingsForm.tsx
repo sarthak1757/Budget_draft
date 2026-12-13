@@ -41,7 +41,7 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
         </p>
       )}
       <Stepper
-        label="Spies"
+        label="Imposters"
         value={Math.min(settings.spyCount, SPY_MAX_SPIES)}
         min={1}
         max={Math.min(SPY_MAX_SPIES, maxSpies)}
@@ -50,19 +50,19 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
       />
       <Toggle
         label="Chaos"
-        description={`A random number of spies, from none up to ${maxSpies}. Nobody is told how many, and the vote gets a "No imposter" option.`}
+        description={`A random number of imposters, from none up to ${maxSpies}. Nobody is told how many, and the vote gets a "No imposter" option.`}
         checked={settings.chaos}
         disabled={disabled}
         onChange={(chaos) => update({ chaos })}
       />
       {!settings.chaos && settings.spyCount > maxSpies && (
         <p className="-mt-4 text-sm text-gold">
-          {playerCount} players can have at most {maxSpies} {maxSpies === 1 ? "spy" : "spies"}.
+          {playerCount} players can have at most {maxSpies} {maxSpies === 1 ? "imposter" : "imposters"}.
         </p>
       )}
       <Toggle
         label="Undercover"
-        description="Spies get a similar word instead, and don't know they're the spy."
+        description="Imposters get a similar word instead, and don't know they're the imposter."
         checked={settings.undercover}
         disabled={disabled}
         onChange={(undercover) => update({ undercover })}
@@ -71,10 +71,10 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
         label="Imposter hint"
         description={
           settings.undercover
-            ? "Off while Undercover is on: spies get a similar word instead."
+            ? "Off while Undercover is on: imposters get a similar word instead."
             : customWordCount !== null
-              ? "The spy gets one vague hint word. Custom words have no hints, so it stays empty."
-              : "The spy gets one vague hint word. Never the pack name."
+              ? "The imposter gets one vague hint word. Custom words have no hints, so it stays empty."
+              : "The imposter gets one vague hint word. Never the pack name."
         }
         checked={settings.imposterHint && !settings.undercover}
         disabled={disabled || settings.undercover}

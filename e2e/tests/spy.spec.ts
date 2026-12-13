@@ -13,12 +13,22 @@ async function spyStep(page: Page): Promise<boolean> {
   };
   // Pass-and-play: hand-offs and the secret card.
   if (await click(/show me$/)) return true;
+  // Pick-a-card: tap the first card still face down.
+  const cards = page.getByRole("list", { name: "Face-down cards" });
+  if (await cards.isVisible()) {
+    await cards
+      .getByRole("button", { name: /^Pick card/ })
+      .first()
+      .click();
+    return true;
+  }
   // Pass-and-play cards: "Pass it on" unlocks once the card was looked at and hidden again.
   const passOn = page.getByRole("button", { name: /Pass it on|Start →/ });
   if (await passOn.isVisible()) {
     if (await passOn.isDisabled()) {
-      await page.getByRole("button", { name: "Tap to see your card" }).click();
-      await expect(page.getByText(/Your word|You are the spy/)).toBeVisible();
+      const tap = page.getByRole("button", { name: "Tap to see your card" });
+      if (await tap.isVisible()) await tap.click();
+      await expect(page.getByText(/Your word|You are the imposter/)).toBeVisible();
       await page.getByRole("button", { name: "Hide your card" }).click();
     }
     await passOn.click();
@@ -49,7 +59,7 @@ async function spyStep(page: Page): Promise<boolean> {
     await guesses.getByRole("button").first().click();
     return true;
   }
-  if (await click(/The spy gets one guess|See who won|Next round/)) return true;
+  if (await click(/The imposter gets one guess|See who won|Next round/)) return true;
   if (await click("Got it")) return true;
   return false;
 }
@@ -82,7 +92,7 @@ test("four players play Spy pass-and-play on one phone", async ({ page }) => {
   await expect(page).toHaveURL(/\/spy\/play$/);
 
   await playUntil([page], (p) => p.getByRole("button", { name: "Play again" }).isVisible());
-  await expect(page.getByText(/The (spies|citizens) win/)).toBeVisible();
+  await expect(page.getByText(/The (imposters|citizens) win|Nobody wins/)).toBeVisible();
   await expect(page.getByText("The word was")).toBeVisible();
 
   // The scoreboard is kept on the phone.
@@ -120,7 +130,7 @@ test("three players play Spy online, with typed clues and secret votes", async (
     await expect(page.getByText(/categor/i)).toHaveCount(0);
   }
 
-  await playUntil(pages, (p) => p.getByText(/The (spies|citizens) win/).isVisible());
+  await playUntil(pages, (p) => p.getByText(/The (imposters|citizens) win|Nobody wins/).isVisible());
   for (const page of pages) await expect(page.getByText("The word was")).toBeVisible();
   await host.getByRole("button", { name: "Rematch" }).click();
   for (const page of pages) await expect(page.getByText("Round 1", { exact: false }).first()).toBeVisible();

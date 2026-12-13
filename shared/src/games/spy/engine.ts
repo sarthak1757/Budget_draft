@@ -44,7 +44,7 @@ export function getSpySetupError(playerCount: number, settings: SpySettings): st
   const maxSpies = maxSpiesFor(playerCount);
   // Chaos picks its own number of spies, so the setting doesn't matter then.
   if (!settings.chaos && (!Number.isInteger(settings.spyCount) || settings.spyCount < 1 || settings.spyCount > maxSpies)) {
-    return maxSpies === 1 ? `${playerCount} players can only have 1 spy` : `${playerCount} players can have 1–${maxSpies} spies`;
+    return maxSpies === 1 ? `${playerCount} players can only have 1 imposter` : `${playerCount} players can have 1–${maxSpies} imposters`;
   }
   if (!(CLUES_PER_VOTE_OPTIONS as readonly number[]).includes(settings.cluesPerVote)) {
     return "Clue rounds per vote must be 1, 2 or 3";
@@ -524,7 +524,7 @@ export function submitGuess(state: SpyGameState, playerId: string, word: string,
     return fail("There's no guess to make");
   }
   if (state.guess.playerId !== playerId) {
-    return fail("Only the spy who was voted out can guess");
+    return fail("Only the imposter who was voted out can guess");
   }
   if (!state.guess.options.some((option) => option === word)) {
     return fail("Pick one of the options");

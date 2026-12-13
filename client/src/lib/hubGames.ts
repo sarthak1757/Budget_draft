@@ -21,7 +21,7 @@ export const HUB_GAMES: HubGame[] = [
     to: SPY,
     title: "Spy",
     emoji: "🕵️",
-    description: "Everyone knows the secret word except the spy. Give one-word clues, then vote out the faker.",
+    description: "Everyone knows the secret word except the imposter. Give one-word clues, then vote out the faker.",
     tags: ["3–20 players", "Online", "Pass & play"],
   },
 ];

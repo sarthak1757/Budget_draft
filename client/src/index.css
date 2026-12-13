@@ -176,3 +176,10 @@ body {
 .card-back-pattern {
   background-image: repeating-linear-gradient(45deg, transparent 0 6px, --alpha(var(--color-gold) / 8%) 6px 12px);
 }
+
+/* Spy vote reveal: a spotlight on the player who was voted out. */
+.reveal-spotlight {
+  background:
+    radial-gradient(circle at 50% 3.5rem, --alpha(var(--color-ivory) / 14%) 0 3.25rem, transparent 3.3rem),
+    radial-gradient(ellipse 14rem 22rem at 50% 0, --alpha(var(--color-ivory) / 7%), transparent 70%);
+}

@@ -47,7 +47,7 @@ export function RoleCard({ secret, shown, onToggle }: RoleCardProps) {
               {isSpy ? (
                 <>
                   <VenetianMask size={48} strokeWidth={ICON_STROKE} aria-hidden />
-                  <span className="display-serif text-5xl leading-none">You are the spy</span>
+                  <span className="display-serif text-5xl leading-none">You are the imposter</span>
                 </>
               ) : (
                 <>
@@ -63,7 +63,7 @@ export function RoleCard({ secret, shown, onToggle }: RoleCardProps) {
               )}
               {isSpy && <span className="text-sm text-ink/80">Blend in. Work out the word from everyone's clues.</span>}
               {secret.role === "citizen" && !isSpy && (
-                <span className="text-sm text-ink/80">Find the spy without giving the word away.</span>
+                <span className="text-sm text-ink/80">Find the imposter without giving the word away.</span>
               )}
               <span className="mt-2 flex items-center gap-1.5 text-sm text-ink/70">
                 <EyeOff size={16} aria-hidden /> Tap to hide

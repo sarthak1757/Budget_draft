@@ -134,7 +134,7 @@ export function SpyTable({
         <h1 className="display-serif text-4xl text-ivory">Round {game.round}</h1>
         <Label>
           {game.cluesPerVote > 1 && game.phase === "clues" && `Lap ${game.lap}/${game.cluesPerVote} · `}
-          {game.spyCount === null ? "Chaos · ? spies" : `${game.spyCount} ${game.spyCount === 1 ? "spy" : "spies"}`}
+          {game.spyCount === null ? "Chaos · ? imposters" : `${game.spyCount} ${game.spyCount === 1 ? "imposter" : "imposters"}`}
         </Label>
       </div>
 
@@ -211,7 +211,7 @@ export function SpyTable({
       {game.phase === "voting" && (
         <Card className="grid gap-4">
           <Countdown deadline={game.deadline} totalSeconds={timers.voteSeconds} label="Vote" />
-          <p className="display-serif text-3xl text-ivory">Who is the spy?</p>
+          <p className="display-serif text-3xl text-ivory">Who is the imposter?</p>
           {me?.alive === true && playerId !== null ? (
             view?.myVote ? (
               <p className="text-mist">
@@ -245,7 +245,7 @@ export function SpyTable({
             <GuessPicker options={view.guessOptions} onGuess={actions.guess} disabled={busy} />
           ) : (
             <p className="text-center text-mist">
-              <span className="text-ivory">{nameOf(game.guess?.playerId)}</span> was a spy, and gets one guess at the word…
+              <span className="text-ivory">{nameOf(game.guess?.playerId)}</span> was an imposter, and gets one guess at the word…
             </p>
           )}
         </Card>
