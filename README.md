@@ -21,7 +21,7 @@ passed around one phone, or online with everyone on their own.
 | Game | In one line | Players |
 | --- | --- | --- |
 | 💸 [**Budget Draft**](#-budget-draft) (`/budget-draft`) | Build the best team with $20: buy or pass items revealed one at a time. | 2–4, or solo vs bots |
-| 🕵️ [**Spy**](#%EF%B8%8F-spy) (`/spy`) | Everyone knows the secret word except the spy. Give one-word clues, then vote out the faker. | 3–20 |
+| 🕵️ [**Spy**](#how-spy-works) (`/spy`) | Everyone knows the secret word except the imposter. Give one-word clues, then vote out the faker. | 3–20, or solo vs AI |
 
 Both games share one room system (6-letter codes, PINs, ready check, kick, host transfer,
 chat, reconnect, rematch). Links from before GameVerse (`/room/ABC123`, `/daily`…) redirect
@@ -48,12 +48,15 @@ Mongoose and Socket.io.
 
 ## Features
 
-- **Spy**: pass-and-play (tap-to-flip role cards, hand-off screens, clues said out loud,
-  one-by-one secret voting, an optional 1–10 minute discussion timer) and online rooms
-  (typed one-word clues with a 20/30/45/60s timer, votes hidden until everyone's in).
-  1–3 spies, an **Undercover** mode, 1–3 clue rounds per vote, a dramatic vote reveal, the
-  caught spy's 8-word guess, and a running scoreboard across rematches.
-  **14 word categories**, 50+ words each.
+- **Spy — three ways to play**: pass-and-play (pick-a-card role reveal, hand-off screens,
+  clues said out loud, one-by-one secret voting), online rooms (typed one-word clues with a
+  timer, votes hidden until everyone's in, a discussion chat) and **Solo vs AI** (2–7
+  rule-based AI players at easy, medium or hard). 1–5 imposters, 1–3 clue rounds per vote,
+  and settings that are all off by default: **Speed Round**, **Discussion**, **Chaos**,
+  **Undercover**, **Imposter hint**, **Emergency meeting**, **No repeats**, word packs and
+  **custom words**. A dramatic vote reveal (spotlight, card flip, stamp, sounds), the caught
+  imposter's 8-word guess, and a session table with awards across rematches.
+  **22 word packs, 1,251 words**, each with clue words and a hint.
 - **Budget Draft — four ways to play**: pass & play on one device, online rooms with a 6-letter code,
   solo against easy/medium/hard bots, and a daily challenge with a shareable score.
 - **Online rooms**: ready-up lobby, host controls, spectators, lobby chat, emoji reactions,
@@ -97,7 +100,8 @@ The **Chaos** preset switches every extra on.
 
 Also everywhere:
 
-- **How to play**: 4 short cards on your first visit; the **?** in the header opens them again.
+- **How to play**: short cards on your first visit (4 for Budget Draft; 16 for Spy, covering
+  the rules, every mode and every setting); the **?** in the header opens them again.
 - **Achievements** on the results screen (they don't change the score): Bargain Hunter (3+ picks
   bought at least $2 under the fair price for their rating), Big Spender ($10+ for one pick), Penny
   Perfect ($0 left), Full Squad (every role covered, when Balanced team is on), Sharp Eye (team average
@@ -163,7 +167,7 @@ cp .env.example .env
 # 3. (Optional) start MongoDB with Docker
 docker compose up -d
 
-# 4. Load Budget Draft's 12 categories (585 items) and Spy's 14 word lists into MongoDB
+# 4. Load Budget Draft's 12 categories (585 items) and Spy's 22 word packs into MongoDB
 npm run seed
 
 # 5. Start the API (port 4000) and the web app (port 5173)
@@ -212,7 +216,7 @@ need your real database.
 
 The end-to-end tests (`e2e/tests`) play a full Budget Draft pass-and-play game on one page,
 a 2-player online game in two separate browser contexts (like two phones), a 4-player Spy
-pass-and-play game, and a 3-player online Spy game with a rematch. Playwright
+pass-and-play game (with the pick-a-card reveal), and a 3-player online Spy game with a rematch. Playwright
 starts `server/src/scripts/e2eServer.ts`, which serves the built app on port 4100 with
 its own in-memory MongoDB seeded from `server/seed`; it never reads `.env`.
 
@@ -304,7 +308,7 @@ gameverse/
 ├── shared/   Types, zod schemas and the pure game engines. Used by BOTH client and server.
 │   └── src/
 │       ├── games/budget-draft/   Budget Draft rules, bots, scoring
-│       ├── games/spy/            Spy rules, public/private views, word CSV
+│       ├── games/spy/            Spy rules, public/private views, AI players, custom words, word CSV
 │       └── lobby/                game types shared by every room
 ├── server/   Express REST API, Socket.io rooms, Mongoose models,
 │             seed data (server/seed/*.json, server/seed/spy/*.json)
@@ -361,7 +365,7 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `GET /api/categories` | All categories with item counts |
 | `GET /api/categories/:slug/items` | Items in a category |
 | `POST /api/rooms` | Create a room → `{ code }`. `{ gameType: "spy" }` makes a Spy room. Optional `customItems` (20–150 `{ name, price, rating, tag }`) plays the host's own Budget Draft list |
-| `GET /api/spy/words` | Every Spy word from every category, for pass-and-play (online games never use it: the server deals) |
+| `GET /api/spy/words` | Every Spy word from every pack, for pass-and-play and Solo (online games never use it: the server deals) |
 | `GET /api/rooms/:code` | Room info (game type, phase, player count, joinable, whether it needs a PIN) |
 | `GET /api/leaderboard` | Wins, games played, best score (online games only; best score from Classic games with no extras) |
 | `GET /api/stats` | Most bought items, average price paid, best value picks (rating per dollar, items bought 3+ times) and most popular categories, from ranked online games, in one `$facet` aggregation |
@@ -372,7 +376,7 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `GET /api/admin/categories/:slug/export.csv` | A category's items as CSV (`name,price,rating,tag,emoji`); text cells starting with `= + - @` get a leading `'` so spreadsheets don't run them |
 | `POST /api/admin/categories/:slug/import` | `{ csv }`: items matched by name are updated, new ones added. Every line is checked with the seed file zod schema (and the category's roles); any bad line returns 422 with `lineErrors` and nothing is saved |
 
-| `/api/admin/spy/...` | Spy words: `GET categories` (word counts), `GET/POST categories/:slug/words`, `PUT/DELETE words/:id`, `GET categories/:slug/export.csv` (`word,similar` with `\|` between similar words), `POST categories/:slug/import` (all-or-nothing, 422 with `lineErrors`) |
+| `/api/admin/spy/...` | Spy words: `GET categories` (word counts), `GET/POST categories/:slug/words`, `PUT/DELETE words/:id`, `GET categories/:slug/export.csv` (`word,similar,clues,hint`, with `\|` between similar words and between clue words), `POST categories/:slug/import` (all-or-nothing, 422 with `lineErrors`) |
 
 ### Socket events
 
@@ -389,10 +393,14 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `turn:peek` (Peek: the next item comes back in the ack, to you only) | |
 | `vote:cast` | `reaction` (who sent which emoji) |
 | `reaction:send` (one of 👏 😂 😱 🔥 💸, max 1 per second per player) | |
-| `spy:settings` (host only: spies, Undercover, clue rounds, clue timer) | `spy:private` (your own word or role, to your sockets only) |
+| `spy:settings` (host only: imposters, Undercover, clue rounds, clue timer, packs, No repeats, hint, Speed Round, discussion minutes, Chaos, emergency meeting) | `spy:private` (your own word or role, and the hint if you're the imposter, to your sockets only) |
+| `spy:customWords` (host only, in the lobby: 10–200 words, or `null` to go back to the packs) | |
 | `spy:clue` (one word, max 20 characters) | |
-| `spy:vote` (a player still in, not yourself) | |
-| `spy:guess` (the caught spy picks one of 8 words) | |
+| `chat:send` (also open to players still in during a Spy discussion) | |
+| `spy:endDiscussion` (host only: start the vote early) | |
+| `spy:emergency` (once per game, a player still in: stop the clues and vote now) | |
+| `spy:vote` (a player still in, not yourself; `"no-imposter"` in Chaos) | |
+| `spy:guess` (the caught imposter picks one of 8 words) | |
 
 Every request gets an acknowledgement: `{ ok: true, data }` or `{ ok: false, error }`.
 
@@ -411,47 +419,87 @@ Every request gets an acknowledgement: `{ ok: true, data }` or `{ ok: false, err
   server), and the `moves` (so a score can be checked again). Unique per (day, lower-case name).
 
 - **SpyWord**: `word`, `categorySlug`, `similar` (3–12 similar words, used for Undercover and
-  the spy's guess). Unique per (category, word), ignoring case.
+  the imposter's guess), `clues` (words the AI players can say for it) and `hint` (one vague
+  word for the Imposter hint, never the pack name). Unique per (category, word), ignoring case.
+  Words saved before `clues` and `hint` existed read as empty.
 
 No images or logos anywhere: items are names and text, shown with an emoji or a
 generated initials avatar.
 
 ## How Spy works
 
-**Rules.** 3–20 players, 1–5 spies (at most a third of the players). Everyone but the spies
-gets the secret word, drawn at random from every category mixed together; spies are told only
-"You are the spy", with no category or hint. With **Undercover** on, spies get a similar word
-from the same category instead and nobody is told their role. Nobody is told the category until
-the results screen. A random player gives the
-first clue, then turns go round the table, 1–3 times before each vote. The most votes is out
-and their role is shown; a tie puts nobody out. A caught spy picks the word from 8 shuffled options
-(the real word and 7 words from 7 other categories, so the options don't give the category
-away), and a right guess wins it for the spies. Citizens win when every spy is out; spies win once
-they're as many as the citizens.
+The game is called Spy; on screen the odd one out is **the imposter** (in the code it's still
+`spy`).
 
-**Points** (added up across rematches): citizen +1 for a vote on a spy, spy +2 for every vote
-they survive, +3 for a right guess.
+**Rules.** 3–20 players, 1–5 imposters (at most a third of the players). Everyone but the
+imposters gets the secret word, drawn at random from the packs that are on; imposters are told
+only "You are the imposter", with no category. A random player gives the first clue, then turns
+go round the table, 1–3 times before each vote. The most votes is out and their role is shown; a
+tie puts nobody out. A caught imposter picks the word from 8 shuffled options (the real word and
+7 words from 7 other packs, so the options don't give the pack away), and a right guess wins it
+for the imposters. Citizens win when every imposter is out; imposters win once they're as many
+as the citizens. **The category is never shown to anyone during play**, only on the results
+screen.
 
-**Rule details:** a clue is only checked against the word that player was given
-(so a spy is never told they hit the real word); online votes have 60s and anyone who hasn't
-voted abstains; a missed clue shows as "—"; spies don't know each other; an Undercover spy who
-is caught learns their role and still gets the guess; the word and its category are shown on
-the results screen.
+**Points** (added up across rematches): citizen +1 for a vote on an imposter, imposter +2 for
+every vote they survive, +3 for a right guess.
+
+**Ways to play.**
+
+| Mode | |
+| --- | --- |
+| 📱 Pass & play | One phone. Each player taps one of the face-down cards, sees their role, hides it and passes on; used cards fade out. The setup page can switch to the older one-by-one reveal. Clues are said out loud, votes are secret. |
+| 🌐 Online | Everyone on their own phone. Clues are typed, with a timer; votes are hidden until everyone's in (60s, and anyone who hasn't voted abstains). |
+| 🤖 Solo vs AI | You against 2–7 AI players at easy, medium or hard. No paid API: the AI is a set of pure, tested functions in `shared/src/games/spy/ai.ts`. Citizens pick a clue word for the secret (hard prefers clues that fit several words); an imposter ranks every word by how well it fits the clues so far and bluffs with a clue for its best guess; votes go to whoever's clues fit the word worst. Custom words need clue words here, so the AI has something to say. |
+
+**Settings** (the host's in a room; all off by default):
+
+| Setting | |
+| --- | --- |
+| Speed Round | 10s per clue, 30s to talk, 15s to vote and one clue round before every vote. |
+| Discussion | 1–5 minutes (default 2) between the clues and the vote. Online it's the room chat; pass-and-play shows a timer. The host can start the vote early. |
+| Chaos | A random number of imposters, from 0 up to the most allowed, and nobody is told how many (the room shows "? imposters"). The vote has a **No imposter** option: if it wins, the citizens win when no imposter is left, otherwise the imposters do. With 0 imposters, voting someone out means nobody wins. |
+| Undercover | Imposters get a similar word instead of none, and nobody is told their role. An Undercover imposter who is caught learns their role and still gets the guess. |
+| Imposter hint | The imposter gets one vague hint word with their card. Never the pack name; off while Undercover is on. |
+| Emergency meeting | Once per game, any player still in can stop the clues (after the round's first clue) and go straight to the discussion or vote. |
+| Word packs | 22 packs, toggled in the lobby or setup. At least one stays on. |
+| No repeats | A word dealt once this session isn't dealt again until every word in the packs has been. |
+| Custom words | The host pastes 10–200 words, one per line, as `Word: clue, clue` (clues optional, `#` starts a comment). Checked with zod line by line; kept in memory for that room or session only, never saved to the database or to the room snapshot. |
+
+**Session table.** The scoreboard carries over between rematches (online) and games on one
+phone. Next to points it counts games and wins as imposter, right votes, and votes received,
+and the results show three awards: **best imposter** (most wins as imposter), **best
+detective** (most right votes) and **most votes received**.
+
+**The reveal.** After a vote a heartbeat plays while the votes are counted, then a spotlight
+falls on the player who's out, their role card turns over and an **IMPOSTER** or **CITIZEN**
+stamp lands on it, each with its own sound. Sounds go through the same Web Audio system as
+Budget Draft, so the mute button covers them; reduced motion skips the animation.
+
+**Rule details:** a clue is only checked against the word that player was given (so an
+imposter is never told they hit the real word); a missed clue shows as "—"; imposters don't
+know each other; the word and its pack are shown on the results screen.
 
 **Nobody sees what they shouldn't.** The full Spy game exists only on the server (or on the
 one phone in pass-and-play). Everyone gets `SpyPublicState`, which has no secret word or
-category until the game is over and no role until a player is out. Each player's own word or role goes in
-`spy:private`, sent only to that player's sockets; the 8 guess options go only to the caught
-spy. A socket test plays a whole game and checks that the spy's socket never receives the
-word or its category before the end. Every Spy event is checked with zod, and clues that are empty, longer
-than one word or contain your own word are refused.
+category until the game is over and no role until a player is out. Each player's own word or
+role, and the hint (imposters only), goes in `spy:private`, sent only to that player's sockets;
+the 8 guess options go only to the caught imposter. In Chaos the number of imposters is never
+sent (`spyCount` is `null`). Custom words and the words already dealt stay on the server. Socket
+tests check each of these: a whole game where the imposter's socket never receives the word or
+its category before the end, citizens never receiving the hint, Chaos games never revealing the
+count, and custom words never reaching a player. Every Spy event is checked with zod, and clues
+that are empty, longer than one word or contain your own word are refused.
 
-**Word data.** `server/seed/spy/*.json`: 14 categories (Animals, Fruits, Food, Indian Food,
-Places, Countries, Indian Cities, Sports, Objects, Transport, Professions, Movies (Bollywood),
-Brands, School Things), 50+ words each with 3+ similar words, checked by a seed test.
-Categories are never shown during play; they pick Undercover's similar words and spread the
-guess options. Pass-and-play asks the API and falls back to the same files bundled into the
-app, one small chunk per category.
+**Word data.** `server/seed/spy/*.json`: 22 packs (Animals, Food, Places, Objects, Sports,
+Anime, Gaming, Superheroes, Movies, Music, Tech, 90s & 2000s Nostalgia, Cricket, Brands, Jobs,
+Fruits, Indian Food, Countries, Indian Cities, Transport, Bollywood, School Things), 1,251
+words, at least 50 per pack. Each word has 3+ similar words, clue words and a hint, all checked
+by a seed test (which also plays whole AI games over the full seed). Packs are never shown
+during play; they pick Undercover's similar words and spread the guess options. Pass-and-play
+and Solo ask the API and fall back to the same files bundled into the app, one small chunk per
+pack. **After changing the seed, run `npm run seed` against Atlas too**, or the live site keeps
+the old words.
 
 ## How Budget Draft works
 
