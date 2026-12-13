@@ -1,3 +1,4 @@
+import { SPY_NO_IMPOSTER } from "./constants";
 import { getClueError } from "./engine";
 import type { SpyGameState, SpyWordEntry } from "./types";
 import { toSpyPrivateView } from "./views";
@@ -254,7 +255,33 @@ export function suspicion(state: SpyGameState, playerId: string, reference: SpyW
   return 1 - fits.reduce((sum, fit) => sum + fit, 0) / fits.length;
 }
 
-// The player whose clues fit the word least. Easy voters often vote at random.
+// Chaos: below this, nobody's clues look off, so "No imposter" it is.
+const CALM = 0.35;
+
+// The player whose clues fit the word least, and how suspicious they look.
+// Easy voters often vote at random.
+function mostSuspicious(
+  state: SpyGameState,
+  voterId: string,
+  reference: SpyWordEntry,
+  difficulty: SpyAiDifficulty,
+  random: () => number,
+): { id: string; score: number } | null {
+  const candidates = state.players.filter((player) => player.alive && player.id !== voterId);
+  if (candidates.length === 0) {
+    return null;
+  }
+  if (difficulty === "easy" && random() < 0.5) {
+    const id = pick(candidates, random)?.id;
+    return id === undefined ? null : { id, score: 1 };
+  }
+  const noise = difficulty === "medium" ? 0.25 : 0.02;
+  const scored = candidates.map((player) => ({ id: player.id, score: suspicion(state, player.id, reference) }));
+  const ranked = scored.map((item) => ({ ...item, rank: item.score + random() * noise })).sort((a, b) => b.rank - a.rank);
+  const top = ranked[0];
+  return top ? { id: top.id, score: top.score } : null;
+}
+
 export function chooseVoteTarget(
   state: SpyGameState,
   voterId: string,
@@ -262,20 +289,7 @@ export function chooseVoteTarget(
   difficulty: SpyAiDifficulty,
   random: () => number,
 ): string | null {
-  const candidates = state.players.filter((player) => player.alive && player.id !== voterId);
-  if (candidates.length === 0) {
-    return null;
-  }
-  if (difficulty === "easy" && random() < 0.5) {
-    return pick(candidates, random)?.id ?? null;
-  }
-  const noise = difficulty === "medium" ? 0.25 : 0.02;
-  const scored = candidates.map((player) => ({
-    id: player.id,
-    score: suspicion(state, player.id, reference) + random() * noise,
-  }));
-  scored.sort((a, b) => b.score - a.score);
-  return scored[0]?.id ?? null;
+  return mostSuspicious(state, voterId, reference, difficulty, random)?.id ?? null;
 }
 
 // ---- Drivers: what an AI player does, from what it may know ----
@@ -319,14 +333,28 @@ export function aiClueFor(state: SpyGameState, playerId: string, ctx: SpyAiConte
   return chooseImposterClue(used, used, ctx.words, view.hint, ctx.difficulty, ctx.random);
 }
 
-// Who an AI votes for (null: nobody it can vote for).
+// Who an AI votes for (null: nobody it can vote for). In Chaos it may vote
+// "No imposter": a citizen when nobody's clues look off, and a spy now and
+// then (if that vote wins while spies are in, the spies win).
 export function aiVoteFor(state: SpyGameState, playerId: string, ctx: SpyAiContext): string | null {
+  const chaos = state.settings.chaos;
+  const knowsSpy = toSpyPrivateView(state, playerId)?.role === "spy";
+  if (chaos && knowsSpy && ctx.difficulty !== "easy" && ctx.random() < 0.4) {
+    return SPY_NO_IMPOSTER;
+  }
   const reference = referenceWord(state, playerId, ctx);
   if (reference === null) {
     const others = state.players.filter((player) => player.alive && player.id !== playerId);
     return pick(others, ctx.random)?.id ?? null;
   }
-  return chooseVoteTarget(state, playerId, reference, ctx.difficulty, ctx.random);
+  const top = mostSuspicious(state, playerId, reference, ctx.difficulty, ctx.random);
+  if (chaos && !knowsSpy) {
+    const calm = ctx.difficulty === "easy" ? ctx.random() < 0.2 : top === null || top.score < CALM;
+    if (calm) {
+      return SPY_NO_IMPOSTER;
+    }
+  }
+  return top?.id ?? null;
 }
 
 // The word a caught AI spy picks from its options.

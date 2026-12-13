@@ -200,7 +200,7 @@ function VoteStep({ game, players }: { game: SpyGameState; players: SpyPlayerLoo
       {step.endsAt !== null && step.endsAt !== undefined && (
         <Countdown key={step.endsAt} deadline={step.endsAt} totalSeconds={SPEED_ROUND.voteSeconds} label="Vote" />
       )}
-      <VotePicker players={players} voterId={voterId} selectedId={selected} onVote={setSelected} />
+      <VotePicker players={players} voterId={voterId} selectedId={selected} onVote={setSelected} noImposter={game.settings.chaos} />
       <PillButton
         className="py-4 text-lg"
         disabled={selected === null}

@@ -1,4 +1,4 @@
-import type { SpyRole, SpyTeam } from "@budget-draft/shared";
+import type { SpyRole, SpyWinner } from "@budget-draft/shared";
 import { Avatar } from "../Avatar";
 import { ConfettiBurst } from "../ConfettiBurst";
 import { Label } from "../brand/primitives";
@@ -6,7 +6,7 @@ import { Card, CardTitle } from "../ui";
 import type { SpyPlayerLook } from "./types";
 
 interface SpyResultsProps {
-  winner: SpyTeam;
+  winner: SpyWinner;
   secretWord: string;
   categoryName: string;
   players: SpyPlayerLook[];
@@ -16,13 +16,17 @@ interface SpyResultsProps {
 }
 
 // The end of a game: who won, the word, and everyone's role.
+const WINNER_LABEL: Record<SpyWinner, string> = { spies: "The spies win", citizens: "The citizens win", nobody: "Nobody wins" };
+const WINNER_TITLE: Record<SpyWinner, string> = { spies: "Spies 🕵️", citizens: "Citizens 🎉", nobody: "Nobody 🤷" };
+
 export function SpyResults({ winner, secretWord, categoryName, players, scores, roleOf, wordOf }: SpyResultsProps) {
   return (
     <div className="grid gap-4">
-      <ConfettiBurst />
+      {winner !== "nobody" && <ConfettiBurst />}
       <div className="grid justify-items-center gap-2 py-4 text-center">
-        <Label className="text-gold">{winner === "spies" ? "The spies win" : "The citizens win"}</Label>
-        <p className="display-serif text-5xl text-ivory sm:text-7xl">{winner === "spies" ? "Spies 🕵️" : "Citizens 🎉"}</p>
+        <Label className="text-gold">{WINNER_LABEL[winner]}</Label>
+        <p className="display-serif text-5xl text-ivory sm:text-7xl">{WINNER_TITLE[winner]}</p>
+        {winner === "nobody" && <p className="text-mist">There was no imposter, and a citizen was voted out.</p>}
         <p className="text-mist">
           The word was <span className="display-serif text-2xl text-ivory">{secretWord}</span>, from {categoryName}
         </p>

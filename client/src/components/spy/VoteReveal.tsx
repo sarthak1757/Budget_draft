@@ -1,6 +1,6 @@
 import { m, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import type { SpyVoteResult } from "@budget-draft/shared";
+import { SPY_NO_IMPOSTER, type SpyVoteResult } from "@budget-draft/shared";
 import { Avatar } from "../Avatar";
 import { Label } from "../brand/primitives";
 import type { SpyPlayerLook } from "./types";
@@ -32,14 +32,15 @@ export function VoteReveal({ result, players }: { result: SpyVoteResult; players
       <ul className="grid gap-2" aria-label="Votes">
         {rows.map(([playerId, count], index) => {
           const player = byId.get(playerId);
+          const label = playerId === SPY_NO_IMPOSTER ? "No imposter" : (player?.name ?? "?");
           const voters = Object.entries(result.votes)
             .filter(([, target]) => target === playerId)
             .map(([voter]) => byId.get(voter)?.name ?? "?");
           return (
             <li key={playerId} className="grid gap-1">
               <span className="flex items-center gap-2">
-                <Avatar name={player?.name ?? "?"} avatar={player?.avatar} size="xs" />
-                <span className="flex-1 truncate text-ivory">{player?.name}</span>
+                {player ? <Avatar name={player.name} avatar={player.avatar} size="xs" /> : <span className="size-6" aria-hidden />}
+                <span className="flex-1 truncate text-ivory">{label}</span>
                 <span className="display-serif text-2xl text-ivory tabular-nums">{count}</span>
               </span>
               <span className="block h-2 overflow-hidden rounded-full bg-ink-hover">
@@ -76,6 +77,15 @@ export function VoteReveal({ result, players }: { result: SpyVoteResult; players
               >
                 {isSpy ? "A spy!" : "A citizen"}
               </m.span>
+            </m.div>
+          ) : result.noImposter ? (
+            <m.div
+              className="grid justify-items-center gap-2 text-center"
+              initial={reduce ? false : { opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+            >
+              <p className="display-serif text-4xl text-ivory">“No imposter”</p>
+              <Label className="text-mist">Most of you think there isn't one</Label>
             </m.div>
           ) : (
             <m.div

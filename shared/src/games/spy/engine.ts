@@ -16,9 +16,10 @@ import {
   SPY_MAX_PLAYERS,
   SPY_MIN_PLAYERS,
   maxSpiesFor,
+  SPY_NO_IMPOSTER,
 } from "./constants";
 import { containsWord, isOneWord, sameWord } from "./words";
-import type { SpyClocks, SpyGameState, SpyNewPlayer, SpyPlayer, SpySettings, SpyTeam, SpyVoteResult, SpyWordEntry } from "./types";
+import type { SpyClocks, SpyGameState, SpyNewPlayer, SpyPlayer, SpySettings, SpyVoteResult, SpyWinner, SpyWordEntry } from "./types";
 
 // Spy ("find the impostor"), as pure functions: each takes a state and returns
 // a new one, so the server, pass-and-play and the tests all run the same rules.
@@ -41,7 +42,8 @@ export function getSpySetupError(playerCount: number, settings: SpySettings): st
     return `Spy takes at most ${SPY_MAX_PLAYERS} players`;
   }
   const maxSpies = maxSpiesFor(playerCount);
-  if (!Number.isInteger(settings.spyCount) || settings.spyCount < 1 || settings.spyCount > maxSpies) {
+  // Chaos picks its own number of spies, so the setting doesn't matter then.
+  if (!settings.chaos && (!Number.isInteger(settings.spyCount) || settings.spyCount < 1 || settings.spyCount > maxSpies)) {
     return maxSpies === 1 ? `${playerCount} players can only have 1 spy` : `${playerCount} players can have 1–${maxSpies} spies`;
   }
   if (!(CLUES_PER_VOTE_OPTIONS as readonly number[]).includes(settings.cluesPerVote)) {
@@ -139,9 +141,14 @@ export function createSpyGame(input: NewSpyGame): SpyGameState {
   const used = input.settings.noRepeats ? (input.usedWords ?? []) : [];
   const fresh = pool.filter((candidate) => !used.some((word) => sameWord(word, candidate.word)));
   const entry = pick(fresh.length > 0 ? fresh : pool, random);
+  if (input.players.some((player) => player.id === SPY_NO_IMPOSTER)) {
+    throw new Error(`A player can't be called "${SPY_NO_IMPOSTER}"`);
+  }
+  // Chaos: any number of spies from none up to the most allowed, all equally likely.
+  const spyCount = input.settings.chaos ? Math.floor(random() * (maxSpiesFor(input.players.length) + 1)) : input.settings.spyCount;
   const spyIds = new Set(
     shuffle(input.players, random)
-      .slice(0, input.settings.spyCount)
+      .slice(0, spyCount)
       .map((player) => player.id),
   );
   const undercoverWord = input.settings.undercover ? undercoverWordFor(entry, pool, random) : null;
@@ -344,6 +351,9 @@ export function getVoteError(state: SpyGameState, voterId: string, targetId: str
   if (voterId === targetId) {
     return "You can't vote for yourself";
   }
+  if (targetId === SPY_NO_IMPOSTER) {
+    return state.settings.chaos ? null : "Vote for someone still in the game";
+  }
   const target = getSpyPlayer(state, targetId);
   if (!target || !target.alive) {
     return "Vote for someone still in the game";
@@ -389,8 +399,11 @@ function resolveVote(state: SpyGameState, now: number): SpyGameState {
       leaders.push(playerId);
     }
   }
-  const eliminatedId = leaders.length === 1 ? (leaders[0] ?? null) : null;
-  const eliminated = eliminatedId === null ? undefined : getSpyPlayer(state, eliminatedId);
+  const winnerId = leaders.length === 1 ? (leaders[0] ?? null) : null;
+  // Chaos: "No imposter" can top the vote, which ends the game (see below).
+  const noImposter = winnerId === SPY_NO_IMPOSTER;
+  const eliminated = winnerId === null || noImposter ? undefined : getSpyPlayer(state, winnerId);
+  const hadSpies = state.players.some((player) => player.role === "spy");
 
   const votes: Record<string, string | null> = {};
   for (const player of alivePlayers(state)) {
@@ -402,14 +415,17 @@ function resolveVote(state: SpyGameState, now: number): SpyGameState {
     tally,
     eliminatedId: eliminated?.id ?? null,
     eliminatedRole: eliminated?.role ?? null,
+    noImposter,
   };
 
-  // Scores: +1 to each citizen who voted for a spy, +2 to each spy still in afterwards.
+  // Scores: +1 to each citizen who voted for a spy (or, with no spies at all,
+  // for "No imposter"), +2 to each spy still in afterwards.
   const scores = { ...state.scores };
   for (const [voterId, targetId] of Object.entries(state.votes)) {
     const voter = getSpyPlayer(state, voterId);
     const target = getSpyPlayer(state, targetId);
-    if (voter?.role === "citizen" && target?.role === "spy") {
+    const right = targetId === SPY_NO_IMPOSTER ? !hadSpies : target?.role === "spy";
+    if (voter?.role === "citizen" && right) {
       addPoints(scores, voterId, POINTS_CORRECT_VOTE);
     }
   }
@@ -422,11 +438,20 @@ function resolveVote(state: SpyGameState, now: number): SpyGameState {
 
   const next: SpyGameState = { ...state, players, scores, votes: {}, voteResults: [...state.voteResults, result] };
 
+  // "No imposter" wins the vote: right if there really are none, and a win
+  // for the spies if there are.
+  if (noImposter) {
+    return finish(next, countAlive(next).spies === 0 ? "citizens" : "spies");
+  }
   if (eliminated?.role === "spy") {
     return withDeadline(
       { ...next, phase: "guess", guess: { playerId: eliminated.id, options: state.guessOptions, guessed: null, correct: null } },
       now,
     );
+  }
+  // Chaos with no spies at all: voting out a citizen means nobody wins.
+  if (!hadSpies) {
+    return eliminated ? finish(next, "nobody") : startNextRound(next, now);
   }
   return afterElimination(next, now);
 }
@@ -500,7 +525,7 @@ function finishGuess(state: SpyGameState, word: string | null, now: number): Spy
 
 // ---- Winning and the next round ----
 
-function finish(state: SpyGameState, winner: SpyTeam): SpyGameState {
+function finish(state: SpyGameState, winner: SpyWinner): SpyGameState {
   return { ...state, phase: "finished", winner, deadline: null };
 }
 

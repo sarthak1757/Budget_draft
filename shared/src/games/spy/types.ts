@@ -2,6 +2,8 @@ import type { AvatarId } from "../budget-draft/avatars";
 
 export type SpyRole = "citizen" | "spy";
 export type SpyTeam = "citizens" | "spies";
+// Chaos: with no spies at all, voting out a citizen means nobody wins.
+export type SpyWinner = SpyTeam | "nobody";
 
 export interface SpySettings {
   spyCount: number; // 1–5, at most a third of the players
@@ -13,6 +15,7 @@ export interface SpySettings {
   noRepeats: boolean; // words dealt earlier in the session aren't picked again until all have been
   imposterHint: boolean; // the spy is told one vague hint word (never with Undercover)
   speedRound: boolean; // 10s clues, 30s discussion, 15s votes and guesses, one clue round
+  chaos: boolean; // a random number of spies (0 up to the most allowed), and nobody is told how many
 }
 
 // One word of the seed data.
@@ -52,6 +55,7 @@ export interface SpyVoteResult {
   tally: Record<string, number>;
   eliminatedId: string | null; // null on a tie (or nobody voted)
   eliminatedRole: SpyRole | null;
+  noImposter: boolean; // Chaos: "No imposter" got the most votes, which ends the game
 }
 
 export interface SpyGuess {
@@ -88,7 +92,7 @@ export interface SpyGameState {
   votes: Record<string, string>; // this round's votes so far (secret until all are in)
   voteResults: SpyVoteResult[];
   guess: SpyGuess | null;
-  winner: SpyTeam | null;
+  winner: SpyWinner | null;
   scores: Record<string, number>; // this game's points
   clocks: SpyClocks | null;
   deadline: number | null; // when the current clue, vote or guess runs out
@@ -118,7 +122,8 @@ export interface SpyPublicState {
   categoryName: string | null; // only when the game is over
   undercover: boolean;
   cluesPerVote: number;
-  spyCount: number;
+  spyCount: number | null; // null in Chaos: nobody knows how many
+  chaos: boolean; // the vote has a "No imposter" option
   players: SpyPublicPlayer[];
   round: number;
   lap: number;
@@ -128,7 +133,7 @@ export interface SpyPublicState {
   votedIds: string[]; // who has voted this round, not for whom
   voteResults: SpyVoteResult[];
   guess: SpyPublicGuess | null;
-  winner: SpyTeam | null;
+  winner: SpyWinner | null;
   secretWord: string | null; // only when the game is over
   scores: Record<string, number>;
   deadline: number | null;

@@ -12,7 +12,9 @@ export function toSpyPublicState(state: SpyGameState): SpyPublicState {
     categoryName: over ? state.categoryName : null,
     undercover: state.settings.undercover,
     cluesPerVote: state.settings.cluesPerVote,
-    spyCount: state.settings.spyCount,
+    // Chaos: how many spies there are is never told, not even the host's setting.
+    spyCount: state.settings.chaos ? null : state.settings.spyCount,
+    chaos: state.settings.chaos,
     players: state.players.map((player) => ({
       id: player.id,
       name: player.name,

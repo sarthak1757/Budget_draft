@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { DEFAULT_SPY_SETTINGS, SPY_CATEGORY_SLUGS } from "@budget-draft/shared";
+import { DEFAULT_SPY_SETTINGS, SPY_CATEGORY_SLUGS, SPY_NO_IMPOSTER } from "@budget-draft/shared";
 import { loadAllSpySeedFiles } from "../../../seed/spyWords";
 import { readyAll, SocketTestHarness } from "../../../test/socketTestUtils";
 import {
@@ -137,6 +137,38 @@ describe("online Spy", () => {
     expect(await guest.client.emitWithAck("chat:send", { text: "too late" })).toEqual({
       ok: false,
       error: "Chat opens during the discussion",
+    });
+  });
+
+  it('Chaos with 6 players: the number of spies is never sent, and only Chaos takes a "No imposter" vote', async () => {
+    const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev", "Esha", "Farid"], { chaos: true, spyCount: 2 });
+    const [a] = seats as [Seat];
+    expect(game(a).chaos).toBe(true);
+    await playClues(seats);
+    // Everyone votes "No imposter": the game ends either way, and only then are roles shown.
+    await voteAll(seats, () => SPY_NO_IMPOSTER);
+    await waitFor(() => seats.every((s) => game(s).phase === "finished"));
+    const spies = game(a).players.filter((player) => player.revealedRole === "spy").length;
+    expect(game(a).winner).toBe(spies === 0 ? "citizens" : "spies");
+    for (const s of seats) {
+      // Until the end, no snapshot carries a count, and nobody's role but your own.
+      const before = s.events.filter((e) => !e.json.includes('"phase":"finished"'));
+      for (const { event, json } of before) {
+        if (event === "room:update" && json.includes('"round"')) {
+          expect(json).toContain('"spyCount":null');
+          expect(json).not.toMatch(/"revealedRole":"(spy|citizen)"/);
+        }
+      }
+    }
+  });
+
+  it('a "No imposter" vote is turned down outside Chaos', async () => {
+    const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"]);
+    await playClues(seats);
+    const [a] = seats as [Seat];
+    expect(await a.client.emitWithAck("spy:vote", { targetId: SPY_NO_IMPOSTER })).toEqual({
+      ok: false,
+      error: "Vote for someone still in the game",
     });
   });
 

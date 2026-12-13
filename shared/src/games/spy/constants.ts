@@ -57,7 +57,11 @@ export const DEFAULT_SPY_SETTINGS: SpySettings = {
   noRepeats: false,
   imposterHint: false,
   speedRound: false,
+  chaos: false,
 };
+
+// Chaos: the vote's "No imposter" option (no player's id can be this).
+export const SPY_NO_IMPOSTER = "no-imposter";
 
 export interface SpyTimers {
   clueSeconds: number;

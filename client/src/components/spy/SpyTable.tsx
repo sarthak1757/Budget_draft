@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { CLUE_MAX_LENGTH, type SpyPrivateView, type SpyPublicState, type SpyScoreboardEntry, type SpyTimers } from "@budget-draft/shared";
+import {
+  CLUE_MAX_LENGTH,
+  SPY_NO_IMPOSTER,
+  type SpyPrivateView,
+  type SpyPublicState,
+  type SpyScoreboardEntry,
+  type SpyTimers,
+} from "@budget-draft/shared";
 import { Avatar } from "../Avatar";
 import { INPUT_CLASS, Label, PillButton } from "../brand/primitives";
 import { Countdown } from "../Countdown";
@@ -123,7 +130,7 @@ export function SpyTable({
         <h1 className="display-serif text-4xl text-ivory">Round {game.round}</h1>
         <Label>
           {game.cluesPerVote > 1 && game.phase === "clues" && `Lap ${game.lap}/${game.cluesPerVote} · `}
-          {game.spyCount} {game.spyCount === 1 ? "spy" : "spies"}
+          {game.spyCount === null ? "Chaos · ? spies" : `${game.spyCount} ${game.spyCount === 1 ? "spy" : "spies"}`}
         </Label>
       </div>
 
@@ -196,10 +203,18 @@ export function SpyTable({
           {me?.alive === true && playerId !== null ? (
             view?.myVote ? (
               <p className="text-mist">
-                You voted for <span className="text-ivory">{nameOf(view.myVote)}</span>. Waiting for the others…
+                You voted for <span className="text-ivory">{view.myVote === SPY_NO_IMPOSTER ? "No imposter" : nameOf(view.myVote)}</span>.
+                Waiting for the others…
               </p>
             ) : (
-              <VotePicker players={players} voterId={playerId} selectedId={null} onVote={actions.vote} disabled={busy} />
+              <VotePicker
+                players={players}
+                voterId={playerId}
+                selectedId={null}
+                onVote={actions.vote}
+                disabled={busy}
+                noImposter={game.chaos}
+              />
             )
           ) : (
             <p className="text-mist">The players are voting…</p>

@@ -12,7 +12,7 @@ import {
   suspicion,
   type SpyAiDifficulty,
 } from "../ai";
-import { DEFAULT_SPY_SETTINGS } from "../constants";
+import { DEFAULT_SPY_SETTINGS, SPY_NO_IMPOSTER } from "../constants";
 import { castSpyVote, createSpyGame, getClueError, getCurrentClueGiver, submitClue, submitGuess } from "../engine";
 import type { SpyGameState } from "../types";
 import { AI_TEST_WORDS as WORDS } from "./aiFixture";
@@ -223,6 +223,7 @@ describe("AI players", () => {
         expect(playAll(seed, skills).phase).toBe("finished");
         expect(playAll(seed, skills, { ...DEFAULT_SPY_SETTINGS, undercover: true }).phase).toBe("finished");
         expect(playAll(seed, skills, { ...DEFAULT_SPY_SETTINGS, imposterHint: true }).phase).toBe("finished");
+        expect(playAll(seed, skills, { ...DEFAULT_SPY_SETTINGS, chaos: true }).phase).toBe("finished");
       }
     }
   });
@@ -235,6 +236,34 @@ describe("AI players", () => {
     const hardSpy = stats({ citizens: "medium", spies: "hard" });
     expect(hardSpy.caught).toBeLessThan(easySpy.caught);
     expect(hardSpy.guessedRight / Math.max(1, hardSpy.caught)).toBeGreaterThan(easySpy.guessedRight / Math.max(1, easySpy.caught));
+  });
+
+  it('Chaos: AI citizens vote "No imposter" when every clue fits the word', () => {
+    const random = createSeededRandom(2);
+    for (let seed = 1; seed < 300; seed++) {
+      const start = createSpyGame({
+        players: ["a", "b", "c", "d"].map((id) => ({ id, name: id, avatar: "cat" as const })),
+        settings: { ...DEFAULT_SPY_SETTINGS, chaos: true },
+        words: [entry("Dog"), entry("Pizza")],
+        clocks: null,
+        now: 0,
+        random: createSeededRandom(seed),
+      });
+      if (start.players.some((player) => player.role === "spy")) continue;
+      // No spies: everyone gives a clue straight from the word's list.
+      let state = start;
+      const word = entry(state.secretWord);
+      while (state.phase === "clues") {
+        const id = getCurrentClueGiver(state) ?? "";
+        const text = word.clues.find((clue) => !state.clues.some((given) => given.text === clue)) ?? "Classic";
+        const result = submitClue(state, id, text, 0);
+        if (!result.ok) throw new Error(result.error);
+        state = result.state;
+      }
+      expect(aiVoteFor(state, "a", { words: [entry("Dog"), entry("Pizza")], difficulty: "hard", random })).toBe(SPY_NO_IMPOSTER);
+      return;
+    }
+    throw new Error("no seed without spies");
   });
 
   it("vote for the player whose clue fits the word least", () => {

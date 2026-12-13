@@ -46,9 +46,16 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
         min={1}
         max={Math.min(SPY_MAX_SPIES, maxSpies)}
         onChange={(spyCount) => update({ spyCount })}
-        disabled={disabled}
+        disabled={disabled || settings.chaos}
       />
-      {settings.spyCount > maxSpies && (
+      <Toggle
+        label="Chaos"
+        description={`A random number of spies, from none up to ${maxSpies}. Nobody is told how many, and the vote gets a "No imposter" option.`}
+        checked={settings.chaos}
+        disabled={disabled}
+        onChange={(chaos) => update({ chaos })}
+      />
+      {!settings.chaos && settings.spyCount > maxSpies && (
         <p className="-mt-4 text-sm text-gold">
           {playerCount} players can have at most {maxSpies} {maxSpies === 1 ? "spy" : "spies"}.
         </p>

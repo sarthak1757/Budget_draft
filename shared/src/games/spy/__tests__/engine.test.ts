@@ -7,6 +7,7 @@ import {
   POINTS_SPY_GUESSED,
   POINTS_SPY_SURVIVED,
   SPEED_ROUND,
+  SPY_NO_IMPOSTER,
   spyClocksFor,
   spyTimers,
 } from "../constants";
@@ -29,6 +30,7 @@ import {
   wordsInPlay,
 } from "../engine";
 import { SPY_CATEGORY_SLUGS } from "../categories";
+import { toSpyPublicState } from "../views";
 import type { SpyGameState, SpySettings, SpyWordEntry } from "../types";
 
 const WORDS: SpyWordEntry[] = [
@@ -247,6 +249,101 @@ describe("Speed Round", () => {
     game = applySpyTimeout(game, 32_000);
     expect(game.phase).toBe("voting");
     expect(game.deadline).toBe(32_000 + 15_000);
+  });
+});
+
+describe("Chaos", () => {
+  // A Chaos game with exactly this many spies (the count is random, so try seeds).
+  function chaosGame(spies: number, count = 6): SpyGameState {
+    for (let seed = 1; seed < 500; seed++) {
+      const game = newGame(count, { chaos: true, spyCount: 1 }, seed);
+      if (game.players.filter((player) => player.role === "spy").length === spies) return game;
+    }
+    throw new Error(`no seed gives ${spies} spies`);
+  }
+  function finishClues(game: SpyGameState): SpyGameState {
+    let next = game;
+    while (next.phase === "clues") next = skipClue(next, 0);
+    return next;
+  }
+  function voteAll(game: SpyGameState, target: (voterId: string) => string): SpyGameState {
+    let next = game;
+    for (const player of game.players.filter((p) => p.alive)) {
+      const result = castSpyVote(next, player.id, target(player.id), 0);
+      if (!result.ok) throw new Error(result.error);
+      next = result.state;
+    }
+    return next;
+  }
+
+  it("deals anywhere from no spies up to the most allowed, and ignores the spy count setting", () => {
+    const counts = new Set<number>();
+    for (let seed = 1; seed <= 200; seed++) {
+      const game = newGame(6, { chaos: true, spyCount: 1 }, seed);
+      counts.add(game.players.filter((player) => player.role === "spy").length);
+    }
+    expect([...counts].sort()).toEqual([0, 1, 2]);
+    expect(getSpySetupError(6, { ...SETTINGS, chaos: true, spyCount: 5 })).toBeNull();
+  });
+
+  it('0 spies: a "No imposter" vote is right, and the citizens win', () => {
+    const game = voteAll(finishClues(chaosGame(0)), () => SPY_NO_IMPOSTER);
+    expect(game.phase).toBe("finished");
+    expect(game.winner).toBe("citizens");
+    expect(game.voteResults[0]).toMatchObject({ noImposter: true, eliminatedId: null });
+    expect(Object.values(game.scores).every((points) => points === POINTS_CORRECT_VOTE)).toBe(true);
+  });
+
+  it("0 spies: voting out a citizen means nobody wins", () => {
+    const start = finishClues(chaosGame(0));
+    const victim = start.players[0]?.id ?? "";
+    const game = voteAll(start, (voter) => (voter === victim ? (start.players[1]?.id ?? "") : victim));
+    expect(game.voteResults[0]?.eliminatedId).toBe(victim);
+    expect(game.phase).toBe("finished");
+    expect(game.winner).toBe("nobody");
+  });
+
+  it("0 spies: a tie goes on to the next round", () => {
+    const start = finishClues(chaosGame(0, 4));
+    const [a, b, c, d] = start.players.map((player) => player.id) as [string, string, string, string];
+    const tied = voteAll(start, (voter) => ({ [a]: b, [b]: a, [c]: a, [d]: b })[voter] ?? "");
+    expect(tied.phase).toBe("clues");
+    expect(tied.round).toBe(2);
+  });
+
+  it('with spies in, a "No imposter" win is a win for the spies', () => {
+    const game = voteAll(finishClues(chaosGame(2)), () => SPY_NO_IMPOSTER);
+    expect(game.winner).toBe("spies");
+    expect(game.voteResults[0]?.noImposter).toBe(true);
+    // Citizens who said "No imposter" were wrong: no points for them.
+    for (const player of game.players.filter((p) => p.role === "citizen")) {
+      expect(game.scores[player.id]).toBe(0);
+    }
+  });
+
+  it('the "No imposter" option is Chaos only, and no player can take its id', () => {
+    const game = finishClues(newGame(4));
+    expect(castSpyVote(game, "p1", SPY_NO_IMPOSTER, 0)).toEqual({ ok: false, error: "Vote for someone still in the game" });
+    expect(() =>
+      createSpyGame({
+        players: [...players(3), { id: SPY_NO_IMPOSTER, name: "No-imposter", avatar: "cat" }],
+        settings: SETTINGS,
+        words: WORDS,
+        clocks: null,
+        now: 0,
+      }),
+    ).toThrow(/can't be called/);
+  });
+
+  it("never tells anyone how many spies there are", () => {
+    for (const spies of [0, 1, 2]) {
+      const game = chaosGame(spies);
+      const view = toSpyPublicState(game);
+      expect(view.spyCount).toBeNull();
+      expect(view.chaos).toBe(true);
+      expect(view.players.every((player) => player.revealedRole === null)).toBe(true);
+    }
+    expect(toSpyPublicState(newGame(6, { spyCount: 2 })).spyCount).toBe(2);
   });
 });
 
