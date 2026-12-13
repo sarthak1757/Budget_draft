@@ -5,8 +5,8 @@ import {
   castSpyVote,
   createSpyGame,
   getSpySetupError,
-  SPY_GUESS_SECONDS,
-  SPY_VOTE_SECONDS,
+  DEFAULT_SPY_SETTINGS,
+  spyClocksFor,
   submitClue,
   submitGuess,
   toSpyPrivateView,
@@ -210,12 +210,13 @@ export class SpyRunner {
   }
 
   // The host's clue timer; tests use the room's short timer override instead.
+  // Speed Round's timers are part of its rules, so they always apply.
   private clocksFor(room: Room): SpyClocks {
+    const settings = room.spy?.settings ?? DEFAULT_SPY_SETTINGS;
     const override: OnlineTimers | null = room.timerOverride;
-    if (override !== null) {
+    if (override !== null && !settings.speedRound) {
       return { clueMs: override.turnSeconds * 1000, voteMs: override.voteSeconds * 1000, guessMs: override.turnSeconds * 1000 };
     }
-    const clueSeconds = room.spy?.settings.clueSeconds ?? 30;
-    return { clueMs: clueSeconds * 1000, voteMs: SPY_VOTE_SECONDS * 1000, guessMs: SPY_GUESS_SECONDS * 1000 };
+    return spyClocksFor(settings);
   }
 }

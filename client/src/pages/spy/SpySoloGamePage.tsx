@@ -1,12 +1,13 @@
 import { RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
-import { toSpyPrivateView, toSpyPublicState } from "@budget-draft/shared";
+import { spyTimers, toSpyPrivateView, toSpyPublicState } from "@budget-draft/shared";
 import { ICON_STROKE, UrgentNote } from "../../components/brand/primitives";
 import { SpyTable } from "../../components/spy/SpyTable";
 import { Button, PageShell } from "../../components/ui";
 import { loadAllSpyWords } from "../../data/spyWords";
 import { SPY } from "../../lib/routes";
+import { useTimeUp } from "../../lib/useTimeUp";
 import { nextAiAction, SOLO_HUMAN_ID, useSpySoloStore } from "../../store/spySoloStore";
 
 // How long an AI player "thinks" before a clue, vote or guess.
@@ -40,6 +41,10 @@ export function SpySoloGamePage() {
     return () => clearTimeout(timer);
   }, [game, action, aiStep]);
 
+  // Speed Round: your clue, vote or guess times out (the AI is never too slow).
+  const yourDeadline = game !== null && action === null && !revealOpen && game.phase !== "finished" ? game.deadline : null;
+  useTimeUp(yourDeadline, store.timeUp);
+
   const publicState = useMemo(() => (game === null ? null : toSpyPublicState(game)), [game]);
   const view = useMemo(() => (game === null ? null : toSpyPrivateView(game, SOLO_HUMAN_ID)), [game]);
 
@@ -72,7 +77,7 @@ export function SpySoloGamePage() {
         busy={false}
         actions={{ clue: store.clue, vote: store.vote, guess: store.guess }}
         scoreboard={store.scoreboard}
-        clueSeconds={0}
+        timers={spyTimers(game.settings)}
         thinkingId={action?.kind === "clue" ? action.playerId : null}
         onRevealOpen={setRevealOpen}
         finishedActions={

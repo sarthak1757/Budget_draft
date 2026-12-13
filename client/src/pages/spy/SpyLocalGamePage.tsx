@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
-import { alivePlayers, getCurrentClueGiver, toSpyPrivateView, type SpyGameState } from "@budget-draft/shared";
+import { alivePlayers, getCurrentClueGiver, SPEED_ROUND, toSpyPrivateView, type SpyGameState } from "@budget-draft/shared";
 import { Countdown } from "../../components/Countdown";
 import { HandoffScreen } from "../../components/HandoffScreen";
 import { Avatar } from "../../components/Avatar";
@@ -16,6 +16,7 @@ import { VotePicker } from "../../components/spy/VotePicker";
 import { Button, Card, CardTitle, PageShell } from "../../components/ui";
 import { loadAllSpyWords } from "../../data/spyWords";
 import { SPY } from "../../lib/routes";
+import { useTimeUp } from "../../lib/useTimeUp";
 import { currentVoterId, useSpyLocalStore } from "../../store/spyLocalStore";
 
 function looks(game: SpyGameState): SpyPlayerLook[] {
@@ -100,6 +101,9 @@ function RevealStep({ game }: { game: SpyGameState }) {
 
 function CluesStep({ game, players }: { game: SpyGameState; players: SpyPlayerLook[] }) {
   const nextClue = useSpyLocalStore((store) => store.nextClue);
+  const timeUp = useSpyLocalStore((store) => store.timeUp);
+  const endsAt = useSpyLocalStore((store) => (store.step?.kind === "clues" ? (store.step.endsAt ?? null) : null));
+  useTimeUp(endsAt, timeUp);
   const currentId = getCurrentClueGiver(game);
   const current = players.find((player) => player.id === currentId);
   return (
@@ -112,6 +116,11 @@ function CluesStep({ game, players }: { game: SpyGameState; players: SpyPlayerLo
         {current && <Avatar name={current.name} avatar={current.avatar} size="lg" />}
         <p className="display-serif text-5xl text-ivory">{current?.name}</p>
         <p className="text-mist">Say one word out loud that hints at the secret word.</p>
+        {endsAt !== null && (
+          <div className="w-full">
+            <Countdown key={endsAt} deadline={endsAt} totalSeconds={SPEED_ROUND.clueSeconds} label="Clue" />
+          </div>
+        )}
         <PillButton className="mt-2 px-10 py-4 text-lg" onClick={nextClue} autoFocus>
           Next →
         </PillButton>
@@ -126,13 +135,23 @@ function CluesStep({ game, players }: { game: SpyGameState; players: SpyPlayerLo
 
 function DiscussionStep({ game, players, endsAt }: { game: SpyGameState; players: SpyPlayerLook[]; endsAt: number | null }) {
   const startVoting = useSpyLocalStore((store) => store.startVoting);
-  const minutes = game.settings.discussionMinutes;
+  const timeUp = useSpyLocalStore((store) => store.timeUp);
+  useTimeUp(endsAt, timeUp);
+  const seconds = game.settings.speedRound
+    ? SPEED_ROUND.discussionSeconds
+    : game.settings.discussionMinutes === null
+      ? null
+      : game.settings.discussionMinutes * 60;
   return (
     <>
       <div className="grid justify-items-center gap-4 py-6 text-center">
         <p className="display-serif text-5xl text-ivory">Talk it over</p>
         <p className="text-mist">Who sounded unsure? Then vote, one at a time, in secret.</p>
-        {endsAt !== null && minutes !== null && <Countdown deadline={endsAt} totalSeconds={minutes * 60} label="Discussion" />}
+        {endsAt !== null && seconds !== null && (
+          <div className="w-full">
+            <Countdown deadline={endsAt} totalSeconds={seconds} label="Discussion" />
+          </div>
+        )}
         <PillButton className="px-10 py-4 text-lg" onClick={startVoting}>
           Start voting →
         </PillButton>
@@ -147,8 +166,9 @@ function DiscussionStep({ game, players, endsAt }: { game: SpyGameState; players
 
 function VoteStep({ game, players }: { game: SpyGameState; players: SpyPlayerLook[] }) {
   const step = useSpyLocalStore((store) => store.step);
-  const { handOver, vote } = useSpyLocalStore();
+  const { handOver, vote, timeUp } = useSpyLocalStore();
   const [selected, setSelected] = useState<string | null>(null);
+  useTimeUp(step?.kind === "vote" ? step.endsAt : null, timeUp);
   if (step?.kind !== "vote") {
     return null;
   }
@@ -177,6 +197,9 @@ function VoteStep({ game, players }: { game: SpyGameState; players: SpyPlayerLoo
         <Label>{nameOf(game, voterId)}, your vote</Label>
         <p className="display-serif text-4xl text-ivory">Who is the spy?</p>
       </div>
+      {step.endsAt !== null && step.endsAt !== undefined && (
+        <Countdown key={step.endsAt} deadline={step.endsAt} totalSeconds={SPEED_ROUND.voteSeconds} label="Vote" />
+      )}
       <VotePicker players={players} voterId={voterId} selectedId={selected} onVote={setSelected} />
       <PillButton
         className="py-4 text-lg"
@@ -218,8 +241,9 @@ function VoteRevealStep({ game, players }: { game: SpyGameState; players: SpyPla
 
 function GuessStep({ game }: { game: SpyGameState }) {
   const step = useSpyLocalStore((store) => store.step);
-  const { handOver, guess } = useSpyLocalStore();
+  const { handOver, guess, timeUp } = useSpyLocalStore();
   const guesserId = game.guess?.playerId ?? null;
+  useTimeUp(step?.kind === "guess" ? step.endsAt : null, timeUp);
   if (step?.kind !== "guess" || guesserId === null) {
     return null;
   }
@@ -234,7 +258,14 @@ function GuessStep({ game }: { game: SpyGameState }) {
       />
     );
   }
-  return <GuessPicker options={game.guess?.options ?? []} onGuess={guess} />;
+  return (
+    <div className="grid gap-4">
+      {step.endsAt !== null && step.endsAt !== undefined && (
+        <Countdown deadline={step.endsAt} totalSeconds={SPEED_ROUND.guessSeconds} label="Guess" />
+      )}
+      <GuessPicker options={game.guess?.options ?? []} onGuess={guess} />
+    </div>
+  );
 }
 
 function GuessResultStep({ game }: { game: SpyGameState }) {
@@ -246,10 +277,12 @@ function GuessResultStep({ game }: { game: SpyGameState }) {
   const { guess } = step;
   return (
     <div className="grid justify-items-center gap-4 py-8 text-center" aria-live="polite">
-      <Label>{nameOf(game, guess.playerId)} guessed</Label>
-      <p className="display-serif text-6xl text-ivory">{guess.guessed}</p>
+      <Label>
+        {guess.guessed === null ? `${nameOf(game, guess.playerId)} ran out of time` : `${nameOf(game, guess.playerId)} guessed`}
+      </Label>
+      <p className="display-serif text-6xl text-ivory">{guess.guessed ?? "No guess"}</p>
       <p className={`display-serif text-3xl ${guess.correct === true ? "text-gold" : "text-mist"}`}>
-        {guess.correct === true ? "Correct! The spies win." : "Wrong!"}
+        {guess.correct === true ? "Correct! The spies win." : guess.guessed === null ? "Too slow!" : "Wrong!"}
       </p>
       <PillButton className="px-10 py-4 text-lg" onClick={afterGuessResult}>
         {game.phase === "finished" ? "See who won →" : "Next round →"}

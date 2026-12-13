@@ -4,6 +4,9 @@ import {
   addToSpyScoreboard,
   alivePlayers,
   castSpyVote,
+  closeVoting,
+  skipGuess,
+  SPEED_ROUND,
   createSpyGame,
   sameWord,
   skipClue,
@@ -25,11 +28,11 @@ import {
 
 export type SpyLocalStep =
   | { kind: "reveal"; index: number; handedOver: boolean; shown: boolean; seen: boolean } // handing out roles, seat by seat
-  | { kind: "clues" } // clues are said out loud; "Next" moves on
+  | { kind: "clues"; endsAt?: number | null } // clues are said out loud; "Next" moves on (Speed Round: or the timer)
   | { kind: "discussion"; endsAt: number | null } // talk it over before the vote (timer optional)
-  | { kind: "vote"; index: number; handedOver: boolean } // alive players vote one at a time
+  | { kind: "vote"; index: number; handedOver: boolean; endsAt?: number | null } // alive players vote one at a time
   | { kind: "voteReveal" } // the latest vote result
-  | { kind: "guess"; handedOver: boolean } // the voted-out spy guesses the word
+  | { kind: "guess"; handedOver: boolean; endsAt?: number | null } // the voted-out spy guesses the word
   | { kind: "guessResult"; guess: SpyGuess }
   | { kind: "results" };
 
@@ -62,6 +65,7 @@ interface SpyLocalStore {
   afterVoteReveal: () => void;
   guess: (word: string) => void;
   afterGuessResult: () => void;
+  timeUp: () => void; // Speed Round: the screen's timer ran out
   clearError: () => void;
   resetScores: () => void;
   quit: () => void;
@@ -72,12 +76,24 @@ export function currentVoterId(game: SpyGameState, step: SpyLocalStep): string |
   return step.kind === "vote" ? (alivePlayers(game)[step.index]?.id ?? null) : null;
 }
 
+// Speed Round: when a timed screen runs out (null: no timer).
+function speedEndsAt(game: SpyGameState, seconds: number): number | null {
+  return game.settings.speedRound ? Date.now() + seconds * 1000 : null;
+}
+
+function cluesStep(game: SpyGameState): SpyLocalStep {
+  return { kind: "clues", endsAt: speedEndsAt(game, SPEED_ROUND.clueSeconds) };
+}
+
 // After the clues, or after a vote or guess: which screen comes next.
 function stepAfter(game: SpyGameState): SpyLocalStep {
   switch (game.phase) {
     case "clues":
-      return { kind: "clues" };
+      return cluesStep(game);
     case "voting": {
+      if (game.settings.speedRound) {
+        return { kind: "discussion", endsAt: speedEndsAt(game, SPEED_ROUND.discussionSeconds) };
+      }
       const minutes = game.settings.discussionMinutes;
       return { kind: "discussion", endsAt: minutes === null ? null : Date.now() + minutes * 60_000 };
     }
@@ -118,9 +134,13 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
         },
 
         handOver: () => {
-          const step = get().step;
-          if (step?.kind === "reveal" || step?.kind === "vote" || step?.kind === "guess") {
+          const { step, game } = get();
+          if (step?.kind === "reveal") {
             set({ step: { ...step, handedOver: true } });
+          } else if (game && step?.kind === "vote") {
+            set({ step: { ...step, handedOver: true, endsAt: speedEndsAt(game, SPEED_ROUND.voteSeconds) } });
+          } else if (game && step?.kind === "guess") {
+            set({ step: { ...step, handedOver: true, endsAt: speedEndsAt(game, SPEED_ROUND.guessSeconds) } });
           }
         },
 
@@ -139,9 +159,7 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
           const next = step.index + 1;
           set({
             step:
-              next < game.players.length
-                ? { kind: "reveal", index: next, handedOver: false, shown: false, seen: false }
-                : { kind: "clues" },
+              next < game.players.length ? { kind: "reveal", index: next, handedOver: false, shown: false, seen: false } : cluesStep(game),
           });
         },
 
@@ -151,7 +169,7 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
             return;
           }
           const next = skipClue(game, Date.now());
-          set({ game: next, step: next.phase === "clues" ? { kind: "clues" } : stepAfter(next) });
+          set({ game: next, step: stepAfter(next) });
         },
 
         startVoting: () => set({ step: { kind: "vote", index: 0, handedOver: false } }),
@@ -181,7 +199,7 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
         afterVoteReveal: () => {
           const game = get().game;
           if (game) {
-            set({ step: game.phase === "voting" ? { kind: "clues" } : stepAfter(game) });
+            set({ step: game.phase === "voting" ? cluesStep(game) : stepAfter(game) });
           }
         },
 
@@ -205,6 +223,32 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
           const game = get().game;
           if (game) {
             set({ step: stepAfter(game) });
+          }
+        },
+
+        timeUp: () => {
+          const { game, step } = get();
+          if (!game || !step) {
+            return;
+          }
+          const now = Date.now();
+          if (step.kind === "clues") {
+            get().nextClue();
+          } else if (step.kind === "discussion") {
+            get().startVoting();
+          } else if (step.kind === "vote" && step.handedOver) {
+            // Too slow: no vote from this player. After the last voter, the vote closes.
+            const next = step.index + 1;
+            if (next < alivePlayers(game).length) {
+              set({ step: { kind: "vote", index: next, handedOver: false } });
+            } else {
+              const closed = closeVoting(game, now);
+              set({ game: closed, step: { kind: "voteReveal" }, ...withScore(closed) });
+            }
+          } else if (step.kind === "guess" && step.handedOver && game.guess) {
+            const guess: SpyGuess = { playerId: game.guess.playerId, options: [], guessed: null, correct: false };
+            const next = skipGuess(game, now);
+            set({ game: next, step: { kind: "guessResult", guess }, ...withScore(next) });
           }
         },
 

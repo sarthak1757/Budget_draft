@@ -12,6 +12,7 @@ export interface SpySettings {
   excludedPacks: string[]; // word packs (category slugs) the host turned off; [] = every pack
   noRepeats: boolean; // words dealt earlier in the session aren't picked again until all have been
   imposterHint: boolean; // the spy is told one vague hint word (never with Undercover)
+  speedRound: boolean; // 10s clues, 30s discussion, 15s votes and guesses, one clue round
 }
 
 // One word of the seed data.

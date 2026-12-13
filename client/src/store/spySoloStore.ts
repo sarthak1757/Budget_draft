@@ -4,6 +4,7 @@ import {
   addToSpyScoreboard,
   AVATAR_IDS,
   aiClueFor,
+  applySpyTimeout,
   aiGuessFor,
   aiVoteFor,
   castSpyVote,
@@ -12,6 +13,7 @@ import {
   getCurrentClueGiver,
   sameWord,
   skipClue,
+  spyClocksFor,
   SPY_AI_NAMES,
   submitClue,
   submitGuess,
@@ -65,6 +67,7 @@ interface SpySoloStore {
   vote: (targetId: string) => void;
   guess: (word: string) => void;
   aiStep: (random?: () => number) => void;
+  timeUp: () => void; // Speed Round: your time ran out
   clearError: () => void;
   resetScores: () => void;
   quit: () => void;
@@ -119,7 +122,9 @@ export const useSpySoloStore = create<SpySoloStore>()(
           const words = customWords !== null ? customWordEntries(customWords) : packWords;
           const players = soloPlayers(setup.name, setup.avatar, setup.aiCount);
           const usedWords = get().usedWords;
-          const game = createSpyGame({ players, settings: setup.settings, words, clocks: null, now: Date.now(), usedWords });
+          // Timers only in a Speed Round: otherwise take as long as you like.
+          const clocks = setup.settings.speedRound ? spyClocksFor(setup.settings) : null;
+          const game = createSpyGame({ players, settings: setup.settings, words, clocks, now: Date.now(), usedWords });
           set({
             game,
             dealtAt: Date.now(),
@@ -199,6 +204,13 @@ export const useSpySoloStore = create<SpySoloStore>()(
                 : submitGuess(game, action.playerId, game.guess?.options[0] ?? "", now);
           if (fallback.ok) {
             set(advance(fallback.state));
+          }
+        },
+
+        timeUp: () => {
+          const game = get().game;
+          if (game && game.deadline !== null && game.deadline <= Date.now()) {
+            set(advance(applySpyTimeout(game, Date.now())));
           }
         },
 

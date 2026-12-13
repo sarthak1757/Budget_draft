@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { createSeededRandom } from "../../budget-draft/seededRandom";
-import { DEFAULT_SPY_SETTINGS, maxSpiesFor, POINTS_CORRECT_VOTE, POINTS_SPY_GUESSED, POINTS_SPY_SURVIVED } from "../constants";
+import {
+  DEFAULT_SPY_SETTINGS,
+  maxSpiesFor,
+  POINTS_CORRECT_VOTE,
+  POINTS_SPY_GUESSED,
+  POINTS_SPY_SURVIVED,
+  SPEED_ROUND,
+  spyClocksFor,
+  spyTimers,
+} from "../constants";
 import {
   addToSpyScoreboard,
   applySpyTimeout,
@@ -216,6 +225,24 @@ describe("Spy setup", () => {
       expect(state.turnOrder).toEqual([0, 1, 2, 3, 4].map((offset) => `p${((start + offset) % 5) + 1}`));
     }
     expect(starters.size).toBeGreaterThan(2);
+  });
+});
+
+describe("Speed Round", () => {
+  it("is off by default, and plays one clue round on short clocks", () => {
+    expect(DEFAULT_SPY_SETTINGS.speedRound).toBe(false);
+    expect(spyTimers(DEFAULT_SPY_SETTINGS)).toEqual({ clueSeconds: 30, voteSeconds: 60, guessSeconds: 30 });
+    const speed = { ...DEFAULT_SPY_SETTINGS, speedRound: true, cluesPerVote: 3 };
+    expect(spyTimers(speed)).toEqual({ clueSeconds: 10, voteSeconds: 15, guessSeconds: 15 });
+    expect(SPEED_ROUND.discussionSeconds).toBe(30);
+    let game = newGame(4, { speedRound: true, cluesPerVote: 3 }, 7, spyClocksFor(speed));
+    expect(game.settings.cluesPerVote).toBe(1);
+    expect(game.deadline).toBe(1000 + 10_000);
+    for (let i = 0; i < 4; i++) {
+      game = skipClue(game, 2000);
+    }
+    expect(game.phase).toBe("voting");
+    expect(game.deadline).toBe(2000 + 15_000);
   });
 });
 

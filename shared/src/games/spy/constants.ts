@@ -1,5 +1,5 @@
 import { SPY_MAX_PLAYERS } from "../../lobby/gameTypes";
-import type { SpySettings } from "./types";
+import type { SpyClocks, SpySettings } from "./types";
 
 export { SPY_MAX_PLAYERS };
 export const SPY_MIN_PLAYERS = 3;
@@ -15,6 +15,9 @@ export const CLUE_SECONDS_OPTIONS = [20, 30, 45, 60] as const;
 export const DEFAULT_CLUE_SECONDS = 30;
 export const SPY_VOTE_SECONDS = 60;
 export const SPY_GUESS_SECONDS = 30;
+
+// Speed Round: short timers everywhere, and one clue round before each vote.
+export const SPEED_ROUND = { clueSeconds: 10, discussionSeconds: 30, voteSeconds: 15, guessSeconds: 15 } as const;
 
 // Pass-and-play: an optional discussion timer before each vote.
 export const MIN_DISCUSSION_MINUTES = 1;
@@ -52,4 +55,25 @@ export const DEFAULT_SPY_SETTINGS: SpySettings = {
   excludedPacks: [],
   noRepeats: false,
   imposterHint: false,
+  speedRound: false,
 };
+
+export interface SpyTimers {
+  clueSeconds: number;
+  voteSeconds: number;
+  guessSeconds: number;
+}
+
+// How long a clue, a vote and the caught spy's guess get.
+export function spyTimers(settings: SpySettings): SpyTimers {
+  if (settings.speedRound) {
+    return { clueSeconds: SPEED_ROUND.clueSeconds, voteSeconds: SPEED_ROUND.voteSeconds, guessSeconds: SPEED_ROUND.guessSeconds };
+  }
+  return { clueSeconds: settings.clueSeconds, voteSeconds: SPY_VOTE_SECONDS, guessSeconds: SPY_GUESS_SECONDS };
+}
+
+// The same, as the engine's clocks.
+export function spyClocksFor(settings: SpySettings): SpyClocks {
+  const timers = spyTimers(settings);
+  return { clueMs: timers.clueSeconds * 1000, voteMs: timers.voteSeconds * 1000, guessMs: timers.guessSeconds * 1000 };
+}

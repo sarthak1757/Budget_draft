@@ -36,7 +36,7 @@ describe("Spy pass-and-play store", () => {
       s().toggleCard();
       s().nextReveal();
     }
-    expect(s().step).toEqual({ kind: "clues" });
+    expect(s().step).toEqual({ kind: "clues", endsAt: null });
 
     for (let i = 0; i < players.length; i++) s().nextClue();
     expect(s().game?.clues.every((clue) => clue.text === null)).toBe(true);
@@ -60,7 +60,7 @@ describe("Spy pass-and-play store", () => {
 
     // 3 left (1 spy, 2 citizens): play on, then vote out the spy, who guesses wrong.
     s().afterVoteReveal();
-    expect(s().step).toEqual({ kind: "clues" });
+    expect(s().step).toEqual({ kind: "clues", endsAt: null });
     while (s().step?.kind === "clues") s().nextClue();
     s().startVoting();
     while (s().step?.kind === "vote") {
@@ -82,5 +82,40 @@ describe("Spy pass-and-play store", () => {
     expect(total).toBe(players.length);
     s().afterGuessResult();
     expect(s().scoreboard.reduce((sum, entry) => sum + entry.games, 0)).toBe(players.length);
+  });
+
+  it("Speed Round: every screen has a timer, and running out of time moves the game on", () => {
+    const s = () => useSpyLocalStore.getState();
+    vi.useFakeTimers({ now: 1_000_000 });
+    try {
+      const settings = { ...DEFAULT_SPY_SETTINGS, speedRound: true, cluesPerVote: 3 };
+      s().start({ players, settings, words });
+      for (let i = 0; i < players.length; i++) {
+        s().handOver();
+        s().toggleCard();
+        s().toggleCard();
+        s().nextReveal();
+      }
+      expect(s().step).toEqual({ kind: "clues", endsAt: 1_010_000 });
+      // Nobody says anything: each clue times out, and one round is enough.
+      for (let i = 0; i < players.length; i++) s().timeUp();
+      expect(s().step).toEqual({ kind: "discussion", endsAt: 1_030_000 });
+      s().timeUp();
+      expect(s().step).toEqual({ kind: "vote", index: 0, handedOver: false });
+      // The first voter is too slow; everyone else votes out the same player.
+      s().handOver();
+      expect(s().step).toMatchObject({ kind: "vote", index: 0, handedOver: true, endsAt: 1_015_000 });
+      s().timeUp();
+      expect(s().step).toMatchObject({ kind: "vote", index: 1, handedOver: false });
+      // The others are all too slow too: the vote closes with one vote missing each.
+      for (let i = 1; i < players.length; i++) {
+        s().handOver();
+        s().timeUp();
+      }
+      expect(s().step).toEqual({ kind: "voteReveal" });
+      expect(s().game?.voteResults[0]?.eliminatedId).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

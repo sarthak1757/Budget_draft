@@ -1,5 +1,5 @@
 import { RotateCcw } from "lucide-react";
-import type { RoomSnapshot } from "@budget-draft/shared";
+import { spyTimers, type RoomSnapshot } from "@budget-draft/shared";
 import { ICON_STROKE, Label } from "../../components/brand/primitives";
 import { LobbyView } from "../../components/LobbyView";
 import { CustomWordsField } from "../../components/spy/CustomWordsField";
@@ -74,7 +74,7 @@ export function SpyRoomView({ room, playerId, busy, onLeave }: SpyRoomViewProps)
       busy={busy}
       actions={{ clue: store.spyClue, vote: (id) => void store.spyVote(id), guess: (word) => void store.spyGuess(word) }}
       scoreboard={spy.scoreboard}
-      clueSeconds={spy.settings.clueSeconds}
+      timers={spyTimers(spy.settings)}
       finishedActions={
         <>
           <div className="grid gap-2 sm:grid-cols-2">

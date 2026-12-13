@@ -97,6 +97,20 @@ describe("online Spy", () => {
     expect(await current.client.emitWithAck("spy:clue", { text: "Fine" })).toEqual({ ok: true, data: null });
   });
 
+  it("Speed Round: 10-second clues, then a 15-second vote after a single clue round", async () => {
+    const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"], { speedRound: true, cluesPerVote: 3, clueSeconds: 60 });
+    const [a] = seats as [Seat];
+    expect(game(a).cluesPerVote).toBe(1);
+    const clueLeft = (game(a).deadline ?? 0) - Date.now();
+    expect(clueLeft).toBeGreaterThan(5_000);
+    expect(clueLeft).toBeLessThanOrEqual(10_000);
+    await playClues(seats);
+    expect(game(a).phase).toBe("voting");
+    const voteLeft = (game(a).deadline ?? 0) - Date.now();
+    expect(voteLeft).toBeGreaterThan(10_000);
+    expect(voteLeft).toBeLessThanOrEqual(15_000);
+  });
+
   it("keeps votes secret until everyone has voted", async () => {
     const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"]);
     await playClues(seats);

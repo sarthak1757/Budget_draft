@@ -84,4 +84,29 @@ describe("Spy Solo vs AI store", () => {
     expect(saved).not.toContain("Secret");
     expect(saved).not.toContain("Alpha");
   });
+
+  it("Speed Round: your move times out, but only once its deadline has passed", () => {
+    vi.useFakeTimers({ now: 5_000_000 });
+    try {
+      s().start({
+        name: "Asha",
+        avatar: "cat",
+        aiCount: 2,
+        difficulty: "medium",
+        settings: { ...DEFAULT_SPY_SETTINGS, speedRound: true },
+        words,
+      });
+      while (s().game && nextAiAction(s().game as NonNullable<ReturnType<typeof s>["game"]>) !== null) s().aiStep();
+      const before = s().game;
+      expect(before?.phase).toBe("clues");
+      expect(getCurrentClueGiver(before as NonNullable<typeof before>)).toBe(SOLO_HUMAN_ID);
+      s().timeUp();
+      expect(s().game).toBe(before);
+      vi.setSystemTime(5_000_000 + 11_000);
+      s().timeUp();
+      expect(s().game?.clues.at(-1)).toMatchObject({ playerId: SOLO_HUMAN_ID, text: null });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

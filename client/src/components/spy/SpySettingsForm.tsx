@@ -5,6 +5,7 @@ import {
   maxSpiesFor,
   MIN_DISCUSSION_MINUTES,
   SPY_CATEGORIES,
+  SPEED_ROUND,
   SPY_MAX_SPIES,
   type SpySettings,
 } from "@budget-draft/shared";
@@ -78,15 +79,22 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
         disabled={disabled}
         onChange={(noRepeats) => update({ noRepeats })}
       />
+      <Toggle
+        label="Speed Round"
+        description={`${SPEED_ROUND.clueSeconds}-second clues, a ${SPEED_ROUND.discussionSeconds}-second talk, ${SPEED_ROUND.voteSeconds}-second votes, and one clue round before each vote.`}
+        checked={settings.speedRound}
+        disabled={disabled}
+        onChange={(speedRound) => update({ speedRound })}
+      />
       <Stepper
         label="Clue rounds per vote"
-        value={settings.cluesPerVote}
+        value={settings.speedRound ? 1 : settings.cluesPerVote}
         min={CLUES_PER_VOTE_OPTIONS[0]}
         max={CLUES_PER_VOTE_OPTIONS[CLUES_PER_VOTE_OPTIONS.length - 1] ?? 3}
         onChange={(cluesPerVote) => update({ cluesPerVote })}
-        disabled={disabled}
+        disabled={disabled || settings.speedRound}
       />
-      {mode === "online" && (
+      {mode === "online" && !settings.speedRound && (
         <div className="flex items-center justify-between gap-4">
           <Label>Time per clue</Label>
           <div className="flex gap-1" role="radiogroup" aria-label="Time per clue">
@@ -106,7 +114,7 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
           </div>
         </div>
       )}
-      {mode === "local" && (
+      {mode === "local" && !settings.speedRound && (
         <>
           <Toggle
             label="Discussion timer"

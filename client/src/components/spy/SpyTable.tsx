@@ -1,12 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import {
-  CLUE_MAX_LENGTH,
-  SPY_GUESS_SECONDS,
-  SPY_VOTE_SECONDS,
-  type SpyPrivateView,
-  type SpyPublicState,
-  type SpyScoreboardEntry,
-} from "@budget-draft/shared";
+import { CLUE_MAX_LENGTH, type SpyPrivateView, type SpyPublicState, type SpyScoreboardEntry, type SpyTimers } from "@budget-draft/shared";
 import { Avatar } from "../Avatar";
 import { INPUT_CLASS, Label, PillButton } from "../brand/primitives";
 import { Countdown } from "../Countdown";
@@ -37,7 +30,7 @@ interface SpyTableProps {
   busy: boolean;
   actions: SpyTableActions;
   scoreboard: SpyScoreboardEntry[];
-  clueSeconds: number;
+  timers: SpyTimers; // for the countdown bars (they only run when the game has deadlines)
   thinkingId?: string | null; // Solo vs AI: an AI player is "thinking"
   finishedActions: ReactNode; // the buttons under the results (rematch, back…)
   onRevealOpen?: (open: boolean) => void; // Solo vs AI: the AI waits while a vote result is on screen
@@ -52,7 +45,7 @@ export function SpyTable({
   busy,
   actions,
   scoreboard,
-  clueSeconds,
+  timers,
   thinkingId = null,
   finishedActions,
   onRevealOpen,
@@ -170,14 +163,14 @@ export function SpyTable({
           playerId={playerId}
           busy={busy}
           onClue={actions.clue}
-          clueSeconds={clueSeconds}
+          clueSeconds={timers.clueSeconds}
           thinking={thinkingId !== null && thinkingId === game.currentPlayerId}
         />
       )}
 
       {game.phase === "voting" && (
         <Card className="grid gap-4">
-          <Countdown deadline={game.deadline} totalSeconds={SPY_VOTE_SECONDS} label="Vote" />
+          <Countdown deadline={game.deadline} totalSeconds={timers.voteSeconds} label="Vote" />
           <p className="display-serif text-3xl text-ivory">Who is the spy?</p>
           {me?.alive === true && playerId !== null ? (
             view?.myVote ? (
@@ -199,7 +192,7 @@ export function SpyTable({
 
       {game.phase === "guess" && (
         <Card className="grid gap-4">
-          <Countdown deadline={game.deadline} totalSeconds={SPY_GUESS_SECONDS} label="Guess" />
+          <Countdown deadline={game.deadline} totalSeconds={timers.guessSeconds} label="Guess" />
           {view?.guessOptions ? (
             <GuessPicker options={view.guessOptions} onGuess={actions.guess} disabled={busy} />
           ) : (

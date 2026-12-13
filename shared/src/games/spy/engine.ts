@@ -163,7 +163,8 @@ export function createSpyGame(input: NewSpyGame): SpyGameState {
 
   const state: SpyGameState = {
     phase: "clues",
-    settings: input.settings,
+    // Speed Round: one clue round before each vote, whatever the setting says.
+    settings: input.settings.speedRound ? { ...input.settings, cluesPerVote: 1 } : input.settings,
     categorySlug: entry.categorySlug,
     categoryName: packName(entry.categorySlug),
     secretWord: entry.word,
