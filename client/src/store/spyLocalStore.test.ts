@@ -18,6 +18,8 @@ const words: SpyWordEntry[] = Array.from({ length: 10 }, (_, i) => ({
   word: `Word${i}`,
   categorySlug: "fruits",
   similar: [`Near${i}a`, `Near${i}b`, `Near${i}c`],
+  clues: [`Clue${i}a`, `Clue${i}b`, `Clue${i}c`, `Clue${i}d`, `Clue${i}e`],
+  hint: `Hint${i}`,
 }));
 const players = ["Asha", "Ben", "Chen", "Dev"].map((name) => ({ id: name.toLowerCase(), name, avatar: "cat" as const }));
 

@@ -1,0 +1,335 @@
+{
+  "slug": "music",
+  "words": [
+    {
+      "word": "Guitar",
+      "similar": ["Ukulele", "Sitar", "Violin"],
+      "clues": ["Strings", "Strum", "Chords", "Frets", "Pick", "Acoustic"],
+      "hint": "Strummy"
+    },
+    {
+      "word": "Piano",
+      "similar": ["Keyboard", "Harmonium", "Organ"],
+      "clues": ["Keys", "Black", "White", "Pedals", "Grand", "Chopin"],
+      "hint": "Elegant"
+    },
+    {
+      "word": "Drums",
+      "similar": ["Tabla", "Dhol", "Cymbals"],
+      "clues": ["Beat", "Sticks", "Snare", "Kick", "Rhythm", "Loud"],
+      "hint": "Thumping"
+    },
+    {
+      "word": "Violin",
+      "similar": ["Cello", "Viola", "Guitar"],
+      "clues": ["Bow", "Strings", "Chin", "Orchestra", "Fiddle", "Classical"],
+      "hint": "Weeping"
+    },
+    {
+      "word": "Flute",
+      "similar": ["Clarinet", "Recorder", "Bansuri"],
+      "clues": ["Blow", "Krishna", "Wind", "Holes", "Breath", "Melody"],
+      "hint": "Airy"
+    },
+    {
+      "word": "Tabla",
+      "similar": ["Drums", "Dhol", "Mridangam"],
+      "clues": ["Hands", "Pair", "Beats", "Zakir", "Classical", "Taal"],
+      "hint": "Rhythmic"
+    },
+    {
+      "word": "Sitar",
+      "similar": ["Veena", "Guitar", "Tanpura"],
+      "clues": ["Strings", "Ravi", "Shankar", "Classical", "Gourd", "Raga"],
+      "hint": "Resonant"
+    },
+    {
+      "word": "Harmonium",
+      "similar": ["Piano", "Accordion", "Organ"],
+      "clues": ["Bellows", "Keys", "Bhajan", "Pump", "Reeds", "Kirtan"],
+      "hint": "Devotional"
+    },
+    {
+      "word": "Saxophone",
+      "similar": ["Trumpet", "Clarinet", "Trombone"],
+      "clues": ["Jazz", "Brass", "Reed", "Smooth", "Curved", "Sultry"],
+      "hint": "Sultry"
+    },
+    {
+      "word": "Trumpet",
+      "similar": ["Trombone", "Saxophone", "Bugle"],
+      "clues": ["Brass", "Blow", "Valves", "Fanfare", "Loud", "Jazz"],
+      "hint": "Blaring"
+    },
+    {
+      "word": "Concert",
+      "similar": ["Gig", "Festival", "Show"],
+      "clues": ["Stage", "Crowd", "Tickets", "Lights", "Encore", "Live"],
+      "hint": "Electric"
+    },
+    {
+      "word": "DJ",
+      "similar": ["Producer", "Remix", "MC"],
+      "clues": ["Turntables", "Decks", "Party", "Mix", "Club", "Drop"],
+      "hint": "Groovy"
+    },
+    {
+      "word": "Rap",
+      "similar": ["Hip Hop", "Spoken Word", "Beatbox"],
+      "clues": ["Rhymes", "Flow", "Bars", "Mic", "Verses", "Battle"],
+      "hint": "Fast"
+    },
+    {
+      "word": "Jazz",
+      "similar": ["Blues", "Swing", "Soul"],
+      "clues": ["Saxophone", "Improvise", "Smooth", "Club", "Trumpet", "Scat"],
+      "hint": "Smooth"
+    },
+    {
+      "word": "Rock",
+      "similar": ["Metal", "Punk", "Grunge"],
+      "clues": ["Guitar", "Loud", "Band", "Headbang", "Electric", "Riff"],
+      "hint": "Loud"
+    },
+    {
+      "word": "Opera",
+      "similar": ["Musical", "Ballet", "Symphony"],
+      "clues": ["Soprano", "Italian", "Stage", "Aria", "Dramatic", "Tenor"],
+      "hint": "Grand"
+    },
+    {
+      "word": "Karaoke",
+      "similar": ["Antakshari", "Open Mic", "Sing Along"],
+      "clues": ["Lyrics", "Screen", "Mic", "Singalong", "Party", "Offkey"],
+      "hint": "Fun"
+    },
+    {
+      "word": "Orchestra",
+      "similar": ["Band", "Choir", "Ensemble"],
+      "clues": ["Conductor", "Violins", "Symphony", "Classical", "Baton", "Instruments"],
+      "hint": "Harmonious"
+    },
+    {
+      "word": "Choir",
+      "similar": ["Orchestra", "Band", "Chorus"],
+      "clues": ["Voices", "Singing", "Church", "Harmony", "Group", "Hymns"],
+      "hint": "Harmonious"
+    },
+    {
+      "word": "Vinyl",
+      "similar": ["Cassette", "CD", "Gramophone"],
+      "clues": ["Record", "Turntable", "Needle", "Retro", "Grooves", "Disc"],
+      "hint": "Warm"
+    },
+    {
+      "word": "Album",
+      "similar": ["Single", "EP", "Mixtape"],
+      "clues": ["Tracks", "Cover", "Release", "Songs", "Artist", "Record"],
+      "hint": "Complete"
+    },
+    {
+      "word": "Lyrics",
+      "similar": ["Verse", "Poem", "Chorus"],
+      "clues": ["Words", "Song", "Lines", "Sing", "Written", "Hook"],
+      "hint": "Poetic"
+    },
+    {
+      "word": "Metronome",
+      "similar": ["Tuner", "Click Track", "Stopwatch"],
+      "clues": ["Tick", "Tempo", "Beat", "Practice", "Pendulum", "Steady"],
+      "hint": "Steady"
+    },
+    {
+      "word": "Ghazal",
+      "similar": ["Qawwali", "Thumri", "Nazm"],
+      "clues": ["Urdu", "Poetry", "Romance", "Jagjit", "Soft", "Couplets"],
+      "hint": "Melancholic"
+    },
+    {
+      "word": "Qawwali",
+      "similar": ["Ghazal", "Sufi", "Bhajan"],
+      "clues": ["Sufi", "Dargah", "Clap", "Nusrat", "Devotional", "Harmonium"],
+      "hint": "Soulful"
+    },
+    {
+      "word": "Bhangra",
+      "similar": ["Garba", "Giddha", "Dandiya"],
+      "clues": ["Punjab", "Dhol", "Dance", "Harvest", "Energetic", "Balle"],
+      "hint": "Energetic"
+    },
+    {
+      "word": "Garba",
+      "similar": ["Dandiya", "Bhangra", "Ghoomar"],
+      "clues": ["Navratri", "Gujarat", "Circle", "Dance", "Chaniya", "Clap"],
+      "hint": "Twirling"
+    },
+    {
+      "word": "A. R. Rahman",
+      "similar": ["Ilaiyaraaja", "Amit Trivedi", "Pritam"],
+      "clues": ["Oscar", "Jai", "Ho", "Composer", "Mozart", "Madras"],
+      "hint": "Genius"
+    },
+    {
+      "word": "Lata Mangeshkar",
+      "similar": ["Asha Bhosle", "Kishore Kumar", "Mohammed Rafi"],
+      "clues": ["Nightingale", "Melody", "Legend", "Playback", "Voice", "Bharat"],
+      "hint": "Legendary"
+    },
+    {
+      "word": "Kishore Kumar",
+      "similar": ["Mohammed Rafi", "Lata Mangeshkar", "Mukesh"],
+      "clues": ["Yodel", "Playback", "Legend", "Comedy", "Singer", "Retro"],
+      "hint": "Playful"
+    },
+    {
+      "word": "Arijit Singh",
+      "similar": ["Atif Aslam", "Sonu Nigam", "Jubin Nautiyal"],
+      "clues": ["Romantic", "Playback", "Heartbreak", "Ballads", "Soulful", "Voice"],
+      "hint": "Heartfelt"
+    },
+    {
+      "word": "Taylor Swift",
+      "similar": ["Selena Gomez", "Katy Perry", "Ariana Grande"],
+      "clues": ["Eras", "Swifties", "Breakup", "Guitar", "Pop", "Cats"],
+      "hint": "Lyrical"
+    },
+    {
+      "word": "Michael Jackson",
+      "similar": ["Prince", "Elvis Presley", "Usher"],
+      "clues": ["Moonwalk", "Thriller", "Glove", "Pop", "King", "Dance"],
+      "hint": "Iconic"
+    },
+    {
+      "word": "The Beatles",
+      "similar": ["The Rolling Stones", "Queen", "Coldplay"],
+      "clues": ["Liverpool", "Lennon", "Abbey", "Road", "Yellow", "Fab"],
+      "hint": "Legendary"
+    },
+    {
+      "word": "Eminem",
+      "similar": ["Drake", "Kanye West", "Jay-Z"],
+      "clues": ["Rap", "Shady", "Detroit", "Fast", "Lose", "Yourself"],
+      "hint": "Rapid"
+    },
+    {
+      "word": "BTS",
+      "similar": ["Blackpink", "EXO", "Seventeen"],
+      "clues": ["Kpop", "Army", "Korea", "Butter", "Septet", "Dynamite"],
+      "hint": "Dazzling"
+    },
+    {
+      "word": "Ed Sheeran",
+      "similar": ["Justin Bieber", "Shawn Mendes", "Coldplay"],
+      "clues": ["Ginger", "Guitar", "Loop", "Shape", "Perfect", "British"],
+      "hint": "Humble"
+    },
+    {
+      "word": "Beyonce",
+      "similar": ["Rihanna", "Lady Gaga", "Taylor Swift"],
+      "clues": ["Queen", "Bey", "Destiny", "Child", "Halo", "Formation"],
+      "hint": "Regal"
+    },
+    {
+      "word": "Justin Bieber",
+      "similar": ["Ed Sheeran", "Shawn Mendes", "Harry Styles"],
+      "clues": ["Baby", "Beliebers", "Canada", "Sorry", "Teen", "Pop"],
+      "hint": "Boyish"
+    },
+    {
+      "word": "Elvis Presley",
+      "similar": ["Michael Jackson", "Frank Sinatra", "Johnny Cash"],
+      "clues": ["King", "Hips", "Graceland", "Rock", "Quiff", "Fifties"],
+      "hint": "Swaggering"
+    },
+    {
+      "word": "Freddie Mercury",
+      "similar": ["Elton John", "David Bowie", "Michael Jackson"],
+      "clues": ["Queen", "Rhapsody", "Moustache", "Stadium", "Champions", "Rock"],
+      "hint": "Flamboyant"
+    },
+    {
+      "word": "Bob Marley",
+      "similar": ["Peter Tosh", "Jimmy Cliff", "Damian Marley"],
+      "clues": ["Reggae", "Jamaica", "Dreadlocks", "One", "Love", "Rasta"],
+      "hint": "Peaceful"
+    },
+    {
+      "word": "Backstreet Boys",
+      "similar": ["NSYNC", "Westlife", "Boyzone"],
+      "clues": ["Boyband", "Nineties", "Want", "Way", "Harmony", "Larger"],
+      "hint": "Nostalgic"
+    },
+    {
+      "word": "Coldplay",
+      "similar": ["Imagine Dragons", "OneRepublic", "U2"],
+      "clues": ["Chris", "Yellow", "Fix", "Wristbands", "Paradise", "British"],
+      "hint": "Uplifting"
+    },
+    {
+      "word": "Linkin Park",
+      "similar": ["Green Day", "Evanescence", "Imagine Dragons"],
+      "clues": ["Numb", "Chester", "Rock", "Rap", "Metal", "Crawling"],
+      "hint": "Angsty"
+    },
+    {
+      "word": "Lady Gaga",
+      "similar": ["Madonna", "Beyonce", "Katy Perry"],
+      "clues": ["Poker", "Face", "Meat", "Dress", "Monsters", "Shallow"],
+      "hint": "Bold"
+    },
+    {
+      "word": "Drake",
+      "similar": ["Eminem", "Kanye West", "The Weeknd"],
+      "clues": ["Toronto", "Rap", "Hotline", "Bling", "Owl", "Champagne"],
+      "hint": "Smooth"
+    },
+    {
+      "word": "Badshah",
+      "similar": ["Honey Singh", "Raftaar", "Divine"],
+      "clues": ["Rap", "Punjabi", "Party", "Genda", "Phool", "Hits"],
+      "hint": "Flashy"
+    },
+    {
+      "word": "Diljit Dosanjh",
+      "similar": ["Sidhu Moose Wala", "Guru Randhawa", "Gurdas Maan"],
+      "clues": ["Punjabi", "Turban", "Lover", "Coachella", "Actor", "Bhangra"],
+      "hint": "Charming"
+    },
+    {
+      "word": "Ukulele",
+      "similar": ["Guitar", "Banjo", "Mandolin"],
+      "clues": ["Hawaii", "Small", "Strings", "Strum", "Four", "Cheerful"],
+      "hint": "Cheerful"
+    },
+    {
+      "word": "Harmonica",
+      "similar": ["Kazoo", "Flute", "Melodica"],
+      "clues": ["Mouth", "Blow", "Blues", "Pocket", "Reeds", "Holes"],
+      "hint": "Pocketable"
+    },
+    {
+      "word": "Xylophone",
+      "similar": ["Glockenspiel", "Marimba", "Vibraphone"],
+      "clues": ["Bars", "Mallets", "Wooden", "Kids", "Strike", "Notes"],
+      "hint": "Tinkly"
+    },
+    {
+      "word": "Cello",
+      "similar": ["Violin", "Viola", "Double Bass"],
+      "clues": ["Bow", "Strings", "Deep", "Seated", "Classical", "Large"],
+      "hint": "Mellow"
+    },
+    {
+      "word": "Dhol",
+      "similar": ["Drums", "Tabla", "Nagada"],
+      "clues": ["Punjab", "Bhangra", "Wedding", "Beat", "Sticks", "Baraat"],
+      "hint": "Loud"
+    },
+    {
+      "word": "Grammy",
+      "similar": ["Oscar", "Emmy", "Billboard Award"],
+      "clues": ["Award", "Gramophone", "Golden", "Winner", "Ceremony", "Album"],
+      "hint": "Prestigious"
+    }
+  ]
+}

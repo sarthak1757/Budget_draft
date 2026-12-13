@@ -9,6 +9,7 @@ export interface SpySettings {
   cluesPerVote: number; // clue rounds before each vote, 1–3
   clueSeconds: number; // online: seconds per clue
   discussionMinutes: number | null; // pass-and-play: timer before each vote, or none
+  excludedPacks: string[]; // word packs (category slugs) the host turned off; [] = every pack
 }
 
 // One word of the seed data.
@@ -16,6 +17,8 @@ export interface SpyWordEntry {
   word: string;
   categorySlug: string;
   similar: string[];
+  clues: string[]; // related one-word clues, for the AI players ([] for some custom words)
+  hint: string | null; // one vague word for the imposter hint (never the pack name)
 }
 
 export interface SpyNewPlayer {
@@ -164,4 +167,6 @@ export interface SpyAdminWord {
   id: string;
   word: string;
   similar: string[];
+  clues: string[];
+  hint: string;
 }

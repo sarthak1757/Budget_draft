@@ -1,0 +1,335 @@
+{
+  "slug": "anime",
+  "words": [
+    {
+      "word": "Naruto",
+      "similar": ["Bleach", "One Piece", "Boruto"],
+      "clues": ["Ninja", "Hokage", "Ramen", "Leaf", "Kyuubi", "Shadow"],
+      "hint": "Determined"
+    },
+    {
+      "word": "One Piece",
+      "similar": ["Naruto", "Fairy Tail", "Bleach"],
+      "clues": ["Pirates", "Treasure", "Straw", "Grand", "Line", "Devil"],
+      "hint": "Adventurous"
+    },
+    {
+      "word": "Dragon Ball",
+      "similar": ["Naruto", "One Punch Man", "Bleach"],
+      "clues": ["Saiyan", "Orbs", "Shenron", "Kamehameha", "Training", "Power"],
+      "hint": "Explosive"
+    },
+    {
+      "word": "Pokemon",
+      "similar": ["Digimon", "Yu-Gi-Oh!", "Beyblade"],
+      "clues": ["Pokeball", "Catch", "Trainer", "Gym", "Evolve", "Pocket"],
+      "hint": "Collectible"
+    },
+    {
+      "word": "Doraemon",
+      "similar": ["Ninja Hattori", "Perman", "Kiteretsu"],
+      "clues": ["Gadgets", "Robot", "Cat", "Nobita", "Pocket", "Future"],
+      "hint": "Helpful"
+    },
+    {
+      "word": "Shin-chan",
+      "similar": ["Doraemon", "Ninja Hattori", "Perman"],
+      "clues": ["Naughty", "Kasukabe", "Butt", "Dance", "Mischief", "Kid"],
+      "hint": "Cheeky"
+    },
+    {
+      "word": "Death Note",
+      "similar": ["Code Geass", "Tokyo Ghoul", "Monster"],
+      "clues": ["Notebook", "Shinigami", "Ryuk", "Kira", "Apple", "Detective"],
+      "hint": "Sinister"
+    },
+    {
+      "word": "Attack on Titan",
+      "similar": ["Tokyo Ghoul", "Demon Slayer", "Claymore"],
+      "clues": ["Titans", "Walls", "Survey", "Corps", "Eren", "Giants"],
+      "hint": "Grim"
+    },
+    {
+      "word": "Demon Slayer",
+      "similar": ["Jujutsu Kaisen", "Bleach", "Attack on Titan"],
+      "clues": ["Tanjiro", "Nezuko", "Breathing", "Swords", "Hashira", "Demons"],
+      "hint": "Fierce"
+    },
+    {
+      "word": "Jujutsu Kaisen",
+      "similar": ["Demon Slayer", "Bleach", "Chainsaw Man"],
+      "clues": ["Curses", "Gojo", "Sorcerer", "Domain", "Sukuna", "Fingers"],
+      "hint": "Cursed"
+    },
+    {
+      "word": "My Hero Academia",
+      "similar": ["One Punch Man", "Jujutsu Kaisen", "Black Clover"],
+      "clues": ["Quirks", "Deku", "School", "Plus", "Ultra", "Villains"],
+      "hint": "Heroic"
+    },
+    {
+      "word": "Fullmetal Alchemist",
+      "similar": ["Bleach", "Black Clover", "Hunter x Hunter"],
+      "clues": ["Alchemy", "Brothers", "Armour", "Philosopher", "Stone", "Transmutation"],
+      "hint": "Equivalent"
+    },
+    {
+      "word": "Sailor Moon",
+      "similar": ["Cardcaptor Sakura", "Pretty Cure", "Magic Knight"],
+      "clues": ["Moon", "Guardians", "Tiara", "Transform", "Usagi", "Magical"],
+      "hint": "Sparkly"
+    },
+    {
+      "word": "Spirited Away",
+      "similar": ["My Neighbor Totoro", "Your Name", "Howl's Moving Castle"],
+      "clues": ["Ghibli", "Bathhouse", "Chihiro", "Spirits", "Dragon", "Parents"],
+      "hint": "Dreamlike"
+    },
+    {
+      "word": "My Neighbor Totoro",
+      "similar": ["Spirited Away", "Ponyo", "Kiki's Delivery Service"],
+      "clues": ["Ghibli", "Forest", "Catbus", "Umbrella", "Sisters", "Fluffy"],
+      "hint": "Gentle"
+    },
+    {
+      "word": "Your Name",
+      "similar": ["Weathering with You", "Spirited Away", "A Silent Voice"],
+      "clues": ["Comet", "Swap", "Bodies", "Tokyo", "Thread", "Shinkai"],
+      "hint": "Bittersweet"
+    },
+    {
+      "word": "Bleach",
+      "similar": ["Naruto", "One Piece", "Jujutsu Kaisen"],
+      "clues": ["Soul", "Reaper", "Zanpakuto", "Hollow", "Ichigo", "Bankai"],
+      "hint": "Spiritual"
+    },
+    {
+      "word": "Hunter x Hunter",
+      "similar": ["Yu Yu Hakusho", "Naruto", "Fullmetal Alchemist"],
+      "clues": ["Nen", "Gon", "Killua", "Exam", "Licence", "Chimera"],
+      "hint": "Unpredictable"
+    },
+    {
+      "word": "One Punch Man",
+      "similar": ["Mob Psycho 100", "My Hero Academia", "Dragon Ball"],
+      "clues": ["Saitama", "Bald", "Punch", "Cape", "Bored", "Genos"],
+      "hint": "Overpowered"
+    },
+    {
+      "word": "Tokyo Ghoul",
+      "similar": ["Death Note", "Attack on Titan", "Parasyte"],
+      "clues": ["Ghoul", "Kaneki", "Mask", "Kagune", "Coffee", "Hunger"],
+      "hint": "Tormented"
+    },
+    {
+      "word": "Sword Art Online",
+      "similar": ["Log Horizon", "Overlord", "No Game No Life"],
+      "clues": ["Virtual", "Kirito", "Trapped", "Headset", "Levels", "Asuna"],
+      "hint": "Immersive"
+    },
+    {
+      "word": "Haikyu",
+      "similar": ["Kuroko's Basketball", "Slam Dunk", "Blue Lock"],
+      "clues": ["Volleyball", "Spike", "Setter", "Karasuno", "Crows", "Jump"],
+      "hint": "Spirited"
+    },
+    {
+      "word": "Neon Genesis Evangelion",
+      "similar": ["Gundam", "Code Geass", "Akira"],
+      "clues": ["Mecha", "Angels", "Shinji", "Pilot", "Robot", "Apocalypse"],
+      "hint": "Philosophical"
+    },
+    {
+      "word": "Cowboy Bebop",
+      "similar": ["Trigun", "Samurai Champloo", "Outlaw Star"],
+      "clues": ["Bounty", "Jazz", "Spaceship", "Spike", "Space", "Western"],
+      "hint": "Cool"
+    },
+    {
+      "word": "Spy x Family",
+      "similar": ["Kaguya-sama", "Horimiya", "Toradora"],
+      "clues": ["Anya", "Telepath", "Assassin", "Fake", "Family", "Peanuts"],
+      "hint": "Wholesome"
+    },
+    {
+      "word": "Chainsaw Man",
+      "similar": ["Jujutsu Kaisen", "Hell's Paradise", "Dorohedoro"],
+      "clues": ["Denji", "Devils", "Pochita", "Saws", "Hunter", "Makima"],
+      "hint": "Chaotic"
+    },
+    {
+      "word": "Beyblade",
+      "similar": ["Bakugan", "Pokemon", "Digimon"],
+      "clues": ["Spinning", "Tops", "Launcher", "Arena", "Let", "Rip"],
+      "hint": "Spinning"
+    },
+    {
+      "word": "Digimon",
+      "similar": ["Pokemon", "Monster Rancher", "Bakugan"],
+      "clues": ["Digivolve", "Digital", "Agumon", "Device", "Partner", "Monsters"],
+      "hint": "Digital"
+    },
+    {
+      "word": "Yu-Gi-Oh!",
+      "similar": ["Pokemon", "Bakugan", "Cardfight Vanguard"],
+      "clues": ["Cards", "Duel", "Pharaoh", "Puzzle", "Monsters", "Kaiba"],
+      "hint": "Competitive"
+    },
+    {
+      "word": "Detective Conan",
+      "similar": ["Death Note", "Kindaichi", "Moriarty the Patriot"],
+      "clues": ["Shrunk", "Glasses", "Mystery", "Bowtie", "Murder", "Kid"],
+      "hint": "Brainy"
+    },
+    {
+      "word": "Ninja Hattori",
+      "similar": ["Doraemon", "Perman", "Shin-chan"],
+      "clues": ["Ninja", "Kenichi", "Shishimaru", "Shinzo", "Dog", "Village"],
+      "hint": "Loyal"
+    },
+    {
+      "word": "Goku",
+      "similar": ["Vegeta", "Naruto", "Luffy"],
+      "clues": ["Saiyan", "Hair", "Kamehameha", "Spiky", "Orange", "Hungry"],
+      "hint": "Pure"
+    },
+    {
+      "word": "Pikachu",
+      "similar": ["Eevee", "Jigglypuff", "Togepi"],
+      "clues": ["Electric", "Yellow", "Mouse", "Thunderbolt", "Cheeks", "Ash"],
+      "hint": "Electric"
+    },
+    {
+      "word": "Luffy",
+      "similar": ["Zoro", "Goku", "Naruto"],
+      "clues": ["Straw", "Rubber", "Pirate", "Meat", "Stretch", "King"],
+      "hint": "Carefree"
+    },
+    {
+      "word": "Sasuke",
+      "similar": ["Itachi", "Naruto", "Kakashi"],
+      "clues": ["Uchiha", "Sharingan", "Avenger", "Chidori", "Rival", "Brother"],
+      "hint": "Brooding"
+    },
+    {
+      "word": "Kakashi",
+      "similar": ["Itachi", "Sasuke", "Jiraiya"],
+      "clues": ["Mask", "Copy", "Sharingan", "Sensei", "Silver", "Book"],
+      "hint": "Lazy"
+    },
+    {
+      "word": "Vegeta",
+      "similar": ["Goku", "Piccolo", "Gohan"],
+      "clues": ["Prince", "Saiyan", "Pride", "Rival", "Hair", "Armour"],
+      "hint": "Proud"
+    },
+    {
+      "word": "Levi",
+      "similar": ["Eren", "Mikasa", "Erwin"],
+      "clues": ["Captain", "Clean", "Survey", "Short", "Blades", "Tea"],
+      "hint": "Strongest"
+    },
+    {
+      "word": "Tanjiro",
+      "similar": ["Nezuko", "Zenitsu", "Inosuke"],
+      "clues": ["Earrings", "Scar", "Water", "Breathing", "Kind", "Brother"],
+      "hint": "Kind"
+    },
+    {
+      "word": "Gojo",
+      "similar": ["Sukuna", "Itadori", "Megumi"],
+      "clues": ["Blindfold", "Infinity", "White", "Strongest", "Teacher", "Eyes"],
+      "hint": "Smug"
+    },
+    {
+      "word": "Saitama",
+      "similar": ["Genos", "Goku", "King"],
+      "clues": ["Bald", "Punch", "Cape", "Bored", "Hero", "Sale"],
+      "hint": "Bored"
+    },
+    {
+      "word": "Totoro",
+      "similar": ["Catbus", "No-Face", "Ponyo"],
+      "clues": ["Forest", "Spirit", "Umbrella", "Fluffy", "Grey", "Acorn"],
+      "hint": "Gentle"
+    },
+    {
+      "word": "Eren",
+      "similar": ["Mikasa", "Levi", "Armin"],
+      "clues": ["Titan", "Freedom", "Walls", "Rage", "Key", "Basement"],
+      "hint": "Rebellious"
+    },
+    {
+      "word": "Deku",
+      "similar": ["All Might", "Bakugo", "Todoroki"],
+      "clues": ["Quirk", "Green", "Smash", "Notebook", "Hero", "Inherit"],
+      "hint": "Underdog"
+    },
+    {
+      "word": "Zoro",
+      "similar": ["Sanji", "Luffy", "Mihawk"],
+      "clues": ["Swords", "Three", "Lost", "Green", "Swordsman", "Pirate"],
+      "hint": "Lost"
+    },
+    {
+      "word": "Itachi",
+      "similar": ["Sasuke", "Kakashi", "Madara"],
+      "clues": ["Uchiha", "Crow", "Akatsuki", "Sharingan", "Brother", "Sacrifice"],
+      "hint": "Tragic"
+    },
+    {
+      "word": "Nezuko",
+      "similar": ["Tanjiro", "Zenitsu", "Shinobu"],
+      "clues": ["Bamboo", "Box", "Sister", "Pink", "Sleepy", "Demon"],
+      "hint": "Protective"
+    },
+    {
+      "word": "Light Yagami",
+      "similar": ["L", "Ryuk", "Misa"],
+      "clues": ["Notebook", "Kira", "Genius", "Justice", "Student", "Apple"],
+      "hint": "Arrogant"
+    },
+    {
+      "word": "Ash Ketchum",
+      "similar": ["Misty", "Brock", "Gary"],
+      "clues": ["Trainer", "Cap", "Pikachu", "Pallet", "Badges", "Gotta"],
+      "hint": "Ambitious"
+    },
+    {
+      "word": "Manga",
+      "similar": ["Comic", "Webtoon", "Graphic Novel"],
+      "clues": ["Panels", "Japanese", "Chapters", "Weekly", "Ink", "Volumes"],
+      "hint": "Inked"
+    },
+    {
+      "word": "Cosplay",
+      "similar": ["Costume", "Fancy Dress", "Convention"],
+      "clues": ["Costume", "Wig", "Convention", "Props", "Dress", "Characters"],
+      "hint": "Dressy"
+    },
+    {
+      "word": "Studio Ghibli",
+      "similar": ["Pixar", "Toei Animation", "Kyoto Animation"],
+      "clues": ["Miyazaki", "Totoro", "Hand", "Drawn", "Films", "Whimsical"],
+      "hint": "Whimsical"
+    },
+    {
+      "word": "Kamehameha",
+      "similar": ["Rasengan", "Spirit Bomb", "Getsuga Tensho"],
+      "clues": ["Beam", "Goku", "Blast", "Wave", "Energy", "Hands"],
+      "hint": "Blinding"
+    },
+    {
+      "word": "Rasengan",
+      "similar": ["Chidori", "Kamehameha", "Shadow Clone"],
+      "clues": ["Naruto", "Spiral", "Sphere", "Chakra", "Palm", "Swirl"],
+      "hint": "Swirling"
+    },
+    {
+      "word": "Pokeball",
+      "similar": ["Master Ball", "Digivice", "Beyblade Launcher"],
+      "clues": ["Catch", "Red", "White", "Throw", "Capture", "Button"],
+      "hint": "Round"
+    }
+  ]
+}

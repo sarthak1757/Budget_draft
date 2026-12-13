@@ -3,247 +3,369 @@
   "words": [
     {
       "word": "Biryani",
-      "similar": ["Pulao", "Fried Rice", "Khichdi"]
+      "similar": ["Pulao", "Fried Rice", "Khichdi"],
+      "clues": ["Rice", "Spices", "Dum", "Hyderabad", "Layers", "Saffron"],
+      "hint": "Royal"
     },
     {
       "word": "Pulao",
-      "similar": ["Biryani", "Jeera Rice", "Khichdi"]
+      "similar": ["Biryani", "Jeera Rice", "Khichdi"],
+      "clues": ["Rice", "Peas", "Mild", "Ghee", "Spices", "Vegetables"],
+      "hint": "Mild"
     },
     {
       "word": "Samosa",
-      "similar": ["Kachori", "Pakora", "Spring Roll"]
+      "similar": ["Kachori", "Pakora", "Spring Roll"],
+      "clues": ["Triangle", "Potato", "Fried", "Chutney", "Crispy", "Snack"],
+      "hint": "Pointy"
     },
     {
       "word": "Kachori",
-      "similar": ["Samosa", "Puri", "Mathri"]
+      "similar": ["Samosa", "Puri", "Mathri"],
+      "clues": ["Fried", "Round", "Dal", "Flaky", "Rajasthan", "Puffy"],
+      "hint": "Puffy"
     },
     {
       "word": "Pakora",
-      "similar": ["Bhajji", "Samosa", "Vada"]
+      "similar": ["Bhajji", "Samosa", "Vada"],
+      "clues": ["Batter", "Fried", "Monsoon", "Onion", "Besan", "Crispy"],
+      "hint": "Rainy"
     },
     {
       "word": "Dosa",
-      "similar": ["Uttapam", "Appam", "Chilla"]
+      "similar": ["Uttapam", "Appam", "Chilla"],
+      "clues": ["Crispy", "Batter", "Chutney", "Sambar", "Thin", "Tawa"],
+      "hint": "Crisp"
     },
     {
       "word": "Idli",
-      "similar": ["Dhokla", "Appam", "Vada"]
+      "similar": ["Dhokla", "Appam", "Vada"],
+      "clues": ["Steamed", "Fluffy", "Rice", "Chutney", "Breakfast", "Soft"],
+      "hint": "Soft"
     },
     {
       "word": "Vada",
-      "similar": ["Idli", "Pakora", "Bonda"]
+      "similar": ["Idli", "Pakora", "Bonda"],
+      "clues": ["Fried", "Doughnut", "Lentil", "Crispy", "Sambar", "Hole"],
+      "hint": "Round"
     },
     {
       "word": "Uttapam",
-      "similar": ["Dosa", "Chilla", "Pizza"]
+      "similar": ["Dosa", "Chilla", "Pizza"],
+      "clues": ["Thick", "Onion", "Toppings", "Batter", "Tawa", "Breakfast"],
+      "hint": "Thick"
     },
     {
       "word": "Dhokla",
-      "similar": ["Idli", "Khandvi", "Handvo"]
+      "similar": ["Idli", "Khandvi", "Handvo"],
+      "clues": ["Steamed", "Gujarat", "Spongy", "Besan", "Yellow", "Fluffy"],
+      "hint": "Spongy"
     },
     {
       "word": "Paneer Tikka",
-      "similar": ["Tandoori Chicken", "Kebab", "Malai Tikka"]
+      "similar": ["Tandoori Chicken", "Kebab", "Malai Tikka"],
+      "clues": ["Skewer", "Tandoor", "Cubes", "Grill", "Marinated", "Smoky"],
+      "hint": "Smoky"
     },
     {
       "word": "Butter Chicken",
-      "similar": ["Chicken Tikka Masala", "Kadai Chicken", "Korma"]
+      "similar": ["Chicken Tikka Masala", "Kadai Chicken", "Korma"],
+      "clues": ["Creamy", "Tomato", "Gravy", "Naan", "Punjab", "Rich"],
+      "hint": "Rich"
     },
     {
       "word": "Dal Makhani",
-      "similar": ["Rajma", "Chole", "Dal Tadka"]
+      "similar": ["Rajma", "Chole", "Dal Tadka"],
+      "clues": ["Lentils", "Creamy", "Butter", "Black", "Slow", "Punjab"],
+      "hint": "Velvety"
     },
     {
       "word": "Rajma",
-      "similar": ["Chole", "Dal Makhani", "Lobia"]
+      "similar": ["Chole", "Dal Makhani", "Lobia"],
+      "clues": ["Kidney", "Beans", "Rice", "Punjab", "Gravy", "Sunday"],
+      "hint": "Homely"
     },
     {
       "word": "Chole",
-      "similar": ["Rajma", "Dal Makhani", "Lobia"]
+      "similar": ["Rajma", "Dal Makhani", "Lobia"],
+      "clues": ["Chickpeas", "Spicy", "Gravy", "Punjab", "Masala", "Tangy"],
+      "hint": "Hearty"
     },
     {
       "word": "Pav Bhaji",
-      "similar": ["Vada Pav", "Misal Pav", "Dabeli"]
+      "similar": ["Vada Pav", "Misal Pav", "Dabeli"],
+      "clues": ["Butter", "Mumbai", "Bun", "Mashed", "Vegetables", "Tawa"],
+      "hint": "Buttery"
     },
     {
       "word": "Vada Pav",
-      "similar": ["Dabeli", "Pav Bhaji", "Burger"]
+      "similar": ["Dabeli", "Pav Bhaji", "Burger"],
+      "clues": ["Mumbai", "Bun", "Potato", "Fried", "Chutney", "Street"],
+      "hint": "Mumbai"
     },
     {
       "word": "Pani Puri",
-      "similar": ["Bhel Puri", "Sev Puri", "Dahi Puri"]
+      "similar": ["Bhel Puri", "Sev Puri", "Dahi Puri"],
+      "clues": ["Crispy", "Tangy", "Water", "Spicy", "Street", "Burst"],
+      "hint": "Burst"
     },
     {
       "word": "Bhel Puri",
-      "similar": ["Sev Puri", "Pani Puri", "Jhalmuri"]
+      "similar": ["Sev Puri", "Pani Puri", "Jhalmuri"],
+      "clues": ["Puffed", "Tangy", "Chutney", "Beach", "Street", "Crunchy"],
+      "hint": "Crunchy"
     },
     {
       "word": "Chaat",
-      "similar": ["Bhel Puri", "Dahi Vada", "Sev Puri"]
+      "similar": ["Bhel Puri", "Dahi Vada", "Sev Puri"],
+      "clues": ["Tangy", "Street", "Chutney", "Yogurt", "Spicy", "Crunchy"],
+      "hint": "Tangy"
     },
     {
       "word": "Aloo Paratha",
-      "similar": ["Gobi Paratha", "Kulcha", "Thepla"]
+      "similar": ["Gobi Paratha", "Kulcha", "Thepla"],
+      "clues": ["Potato", "Stuffed", "Butter", "Breakfast", "Punjab", "Tawa"],
+      "hint": "Stuffed"
     },
     {
       "word": "Naan",
-      "similar": ["Kulcha", "Roti", "Bhatura"]
+      "similar": ["Kulcha", "Roti", "Bhatura"],
+      "clues": ["Tandoor", "Bread", "Butter", "Garlic", "Soft", "Flat"],
+      "hint": "Fluffy"
     },
     {
       "word": "Roti",
-      "similar": ["Naan", "Paratha", "Phulka"]
+      "similar": ["Naan", "Paratha", "Phulka"],
+      "clues": ["Wheat", "Flat", "Tawa", "Daily", "Chapati", "Round"],
+      "hint": "Everyday"
     },
     {
       "word": "Puri",
-      "similar": ["Bhatura", "Kachori", "Luchi"]
+      "similar": ["Bhatura", "Kachori", "Luchi"],
+      "clues": ["Fried", "Puffed", "Round", "Bread", "Breakfast", "Golden"],
+      "hint": "Puffy"
     },
     {
       "word": "Chole Bhature",
-      "similar": ["Puri Bhaji", "Kulcha", "Pav Bhaji"]
+      "similar": ["Puri Bhaji", "Kulcha", "Pav Bhaji"],
+      "clues": ["Fried", "Puffed", "Chickpeas", "Punjab", "Delhi", "Heavy"],
+      "hint": "Indulgent"
     },
     {
       "word": "Khichdi",
-      "similar": ["Pongal", "Pulao", "Dal Rice"]
+      "similar": ["Pongal", "Pulao", "Dal Rice"],
+      "clues": ["Rice", "Lentils", "Comfort", "Sick", "Ghee", "Simple"],
+      "hint": "Comfort"
     },
     {
       "word": "Pongal",
-      "similar": ["Khichdi", "Upma", "Bisi Bele Bath"]
+      "similar": ["Khichdi", "Upma", "Bisi Bele Bath"],
+      "clues": ["Rice", "Lentils", "Ghee", "Pepper", "Festival", "Tamil"],
+      "hint": "Festive"
     },
     {
       "word": "Upma",
-      "similar": ["Poha", "Pongal", "Sheera"]
+      "similar": ["Poha", "Pongal", "Sheera"],
+      "clues": ["Semolina", "Rava", "Breakfast", "Mustard", "Savoury", "Curry"],
+      "hint": "Simple"
     },
     {
       "word": "Poha",
-      "similar": ["Upma", "Chivda", "Sabudana Khichdi"]
+      "similar": ["Upma", "Chivda", "Sabudana Khichdi"],
+      "clues": ["Flattened", "Rice", "Breakfast", "Onion", "Turmeric", "Indore"],
+      "hint": "Light"
     },
     {
       "word": "Gulab Jamun",
-      "similar": ["Rasgulla", "Kala Jamun", "Jalebi"]
+      "similar": ["Rasgulla", "Kala Jamun", "Jalebi"],
+      "clues": ["Syrup", "Fried", "Sweet", "Brown", "Balls", "Rose"],
+      "hint": "Syrupy"
     },
     {
       "word": "Rasgulla",
-      "similar": ["Rasmalai", "Gulab Jamun", "Sandesh"]
+      "similar": ["Rasmalai", "Gulab Jamun", "Sandesh"],
+      "clues": ["Spongy", "Syrup", "White", "Bengal", "Sweet", "Balls"],
+      "hint": "Spongy"
     },
     {
       "word": "Jalebi",
-      "similar": ["Imarti", "Gulab Jamun", "Malpua"]
+      "similar": ["Imarti", "Gulab Jamun", "Malpua"],
+      "clues": ["Spiral", "Syrup", "Orange", "Crispy", "Sweet", "Fried"],
+      "hint": "Twisty"
     },
     {
       "word": "Kheer",
-      "similar": ["Payasam", "Phirni", "Rabri"]
+      "similar": ["Payasam", "Phirni", "Rabri"],
+      "clues": ["Rice", "Milk", "Sweet", "Cardamom", "Pudding", "Festival"],
+      "hint": "Creamy"
     },
     {
       "word": "Halwa",
-      "similar": ["Sheera", "Kheer", "Barfi"]
+      "similar": ["Sheera", "Kheer", "Barfi"],
+      "clues": ["Semolina", "Ghee", "Sweet", "Carrot", "Soft", "Festival"],
+      "hint": "Warm"
     },
     {
       "word": "Ladoo",
-      "similar": ["Barfi", "Peda", "Modak"]
+      "similar": ["Barfi", "Peda", "Modak"],
+      "clues": ["Round", "Sweet", "Ganesha", "Boondi", "Ball", "Festival"],
+      "hint": "Round"
     },
     {
       "word": "Barfi",
-      "similar": ["Ladoo", "Kaju Katli", "Peda"]
+      "similar": ["Ladoo", "Kaju Katli", "Peda"],
+      "clues": ["Milk", "Sweet", "Square", "Silver", "Fudge", "Diwali"],
+      "hint": "Square"
     },
     {
       "word": "Kaju Katli",
-      "similar": ["Barfi", "Soan Papdi", "Peda"]
+      "similar": ["Barfi", "Soan Papdi", "Peda"],
+      "clues": ["Cashew", "Diamond", "Silver", "Sweet", "Diwali", "Fudge"],
+      "hint": "Diamond"
     },
     {
       "word": "Modak",
-      "similar": ["Ladoo", "Karanji", "Peda"]
+      "similar": ["Ladoo", "Karanji", "Peda"],
+      "clues": ["Ganesha", "Dumpling", "Coconut", "Jaggery", "Steamed", "Festival"],
+      "hint": "Devotional"
     },
     {
       "word": "Kulfi",
-      "similar": ["Ice Cream", "Falooda", "Rabri"]
+      "similar": ["Ice Cream", "Falooda", "Rabri"],
+      "clues": ["Frozen", "Stick", "Pista", "Matka", "Cream", "Summer"],
+      "hint": "Frozen"
     },
     {
       "word": "Lassi",
-      "similar": ["Chaas", "Milkshake", "Falooda"]
+      "similar": ["Chaas", "Milkshake", "Falooda"],
+      "clues": ["Yogurt", "Sweet", "Punjab", "Glass", "Thick", "Malai"],
+      "hint": "Cooling"
     },
     {
       "word": "Masala Chai",
-      "similar": ["Filter Coffee", "Kahwa", "Lemon Tea"]
+      "similar": ["Filter Coffee", "Kahwa", "Lemon Tea"],
+      "clues": ["Tea", "Ginger", "Cardamom", "Milk", "Cutting", "Kettle"],
+      "hint": "Warm"
     },
     {
       "word": "Filter Coffee",
-      "similar": ["Masala Chai", "Cold Coffee", "Espresso"]
+      "similar": ["Masala Chai", "Cold Coffee", "Espresso"],
+      "clues": ["Tumbler", "Davara", "Decoction", "Chennai", "Frothy", "Brass"],
+      "hint": "Strong"
     },
     {
       "word": "Momos",
-      "similar": ["Dumplings", "Spring Roll", "Dim Sum"]
+      "similar": ["Dumplings", "Spring Roll", "Dim Sum"],
+      "clues": ["Steamed", "Dumpling", "Chutney", "Tibet", "Street", "Spicy"],
+      "hint": "Steamy"
     },
     {
       "word": "Thali",
-      "similar": ["Meals", "Bento", "Platter"]
+      "similar": ["Meals", "Bento", "Platter"],
+      "clues": ["Plate", "Platter", "Variety", "Bowls", "Meal", "Unlimited"],
+      "hint": "Abundant"
     },
     {
       "word": "Sambar",
-      "similar": ["Rasam", "Dal", "Kadhi"]
+      "similar": ["Rasam", "Dal", "Kadhi"],
+      "clues": ["Lentil", "Tamarind", "Vegetables", "Idli", "Tangy", "Drumstick"],
+      "hint": "Tangy"
     },
     {
       "word": "Rasam",
-      "similar": ["Sambar", "Soup", "Kadhi"]
+      "similar": ["Sambar", "Soup", "Kadhi"],
+      "clues": ["Tamarind", "Pepper", "Thin", "Soup", "Tomato", "Tangy"],
+      "hint": "Peppery"
     },
     {
       "word": "Kadhi",
-      "similar": ["Sambar", "Dal", "Raita"]
+      "similar": ["Sambar", "Dal", "Raita"],
+      "clues": ["Yogurt", "Besan", "Pakora", "Tangy", "Yellow", "Gravy"],
+      "hint": "Tangy"
     },
     {
       "word": "Raita",
-      "similar": ["Curd", "Kadhi", "Chutney"]
+      "similar": ["Curd", "Kadhi", "Chutney"],
+      "clues": ["Yogurt", "Cucumber", "Cool", "Side", "Boondi", "Mint"],
+      "hint": "Cooling"
     },
     {
       "word": "Pickle",
-      "similar": ["Chutney", "Murabba", "Papad"]
+      "similar": ["Chutney", "Murabba", "Papad"],
+      "clues": ["Achar", "Mango", "Oil", "Spicy", "Jar", "Tangy"],
+      "hint": "Fiery"
     },
     {
       "word": "Papad",
-      "similar": ["Chips", "Pickle", "Khakhra"]
+      "similar": ["Chips", "Pickle", "Khakhra"],
+      "clues": ["Crispy", "Thin", "Roasted", "Lentil", "Crunchy", "Side"],
+      "hint": "Crisp"
     },
     {
       "word": "Tandoori Chicken",
-      "similar": ["Chicken Tikka", "Kebab", "Butter Chicken"]
+      "similar": ["Chicken Tikka", "Kebab", "Butter Chicken"],
+      "clues": ["Red", "Clay", "Oven", "Smoky", "Grill", "Marinated"],
+      "hint": "Fiery"
     },
     {
       "word": "Rogan Josh",
-      "similar": ["Mutton Curry", "Korma", "Nihari"]
+      "similar": ["Mutton Curry", "Korma", "Nihari"],
+      "clues": ["Kashmir", "Lamb", "Red", "Gravy", "Aromatic", "Mutton"],
+      "hint": "Kashmiri"
     },
     {
       "word": "Fish Curry",
-      "similar": ["Prawn Curry", "Fish Fry", "Mutton Curry"]
+      "similar": ["Prawn Curry", "Fish Fry", "Mutton Curry"],
+      "clues": ["Coconut", "Coastal", "Gravy", "Bengal", "Goa", "Rice"],
+      "hint": "Coastal"
     },
     {
       "word": "Misal Pav",
-      "similar": ["Usal", "Pav Bhaji", "Vada Pav"]
+      "similar": ["Usal", "Pav Bhaji", "Vada Pav"],
+      "clues": ["Spicy", "Sprouts", "Farsan", "Kolhapur", "Tarri", "Bun"],
+      "hint": "Fiery"
     },
     {
       "word": "Dabeli",
-      "similar": ["Vada Pav", "Burger", "Pav Bhaji"]
+      "similar": ["Vada Pav", "Burger", "Pav Bhaji"],
+      "clues": ["Kutch", "Bun", "Potato", "Pomegranate", "Peanuts", "Sweet"],
+      "hint": "Tangy"
     },
     {
       "word": "Thepla",
-      "similar": ["Paratha", "Roti", "Khakhra"]
+      "similar": ["Paratha", "Roti", "Khakhra"],
+      "clues": ["Gujarat", "Fenugreek", "Travel", "Flatbread", "Methi", "Soft"],
+      "hint": "Portable"
     },
     {
       "word": "Malai Kofta",
-      "similar": ["Paneer Butter Masala", "Kadai Paneer", "Shahi Paneer"]
+      "similar": ["Paneer Butter Masala", "Kadai Paneer", "Shahi Paneer"],
+      "clues": ["Creamy", "Dumplings", "Gravy", "Paneer", "Rich", "Balls"],
+      "hint": "Rich"
     },
     {
       "word": "Palak Paneer",
-      "similar": ["Saag", "Paneer Butter Masala", "Malai Kofta"]
+      "similar": ["Saag", "Paneer Butter Masala", "Malai Kofta"],
+      "clues": ["Spinach", "Green", "Cottage", "Gravy", "Healthy", "Cubes"],
+      "hint": "Green"
     },
     {
       "word": "Sarson Ka Saag",
-      "similar": ["Palak Paneer", "Saag", "Methi"]
+      "similar": ["Palak Paneer", "Saag", "Methi"],
+      "clues": ["Mustard", "Greens", "Punjab", "Makki", "Winter", "Butter"],
+      "hint": "Rustic"
     },
     {
       "word": "Aloo Gobi",
-      "similar": ["Aloo Matar", "Bhindi Masala", "Baingan Bharta"]
+      "similar": ["Aloo Matar", "Bhindi Masala", "Baingan Bharta"],
+      "clues": ["Potato", "Cauliflower", "Dry", "Turmeric", "Simple", "Sabzi"],
+      "hint": "Homely"
     },
     {
       "word": "Baingan Bharta",
-      "similar": ["Aloo Gobi", "Bhindi Masala", "Aloo Matar"]
+      "similar": ["Aloo Gobi", "Bhindi Masala", "Aloo Matar"],
+      "clues": ["Smoky", "Brinjal", "Mashed", "Roasted", "Charred", "Eggplant"],
+      "hint": "Smoky"
     }
   ]
 }

@@ -1,0 +1,365 @@
+{
+  "slug": "movies",
+  "words": [
+    {
+      "word": "Titanic",
+      "similar": ["Pearl Harbor", "The Notebook", "Poseidon"],
+      "clues": ["Ship", "Iceberg", "Jack", "Rose", "Sinking", "Door"],
+      "hint": "Tragic"
+    },
+    {
+      "word": "Avatar",
+      "similar": ["Dune", "Interstellar", "Star Wars"],
+      "clues": ["Pandora", "Blue", "Navi", "Cameron", "Alien", "Trees"],
+      "hint": "Lush"
+    },
+    {
+      "word": "Jurassic Park",
+      "similar": ["King Kong", "Godzilla", "Jaws"],
+      "clues": ["Dinosaurs", "Island", "Raptor", "Amber", "Park", "Spielberg"],
+      "hint": "Prehistoric"
+    },
+    {
+      "word": "The Lion King",
+      "similar": ["Madagascar", "The Jungle Book", "Bambi"],
+      "clues": ["Simba", "Mufasa", "Pride", "Hakuna", "Matata", "Africa"],
+      "hint": "Royal"
+    },
+    {
+      "word": "Frozen",
+      "similar": ["Moana", "Tangled", "Cinderella"],
+      "clues": ["Elsa", "Anna", "Olaf", "Snow", "Let", "Ice"],
+      "hint": "Icy"
+    },
+    {
+      "word": "Toy Story",
+      "similar": ["Shrek", "Inside Out", "Up"],
+      "clues": ["Woody", "Buzz", "Toys", "Andy", "Infinity", "Pixar"],
+      "hint": "Playful"
+    },
+    {
+      "word": "Finding Nemo",
+      "similar": ["Moana", "Shark Tale", "Toy Story"],
+      "clues": ["Clownfish", "Ocean", "Dory", "Father", "Reef", "Pixar"],
+      "hint": "Oceanic"
+    },
+    {
+      "word": "Shrek",
+      "similar": ["Toy Story", "Madagascar", "Kung Fu Panda"],
+      "clues": ["Ogre", "Donkey", "Swamp", "Fiona", "Layers", "Green"],
+      "hint": "Grumpy"
+    },
+    {
+      "word": "Harry Potter",
+      "similar": ["The Lord of the Rings", "Narnia", "Fantastic Beasts"],
+      "clues": ["Wizard", "Hogwarts", "Wand", "Scar", "Quidditch", "Magic"],
+      "hint": "Magical"
+    },
+    {
+      "word": "The Lord of the Rings",
+      "similar": ["Harry Potter", "The Hobbit", "Narnia"],
+      "clues": ["Ring", "Hobbit", "Frodo", "Mordor", "Gandalf", "Precious"],
+      "hint": "Epic"
+    },
+    {
+      "word": "Star Wars",
+      "similar": ["Star Trek", "Avatar", "Dune"],
+      "clues": ["Jedi", "Lightsaber", "Force", "Vader", "Galaxy", "Yoda"],
+      "hint": "Galactic"
+    },
+    {
+      "word": "The Matrix",
+      "similar": ["Inception", "Tron", "Blade Runner"],
+      "clues": ["Pill", "Neo", "Simulation", "Code", "Bullet", "Morpheus"],
+      "hint": "Mindbending"
+    },
+    {
+      "word": "Inception",
+      "similar": ["Interstellar", "The Matrix", "Tenet"],
+      "clues": ["Dreams", "Spinning", "Top", "Nolan", "Layers", "Heist"],
+      "hint": "Layered"
+    },
+    {
+      "word": "Interstellar",
+      "similar": ["Inception", "Gravity", "The Martian"],
+      "clues": ["Space", "Wormhole", "Nolan", "Time", "Farm", "Blackhole"],
+      "hint": "Cosmic"
+    },
+    {
+      "word": "The Dark Knight",
+      "similar": ["Joker", "The Batman", "Batman Begins"],
+      "clues": ["Gotham", "Joker", "Nolan", "Bat", "Hero", "Chaos"],
+      "hint": "Dark"
+    },
+    {
+      "word": "Avengers: Endgame",
+      "similar": ["Infinity War", "Justice League", "Guardians of the Galaxy"],
+      "clues": ["Snap", "Time", "Heist", "Portals", "Assemble", "Marvel"],
+      "hint": "Epic"
+    },
+    {
+      "word": "Jaws",
+      "similar": ["Jurassic Park", "The Meg", "Moby Dick"],
+      "clues": ["Shark", "Beach", "Boat", "Spielberg", "Fin", "Theme"],
+      "hint": "Tense"
+    },
+    {
+      "word": "E.T.",
+      "similar": ["Close Encounters", "Paul", "Lilo and Stitch"],
+      "clues": ["Alien", "Bicycle", "Moon", "Phone", "Home", "Finger"],
+      "hint": "Gentle"
+    },
+    {
+      "word": "Back to the Future",
+      "similar": ["Bill and Ted", "Time Machine", "Looper"],
+      "clues": ["DeLorean", "Time", "Marty", "Doc", "Clock", "Lightning"],
+      "hint": "Retro"
+    },
+    {
+      "word": "Home Alone",
+      "similar": ["Mrs. Doubtfire", "Baby's Day Out", "Dennis the Menace"],
+      "clues": ["Kevin", "Christmas", "Burglars", "Traps", "Paint", "Cans"],
+      "hint": "Mischievous"
+    },
+    {
+      "word": "The Godfather",
+      "similar": ["Scarface", "Goodfellas", "The Irishman"],
+      "clues": ["Mafia", "Corleone", "Offer", "Family", "Horse", "Italian"],
+      "hint": "Powerful"
+    },
+    {
+      "word": "Forrest Gump",
+      "similar": ["Big", "The Terminal", "Rain Man"],
+      "clues": ["Run", "Chocolates", "Box", "Bench", "Shrimp", "Jenny"],
+      "hint": "Simple"
+    },
+    {
+      "word": "The Terminator",
+      "similar": ["RoboCop", "The Matrix", "Predator"],
+      "clues": ["Robot", "Future", "Arnold", "Back", "Skynet", "Cyborg"],
+      "hint": "Relentless"
+    },
+    {
+      "word": "Rocky",
+      "similar": ["Creed", "Raging Bull", "Million Dollar Baby"],
+      "clues": ["Boxing", "Stallone", "Steps", "Philadelphia", "Underdog", "Training"],
+      "hint": "Underdog"
+    },
+    {
+      "word": "Mission: Impossible",
+      "similar": ["James Bond", "Jason Bourne", "Kingsman"],
+      "clues": ["Spy", "Cruise", "Stunts", "Masks", "Agent", "Theme"],
+      "hint": "Daring"
+    },
+    {
+      "word": "James Bond",
+      "similar": ["Mission: Impossible", "Kingsman", "Jason Bourne"],
+      "clues": ["Spy", "Agent", "Martini", "Gadgets", "Tuxedo", "Seven"],
+      "hint": "Suave"
+    },
+    {
+      "word": "Fast and Furious",
+      "similar": ["Need for Speed", "Gone in 60 Seconds", "Baby Driver"],
+      "clues": ["Cars", "Racing", "Family", "Vin", "Nitrous", "Heist"],
+      "hint": "Speedy"
+    },
+    {
+      "word": "Pirates of the Caribbean",
+      "similar": ["Treasure Planet", "Hook", "Peter Pan"],
+      "clues": ["Pirates", "Jack", "Sparrow", "Ship", "Curse", "Rum"],
+      "hint": "Swashbuckling"
+    },
+    {
+      "word": "Mamma Mia",
+      "similar": ["Grease", "La La Land", "The Sound of Music"],
+      "clues": ["ABBA", "Greece", "Wedding", "Dad", "Island", "Musical"],
+      "hint": "Sunny"
+    },
+    {
+      "word": "Oppenheimer",
+      "similar": ["Interstellar", "The Imitation Game", "A Beautiful Mind"],
+      "clues": ["Atomic", "Bomb", "Nolan", "Physicist", "Trinity", "Los"],
+      "hint": "Explosive"
+    },
+    {
+      "word": "Top Gun",
+      "similar": ["Iron Eagle", "Pearl Harbor", "Top Gun Maverick"],
+      "clues": ["Jets", "Pilot", "Maverick", "Navy", "Aviator", "Volleyball"],
+      "hint": "Cocky"
+    },
+    {
+      "word": "The Shawshank Redemption",
+      "similar": ["The Green Mile", "Escape from Alcatraz", "Papillon"],
+      "clues": ["Prison", "Escape", "Hope", "Tunnel", "Andy", "Poster"],
+      "hint": "Hopeful"
+    },
+    {
+      "word": "Pulp Fiction",
+      "similar": ["Reservoir Dogs", "Kill Bill", "Snatch"],
+      "clues": ["Tarantino", "Diner", "Briefcase", "Dance", "Gangsters", "Royale"],
+      "hint": "Edgy"
+    },
+    {
+      "word": "Gladiator",
+      "similar": ["Troy", "300", "Spartacus"],
+      "clues": ["Arena", "Rome", "Maximus", "Emperor", "Sword", "Colosseum"],
+      "hint": "Vengeful"
+    },
+    {
+      "word": "Up",
+      "similar": ["Coco", "Inside Out", "Toy Story"],
+      "clues": ["Balloons", "House", "Old", "Scout", "Dog", "Pixar"],
+      "hint": "Airborne"
+    },
+    {
+      "word": "Coco",
+      "similar": ["Up", "The Book of Life", "Encanto"],
+      "clues": ["Mexico", "Skeletons", "Guitar", "Family", "Dead", "Pixar"],
+      "hint": "Colourful"
+    },
+    {
+      "word": "Inside Out",
+      "similar": ["Up", "Soul", "Coco"],
+      "clues": ["Emotions", "Joy", "Sadness", "Brain", "Memories", "Pixar"],
+      "hint": "Emotional"
+    },
+    {
+      "word": "Ratatouille",
+      "similar": ["Chef", "Flushed Away", "Julie and Julia"],
+      "clues": ["Rat", "Chef", "Paris", "Kitchen", "Remy", "Pixar"],
+      "hint": "Tasty"
+    },
+    {
+      "word": "Kung Fu Panda",
+      "similar": ["Shrek", "Madagascar", "Mulan"],
+      "clues": ["Panda", "Kung", "Dragon", "Warrior", "Noodles", "Master"],
+      "hint": "Clumsy"
+    },
+    {
+      "word": "Madagascar",
+      "similar": ["Shrek", "The Lion King", "Zootopia"],
+      "clues": ["Zoo", "Penguins", "Lion", "Zebra", "Island", "Move"],
+      "hint": "Wild"
+    },
+    {
+      "word": "Ice Age",
+      "similar": ["Madagascar", "The Land Before Time", "Brother Bear"],
+      "clues": ["Mammoth", "Sloth", "Acorn", "Squirrel", "Frozen", "Herd"],
+      "hint": "Frosty"
+    },
+    {
+      "word": "Despicable Me",
+      "similar": ["Minions", "Megamind", "Shrek"],
+      "clues": ["Gru", "Villain", "Minions", "Moon", "Girls", "Yellow"],
+      "hint": "Silly"
+    },
+    {
+      "word": "Zootopia",
+      "similar": ["Madagascar", "Robin Hood", "Sing"],
+      "clues": ["Bunny", "Fox", "Police", "City", "Hustle", "Sloth"],
+      "hint": "Diverse"
+    },
+    {
+      "word": "Moana",
+      "similar": ["Frozen", "Tangled", "Encanto"],
+      "clues": ["Ocean", "Island", "Maui", "Boat", "Polynesia", "Heart"],
+      "hint": "Brave"
+    },
+    {
+      "word": "Aladdin",
+      "similar": ["Prince of Persia", "Arabian Nights", "Sinbad"],
+      "clues": ["Genie", "Lamp", "Carpet", "Wishes", "Jasmine", "Agrabah"],
+      "hint": "Magical"
+    },
+    {
+      "word": "Cinderella",
+      "similar": ["Snow White", "Tangled", "Sleeping Beauty"],
+      "clues": ["Slipper", "Glass", "Midnight", "Pumpkin", "Ball", "Stepmother"],
+      "hint": "Hopeful"
+    },
+    {
+      "word": "Beauty and the Beast",
+      "similar": ["Cinderella", "Shrek", "Tangled"],
+      "clues": ["Rose", "Castle", "Belle", "Curse", "Teapot", "Library"],
+      "hint": "Enchanted"
+    },
+    {
+      "word": "King Kong",
+      "similar": ["Godzilla", "Jurassic Park", "Mighty Joe Young"],
+      "clues": ["Gorilla", "Giant", "Skyscraper", "Island", "Ape", "Empire"],
+      "hint": "Colossal"
+    },
+    {
+      "word": "Godzilla",
+      "similar": ["King Kong", "Pacific Rim", "Cloverfield"],
+      "clues": ["Monster", "Lizard", "Tokyo", "Roar", "Atomic", "Giant"],
+      "hint": "Colossal"
+    },
+    {
+      "word": "Ghostbusters",
+      "similar": ["Men in Black", "Scooby-Doo", "Beetlejuice"],
+      "clues": ["Ghosts", "Proton", "Slime", "Who", "Call", "Packs"],
+      "hint": "Spooky"
+    },
+    {
+      "word": "Men in Black",
+      "similar": ["Ghostbusters", "Independence Day", "Galaxy Quest"],
+      "clues": ["Aliens", "Suits", "Sunglasses", "Neuralyzer", "Agents", "Black"],
+      "hint": "Secretive"
+    },
+    {
+      "word": "The Hunger Games",
+      "similar": ["Divergent", "Maze Runner", "Battle Royale"],
+      "clues": ["Katniss", "Arena", "District", "Tributes", "Bow", "Mockingjay"],
+      "hint": "Rebellious"
+    },
+    {
+      "word": "Twilight",
+      "similar": ["The Vampire Diaries", "Underworld", "Warm Bodies"],
+      "clues": ["Vampire", "Werewolf", "Bella", "Edward", "Sparkle", "Forks"],
+      "hint": "Moody"
+    },
+    {
+      "word": "The Sound of Music",
+      "similar": ["Mamma Mia", "Mary Poppins", "My Fair Lady"],
+      "clues": ["Nun", "Alps", "Singing", "Children", "Austria", "Maria"],
+      "hint": "Melodious"
+    },
+    {
+      "word": "La La Land",
+      "similar": ["Mamma Mia", "Whiplash", "A Star Is Born"],
+      "clues": ["Jazz", "Dance", "Stars", "Los", "Angeles", "Piano"],
+      "hint": "Dreamy"
+    },
+    {
+      "word": "RRR",
+      "similar": ["Baahubali", "KGF", "Pushpa"],
+      "clues": ["Naatu", "Friendship", "Revolution", "Rajamouli", "Tiger", "Oscar"],
+      "hint": "Explosive"
+    },
+    {
+      "word": "Baahubali",
+      "similar": ["RRR", "KGF", "Magadheera"],
+      "clues": ["Kattappa", "Mahishmati", "Waterfall", "Rajamouli", "Kingdom", "Prabhas"],
+      "hint": "Epic"
+    },
+    {
+      "word": "KGF",
+      "similar": ["Pushpa", "Baahubali", "RRR"],
+      "clues": ["Rocky", "Gold", "Mines", "Kolar", "Yash", "Mother"],
+      "hint": "Raw"
+    },
+    {
+      "word": "Parasite",
+      "similar": ["Joker", "Snowpiercer", "Oldboy"],
+      "clues": ["Basement", "Korea", "Family", "Rich", "Poor", "Oscar"],
+      "hint": "Sly"
+    },
+    {
+      "word": "Dune",
+      "similar": ["Star Wars", "Avatar", "Lawrence of Arabia"],
+      "clues": ["Desert", "Spice", "Arrakis", "Sandworms", "Paul", "Planet"],
+      "hint": "Vast"
+    }
+  ]
+}

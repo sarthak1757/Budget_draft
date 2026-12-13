@@ -1,0 +1,329 @@
+{
+  "slug": "nostalgia",
+  "words": [
+    {
+      "word": "Walkman",
+      "similar": ["Discman", "iPod", "MP3 Player"],
+      "clues": ["Cassette", "Headphones", "Sony", "Portable", "Tapes", "Rewind"],
+      "hint": "Retro"
+    },
+    {
+      "word": "Cassette",
+      "similar": ["Vinyl", "CD", "Floppy Disk"],
+      "clues": ["Tape", "Rewind", "Pencil", "Reel", "Mixtape", "Deck"],
+      "hint": "Tangled"
+    },
+    {
+      "word": "VCR",
+      "similar": ["DVD Player", "Cassette", "Cable Box"],
+      "clues": ["Videotape", "Rewind", "Rent", "Cassettes", "Tracking", "Tape"],
+      "hint": "Clunky"
+    },
+    {
+      "word": "Floppy Disk",
+      "similar": ["Pen Drive", "CD", "Cassette"],
+      "clues": ["Save", "Icon", "Square", "Storage", "Megabyte", "Computer"],
+      "hint": "Obsolete"
+    },
+    {
+      "word": "Pager",
+      "similar": ["Landline", "Flip Phone", "Walkie-Talkie"],
+      "clues": ["Beep", "Doctors", "Numbers", "Belt", "Message", "Clip"],
+      "hint": "Beeping"
+    },
+    {
+      "word": "Tamagotchi",
+      "similar": ["Brick Game", "Gameboy", "Furby"],
+      "clues": ["Pet", "Egg", "Feed", "Virtual", "Keychain", "Beeps"],
+      "hint": "Needy"
+    },
+    {
+      "word": "Tazos",
+      "similar": ["Pokemon Cards", "Marbles", "Stickers"],
+      "clues": ["Chips", "Discs", "Collect", "Flip", "Packets", "Trade"],
+      "hint": "Collectible"
+    },
+    {
+      "word": "Doordarshan",
+      "similar": ["Cable TV", "Akashvani", "Chitrahaar"],
+      "clues": ["Channel", "Antenna", "Sunday", "Logo", "News", "Government"],
+      "hint": "Wholesome"
+    },
+    {
+      "word": "Chitrahaar",
+      "similar": ["Rangoli", "Antakshari", "Doordarshan"],
+      "clues": ["Songs", "Wednesday", "Doordarshan", "Film", "Television", "Evening"],
+      "hint": "Melodious"
+    },
+    {
+      "word": "Dial-up Internet",
+      "similar": ["Broadband", "Cyber Cafe", "Wi-Fi"],
+      "clues": ["Modem", "Screech", "Slow", "Phone", "Line", "Connecting"],
+      "hint": "Screeching"
+    },
+    {
+      "word": "Orkut",
+      "similar": ["Facebook", "MySpace", "Hi5"],
+      "clues": ["Scraps", "Testimonials", "Friends", "Google", "Social", "Communities"],
+      "hint": "Forgotten"
+    },
+    {
+      "word": "Nokia 3310",
+      "similar": ["Flip Phone", "Pager", "Landline"],
+      "clues": ["Snake", "Indestructible", "Brick", "Battery", "Keypad", "Ringtone"],
+      "hint": "Sturdy"
+    },
+    {
+      "word": "Snake Game",
+      "similar": ["Pac-Man", "Tetris", "Brick Game"],
+      "clues": ["Nokia", "Eat", "Grow", "Tail", "Pixels", "Apple"],
+      "hint": "Hungry"
+    },
+    {
+      "word": "Polaroid",
+      "similar": ["Disposable Camera", "Film Roll", "Photo Booth"],
+      "clues": ["Instant", "Shake", "Photo", "Print", "White", "Frame"],
+      "hint": "Instant"
+    },
+    {
+      "word": "Discman",
+      "similar": ["Walkman", "iPod", "MP3 Player"],
+      "clues": ["CD", "Skip", "Portable", "Sony", "Headphones", "Spin"],
+      "hint": "Skippy"
+    },
+    {
+      "word": "MP3 Player",
+      "similar": ["iPod", "Discman", "Walkman"],
+      "clues": ["Songs", "Earphones", "Shuffle", "Pocket", "Download", "Tiny"],
+      "hint": "Tiny"
+    },
+    {
+      "word": "iPod",
+      "similar": ["MP3 Player", "Walkman", "Discman"],
+      "clues": ["Apple", "Click", "Wheel", "Songs", "Shuffle", "White"],
+      "hint": "Sleek"
+    },
+    {
+      "word": "Yo-Yo",
+      "similar": ["Spinning Top", "Kendama", "Slinky"],
+      "clues": ["String", "Spin", "Tricks", "Walk", "Dog", "Return"],
+      "hint": "Bouncy"
+    },
+    {
+      "word": "Rubik's Cube",
+      "similar": ["Puzzle", "Tangram", "Sudoku"],
+      "clues": ["Colours", "Twist", "Solve", "Sides", "Squares", "Algorithm"],
+      "hint": "Puzzling"
+    },
+    {
+      "word": "Gameboy",
+      "similar": ["Brick Game", "Nintendo Switch", "Tamagotchi"],
+      "clues": ["Nintendo", "Handheld", "Cartridge", "Pokemon", "Grey", "Tetris"],
+      "hint": "Portable"
+    },
+    {
+      "word": "Brick Game",
+      "similar": ["Gameboy", "Tamagotchi", "Video Game Parlour"],
+      "clues": ["Handheld", "Pixels", "Beeps", "Racing", "Batteries", "Chinese"],
+      "hint": "Simple"
+    },
+    {
+      "word": "Cyber Cafe",
+      "similar": ["Dial-up Internet", "Video Game Parlour", "STD Booth"],
+      "clues": ["Computers", "Hourly", "Internet", "Counter", "Strike", "Booths"],
+      "hint": "Crowded"
+    },
+    {
+      "word": "STD Booth",
+      "similar": ["Landline", "PCO", "Telegram"],
+      "clues": ["Telephone", "Yellow", "Calls", "Meter", "Trunk", "Coins"],
+      "hint": "Yellow"
+    },
+    {
+      "word": "Landline",
+      "similar": ["Pager", "STD Booth", "Nokia 3310"],
+      "clues": ["Cord", "Dial", "Rotary", "Ring", "Receiver", "Wire"],
+      "hint": "Wired"
+    },
+    {
+      "word": "Postcard",
+      "similar": ["Inland Letter", "Telegram", "Pen Pal"],
+      "clues": ["Stamp", "Mail", "Picture", "Message", "Postman", "Address"],
+      "hint": "Personal"
+    },
+    {
+      "word": "Pen Pal",
+      "similar": ["Postcard", "Slam Book", "Orkut"],
+      "clues": ["Letters", "Friend", "Abroad", "Writing", "Stamps", "Penfriend"],
+      "hint": "Distant"
+    },
+    {
+      "word": "Slam Book",
+      "similar": ["Autograph Book", "Diary", "Scrapbook"],
+      "clues": ["Friends", "Questions", "Favourite", "Crush", "School", "Pages"],
+      "hint": "Sentimental"
+    },
+    {
+      "word": "Ludo",
+      "similar": ["Snakes and Ladders", "Carrom", "Business"],
+      "clues": ["Dice", "Board", "Tokens", "Home", "Six", "Colours"],
+      "hint": "Competitive"
+    },
+    {
+      "word": "Snakes and Ladders",
+      "similar": ["Ludo", "Business", "Chutes and Ladders"],
+      "clues": ["Dice", "Board", "Climb", "Slide", "Bite", "Hundred"],
+      "hint": "Lucky"
+    },
+    {
+      "word": "Pogo",
+      "similar": ["Cartoon Network", "Nickelodeon", "Hungama"],
+      "clues": ["Channel", "Cartoons", "Kids", "Mr", "Bean", "Chhota"],
+      "hint": "Childish"
+    },
+    {
+      "word": "Cartoon Network",
+      "similar": ["Pogo", "Nickelodeon", "Disney Channel"],
+      "clues": ["Channel", "Cartoons", "Powerpuff", "Dexter", "Johnny", "Bravo"],
+      "hint": "Animated"
+    },
+    {
+      "word": "Ambassador Car",
+      "similar": ["Fiat Padmini", "Maruti 800", "Premier"],
+      "clues": ["Government", "Classic", "White", "Taxi", "Hindustan", "Sturdy"],
+      "hint": "Stately"
+    },
+    {
+      "word": "Fiat Padmini",
+      "similar": ["Ambassador Car", "Maruti 800", "Premier"],
+      "clues": ["Taxi", "Mumbai", "Black", "Yellow", "Vintage", "Classic"],
+      "hint": "Vintage"
+    },
+    {
+      "word": "Maruti 800",
+      "similar": ["Ambassador Car", "Fiat Padmini", "Nano"],
+      "clues": ["Small", "Family", "Hatchback", "First", "Cheap", "Classic"],
+      "hint": "Humble"
+    },
+    {
+      "word": "Rasna",
+      "similar": ["Tang", "Rollercoaster", "Frooti"],
+      "clues": ["Drink", "Orange", "Powder", "Summer", "Kids", "Mix"],
+      "hint": "Summery"
+    },
+    {
+      "word": "Gold Spot",
+      "similar": ["Rasna", "Frooti", "Fanta"],
+      "clues": ["Orange", "Fizzy", "Soda", "Zing", "Bottle", "Retro"],
+      "hint": "Zingy"
+    },
+    {
+      "word": "Hajmola",
+      "similar": ["Pan Pasand", "Kismi", "Mango Bite"],
+      "clues": ["Tangy", "Candy", "Digestive", "Dabur", "Tablets", "Chatpata"],
+      "hint": "Tangy"
+    },
+    {
+      "word": "Big Babol",
+      "similar": ["Boomer", "Center Fresh", "Kismi"],
+      "clues": ["Bubblegum", "Chew", "Bubble", "Pink", "Blow", "Stretch"],
+      "hint": "Chewy"
+    },
+    {
+      "word": "Malgudi Days",
+      "similar": ["Shaktimaan", "Byomkesh Bakshi", "Swami and Friends"],
+      "clues": ["Swami", "Narayan", "Village", "Stories", "Doordarshan", "Whistle"],
+      "hint": "Innocent"
+    },
+    {
+      "word": "Ramayan",
+      "similar": ["Mahabharat", "Shri Krishna", "Chanakya"],
+      "clues": ["Rama", "Sita", "Epic", "Doordarshan", "Sunday", "Hanuman"],
+      "hint": "Devotional"
+    },
+    {
+      "word": "Mahabharat",
+      "similar": ["Ramayan", "Shri Krishna", "Chanakya"],
+      "clues": ["Arjuna", "Krishna", "Epic", "Kurukshetra", "Pandavas", "Doordarshan"],
+      "hint": "Epic"
+    },
+    {
+      "word": "Byomkesh Bakshi",
+      "similar": ["Malgudi Days", "Karamchand", "Detective Conan"],
+      "clues": ["Detective", "Kolkata", "Mystery", "Bengali", "Doordarshan", "Satyanveshi"],
+      "hint": "Sharp"
+    },
+    {
+      "word": "Hip Hip Hurray",
+      "similar": ["Shararat", "Dekh Bhai Dekh", "Just Mohabbat"],
+      "clues": ["School", "Teenagers", "Friends", "Zee", "Class", "Nineties"],
+      "hint": "Youthful"
+    },
+    {
+      "word": "Shaka Laka Boom Boom",
+      "similar": ["Son Pari", "Shararat", "Hatim"],
+      "clues": ["Pencil", "Magic", "Sanju", "Draw", "Kids", "Real"],
+      "hint": "Magical"
+    },
+    {
+      "word": "Power Rangers",
+      "similar": ["Teenage Mutant Ninja Turtles", "Captain Planet", "Ultraman"],
+      "clues": ["Morph", "Zords", "Colours", "Teens", "Suits", "Megazord"],
+      "hint": "Teamwork"
+    },
+    {
+      "word": "Tom and Jerry",
+      "similar": ["Looney Tunes", "Scooby-Doo", "Oggy and the Cockroaches"],
+      "clues": ["Cat", "Mouse", "Chase", "Cheese", "Slapstick", "Silent"],
+      "hint": "Mischievous"
+    },
+    {
+      "word": "Scooby-Doo",
+      "similar": ["Tom and Jerry", "Courage the Cowardly Dog", "Ghostbusters"],
+      "clues": ["Dog", "Mystery", "Van", "Snacks", "Ghosts", "Shaggy"],
+      "hint": "Spooky"
+    },
+    {
+      "word": "Windows XP",
+      "similar": ["Windows 98", "Mac OS", "Linux"],
+      "clues": ["Bliss", "Hill", "Start", "Menu", "Desktop", "Microsoft"],
+      "hint": "Blissful"
+    },
+    {
+      "word": "Winamp",
+      "similar": ["Windows Media Player", "iTunes", "VLC"],
+      "clues": ["Llama", "Skins", "Playlist", "MP3", "Equaliser", "Desktop"],
+      "hint": "Customisable"
+    },
+    {
+      "word": "MSN Messenger",
+      "similar": ["Yahoo Messenger", "Orkut", "ICQ"],
+      "clues": ["Chat", "Nudge", "Status", "Emoticons", "Offline", "Buzz"],
+      "hint": "Chatty"
+    },
+    {
+      "word": "Encarta",
+      "similar": ["Wikipedia", "Encyclopedia", "Britannica"],
+      "clues": ["CD", "Encyclopedia", "Projects", "Microsoft", "Articles", "School"],
+      "hint": "Informative"
+    },
+    {
+      "word": "Antakshari",
+      "similar": ["Karaoke", "Dumb Charades", "Chitrahaar"],
+      "clues": ["Songs", "Letter", "Teams", "Melody", "Singing", "Rounds"],
+      "hint": "Musical"
+    },
+    {
+      "word": "Dumb Charades",
+      "similar": ["Antakshari", "Pictionary", "Mime"],
+      "clues": ["Acting", "Gestures", "Silent", "Teams", "Mime", "Guess"],
+      "hint": "Silent"
+    },
+    {
+      "word": "Video Game Parlour",
+      "similar": ["Cyber Cafe", "Arcade", "Brick Game"],
+      "clues": ["Tokens", "Arcade", "Coins", "Joystick", "Street", "Fighter"],
+      "hint": "Noisy"
+    }
+  ]
+}

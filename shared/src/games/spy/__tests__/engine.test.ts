@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createSeededRandom } from "../../budget-draft/seededRandom";
-import { maxSpiesFor, POINTS_CORRECT_VOTE, POINTS_SPY_GUESSED, POINTS_SPY_SURVIVED } from "../constants";
+import { DEFAULT_SPY_SETTINGS, maxSpiesFor, POINTS_CORRECT_VOTE, POINTS_SPY_GUESSED, POINTS_SPY_SURVIVED } from "../constants";
 import {
   addToSpyScoreboard,
   applySpyTimeout,
@@ -10,24 +10,27 @@ import {
   getClueError,
   getCurrentClueGiver,
   getSpySetupError,
+  normalizeSpySettings,
   skipClue,
   submitClue,
   submitGuess,
   type SpyResult,
+  wordsInPlay,
 } from "../engine";
+import { SPY_CATEGORY_SLUGS } from "../categories";
 import type { SpyGameState, SpySettings, SpyWordEntry } from "../types";
 
 const WORDS: SpyWordEntry[] = [
-  { word: "Mango", categorySlug: "fruits", similar: ["Papaya", "Peach", "Apricot"] },
-  { word: "Banana", categorySlug: "fruits", similar: ["Plantain", "Mango", "Papaya"] },
-  { word: "Apple", categorySlug: "fruits", similar: ["Pear", "Guava", "Peach"] },
-  { word: "Grapes", categorySlug: "fruits", similar: ["Berries", "Cherry", "Olive"] },
-  { word: "Watermelon", categorySlug: "fruits", similar: ["Muskmelon", "Cucumber", "Pumpkin"] },
-  { word: "Orange", categorySlug: "fruits", similar: ["Lemon", "Tangerine", "Grapefruit"] },
-  { word: "Kiwi", categorySlug: "fruits", similar: ["Gooseberry", "Fig", "Lime"] },
-  { word: "Pineapple", categorySlug: "fruits", similar: ["Jackfruit", "Coconut", "Mango"] },
-  { word: "Jackfruit", categorySlug: "fruits", similar: ["Durian", "Breadfruit", "Pineapple"] },
-  { word: "Dragon Fruit", categorySlug: "fruits", similar: ["Lychee", "Pitaya", "Rambutan"] },
+  { word: "Mango", categorySlug: "fruits", similar: ["Papaya", "Peach", "Apricot"], clues: [], hint: null },
+  { word: "Banana", categorySlug: "fruits", similar: ["Plantain", "Mango", "Papaya"], clues: [], hint: null },
+  { word: "Apple", categorySlug: "fruits", similar: ["Pear", "Guava", "Peach"], clues: [], hint: null },
+  { word: "Grapes", categorySlug: "fruits", similar: ["Berries", "Cherry", "Olive"], clues: [], hint: null },
+  { word: "Watermelon", categorySlug: "fruits", similar: ["Muskmelon", "Cucumber", "Pumpkin"], clues: [], hint: null },
+  { word: "Orange", categorySlug: "fruits", similar: ["Lemon", "Tangerine", "Grapefruit"], clues: [], hint: null },
+  { word: "Kiwi", categorySlug: "fruits", similar: ["Gooseberry", "Fig", "Lime"], clues: [], hint: null },
+  { word: "Pineapple", categorySlug: "fruits", similar: ["Jackfruit", "Coconut", "Mango"], clues: [], hint: null },
+  { word: "Jackfruit", categorySlug: "fruits", similar: ["Durian", "Breadfruit", "Pineapple"], clues: [], hint: null },
+  { word: "Dragon Fruit", categorySlug: "fruits", similar: ["Lychee", "Pitaya", "Rambutan"], clues: [], hint: null },
 ];
 
 // One word from each of 9 other categories, for the guess options.
@@ -41,15 +44,15 @@ const OTHER_WORDS: SpyWordEntry[] = [
   ["Cricket", "sports"],
   ["Umbrella", "objects"],
   ["Papaya", "food"], // a word similar to Mango: never an option for Mango
-].map(([word, categorySlug]) => ({ word: word as string, categorySlug: categorySlug as string, similar: ["A", "B", "C"] }));
+].map(([word, categorySlug]) => ({
+  word: word as string,
+  categorySlug: categorySlug as string,
+  similar: ["A", "B", "C"],
+  clues: [],
+  hint: null,
+}));
 
-const SETTINGS: SpySettings = {
-  spyCount: 1,
-  undercover: false,
-  cluesPerVote: 1,
-  clueSeconds: 30,
-  discussionMinutes: null,
-};
+const SETTINGS: SpySettings = { ...DEFAULT_SPY_SETTINGS, spyCount: 1, cluesPerVote: 1, clueSeconds: 30 };
 
 function players(count: number) {
   return Array.from({ length: count }, (_, index) => ({ id: `p${index + 1}`, name: `Player ${index + 1}`, avatar: "crown" as const }));
@@ -105,6 +108,31 @@ const citizensOf = (state: SpyGameState) => state.players.filter((p) => p.role =
 describe("Spy setup", () => {
   it("allows at most a third of the players to be spies (1–5)", () => {
     expect([3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20].map(maxSpiesFor)).toEqual([1, 1, 1, 2, 2, 3, 3, 4, 5, 5, 5]);
+  });
+
+  it("deals only from the packs that are on, guess options included", () => {
+    const words = [...WORDS, ...OTHER_WORDS];
+    for (let seed = 1; seed <= 20; seed++) {
+      const game = createSpyGame({
+        players: players(4),
+        settings: { ...SETTINGS, excludedPacks: ["fruits", "food"] },
+        words,
+        clocks: null,
+        now: 0,
+        random: createSeededRandom(seed),
+      });
+      expect(game.categorySlug).not.toBe("fruits");
+      expect(game.categorySlug).not.toBe("food");
+      const inPlay = new Set(wordsInPlay(words, game.settings).map((entry) => entry.word));
+      expect(game.guessOptions.every((option) => inPlay.has(option))).toBe(true);
+    }
+    expect(getSpySetupError(4, { ...SETTINGS, excludedPacks: [...SPY_CATEGORY_SLUGS] })).toMatch(/at least one word pack/);
+  });
+
+  it("fills in settings saved by an older version with the defaults", () => {
+    expect(normalizeSpySettings({ spyCount: 2, undercover: true })).toEqual({ ...DEFAULT_SPY_SETTINGS, spyCount: 2, undercover: true });
+    expect(normalizeSpySettings({ excludedPacks: ["anime", "gone"] }).excludedPacks).toEqual(["anime"]);
+    expect(normalizeSpySettings(null)).toEqual(DEFAULT_SPY_SETTINGS);
   });
 
   it("checks the player count and the spy count", () => {

@@ -5,6 +5,7 @@ import {
   DEFAULT_SPY_SETTINGS,
   firstFreeAvatar,
   getSpySetupError,
+  normalizeSpySettings,
   SPY_MAX_PLAYERS,
   SPY_MIN_PLAYERS,
   SPY_RECOMMENDED_PLAYERS,
@@ -60,7 +61,7 @@ export function SpySetupPage() {
     }
     return picked;
   });
-  const [settings, setSettings] = useState<SpySettings>(() => previous?.settings ?? { ...DEFAULT_SPY_SETTINGS, discussionMinutes: null });
+  const [settings, setSettings] = useState<SpySettings>(() => normalizeSpySettings(previous?.settings ?? DEFAULT_SPY_SETTINGS));
   const [pickingFor, setPickingFor] = useState<number | null>(null);
   const [problems, setProblems] = useState<string[]>([]);
   const [starting, setStarting] = useState(false);

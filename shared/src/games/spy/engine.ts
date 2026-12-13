@@ -1,5 +1,5 @@
 import { shuffle } from "../budget-draft/shuffle";
-import { findSpyCategory } from "./categories";
+import { findSpyCategory, SPY_CATEGORY_SLUGS } from "./categories";
 import type { SpyScoreboardEntry } from "./types";
 import {
   CLUE_MAX_LENGTH,
@@ -7,6 +7,7 @@ import {
   GUESS_OPTION_COUNT,
   MAX_DISCUSSION_MINUTES,
   MIN_DISCUSSION_MINUTES,
+  DEFAULT_SPY_SETTINGS,
   POINTS_CORRECT_VOTE,
   POINTS_SPY_GUESSED,
   POINTS_SPY_SURVIVED,
@@ -14,6 +15,7 @@ import {
   SPY_MIN_PLAYERS,
   maxSpiesFor,
 } from "./constants";
+import { containsWord, isOneWord, sameWord } from "./words";
 import type { SpyClocks, SpyGameState, SpyNewPlayer, SpyPlayer, SpySettings, SpyTeam, SpyVoteResult, SpyWordEntry } from "./types";
 
 // Spy ("find the impostor"), as pure functions: each takes a state and returns
@@ -51,7 +53,28 @@ export function getSpySetupError(playerCount: number, settings: SpySettings): st
   ) {
     return `The discussion timer must be ${MIN_DISCUSSION_MINUTES}–${MAX_DISCUSSION_MINUTES} minutes`;
   }
+  if (SPY_CATEGORY_SLUGS.every((slug) => settings.excludedPacks.includes(slug))) {
+    return "Turn on at least one word pack";
+  }
   return null;
+}
+
+// Settings saved by an older version (on a phone, or in a saved room) miss
+// the newer fields: fill them in with the defaults, which play as before.
+export function normalizeSpySettings(saved: Partial<SpySettings> | null | undefined): SpySettings {
+  const settings: SpySettings = { ...DEFAULT_SPY_SETTINGS, ...saved };
+  const discussion = settings.discussionMinutes;
+  return {
+    ...settings,
+    discussionMinutes:
+      discussion === null ? null : Math.min(MAX_DISCUSSION_MINUTES, Math.max(MIN_DISCUSSION_MINUTES, Math.round(discussion))),
+    excludedPacks: (settings.excludedPacks ?? []).filter((slug) => SPY_CATEGORY_SLUGS.includes(slug)),
+  };
+}
+
+// The words a game can be dealt from: those in the packs the host left on.
+export function wordsInPlay(words: readonly SpyWordEntry[], settings: SpySettings): SpyWordEntry[] {
+  return words.filter((entry) => !settings.excludedPacks.includes(entry.categorySlug));
 }
 
 function pick<T>(items: readonly T[], random: () => number): T {
@@ -71,7 +94,7 @@ function undercoverWordFor(entry: SpyWordEntry, random: () => number): string {
 export interface NewSpyGame {
   players: SpyNewPlayer[]; // seat order
   settings: SpySettings;
-  words: SpyWordEntry[]; // every word from every category (at least 1)
+  words: SpyWordEntry[]; // every word from every pack (the host's packs are picked here)
   clocks: SpyClocks | null;
   now: number;
   random?: () => number;
@@ -84,7 +107,13 @@ export function createSpyGame(input: NewSpyGame): SpyGameState {
   if (error !== null) {
     throw new Error(error);
   }
-  const entry = pick(input.words, random);
+  // Only the packs that are on: for the secret, and for the guess options too
+  // (a word from a pack that's off would be an option the spy could rule out).
+  const pool = wordsInPlay(input.words, input.settings);
+  if (pool.length === 0) {
+    throw new Error("There are no words in the packs that are on");
+  }
+  const entry = pick(pool, random);
   const spyIds = new Set(
     shuffle(input.players, random)
       .slice(0, input.settings.spyCount)
@@ -114,7 +143,7 @@ export function createSpyGame(input: NewSpyGame): SpyGameState {
     categorySlug: entry.categorySlug,
     categoryName: findSpyCategory(entry.categorySlug)?.name ?? entry.categorySlug,
     secretWord: entry.word,
-    guessOptions: buildGuessOptions(entry, input.words, random),
+    guessOptions: buildGuessOptions(entry, pool, random),
     players,
     round: 1,
     lap: 1,
@@ -191,15 +220,6 @@ function countAlive(state: SpyGameState): { spies: number; citizens: number } {
 
 // ---- Clues ----
 
-// Letters and digits only, so "Ice-Cream" and "ice cream" match "Ice Cream".
-function squash(text: string): string {
-  return text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-}
-
-export function sameWord(a: string, b: string): boolean {
-  return squash(a) === squash(b);
-}
-
 // Returns why this clue isn't allowed, or null. `ownWord` is the word this
 // player was given: a clue may not contain it. A spy has no word, so nothing
 // they type can be rejected for "containing the word" (that would leak it).
@@ -211,10 +231,10 @@ export function getClueError(text: string, ownWord: string | null): string | nul
   if (clue.length > CLUE_MAX_LENGTH) {
     return `Clues are at most ${CLUE_MAX_LENGTH} characters`;
   }
-  if (!/^[\p{L}\p{N}'’-]+$/u.test(clue)) {
+  if (!isOneWord(clue)) {
     return "One word only: letters and numbers, no spaces";
   }
-  if (ownWord !== null && squash(ownWord).length > 0 && squash(clue).includes(squash(ownWord))) {
+  if (ownWord !== null && containsWord(clue, ownWord)) {
     return "Your clue can't contain the secret word";
   }
   return null;

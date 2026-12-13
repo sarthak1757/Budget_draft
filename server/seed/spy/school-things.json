@@ -3,231 +3,345 @@
   "words": [
     {
       "word": "Pencil",
-      "similar": ["Pen", "Crayon", "Marker"]
+      "similar": ["Pen", "Crayon", "Marker"],
+      "clues": ["Graphite", "Write", "Sharpen", "Lead", "Draw", "Eraser"],
+      "hint": "Erasable"
     },
     {
       "word": "Pen",
-      "similar": ["Pencil", "Marker", "Sketch Pen"]
+      "similar": ["Pencil", "Marker", "Sketch Pen"],
+      "clues": ["Ink", "Write", "Cap", "Ballpoint", "Refill", "Sign"],
+      "hint": "Permanent"
     },
     {
       "word": "Eraser",
-      "similar": ["Sharpener", "Correction Pen", "Pencil"]
+      "similar": ["Sharpener", "Correction Pen", "Pencil"],
+      "clues": ["Rubber", "Mistake", "Rub", "Pencil", "Clean", "Smudge"],
+      "hint": "Forgiving"
     },
     {
       "word": "Sharpener",
-      "similar": ["Eraser", "Pencil", "Cutter"]
+      "similar": ["Eraser", "Pencil", "Cutter"],
+      "clues": ["Pencil", "Blade", "Shavings", "Twist", "Point", "Small"],
+      "hint": "Pointy"
     },
     {
       "word": "Ruler",
-      "similar": ["Protractor", "Set Square", "Measuring Tape"]
+      "similar": ["Protractor", "Set Square", "Measuring Tape"],
+      "clues": ["Measure", "Straight", "Lines", "Centimetre", "Scale", "Inch"],
+      "hint": "Straight"
     },
     {
       "word": "Protractor",
-      "similar": ["Compass", "Set Square", "Ruler"]
+      "similar": ["Compass", "Set Square", "Ruler"],
+      "clues": ["Angles", "Degrees", "Semicircle", "Geometry", "Measure", "Plastic"],
+      "hint": "Angular"
     },
     {
       "word": "Compass",
-      "similar": ["Divider", "Protractor", "Ruler"]
+      "similar": ["Divider", "Protractor", "Ruler"],
+      "clues": ["Circle", "Geometry", "Point", "Radius", "Draw", "Needle"],
+      "hint": "Circular"
     },
     {
       "word": "Notebook",
-      "similar": ["Diary", "Textbook", "Register"]
+      "similar": ["Diary", "Textbook", "Register"],
+      "clues": ["Pages", "Write", "Lines", "Spiral", "Notes", "Ruled"],
+      "hint": "Blank"
     },
     {
       "word": "Textbook",
-      "similar": ["Notebook", "Workbook", "Dictionary"]
+      "similar": ["Notebook", "Workbook", "Dictionary"],
+      "clues": ["Chapters", "Lessons", "Study", "Pages", "Syllabus", "Heavy"],
+      "hint": "Heavy"
     },
     {
       "word": "Dictionary",
-      "similar": ["Encyclopedia", "Textbook", "Atlas"]
+      "similar": ["Encyclopedia", "Textbook", "Atlas"],
+      "clues": ["Words", "Meanings", "Alphabetical", "Thick", "Spelling", "Definitions"],
+      "hint": "Thick"
     },
     {
       "word": "Atlas",
-      "similar": ["Globe", "Map", "Dictionary"]
+      "similar": ["Globe", "Map", "Dictionary"],
+      "clues": ["Maps", "Borders", "Geography", "World", "Continents", "Pages"],
+      "hint": "Worldly"
     },
     {
       "word": "Globe",
-      "similar": ["Atlas", "Map", "Ball"]
+      "similar": ["Atlas", "Map", "Ball"],
+      "clues": ["Earth", "Spin", "Round", "Map", "Geography", "Axis"],
+      "hint": "Round"
     },
     {
       "word": "Blackboard",
-      "similar": ["Whiteboard", "Notice Board", "Slate"]
+      "similar": ["Whiteboard", "Notice Board", "Slate"],
+      "clues": ["Chalk", "Teacher", "Write", "Duster", "Wall", "Classroom"],
+      "hint": "Dark"
     },
     {
       "word": "Whiteboard",
-      "similar": ["Blackboard", "Projector", "Notice Board"]
+      "similar": ["Blackboard", "Projector", "Notice Board"],
+      "clues": ["Marker", "Erase", "Write", "Wall", "Meeting", "Smooth"],
+      "hint": "White"
     },
     {
       "word": "Chalk",
-      "similar": ["Crayon", "Marker", "Duster"]
+      "similar": ["Crayon", "Marker", "Duster"],
+      "clues": ["Blackboard", "Dust", "White", "Write", "Teacher", "Stick"],
+      "hint": "Dusty"
     },
     {
       "word": "Duster",
-      "similar": ["Chalk", "Eraser", "Sponge"]
+      "similar": ["Chalk", "Eraser", "Sponge"],
+      "clues": ["Chalk", "Wipe", "Blackboard", "Clean", "Dust", "Teacher"],
+      "hint": "Dusty"
     },
     {
       "word": "School Bag",
-      "similar": ["Lunch Box", "Pencil Box", "Suitcase"]
+      "similar": ["Lunch Box", "Pencil Box", "Suitcase"],
+      "clues": ["Backpack", "Books", "Straps", "Heavy", "Zip", "Carry"],
+      "hint": "Heavy"
     },
     {
       "word": "Lunch Box",
-      "similar": ["Tiffin Carrier", "Pencil Box", "Water Bottle"]
+      "similar": ["Tiffin Carrier", "Pencil Box", "Water Bottle"],
+      "clues": ["Tiffin", "Roti", "Recess", "Container", "Mom", "Snack"],
+      "hint": "Hungry"
     },
     {
       "word": "Water Bottle",
-      "similar": ["Flask", "Lunch Box", "Sipper"]
+      "similar": ["Flask", "Lunch Box", "Sipper"],
+      "clues": ["Drink", "Sip", "Thirsty", "Cap", "Plastic", "Refill"],
+      "hint": "Refreshing"
     },
     {
       "word": "Pencil Box",
-      "similar": ["Pouch", "Lunch Box", "Geometry Box"]
+      "similar": ["Pouch", "Lunch Box", "Geometry Box"],
+      "clues": ["Case", "Stationery", "Pencils", "Compartment", "Tin", "Zipper"],
+      "hint": "Organised"
     },
     {
       "word": "Geometry Box",
-      "similar": ["Pencil Box", "Compass", "Protractor"]
+      "similar": ["Pencil Box", "Compass", "Protractor"],
+      "clues": ["Compass", "Protractor", "Ruler", "Tin", "Divider", "Maths"],
+      "hint": "Precise"
     },
     {
       "word": "Crayon",
-      "similar": ["Colour Pencil", "Pastel", "Chalk"]
+      "similar": ["Colour Pencil", "Pastel", "Chalk"],
+      "clues": ["Wax", "Colour", "Draw", "Kids", "Box", "Bright"],
+      "hint": "Colourful"
     },
     {
       "word": "Paintbrush",
-      "similar": ["Crayon", "Palette", "Sponge"]
+      "similar": ["Crayon", "Palette", "Sponge"],
+      "clues": ["Bristles", "Paint", "Art", "Canvas", "Strokes", "Watercolour"],
+      "hint": "Artistic"
     },
     {
       "word": "Glue",
-      "similar": ["Tape", "Fevicol", "Stapler"]
+      "similar": ["Tape", "Fevicol", "Stapler"],
+      "clues": ["Sticky", "Paste", "Craft", "Bottle", "Stick", "Paper"],
+      "hint": "Sticky"
     },
     {
       "word": "Stapler",
-      "similar": ["Paper Clip", "Punch Machine", "Glue"]
+      "similar": ["Paper Clip", "Punch Machine", "Glue"],
+      "clues": ["Pins", "Paper", "Press", "Clip", "Office", "Attach"],
+      "hint": "Binding"
     },
     {
       "word": "Calculator",
-      "similar": ["Abacus", "Computer", "Ruler"]
+      "similar": ["Abacus", "Computer", "Ruler"],
+      "clues": ["Numbers", "Maths", "Buttons", "Sum", "Digital", "Solve"],
+      "hint": "Clever"
     },
     {
       "word": "Abacus",
-      "similar": ["Calculator", "Beads", "Slate"]
+      "similar": ["Calculator", "Beads", "Slate"],
+      "clues": ["Beads", "Counting", "Maths", "Frame", "Ancient", "Rods"],
+      "hint": "Ancient"
     },
     {
       "word": "Uniform",
-      "similar": ["Tie", "Blazer", "Shoes"]
+      "similar": ["Tie", "Blazer", "Shoes"],
+      "clues": ["Shirt", "Dress", "School", "Same", "Wear", "Ironed"],
+      "hint": "Identical"
     },
     {
       "word": "Tie",
-      "similar": ["Belt", "Badge", "Uniform"]
+      "similar": ["Belt", "Badge", "Uniform"],
+      "clues": ["Neck", "Knot", "Uniform", "Formal", "Collar", "Stripe"],
+      "hint": "Formal"
     },
     {
       "word": "Badge",
-      "similar": ["Medal", "Tie", "ID Card"]
+      "similar": ["Medal", "Tie", "ID Card"],
+      "clues": ["Pin", "Shirt", "House", "Prefect", "Logo", "Proud"],
+      "hint": "Honour"
     },
     {
       "word": "ID Card",
-      "similar": ["Badge", "Library Card", "Report Card"]
+      "similar": ["Badge", "Library Card", "Report Card"],
+      "clues": ["Photo", "Identity", "Lanyard", "Name", "School", "Pocket"],
+      "hint": "Identity"
     },
     {
       "word": "Report Card",
-      "similar": ["Exam Paper", "Certificate", "ID Card"]
+      "similar": ["Exam Paper", "Certificate", "ID Card"],
+      "clues": ["Grades", "Marks", "Results", "Parents", "Signature", "Term"],
+      "hint": "Nervous"
     },
     {
       "word": "Exam Paper",
-      "similar": ["Answer Sheet", "Report Card", "Homework"]
+      "similar": ["Answer Sheet", "Report Card", "Homework"],
+      "clues": ["Questions", "Answers", "Marks", "Test", "Invigilator", "Time"],
+      "hint": "Stressful"
     },
     {
       "word": "Homework",
-      "similar": ["Assignment", "Project", "Exam Paper"]
+      "similar": ["Assignment", "Project", "Exam Paper"],
+      "clues": ["Assignment", "Evening", "Due", "Practice", "Teacher", "Notebook"],
+      "hint": "Dreaded"
     },
     {
       "word": "Bench",
-      "similar": ["Desk", "Stool", "Chair"]
+      "similar": ["Desk", "Stool", "Chair"],
+      "clues": ["Sit", "Wooden", "Classroom", "Seat", "Share", "Row"],
+      "hint": "Shared"
     },
     {
       "word": "Desk",
-      "similar": ["Bench", "Table", "Shelf"]
+      "similar": ["Bench", "Table", "Shelf"],
+      "clues": ["Table", "Study", "Drawer", "Sit", "Write", "Wooden"],
+      "hint": "Studious"
     },
     {
       "word": "School Bus",
-      "similar": ["Van", "Auto Rickshaw", "Bus"]
+      "similar": ["Van", "Auto Rickshaw", "Bus"],
+      "clues": ["Yellow", "Morning", "Driver", "Ride", "Stops", "Kids"],
+      "hint": "Yellow"
     },
     {
       "word": "Bell",
-      "similar": ["Whistle", "Alarm", "Siren"]
+      "similar": ["Whistle", "Alarm", "Siren"],
+      "clues": ["Ring", "Recess", "Period", "Ding", "Break", "Over"],
+      "hint": "Loud"
     },
     {
       "word": "Whistle",
-      "similar": ["Bell", "Horn", "Flute"]
+      "similar": ["Bell", "Horn", "Flute"],
+      "clues": ["Blow", "Referee", "PT", "Loud", "Coach", "Shrill"],
+      "hint": "Shrill"
     },
     {
       "word": "Microscope",
-      "similar": ["Telescope", "Magnifying Glass", "Test Tube"]
+      "similar": ["Telescope", "Magnifying Glass", "Test Tube"],
+      "clues": ["Lens", "Cells", "Lab", "Zoom", "Slide", "Biology"],
+      "hint": "Tiny"
     },
     {
       "word": "Test Tube",
-      "similar": ["Beaker", "Flask", "Microscope"]
+      "similar": ["Beaker", "Flask", "Microscope"],
+      "clues": ["Lab", "Chemistry", "Glass", "Experiment", "Liquid", "Rack"],
+      "hint": "Experimental"
     },
     {
       "word": "Magnifying Glass",
-      "similar": ["Microscope", "Glasses", "Lens"]
+      "similar": ["Microscope", "Glasses", "Lens"],
+      "clues": ["Lens", "Zoom", "Detective", "Sun", "Bigger", "Handle"],
+      "hint": "Closer"
     },
     {
       "word": "Library Card",
-      "similar": ["ID Card", "Bookmark", "Report Card"]
+      "similar": ["ID Card", "Bookmark", "Report Card"],
+      "clues": ["Borrow", "Books", "Member", "Return", "Stamp", "Due"],
+      "hint": "Borrow"
     },
     {
       "word": "Bookmark",
-      "similar": ["Sticky Note", "Library Card", "Paper Clip"]
+      "similar": ["Sticky Note", "Library Card", "Paper Clip"],
+      "clues": ["Page", "Book", "Ribbon", "Reading", "Tassel", "Thin"],
+      "hint": "Patient"
     },
     {
       "word": "Sticky Note",
-      "similar": ["Bookmark", "Notepad", "Index Card"]
+      "similar": ["Bookmark", "Notepad", "Index Card"],
+      "clues": ["Yellow", "Reminder", "Paste", "Square", "Memo", "Office"],
+      "hint": "Reminder"
     },
     {
       "word": "Highlighter",
-      "similar": ["Marker", "Sketch Pen", "Crayon"]
+      "similar": ["Marker", "Sketch Pen", "Crayon"],
+      "clues": ["Yellow", "Neon", "Mark", "Text", "Important", "Bright"],
+      "hint": "Bright"
     },
     {
       "word": "Marker",
-      "similar": ["Highlighter", "Sketch Pen", "Chalk"]
+      "similar": ["Highlighter", "Sketch Pen", "Chalk"],
+      "clues": ["Ink", "Board", "Thick", "Permanent", "Cap", "Write"],
+      "hint": "Bold"
     },
     {
       "word": "Sketch Pen",
-      "similar": ["Marker", "Crayon", "Highlighter"]
+      "similar": ["Marker", "Crayon", "Highlighter"],
+      "clues": ["Colour", "Felt", "Draw", "Ink", "Bright", "Set"],
+      "hint": "Vibrant"
     },
     {
       "word": "Chart Paper",
-      "similar": ["Drawing Book", "Poster", "Graph Paper"]
+      "similar": ["Drawing Book", "Poster", "Graph Paper"],
+      "clues": ["Project", "Big", "Poster", "Sheet", "Colour", "Display"],
+      "hint": "Big"
     },
     {
       "word": "Graph Paper",
-      "similar": ["Chart Paper", "Notebook", "Ruler"]
+      "similar": ["Chart Paper", "Notebook", "Ruler"],
+      "clues": ["Squares", "Grid", "Plot", "Maths", "Lines", "Coordinates"],
+      "hint": "Gridded"
     },
     {
       "word": "Drawing Book",
-      "similar": ["Notebook", "Colouring Book", "Chart Paper"]
+      "similar": ["Notebook", "Colouring Book", "Chart Paper"],
+      "clues": ["Art", "Sketch", "Pages", "Crayons", "Blank", "Draw"],
+      "hint": "Creative"
     },
     {
       "word": "Projector",
-      "similar": ["Whiteboard", "Screen", "Television"]
+      "similar": ["Whiteboard", "Screen", "Television"],
+      "clues": ["Screen", "Slides", "Light", "Presentation", "Dark", "Wall"],
+      "hint": "Bright"
     },
     {
       "word": "Trophy",
-      "similar": ["Medal", "Cup", "Certificate"]
+      "similar": ["Medal", "Cup", "Certificate"],
+      "clues": ["Cup", "Winner", "Gold", "Prize", "Shelf", "Champion"],
+      "hint": "Victory"
     },
     {
       "word": "Medal",
-      "similar": ["Trophy", "Badge", "Certificate"]
+      "similar": ["Trophy", "Badge", "Certificate"],
+      "clues": ["Gold", "Ribbon", "Winner", "Neck", "Silver", "Bronze"],
+      "hint": "Shiny"
     },
     {
       "word": "Certificate",
-      "similar": ["Report Card", "Medal", "Trophy"]
+      "similar": ["Report Card", "Medal", "Trophy"],
+      "clues": ["Paper", "Award", "Signature", "Frame", "Achievement", "Merit"],
+      "hint": "Proud"
     },
     {
       "word": "Timetable",
-      "similar": ["Calendar", "Diary", "Planner"]
+      "similar": ["Calendar", "Diary", "Planner"],
+      "clues": ["Periods", "Schedule", "Days", "Subjects", "Grid", "Chart"],
+      "hint": "Organised"
     },
     {
       "word": "Diary",
-      "similar": ["Notebook", "Planner", "Timetable"]
+      "similar": ["Notebook", "Planner", "Timetable"],
+      "clues": ["Notes", "Daily", "Secret", "Lock", "Pages", "Remarks"],
+      "hint": "Personal"
     }
   ]
 }

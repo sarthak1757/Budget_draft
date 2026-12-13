@@ -27,6 +27,11 @@ export const GUESS_OPTION_COUNT = 8;
 // Seed data rules (checked by the seed test and the admin page).
 export const MIN_WORDS_PER_CATEGORY = 50;
 export const MIN_SIMILAR_WORDS = 3;
+// Clue words: what the AI players say for a word (and how they judge clues).
+export const MIN_CLUE_WORDS = 5;
+export const MAX_CLUE_WORDS = 10;
+// The whole word list, across every pack (checked by the seed test).
+export const MIN_TOTAL_WORDS = 1000;
 
 // Session scoring.
 export const POINTS_CORRECT_VOTE = 1; // a citizen voted for a spy
@@ -44,4 +49,5 @@ export const DEFAULT_SPY_SETTINGS: SpySettings = {
   cluesPerVote: DEFAULT_CLUES_PER_VOTE,
   clueSeconds: DEFAULT_CLUE_SECONDS,
   discussionMinutes: null,
+  excludedPacks: [],
 };

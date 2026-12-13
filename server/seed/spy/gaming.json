@@ -1,0 +1,323 @@
+{
+  "slug": "gaming",
+  "words": [
+    {
+      "word": "Minecraft",
+      "similar": ["Roblox", "Terraria", "Lego Worlds"],
+      "clues": ["Blocks", "Creeper", "Craft", "Pickaxe", "Diamonds", "Survival"],
+      "hint": "Blocky"
+    },
+    {
+      "word": "Fortnite",
+      "similar": ["PUBG", "Apex Legends", "Free Fire"],
+      "clues": ["Battle", "Royale", "Build", "Storm", "Dances", "Skins"],
+      "hint": "Flashy"
+    },
+    {
+      "word": "PUBG",
+      "similar": ["Free Fire", "Fortnite", "Call of Duty"],
+      "clues": ["Chicken", "Dinner", "Erangel", "Parachute", "Frying", "Pan"],
+      "hint": "Survival"
+    },
+    {
+      "word": "Free Fire",
+      "similar": ["PUBG", "Fortnite", "Apex Legends"],
+      "clues": ["Battle", "Royale", "Mobile", "Diamonds", "Garena", "Booyah"],
+      "hint": "Quick"
+    },
+    {
+      "word": "GTA",
+      "similar": ["Red Dead Redemption", "Saints Row", "Watch Dogs"],
+      "clues": ["Cars", "Heist", "Cheats", "Wanted", "Stars", "Vice"],
+      "hint": "Lawless"
+    },
+    {
+      "word": "Call of Duty",
+      "similar": ["Battlefield", "Counter-Strike", "Halo"],
+      "clues": ["Shooter", "War", "Soldiers", "Killstreak", "Zombies", "Warzone"],
+      "hint": "Loud"
+    },
+    {
+      "word": "Among Us",
+      "similar": ["Fall Guys", "Town of Salem", "Werewolf"],
+      "clues": ["Crewmate", "Vent", "Sus", "Tasks", "Emergency", "Spaceship"],
+      "hint": "Suspicious"
+    },
+    {
+      "word": "Mario",
+      "similar": ["Sonic", "Luigi", "Kirby"],
+      "clues": ["Plumber", "Mushroom", "Princess", "Moustache", "Jump", "Pipes"],
+      "hint": "Jumpy"
+    },
+    {
+      "word": "Sonic",
+      "similar": ["Mario", "Crash Bandicoot", "Spyro"],
+      "clues": ["Hedgehog", "Blue", "Rings", "Speed", "Spin", "Emeralds"],
+      "hint": "Speedy"
+    },
+    {
+      "word": "Pac-Man",
+      "similar": ["Space Invaders", "Galaga", "Frogger"],
+      "clues": ["Ghosts", "Maze", "Dots", "Yellow", "Chomp", "Arcade"],
+      "hint": "Hungry"
+    },
+    {
+      "word": "Tetris",
+      "similar": ["Candy Crush", "Puzzle Bobble", "Columns"],
+      "clues": ["Blocks", "Falling", "Lines", "Rotate", "Puzzle", "Russian"],
+      "hint": "Orderly"
+    },
+    {
+      "word": "Candy Crush",
+      "similar": ["Tetris", "Bejeweled", "Angry Birds"],
+      "clues": ["Match", "Sweets", "Levels", "Lives", "Swipe", "Saga"],
+      "hint": "Addictive"
+    },
+    {
+      "word": "Angry Birds",
+      "similar": ["Candy Crush", "Cut the Rope", "Fruit Ninja"],
+      "clues": ["Slingshot", "Pigs", "Launch", "Red", "Fling", "Physics"],
+      "hint": "Grumpy"
+    },
+    {
+      "word": "Subway Surfers",
+      "similar": ["Temple Run", "Jetpack Joyride", "Crossy Road"],
+      "clues": ["Train", "Endless", "Runner", "Hoverboard", "Coins", "Inspector"],
+      "hint": "Endless"
+    },
+    {
+      "word": "Temple Run",
+      "similar": ["Subway Surfers", "Jetpack Joyride", "Crossy Road"],
+      "clues": ["Endless", "Runner", "Idol", "Monkeys", "Swipe", "Jungle"],
+      "hint": "Breathless"
+    },
+    {
+      "word": "Clash of Clans",
+      "similar": ["Clash Royale", "Boom Beach", "Age of Empires"],
+      "clues": ["Village", "Troops", "Barbarian", "Raid", "Clan", "Elixir"],
+      "hint": "Strategic"
+    },
+    {
+      "word": "Clash Royale",
+      "similar": ["Clash of Clans", "Hearthstone", "Brawl Stars"],
+      "clues": ["Cards", "Towers", "Elixir", "Arena", "Crowns", "Duel"],
+      "hint": "Competitive"
+    },
+    {
+      "word": "FIFA",
+      "similar": ["PES", "Rocket League", "NBA 2K"],
+      "clues": ["Penalty", "Ultimate", "Team", "Pitch", "Goals", "Career"],
+      "hint": "Competitive"
+    },
+    {
+      "word": "Valorant",
+      "similar": ["Counter-Strike", "Overwatch", "Apex Legends"],
+      "clues": ["Agents", "Spike", "Tactical", "Riot", "Plant", "Defuse"],
+      "hint": "Tactical"
+    },
+    {
+      "word": "Counter-Strike",
+      "similar": ["Valorant", "Call of Duty", "Rainbow Six"],
+      "clues": ["Terrorists", "Bomb", "Defuse", "Dust", "Headshot", "Rounds"],
+      "hint": "Tactical"
+    },
+    {
+      "word": "League of Legends",
+      "similar": ["Dota", "Smite", "Mobile Legends"],
+      "clues": ["Champions", "Lanes", "Nexus", "Riot", "Minions", "Towers"],
+      "hint": "Teamwork"
+    },
+    {
+      "word": "Dota",
+      "similar": ["League of Legends", "Smite", "Heroes of the Storm"],
+      "clues": ["Ancient", "Heroes", "Lanes", "Valve", "Creeps", "Towers"],
+      "hint": "Complex"
+    },
+    {
+      "word": "Roblox",
+      "similar": ["Minecraft", "Fortnite", "Lego Worlds"],
+      "clues": ["Robux", "Avatar", "Obby", "Blocky", "Players", "Kids"],
+      "hint": "Blocky"
+    },
+    {
+      "word": "The Legend of Zelda",
+      "similar": ["Elden Ring", "Skyrim", "Okami"],
+      "clues": ["Link", "Hyrule", "Princess", "Triforce", "Sword", "Ocarina"],
+      "hint": "Heroic"
+    },
+    {
+      "word": "Halo",
+      "similar": ["Call of Duty", "Destiny", "Gears of War"],
+      "clues": ["Spartan", "Master", "Chief", "Covenant", "Xbox", "Rings"],
+      "hint": "Heroic"
+    },
+    {
+      "word": "God of War",
+      "similar": ["Devil May Cry", "Elden Ring", "Dark Souls"],
+      "clues": ["Kratos", "Spartan", "Axe", "Norse", "Gods", "Boy"],
+      "hint": "Vengeful"
+    },
+    {
+      "word": "Red Dead Redemption",
+      "similar": ["GTA", "The Witcher", "Assassin's Creed"],
+      "clues": ["Cowboy", "Western", "Horse", "Outlaw", "Arthur", "Bounty"],
+      "hint": "Rugged"
+    },
+    {
+      "word": "The Sims",
+      "similar": ["Animal Crossing", "Stardew Valley", "SimCity"],
+      "clues": ["Life", "Simulation", "House", "Plumbob", "Build", "Family"],
+      "hint": "Domestic"
+    },
+    {
+      "word": "Street Fighter",
+      "similar": ["Tekken", "Mortal Kombat", "Super Smash Bros"],
+      "clues": ["Hadouken", "Ryu", "Combos", "Arcade", "Fight", "Ken"],
+      "hint": "Fierce"
+    },
+    {
+      "word": "Mortal Kombat",
+      "similar": ["Street Fighter", "Tekken", "Injustice"],
+      "clues": ["Fatality", "Scorpion", "Gore", "Fight", "Finish", "Ninja"],
+      "hint": "Brutal"
+    },
+    {
+      "word": "Tekken",
+      "similar": ["Street Fighter", "Mortal Kombat", "Soulcalibur"],
+      "clues": ["Iron", "Fist", "Combos", "Fight", "Tournament", "Heihachi"],
+      "hint": "Punchy"
+    },
+    {
+      "word": "Overwatch",
+      "similar": ["Valorant", "Apex Legends", "Team Fortress"],
+      "clues": ["Heroes", "Payload", "Tracer", "Ult", "Team", "Abilities"],
+      "hint": "Colourful"
+    },
+    {
+      "word": "Apex Legends",
+      "similar": ["Fortnite", "PUBG", "Overwatch"],
+      "clues": ["Legends", "Battle", "Royale", "Squads", "Ping", "Respawn"],
+      "hint": "Fast"
+    },
+    {
+      "word": "Fall Guys",
+      "similar": ["Among Us", "Stumble Guys", "Gang Beasts"],
+      "clues": ["Beans", "Obstacles", "Crown", "Wobbly", "Rounds", "Jellybean"],
+      "hint": "Silly"
+    },
+    {
+      "word": "Rocket League",
+      "similar": ["FIFA", "Hot Wheels", "Trackmania"],
+      "clues": ["Cars", "Football", "Boost", "Goal", "Aerial", "Flip"],
+      "hint": "Bouncy"
+    },
+    {
+      "word": "Ludo King",
+      "similar": ["Snakes and Ladders", "Carrom", "Uno"],
+      "clues": ["Dice", "Tokens", "Board", "Mobile", "Home", "Roll"],
+      "hint": "Lucky"
+    },
+    {
+      "word": "Assassin's Creed",
+      "similar": ["Hitman", "Prince of Persia", "Ghost of Tsushima"],
+      "clues": ["Hood", "Leap", "Faith", "Templars", "History", "Blade"],
+      "hint": "Stealthy"
+    },
+    {
+      "word": "Elden Ring",
+      "similar": ["Dark Souls", "Sekiro", "Bloodborne"],
+      "clues": ["Tarnished", "Bosses", "Open", "World", "Runes", "Hard"],
+      "hint": "Punishing"
+    },
+    {
+      "word": "Cyberpunk 2077",
+      "similar": ["Deus Ex", "Watch Dogs", "GTA"],
+      "clues": ["Night", "City", "Neon", "Keanu", "Implants", "Future"],
+      "hint": "Neon"
+    },
+    {
+      "word": "The Witcher",
+      "similar": ["Skyrim", "Dragon Age", "Elden Ring"],
+      "clues": ["Geralt", "Monsters", "Swords", "Potions", "Gwent", "Silver"],
+      "hint": "Grim"
+    },
+    {
+      "word": "Hollow Knight",
+      "similar": ["Celeste", "Ori", "Dead Cells"],
+      "clues": ["Bugs", "Metroidvania", "Nail", "Dark", "Hallownest", "Indie"],
+      "hint": "Lonely"
+    },
+    {
+      "word": "Stardew Valley",
+      "similar": ["Animal Crossing", "The Sims", "Harvest Moon"],
+      "clues": ["Farm", "Crops", "Village", "Seasons", "Fishing", "Cozy"],
+      "hint": "Cozy"
+    },
+    {
+      "word": "Animal Crossing",
+      "similar": ["Stardew Valley", "The Sims", "Harvest Moon"],
+      "clues": ["Island", "Villagers", "Bells", "Nook", "Cozy", "Turnips"],
+      "hint": "Relaxing"
+    },
+    {
+      "word": "Super Smash Bros",
+      "similar": ["Street Fighter", "Brawlhalla", "Tekken"],
+      "clues": ["Nintendo", "Brawl", "Smash", "Mario", "Knockout", "Crossover"],
+      "hint": "Chaotic"
+    },
+    {
+      "word": "Need for Speed",
+      "similar": ["Asphalt", "Forza", "Burnout"],
+      "clues": ["Racing", "Cars", "Police", "Chase", "Nitro", "Street"],
+      "hint": "Speedy"
+    },
+    {
+      "word": "Road Rash",
+      "similar": ["Need for Speed", "Moto GP", "Burnout"],
+      "clues": ["Bikes", "Racing", "Chains", "Punch", "Highway", "Retro"],
+      "hint": "Rowdy"
+    },
+    {
+      "word": "Contra",
+      "similar": ["Metal Slug", "Mega Man", "Castlevania"],
+      "clues": ["Run", "Gun", "Cheat", "Lives", "Alien", "Retro"],
+      "hint": "Retro"
+    },
+    {
+      "word": "Joystick",
+      "similar": ["Controller", "Gamepad", "Arcade Stick"],
+      "clues": ["Lever", "Buttons", "Arcade", "Grip", "Direction", "Fire"],
+      "hint": "Clicky"
+    },
+    {
+      "word": "Console",
+      "similar": ["PC", "Handheld", "Arcade Machine"],
+      "clues": ["PlayStation", "Xbox", "Nintendo", "Television", "Controller", "Cartridge"],
+      "hint": "Plugged"
+    },
+    {
+      "word": "Boss Fight",
+      "similar": ["Final Level", "Mini Boss", "Raid"],
+      "clues": ["Health", "Bar", "Final", "Level", "Phases", "Epic"],
+      "hint": "Epic"
+    },
+    {
+      "word": "Speedrun",
+      "similar": ["Glitch", "Marathon", "Time Trial"],
+      "clues": ["Timer", "Records", "Glitches", "Fast", "Splits", "Skip"],
+      "hint": "Rushed"
+    },
+    {
+      "word": "Esports",
+      "similar": ["Tournament", "LAN Party", "Streaming"],
+      "clues": ["Teams", "Tournament", "Prize", "Arena", "Professional", "Players"],
+      "hint": "Competitive"
+    },
+    {
+      "word": "Nintendo Switch",
+      "similar": ["Game Boy", "PlayStation", "Steam Deck"],
+      "clues": ["Joycons", "Portable", "Dock", "Mario", "Handheld", "Zelda"],
+      "hint": "Portable"
+    }
+  ]
+}

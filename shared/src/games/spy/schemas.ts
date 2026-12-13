@@ -1,15 +1,18 @@
 import { z } from "zod";
 import { playerIdSchema } from "../../schemas";
-import { SPY_CATEGORY_SLUGS } from "./categories";
+import { isPackNameWord, SPY_CATEGORIES, SPY_CATEGORY_SLUGS } from "./categories";
 import {
+  CLUE_MAX_LENGTH,
   CLUE_SECONDS_OPTIONS,
+  MAX_CLUE_WORDS,
+  MIN_CLUE_WORDS,
   MAX_DISCUSSION_MINUTES,
   MIN_DISCUSSION_MINUTES,
   MIN_SIMILAR_WORDS,
   MIN_WORDS_PER_CATEGORY,
   SPY_MAX_SPIES,
 } from "./constants";
-import { sameWord } from "./engine";
+import { containsWord, isOneWord, sameWord } from "./words";
 
 export const spyCategorySlugSchema = z.enum(SPY_CATEGORY_SLUGS as [string, ...string[]], { message: "Pick one of the categories" });
 
@@ -24,6 +27,12 @@ export const spySettingsSchema = z.object({
     message: "Pick one of the clue timers",
   }),
   discussionMinutes: z.number().int().min(MIN_DISCUSSION_MINUTES).max(MAX_DISCUSSION_MINUTES).nullable(),
+  // Packs the host turned off. At least one pack stays on.
+  excludedPacks: z
+    .array(spyCategorySlugSchema)
+    .max(SPY_CATEGORIES.length - 1, "Keep at least one word pack on")
+    .transform((slugs) => [...new Set(slugs)])
+    .default([]),
 });
 
 // Clue rules (one word, the secret word) are checked by the engine with a clear
@@ -34,19 +43,48 @@ export const spyGuessSchema = z.object({ word: z.string().trim().min(1).max(60) 
 
 const wordTextSchema = z.string().trim().min(1, "A word can't be empty").max(40, "Words are at most 40 characters");
 
-// One word with its similar words (seed files, the admin page and CSV import).
+// A clue word or a hint: one word a player could type as a clue, never a pack name.
+const oneWordSchema = z
+  .string()
+  .trim()
+  .min(1, "A clue word can't be empty")
+  .max(CLUE_MAX_LENGTH, `Clue words are at most ${CLUE_MAX_LENGTH} characters`)
+  .refine(isOneWord, "Clue words are one word: letters and numbers, no spaces")
+  .refine((word) => !isPackNameWord(word), "A clue word or hint can't name a word pack");
+
+const unique = (words: string[]) => new Set(words.map((word) => word.toLowerCase())).size === words.length;
+
+// One word with its similar words, clue words and hint (seed files, the admin
+// page and CSV import).
 export const spyWordSchema = z
   .object({
     word: wordTextSchema,
     similar: z.array(wordTextSchema).min(MIN_SIMILAR_WORDS, `Give at least ${MIN_SIMILAR_WORDS} similar words`).max(12),
+    clues: z
+      .array(oneWordSchema)
+      .min(MIN_CLUE_WORDS, `Give at least ${MIN_CLUE_WORDS} clue words`)
+      .max(MAX_CLUE_WORDS, `At most ${MAX_CLUE_WORDS} clue words`),
+    hint: oneWordSchema,
   })
   .refine((entry) => !entry.similar.some((similar) => sameWord(similar, entry.word)), {
     message: "A similar word can't be the word itself",
     path: ["similar"],
   })
-  .refine((entry) => new Set(entry.similar.map((similar) => similar.toLowerCase())).size === entry.similar.length, {
+  .refine((entry) => unique(entry.similar), {
     message: "Similar words must be different from each other",
     path: ["similar"],
+  })
+  .refine((entry) => !entry.clues.some((clue) => containsWord(clue, entry.word)), {
+    message: "A clue word can't contain the word itself",
+    path: ["clues"],
+  })
+  .refine((entry) => unique(entry.clues), {
+    message: "Clue words must be different from each other",
+    path: ["clues"],
+  })
+  .refine((entry) => !containsWord(entry.hint, entry.word), {
+    message: "The hint can't contain the word itself",
+    path: ["hint"],
   });
 
 export const seedSpyCategorySchema = z

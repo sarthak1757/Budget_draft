@@ -3,235 +3,351 @@
   "words": [
     {
       "word": "Dog",
-      "similar": ["Wolf", "Fox", "Cat"]
+      "similar": ["Wolf", "Fox", "Cat"],
+      "clues": ["Bark", "Leash", "Puppy", "Bone", "Fetch", "Kennel"],
+      "hint": "Loyal"
     },
     {
       "word": "Cat",
-      "similar": ["Tiger", "Lion", "Dog"]
+      "similar": ["Tiger", "Lion", "Dog"],
+      "clues": ["Meow", "Whiskers", "Purr", "Kitten", "Litter", "Yarn"],
+      "hint": "Curious"
     },
     {
       "word": "Lion",
-      "similar": ["Tiger", "Leopard", "Cheetah"]
+      "similar": ["Tiger", "Leopard", "Cheetah"],
+      "clues": ["Roar", "Mane", "Pride", "Savanna", "King", "Jungle"],
+      "hint": "Brave"
     },
     {
       "word": "Tiger",
-      "similar": ["Lion", "Leopard", "Jaguar"]
+      "similar": ["Lion", "Leopard", "Jaguar"],
+      "clues": ["Stripes", "Roar", "Jungle", "Orange", "Prowl", "Sundarbans"],
+      "hint": "Fierce"
     },
     {
       "word": "Elephant",
-      "similar": ["Rhinoceros", "Hippopotamus", "Mammoth"]
+      "similar": ["Rhinoceros", "Hippopotamus", "Mammoth"],
+      "clues": ["Trunk", "Tusks", "Ivory", "Herd", "Huge", "Memory"],
+      "hint": "Gentle"
     },
     {
       "word": "Giraffe",
-      "similar": ["Camel", "Zebra", "Deer"]
+      "similar": ["Camel", "Zebra", "Deer"],
+      "clues": ["Neck", "Tall", "Spots", "Savanna", "Leaves", "Africa"],
+      "hint": "Lofty"
     },
     {
       "word": "Zebra",
-      "similar": ["Horse", "Donkey", "Giraffe"]
+      "similar": ["Horse", "Donkey", "Giraffe"],
+      "clues": ["Stripes", "Savanna", "Herd", "Africa", "Crossing", "Grazing"],
+      "hint": "Monochrome"
     },
     {
       "word": "Horse",
-      "similar": ["Donkey", "Zebra", "Camel"]
+      "similar": ["Donkey", "Zebra", "Camel"],
+      "clues": ["Saddle", "Gallop", "Hooves", "Mane", "Stable", "Jockey"],
+      "hint": "Noble"
     },
     {
       "word": "Donkey",
-      "similar": ["Horse", "Mule", "Zebra"]
+      "similar": ["Horse", "Mule", "Zebra"],
+      "clues": ["Bray", "Stubborn", "Load", "Ears", "Mule", "Carry"],
+      "hint": "Patient"
     },
     {
       "word": "Cow",
-      "similar": ["Buffalo", "Ox", "Goat"]
+      "similar": ["Buffalo", "Ox", "Goat"],
+      "clues": ["Milk", "Moo", "Udder", "Grazing", "Calf", "Barn"],
+      "hint": "Sacred"
     },
     {
       "word": "Monkey",
-      "similar": ["Gorilla", "Chimpanzee", "Lemur"]
+      "similar": ["Gorilla", "Chimpanzee", "Lemur"],
+      "clues": ["Banana", "Swing", "Tail", "Tree", "Cheeky", "Mischief"],
+      "hint": "Playful"
     },
     {
       "word": "Gorilla",
-      "similar": ["Chimpanzee", "Orangutan", "Monkey"]
+      "similar": ["Chimpanzee", "Orangutan", "Monkey"],
+      "clues": ["Silverback", "Chest", "Jungle", "Ape", "Strong", "Primate"],
+      "hint": "Mighty"
     },
     {
       "word": "Kangaroo",
-      "similar": ["Wallaby", "Koala", "Rabbit"]
+      "similar": ["Wallaby", "Koala", "Rabbit"],
+      "clues": ["Pouch", "Hop", "Joey", "Australia", "Outback", "Boxing"],
+      "hint": "Bouncy"
     },
     {
       "word": "Koala",
-      "similar": ["Panda", "Sloth", "Kangaroo"]
+      "similar": ["Panda", "Sloth", "Kangaroo"],
+      "clues": ["Eucalyptus", "Australia", "Sleepy", "Marsupial", "Tree", "Cuddly"],
+      "hint": "Drowsy"
     },
     {
       "word": "Panda",
-      "similar": ["Bear", "Koala", "Raccoon"]
+      "similar": ["Bear", "Koala", "Raccoon"],
+      "clues": ["Bamboo", "China", "Black", "White", "Cuddly", "Endangered"],
+      "hint": "Chubby"
     },
     {
       "word": "Bear",
-      "similar": ["Panda", "Wolf", "Gorilla"]
+      "similar": ["Panda", "Wolf", "Gorilla"],
+      "clues": ["Hibernate", "Honey", "Grizzly", "Claws", "Cave", "Cub"],
+      "hint": "Hug"
     },
     {
       "word": "Wolf",
-      "similar": ["Dog", "Fox", "Hyena"]
+      "similar": ["Dog", "Fox", "Hyena"],
+      "clues": ["Howl", "Pack", "Moon", "Fangs", "Forest", "Alpha"],
+      "hint": "Wild"
     },
     {
       "word": "Fox",
-      "similar": ["Wolf", "Dog", "Jackal"]
+      "similar": ["Wolf", "Dog", "Jackal"],
+      "clues": ["Sly", "Bushy", "Tail", "Cunning", "Orange", "Den"],
+      "hint": "Clever"
     },
     {
       "word": "Rabbit",
-      "similar": ["Hare", "Squirrel", "Guinea Pig"]
+      "similar": ["Hare", "Squirrel", "Guinea Pig"],
+      "clues": ["Carrot", "Hop", "Ears", "Burrow", "Bunny", "Fluffy"],
+      "hint": "Quick"
     },
     {
       "word": "Squirrel",
-      "similar": ["Chipmunk", "Rabbit", "Rat"]
+      "similar": ["Chipmunk", "Rabbit", "Rat"],
+      "clues": ["Nuts", "Acorn", "Bushy", "Tree", "Gather", "Tail"],
+      "hint": "Busy"
     },
     {
       "word": "Rat",
-      "similar": ["Mouse", "Squirrel", "Hamster"]
+      "similar": ["Mouse", "Squirrel", "Hamster"],
+      "clues": ["Rodent", "Sewer", "Cheese", "Tail", "Plague", "Trap"],
+      "hint": "Sneaky"
     },
     {
       "word": "Snake",
-      "similar": ["Lizard", "Eel", "Worm"]
+      "similar": ["Lizard", "Eel", "Worm"],
+      "clues": ["Hiss", "Venom", "Slither", "Scales", "Fangs", "Coil"],
+      "hint": "Danger"
     },
     {
       "word": "Crocodile",
-      "similar": ["Alligator", "Lizard", "Komodo Dragon"]
+      "similar": ["Alligator", "Lizard", "Komodo Dragon"],
+      "clues": ["Jaws", "River", "Scales", "Swamp", "Reptile", "Tears"],
+      "hint": "Ancient"
     },
     {
       "word": "Turtle",
-      "similar": ["Tortoise", "Crab", "Snail"]
+      "similar": ["Tortoise", "Crab", "Snail"],
+      "clues": ["Shell", "Slow", "Swim", "Reptile", "Eggs", "Beach"],
+      "hint": "Patient"
     },
     {
       "word": "Frog",
-      "similar": ["Toad", "Lizard", "Salamander"]
+      "similar": ["Toad", "Lizard", "Salamander"],
+      "clues": ["Croak", "Pond", "Leap", "Tadpole", "Green", "Lily"],
+      "hint": "Slimy"
     },
     {
       "word": "Eagle",
-      "similar": ["Hawk", "Falcon", "Vulture"]
+      "similar": ["Hawk", "Falcon", "Vulture"],
+      "clues": ["Talons", "Soar", "Feathers", "Prey", "Nest", "Beak"],
+      "hint": "Sharp"
     },
     {
       "word": "Owl",
-      "similar": ["Eagle", "Bat", "Hawk"]
+      "similar": ["Eagle", "Bat", "Hawk"],
+      "clues": ["Hoot", "Night", "Wise", "Feathers", "Nocturnal", "Eyes"],
+      "hint": "Watchful"
     },
     {
       "word": "Parrot",
-      "similar": ["Macaw", "Cockatoo", "Peacock"]
+      "similar": ["Macaw", "Cockatoo", "Peacock"],
+      "clues": ["Talk", "Feathers", "Colourful", "Mimic", "Beak", "Cage"],
+      "hint": "Chatty"
     },
     {
       "word": "Peacock",
-      "similar": ["Parrot", "Swan", "Rooster"]
+      "similar": ["Parrot", "Swan", "Rooster"],
+      "clues": ["Feathers", "Dance", "Rain", "Blue", "Plumage", "Display"],
+      "hint": "Proud"
     },
     {
       "word": "Penguin",
-      "similar": ["Seal", "Puffin", "Duck"]
+      "similar": ["Seal", "Puffin", "Duck"],
+      "clues": ["Ice", "Waddle", "Antarctica", "Tuxedo", "Fish", "Flightless"],
+      "hint": "Formal"
     },
     {
       "word": "Duck",
-      "similar": ["Goose", "Swan", "Penguin"]
+      "similar": ["Goose", "Swan", "Penguin"],
+      "clues": ["Quack", "Pond", "Webbed", "Feathers", "Ripples", "Bill"],
+      "hint": "Waddle"
     },
     {
       "word": "Swan",
-      "similar": ["Goose", "Duck", "Flamingo"]
+      "similar": ["Goose", "Duck", "Flamingo"],
+      "clues": ["Grace", "White", "Lake", "Neck", "Ballet", "Elegant"],
+      "hint": "Graceful"
     },
     {
       "word": "Flamingo",
-      "similar": ["Swan", "Crane", "Stork"]
+      "similar": ["Swan", "Crane", "Stork"],
+      "clues": ["Pink", "Leg", "Wetland", "Feathers", "Flock", "Tall"],
+      "hint": "Balanced"
     },
     {
       "word": "Shark",
-      "similar": ["Whale", "Dolphin", "Barracuda"]
+      "similar": ["Whale", "Dolphin", "Barracuda"],
+      "clues": ["Fin", "Teeth", "Ocean", "Predator", "Jaws", "Bite"],
+      "hint": "Hunter"
     },
     {
       "word": "Whale",
-      "similar": ["Shark", "Dolphin", "Walrus"]
+      "similar": ["Shark", "Dolphin", "Walrus"],
+      "clues": ["Ocean", "Blowhole", "Huge", "Blue", "Song", "Mammal"],
+      "hint": "Giant"
     },
     {
       "word": "Dolphin",
-      "similar": ["Whale", "Shark", "Seal"]
+      "similar": ["Whale", "Shark", "Seal"],
+      "clues": ["Smart", "Ocean", "Fin", "Clicks", "Pod", "Flipper"],
+      "hint": "Friendly"
     },
     {
       "word": "Octopus",
-      "similar": ["Squid", "Jellyfish", "Starfish"]
+      "similar": ["Squid", "Jellyfish", "Starfish"],
+      "clues": ["Tentacles", "Ink", "Eight", "Ocean", "Suckers", "Camouflage"],
+      "hint": "Flexible"
     },
     {
       "word": "Jellyfish",
-      "similar": ["Octopus", "Starfish", "Squid"]
+      "similar": ["Octopus", "Starfish", "Squid"],
+      "clues": ["Sting", "Ocean", "Transparent", "Tentacles", "Float", "Glow"],
+      "hint": "Squishy"
     },
     {
       "word": "Crab",
-      "similar": ["Lobster", "Prawn", "Scorpion"]
+      "similar": ["Lobster", "Prawn", "Scorpion"],
+      "clues": ["Claws", "Sideways", "Shell", "Beach", "Pinch", "Seafood"],
+      "hint": "Grumpy"
     },
     {
       "word": "Butterfly",
-      "similar": ["Moth", "Bee", "Dragonfly"]
+      "similar": ["Moth", "Bee", "Dragonfly"],
+      "clues": ["Wings", "Caterpillar", "Colourful", "Flutter", "Flower", "Nectar"],
+      "hint": "Delicate"
     },
     {
       "word": "Bee",
-      "similar": ["Wasp", "Butterfly", "Ant"]
+      "similar": ["Wasp", "Butterfly", "Ant"],
+      "clues": ["Honey", "Hive", "Sting", "Buzz", "Pollen", "Queen"],
+      "hint": "Busy"
     },
     {
       "word": "Ant",
-      "similar": ["Termite", "Bee", "Spider"]
+      "similar": ["Termite", "Bee", "Spider"],
+      "clues": ["Colony", "Tiny", "Queen", "Sugar", "Hill", "March"],
+      "hint": "Hardworking"
     },
     {
       "word": "Spider",
-      "similar": ["Scorpion", "Ant", "Crab"]
+      "similar": ["Scorpion", "Ant", "Crab"],
+      "clues": ["Web", "Eight", "Legs", "Silk", "Venom", "Creepy"],
+      "hint": "Patient"
     },
     {
       "word": "Camel",
-      "similar": ["Horse", "Llama", "Giraffe"]
+      "similar": ["Horse", "Llama", "Giraffe"],
+      "clues": ["Hump", "Desert", "Sand", "Thirst", "Caravan", "Rajasthan"],
+      "hint": "Enduring"
     },
     {
       "word": "Goat",
-      "similar": ["Sheep", "Cow", "Deer"]
+      "similar": ["Sheep", "Cow", "Deer"],
+      "clues": ["Horns", "Bleat", "Milk", "Cheese", "Mountain", "Beard"],
+      "hint": "Stubborn"
     },
     {
       "word": "Sheep",
-      "similar": ["Goat", "Lamb", "Llama"]
+      "similar": ["Goat", "Lamb", "Llama"],
+      "clues": ["Wool", "Flock", "Baa", "Shepherd", "Lamb", "Grazing"],
+      "hint": "Follower"
     },
     {
       "word": "Pig",
-      "similar": ["Boar", "Hippopotamus", "Cow"]
+      "similar": ["Boar", "Hippopotamus", "Cow"],
+      "clues": ["Oink", "Mud", "Snout", "Pink", "Farm", "Trough"],
+      "hint": "Messy"
     },
     {
       "word": "Deer",
-      "similar": ["Antelope", "Goat", "Moose"]
+      "similar": ["Antelope", "Goat", "Moose"],
+      "clues": ["Antlers", "Forest", "Fawn", "Graceful", "Venison", "Spots"],
+      "hint": "Shy"
     },
     {
       "word": "Hippopotamus",
-      "similar": ["Rhinoceros", "Elephant", "Pig"]
+      "similar": ["Rhinoceros", "Elephant", "Pig"],
+      "clues": ["River", "Huge", "Africa", "Yawn", "Mud", "Heavy"],
+      "hint": "Grumpy"
     },
     {
       "word": "Rhinoceros",
-      "similar": ["Hippopotamus", "Elephant", "Buffalo"]
+      "similar": ["Hippopotamus", "Elephant", "Buffalo"],
+      "clues": ["Horn", "Armour", "Charge", "Africa", "Thick", "Grey"],
+      "hint": "Tough"
     },
     {
       "word": "Cheetah",
-      "similar": ["Leopard", "Tiger", "Lion"]
+      "similar": ["Leopard", "Tiger", "Lion"],
+      "clues": ["Fastest", "Spots", "Sprint", "Savanna", "Speed", "Chase"],
+      "hint": "Swift"
     },
     {
       "word": "Leopard",
-      "similar": ["Cheetah", "Jaguar", "Tiger"]
+      "similar": ["Cheetah", "Jaguar", "Tiger"],
+      "clues": ["Spots", "Climb", "Prowl", "Jungle", "Stealth", "Tree"],
+      "hint": "Stealthy"
     },
     {
       "word": "Bat",
-      "similar": ["Owl", "Moth", "Flying Squirrel"]
+      "similar": ["Owl", "Moth", "Flying Squirrel"],
+      "clues": ["Night", "Cave", "Wings", "Upside", "Echo", "Vampire"],
+      "hint": "Spooky"
     },
     {
       "word": "Hen",
-      "similar": ["Rooster", "Duck", "Turkey"]
+      "similar": ["Rooster", "Duck", "Turkey"],
+      "clues": ["Eggs", "Cluck", "Farm", "Chicks", "Coop", "Feathers"],
+      "hint": "Motherly"
     },
     {
       "word": "Mosquito",
-      "similar": ["Fly", "Bee", "Ant"]
+      "similar": ["Fly", "Bee", "Ant"],
+      "clues": ["Bite", "Itch", "Buzz", "Malaria", "Net", "Blood"],
+      "hint": "Annoying"
     },
     {
       "word": "Seal",
-      "similar": ["Walrus", "Sea Lion", "Penguin"]
+      "similar": ["Walrus", "Sea Lion", "Penguin"],
+      "clues": ["Flippers", "Ice", "Bark", "Ocean", "Whiskers", "Fish"],
+      "hint": "Slippery"
     },
     {
       "word": "Hedgehog",
-      "similar": ["Porcupine", "Hamster", "Mole"]
+      "similar": ["Porcupine", "Hamster", "Mole"],
+      "clues": ["Spikes", "Prickly", "Ball", "Curl", "Hedge", "Tiny"],
+      "hint": "Prickly"
     },
     {
       "word": "Sloth",
-      "similar": ["Koala", "Monkey", "Turtle"]
+      "similar": ["Koala", "Monkey", "Turtle"],
+      "clues": ["Slow", "Hang", "Lazy", "Tree", "Sleepy", "Rainforest"],
+      "hint": "Relaxed"
     }
   ]
 }

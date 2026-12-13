@@ -3,231 +3,345 @@
   "words": [
     {
       "word": "Chair",
-      "similar": ["Stool", "Sofa", "Bench"]
+      "similar": ["Stool", "Sofa", "Bench"],
+      "clues": ["Sit", "Legs", "Seat", "Backrest", "Furniture", "Wooden"],
+      "hint": "Supportive"
     },
     {
       "word": "Table",
-      "similar": ["Desk", "Stool", "Counter"]
+      "similar": ["Desk", "Stool", "Counter"],
+      "clues": ["Legs", "Dining", "Surface", "Wooden", "Furniture", "Desk"],
+      "hint": "Flat"
     },
     {
       "word": "Bed",
-      "similar": ["Sofa", "Hammock", "Mattress"]
+      "similar": ["Sofa", "Hammock", "Mattress"],
+      "clues": ["Sleep", "Mattress", "Pillow", "Blanket", "Sheets", "Nap"],
+      "hint": "Cozy"
     },
     {
       "word": "Sofa",
-      "similar": ["Bed", "Chair", "Bench"]
+      "similar": ["Bed", "Chair", "Bench"],
+      "clues": ["Couch", "Cushions", "Living", "Comfy", "Lounge", "Recline"],
+      "hint": "Comfy"
     },
     {
       "word": "Lamp",
-      "similar": ["Torch", "Candle", "Lantern"]
+      "similar": ["Torch", "Candle", "Lantern"],
+      "clues": ["Light", "Bulb", "Shade", "Bedside", "Switch", "Glow"],
+      "hint": "Bright"
     },
     {
       "word": "Candle",
-      "similar": ["Lamp", "Lantern", "Torch"]
+      "similar": ["Lamp", "Lantern", "Torch"],
+      "clues": ["Wax", "Flame", "Wick", "Birthday", "Melt", "Glow"],
+      "hint": "Flickering"
     },
     {
       "word": "Clock",
-      "similar": ["Watch", "Timer", "Calendar"]
+      "similar": ["Watch", "Timer", "Calendar"],
+      "clues": ["Time", "Hands", "Tick", "Wall", "Alarm", "Hours"],
+      "hint": "Ticking"
     },
     {
       "word": "Watch",
-      "similar": ["Clock", "Bracelet", "Fitness Band"]
+      "similar": ["Clock", "Bracelet", "Fitness Band"],
+      "clues": ["Wrist", "Time", "Strap", "Dial", "Hands", "Smart"],
+      "hint": "Punctual"
     },
     {
       "word": "Mirror",
-      "similar": ["Window", "Glass", "Photo Frame"]
+      "similar": ["Window", "Glass", "Photo Frame"],
+      "clues": ["Reflection", "Glass", "Selfie", "Vanity", "Wall", "Image"],
+      "hint": "Vain"
     },
     {
       "word": "Umbrella",
-      "similar": ["Raincoat", "Hat", "Tent"]
+      "similar": ["Raincoat", "Hat", "Tent"],
+      "clues": ["Rain", "Monsoon", "Shade", "Fold", "Wet", "Canopy"],
+      "hint": "Protective"
     },
     {
       "word": "Pillow",
-      "similar": ["Cushion", "Blanket", "Mattress"]
+      "similar": ["Cushion", "Blanket", "Mattress"],
+      "clues": ["Soft", "Sleep", "Cushion", "Fight", "Feathers", "Bed"],
+      "hint": "Soft"
     },
     {
       "word": "Blanket",
-      "similar": ["Quilt", "Pillow", "Towel"]
+      "similar": ["Quilt", "Pillow", "Towel"],
+      "clues": ["Warm", "Cozy", "Winter", "Wrap", "Bed", "Wool"],
+      "hint": "Warm"
     },
     {
       "word": "Towel",
-      "similar": ["Napkin", "Blanket", "Tissue"]
+      "similar": ["Napkin", "Blanket", "Tissue"],
+      "clues": ["Dry", "Bath", "Shower", "Cotton", "Wipe", "Beach"],
+      "hint": "Absorbent"
     },
     {
       "word": "Toothbrush",
-      "similar": ["Comb", "Hairbrush", "Paintbrush"]
+      "similar": ["Comb", "Hairbrush", "Paintbrush"],
+      "clues": ["Teeth", "Bristles", "Paste", "Morning", "Brush", "Dentist"],
+      "hint": "Daily"
     },
     {
       "word": "Comb",
-      "similar": ["Hairbrush", "Toothbrush", "Scissors"]
+      "similar": ["Hairbrush", "Toothbrush", "Scissors"],
+      "clues": ["Hair", "Teeth", "Pocket", "Style", "Plastic", "Tangles"],
+      "hint": "Neat"
     },
     {
       "word": "Scissors",
-      "similar": ["Knife", "Blade", "Nail Cutter"]
+      "similar": ["Knife", "Blade", "Nail Cutter"],
+      "clues": ["Cut", "Blades", "Paper", "Snip", "Sharp", "Craft"],
+      "hint": "Sharp"
     },
     {
       "word": "Knife",
-      "similar": ["Scissors", "Fork", "Sword"]
+      "similar": ["Scissors", "Fork", "Sword"],
+      "clues": ["Cut", "Sharp", "Blade", "Kitchen", "Chop", "Handle"],
+      "hint": "Sharp"
     },
     {
       "word": "Spoon",
-      "similar": ["Fork", "Ladle", "Chopsticks"]
+      "similar": ["Fork", "Ladle", "Chopsticks"],
+      "clues": ["Soup", "Scoop", "Cutlery", "Stir", "Sugar", "Ladle"],
+      "hint": "Round"
     },
     {
       "word": "Fork",
-      "similar": ["Spoon", "Chopsticks", "Knife"]
+      "similar": ["Spoon", "Chopsticks", "Knife"],
+      "clues": ["Prongs", "Cutlery", "Pasta", "Stab", "Dinner", "Tines"],
+      "hint": "Pointy"
     },
     {
       "word": "Plate",
-      "similar": ["Bowl", "Tray", "Saucer"]
+      "similar": ["Bowl", "Tray", "Saucer"],
+      "clues": ["Dinner", "Cutlery", "Ceramic", "Round", "Wash", "Serve"],
+      "hint": "Flat"
     },
     {
       "word": "Bowl",
-      "similar": ["Plate", "Cup", "Pot"]
+      "similar": ["Plate", "Cup", "Pot"],
+      "clues": ["Soup", "Cereal", "Round", "Deep", "Ceramic", "Rice"],
+      "hint": "Round"
     },
     {
       "word": "Cup",
-      "similar": ["Mug", "Glass", "Bowl"]
+      "similar": ["Mug", "Glass", "Bowl"],
+      "clues": ["Tea", "Coffee", "Handle", "Saucer", "Mug", "Drink"],
+      "hint": "Small"
     },
     {
       "word": "Bottle",
-      "similar": ["Flask", "Jar", "Glass"]
+      "similar": ["Flask", "Jar", "Glass"],
+      "clues": ["Water", "Cap", "Plastic", "Glass", "Drink", "Refill"],
+      "hint": "Portable"
     },
     {
       "word": "Bucket",
-      "similar": ["Tub", "Basket", "Jar"]
+      "similar": ["Tub", "Basket", "Jar"],
+      "clues": ["Water", "Handle", "Plastic", "Bath", "Mug", "Pail"],
+      "hint": "Sturdy"
     },
     {
       "word": "Basket",
-      "similar": ["Bag", "Box", "Bucket"]
+      "similar": ["Bag", "Box", "Bucket"],
+      "clues": ["Woven", "Picnic", "Eggs", "Wicker", "Handle", "Laundry"],
+      "hint": "Woven"
     },
     {
       "word": "Bag",
-      "similar": ["Backpack", "Purse", "Suitcase"]
+      "similar": ["Backpack", "Purse", "Suitcase"],
+      "clues": ["Carry", "Shoulder", "Zip", "Pockets", "Strap", "Tote"],
+      "hint": "Handy"
     },
     {
       "word": "Suitcase",
-      "similar": ["Backpack", "Bag", "Trunk"]
+      "similar": ["Backpack", "Bag", "Trunk"],
+      "clues": ["Travel", "Wheels", "Luggage", "Pack", "Trip", "Airport"],
+      "hint": "Packed"
     },
     {
       "word": "Wallet",
-      "similar": ["Purse", "Bag", "Card Holder"]
+      "similar": ["Purse", "Bag", "Card Holder"],
+      "clues": ["Money", "Cards", "Leather", "Pocket", "Cash", "Coins"],
+      "hint": "Precious"
     },
     {
       "word": "Key",
-      "similar": ["Lock", "Card", "Remote"]
+      "similar": ["Lock", "Card", "Remote"],
+      "clues": ["Lock", "Door", "Unlock", "Jingle", "Metal", "Spare"],
+      "hint": "Access"
     },
     {
       "word": "Lock",
-      "similar": ["Key", "Chain", "Safe"]
+      "similar": ["Key", "Chain", "Safe"],
+      "clues": ["Key", "Secure", "Latch", "Door", "Combination", "Bolt"],
+      "hint": "Secure"
     },
     {
       "word": "Phone",
-      "similar": ["Tablet", "Laptop", "Remote"]
+      "similar": ["Tablet", "Laptop", "Remote"],
+      "clues": ["Call", "Screen", "Apps", "Ringtone", "Selfie", "Charger"],
+      "hint": "Connected"
     },
     {
       "word": "Laptop",
-      "similar": ["Computer", "Tablet", "Phone"]
+      "similar": ["Computer", "Tablet", "Phone"],
+      "clues": ["Keyboard", "Screen", "Portable", "Battery", "Typing", "Work"],
+      "hint": "Portable"
     },
     {
       "word": "Television",
-      "similar": ["Computer", "Projector", "Radio"]
+      "similar": ["Computer", "Projector", "Radio"],
+      "clues": ["Screen", "Channels", "Remote", "Shows", "Watch", "Antenna"],
+      "hint": "Entertaining"
     },
     {
       "word": "Remote",
-      "similar": ["Phone", "Controller", "Key"]
+      "similar": ["Phone", "Controller", "Key"],
+      "clues": ["Buttons", "Channel", "Television", "Batteries", "Couch", "Volume"],
+      "hint": "Lost"
     },
     {
       "word": "Radio",
-      "similar": ["Speaker", "Television", "Walkie-Talkie"]
+      "similar": ["Speaker", "Television", "Walkie-Talkie"],
+      "clues": ["FM", "Jockey", "Station", "Antenna", "Broadcast", "Tune"],
+      "hint": "Nostalgic"
     },
     {
       "word": "Headphones",
-      "similar": ["Earphones", "Speaker", "Microphone"]
+      "similar": ["Earphones", "Speaker", "Microphone"],
+      "clues": ["Earcups", "Ears", "Wireless", "Sound", "Noise", "Bass"],
+      "hint": "Private"
     },
     {
       "word": "Camera",
-      "similar": ["Phone", "Binoculars", "Telescope"]
+      "similar": ["Phone", "Binoculars", "Telescope"],
+      "clues": ["Photo", "Lens", "Flash", "Click", "Shutter", "Zoom"],
+      "hint": "Memories"
     },
     {
       "word": "Fan",
-      "similar": ["Air Conditioner", "Cooler", "Heater"]
+      "similar": ["Air Conditioner", "Cooler", "Heater"],
+      "clues": ["Breeze", "Blades", "Ceiling", "Spin", "Cool", "Summer"],
+      "hint": "Breezy"
     },
     {
       "word": "Refrigerator",
-      "similar": ["Freezer", "Oven", "Cupboard"]
+      "similar": ["Freezer", "Oven", "Cupboard"],
+      "clues": ["Cold", "Fridge", "Freezer", "Kitchen", "Magnets", "Leftovers"],
+      "hint": "Chilly"
     },
     {
       "word": "Oven",
-      "similar": ["Microwave", "Toaster", "Stove"]
+      "similar": ["Microwave", "Toaster", "Stove"],
+      "clues": ["Bake", "Heat", "Kitchen", "Pizza", "Timer", "Microwave"],
+      "hint": "Hot"
     },
     {
       "word": "Kettle",
-      "similar": ["Teapot", "Pressure Cooker", "Flask"]
+      "similar": ["Teapot", "Pressure Cooker", "Flask"],
+      "clues": ["Boil", "Tea", "Whistle", "Steam", "Spout", "Electric"],
+      "hint": "Steamy"
     },
     {
       "word": "Iron",
-      "similar": ["Hair Straightener", "Steamer", "Kettle"]
+      "similar": ["Hair Straightener", "Steamer", "Kettle"],
+      "clues": ["Press", "Clothes", "Wrinkles", "Steam", "Hot", "Creases"],
+      "hint": "Pressing"
     },
     {
       "word": "Broom",
-      "similar": ["Mop", "Vacuum Cleaner", "Brush"]
+      "similar": ["Mop", "Vacuum Cleaner", "Brush"],
+      "clues": ["Sweep", "Dust", "Floor", "Bristles", "Witch", "Clean"],
+      "hint": "Tidy"
     },
     {
       "word": "Mop",
-      "similar": ["Broom", "Sponge", "Vacuum Cleaner"]
+      "similar": ["Broom", "Sponge", "Vacuum Cleaner"],
+      "clues": ["Floor", "Wet", "Clean", "Bucket", "Wipe", "Spill"],
+      "hint": "Wet"
     },
     {
       "word": "Hammer",
-      "similar": ["Mallet", "Spanner", "Screwdriver"]
+      "similar": ["Mallet", "Spanner", "Screwdriver"],
+      "clues": ["Nail", "Hit", "Tool", "Carpenter", "Bang", "Pound"],
+      "hint": "Forceful"
     },
     {
       "word": "Screwdriver",
-      "similar": ["Spanner", "Hammer", "Drill"]
+      "similar": ["Spanner", "Hammer", "Drill"],
+      "clues": ["Screw", "Tool", "Twist", "Phillips", "Turn", "Toolbox"],
+      "hint": "Twisty"
     },
     {
       "word": "Ladder",
-      "similar": ["Stairs", "Stool", "Rope"]
+      "similar": ["Stairs", "Stool", "Rope"],
+      "clues": ["Climb", "Steps", "Rungs", "High", "Reach", "Tall"],
+      "hint": "Upward"
     },
     {
       "word": "Rope",
-      "similar": ["Chain", "Thread", "Ladder"]
+      "similar": ["Chain", "Thread", "Ladder"],
+      "clues": ["Tie", "Knot", "Climb", "Pull", "Tug", "Thick"],
+      "hint": "Strong"
     },
     {
       "word": "Balloon",
-      "similar": ["Ball", "Bubble", "Kite"]
+      "similar": ["Ball", "Bubble", "Kite"],
+      "clues": ["Air", "Party", "Pop", "Inflate", "Colourful", "Helium"],
+      "hint": "Floaty"
     },
     {
       "word": "Kite",
-      "similar": ["Balloon", "Paper Plane", "Flag"]
+      "similar": ["Balloon", "Paper Plane", "Flag"],
+      "clues": ["Fly", "String", "Wind", "Sankranti", "Sky", "Manja"],
+      "hint": "Soaring"
     },
     {
       "word": "Shoe",
-      "similar": ["Sandal", "Boot", "Slipper"]
+      "similar": ["Sandal", "Boot", "Slipper"],
+      "clues": ["Feet", "Laces", "Sole", "Walk", "Pair", "Sneaker"],
+      "hint": "Walking"
     },
     {
       "word": "Hat",
-      "similar": ["Cap", "Helmet", "Turban"]
+      "similar": ["Cap", "Helmet", "Turban"],
+      "clues": ["Head", "Cap", "Sun", "Brim", "Cowboy", "Wear"],
+      "hint": "Shady"
     },
     {
       "word": "Glasses",
-      "similar": ["Sunglasses", "Goggles", "Binoculars"]
+      "similar": ["Sunglasses", "Goggles", "Binoculars"],
+      "clues": ["Eyes", "Lens", "Frame", "Vision", "Spectacles", "Read"],
+      "hint": "Clear"
     },
     {
       "word": "Ring",
-      "similar": ["Bracelet", "Necklace", "Earring"]
+      "similar": ["Bracelet", "Necklace", "Earring"],
+      "clues": ["Finger", "Gold", "Diamond", "Wedding", "Engagement", "Jewellery"],
+      "hint": "Promise"
     },
     {
       "word": "Door",
-      "similar": ["Window", "Gate", "Curtain"]
+      "similar": ["Window", "Gate", "Curtain"],
+      "clues": ["Open", "Knock", "Handle", "Hinge", "Entrance", "Threshold"],
+      "hint": "Entry"
     },
     {
       "word": "Window",
-      "similar": ["Door", "Mirror", "Curtain"]
+      "similar": ["Door", "Mirror", "Curtain"],
+      "clues": ["Glass", "View", "Open", "Curtains", "Frame", "Breeze"],
+      "hint": "View"
     },
     {
       "word": "Curtain",
-      "similar": ["Blind", "Door", "Bedsheet"]
+      "similar": ["Blind", "Door", "Bedsheet"],
+      "clues": ["Fabric", "Window", "Drape", "Shade", "Rod", "Privacy"],
+      "hint": "Drapey"
     }
   ]
 }

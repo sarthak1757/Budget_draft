@@ -3,223 +3,333 @@
   "words": [
     {
       "word": "Mango",
-      "similar": ["Papaya", "Peach", "Apricot"]
+      "similar": ["Papaya", "Peach", "Apricot"],
+      "clues": ["Alphonso", "Summer", "Yellow", "Pulp", "Juicy", "Aamras"],
+      "hint": "Royal"
     },
     {
       "word": "Apple",
-      "similar": ["Pear", "Guava", "Peach"]
+      "similar": ["Pear", "Guava", "Peach"],
+      "clues": ["Red", "Crunchy", "Orchard", "Newton", "Pie", "Doctor"],
+      "hint": "Classic"
     },
     {
       "word": "Banana",
-      "similar": ["Plantain", "Mango", "Papaya"]
+      "similar": ["Plantain", "Mango", "Papaya"],
+      "clues": ["Peel", "Yellow", "Bunch", "Monkey", "Potassium", "Slip"],
+      "hint": "Curved"
     },
     {
       "word": "Orange",
-      "similar": ["Tangerine", "Lemon", "Grapefruit"]
+      "similar": ["Tangerine", "Lemon", "Grapefruit"],
+      "clues": ["Citrus", "Peel", "Juice", "Segments", "Vitamin", "Zest"],
+      "hint": "Tangy"
     },
     {
       "word": "Grapes",
-      "similar": ["Blueberry", "Cherry", "Gooseberry"]
+      "similar": ["Blueberry", "Cherry", "Gooseberry"],
+      "clues": ["Vine", "Bunch", "Wine", "Raisin", "Purple", "Seedless"],
+      "hint": "Cluster"
     },
     {
       "word": "Watermelon",
-      "similar": ["Muskmelon", "Cantaloupe", "Pumpkin"]
+      "similar": ["Muskmelon", "Cantaloupe", "Pumpkin"],
+      "clues": ["Seeds", "Red", "Summer", "Juicy", "Rind", "Slice"],
+      "hint": "Refreshing"
     },
     {
       "word": "Papaya",
-      "similar": ["Mango", "Melon", "Jackfruit"]
+      "similar": ["Mango", "Melon", "Jackfruit"],
+      "clues": ["Seeds", "Orange", "Tropical", "Digestion", "Ripe", "Soft"],
+      "hint": "Mellow"
     },
     {
       "word": "Pineapple",
-      "similar": ["Jackfruit", "Coconut", "Kiwi"]
+      "similar": ["Jackfruit", "Coconut", "Kiwi"],
+      "clues": ["Spiky", "Tropical", "Crown", "Juicy", "Rings", "Sour"],
+      "hint": "Prickly"
     },
     {
       "word": "Strawberry",
-      "similar": ["Raspberry", "Cherry", "Blackberry"]
+      "similar": ["Raspberry", "Cherry", "Blackberry"],
+      "clues": ["Red", "Seeds", "Cream", "Jam", "Heart", "Sweet"],
+      "hint": "Romantic"
     },
     {
       "word": "Cherry",
-      "similar": ["Strawberry", "Plum", "Grapes"]
+      "similar": ["Strawberry", "Plum", "Grapes"],
+      "clues": ["Red", "Stem", "Pit", "Topping", "Blossom", "Sundae"],
+      "hint": "Tiny"
     },
     {
       "word": "Pomegranate",
-      "similar": ["Lychee", "Cranberry", "Apple"]
+      "similar": ["Lychee", "Cranberry", "Apple"],
+      "clues": ["Seeds", "Red", "Arils", "Juice", "Ruby", "Crown"],
+      "hint": "Jewel"
     },
     {
       "word": "Guava",
-      "similar": ["Apple", "Pear", "Feijoa"]
+      "similar": ["Apple", "Pear", "Feijoa"],
+      "clues": ["Seeds", "Green", "Pink", "Salt", "Chilli", "Crunchy"],
+      "hint": "Rustic"
     },
     {
       "word": "Lemon",
-      "similar": ["Lime", "Orange", "Grapefruit"]
+      "similar": ["Lime", "Orange", "Grapefruit"],
+      "clues": ["Sour", "Yellow", "Juice", "Citrus", "Squeeze", "Shikanji"],
+      "hint": "Sharp"
     },
     {
       "word": "Lime",
-      "similar": ["Lemon", "Orange", "Kiwi"]
+      "similar": ["Lemon", "Orange", "Kiwi"],
+      "clues": ["Green", "Sour", "Citrus", "Squeeze", "Mojito", "Zest"],
+      "hint": "Zesty"
     },
     {
       "word": "Kiwi",
-      "similar": ["Gooseberry", "Lime", "Guava"]
+      "similar": ["Gooseberry", "Lime", "Guava"],
+      "clues": ["Fuzzy", "Green", "Seeds", "Brown", "Zealand", "Tangy"],
+      "hint": "Fuzzy"
     },
     {
       "word": "Pear",
-      "similar": ["Apple", "Guava", "Quince"]
+      "similar": ["Apple", "Guava", "Quince"],
+      "clues": ["Shape", "Juicy", "Green", "Orchard", "Soft", "Crisp"],
+      "hint": "Curvy"
     },
     {
       "word": "Peach",
-      "similar": ["Apricot", "Plum", "Nectarine"]
+      "similar": ["Apricot", "Plum", "Nectarine"],
+      "clues": ["Fuzzy", "Pit", "Orange", "Soft", "Juicy", "Pink"],
+      "hint": "Soft"
     },
     {
       "word": "Plum",
-      "similar": ["Peach", "Cherry", "Apricot"]
+      "similar": ["Peach", "Cherry", "Apricot"],
+      "clues": ["Purple", "Pit", "Prune", "Juicy", "Tart", "Dark"],
+      "hint": "Tart"
     },
     {
       "word": "Apricot",
-      "similar": ["Peach", "Plum", "Mango"]
+      "similar": ["Peach", "Plum", "Mango"],
+      "clues": ["Orange", "Dried", "Pit", "Soft", "Fuzzy", "Jam"],
+      "hint": "Golden"
     },
     {
       "word": "Coconut",
-      "similar": ["Pineapple", "Jackfruit", "Durian"]
+      "similar": ["Pineapple", "Jackfruit", "Durian"],
+      "clues": ["Shell", "Water", "Palm", "Husk", "Beach", "Chutney"],
+      "hint": "Tropical"
     },
     {
       "word": "Jackfruit",
-      "similar": ["Durian", "Breadfruit", "Pineapple"]
+      "similar": ["Durian", "Breadfruit", "Pineapple"],
+      "clues": ["Huge", "Spiky", "Sticky", "Kerala", "Seeds", "Heavy"],
+      "hint": "Bulky"
     },
     {
       "word": "Lychee",
-      "similar": ["Longan", "Rambutan", "Grapes"]
+      "similar": ["Longan", "Rambutan", "Grapes"],
+      "clues": ["Pink", "Shell", "Sweet", "Translucent", "Juicy", "Seed"],
+      "hint": "Delicate"
     },
     {
       "word": "Blueberry",
-      "similar": ["Blackberry", "Grapes", "Raspberry"]
+      "similar": ["Blackberry", "Grapes", "Raspberry"],
+      "clues": ["Blue", "Muffin", "Tiny", "Antioxidant", "Bush", "Jam"],
+      "hint": "Small"
     },
     {
       "word": "Raspberry",
-      "similar": ["Strawberry", "Blackberry", "Blueberry"]
+      "similar": ["Strawberry", "Blackberry", "Blueberry"],
+      "clues": ["Red", "Hollow", "Jam", "Bush", "Tart", "Seeds"],
+      "hint": "Tart"
     },
     {
       "word": "Blackberry",
-      "similar": ["Raspberry", "Blueberry", "Mulberry"]
+      "similar": ["Raspberry", "Blueberry", "Mulberry"],
+      "clues": ["Dark", "Bush", "Thorny", "Jam", "Purple", "Juicy"],
+      "hint": "Dark"
     },
     {
       "word": "Fig",
-      "similar": ["Date", "Apricot", "Plum"]
+      "similar": ["Date", "Apricot", "Plum"],
+      "clues": ["Dried", "Seeds", "Purple", "Sweet", "Anjeer", "Soft"],
+      "hint": "Ancient"
     },
     {
       "word": "Date",
-      "similar": ["Fig", "Raisin", "Prune"]
+      "similar": ["Fig", "Raisin", "Prune"],
+      "clues": ["Palm", "Desert", "Dried", "Sweet", "Ramadan", "Sticky"],
+      "hint": "Sticky"
     },
     {
       "word": "Custard Apple",
-      "similar": ["Jackfruit", "Guava", "Lychee"]
+      "similar": ["Jackfruit", "Guava", "Lychee"],
+      "clues": ["Sitaphal", "Creamy", "Green", "Seeds", "Bumpy", "Sweet"],
+      "hint": "Creamy"
     },
     {
       "word": "Chikoo",
-      "similar": ["Date", "Fig", "Kiwi"]
+      "similar": ["Date", "Fig", "Kiwi"],
+      "clues": ["Brown", "Sweet", "Grainy", "Sapodilla", "Milkshake", "Soft"],
+      "hint": "Earthy"
     },
     {
       "word": "Jamun",
-      "similar": ["Grapes", "Blueberry", "Plum"]
+      "similar": ["Grapes", "Blueberry", "Plum"],
+      "clues": ["Purple", "Tongue", "Summer", "Seed", "Monsoon", "Astringent"],
+      "hint": "Stain"
     },
     {
       "word": "Amla",
-      "similar": ["Gooseberry", "Lemon", "Grapes"]
+      "similar": ["Gooseberry", "Lemon", "Grapes"],
+      "clues": ["Sour", "Green", "Vitamin", "Hair", "Murabba", "Bitter"],
+      "hint": "Healthy"
     },
     {
       "word": "Dragon Fruit",
-      "similar": ["Kiwi", "Lychee", "Passion Fruit"]
+      "similar": ["Kiwi", "Lychee", "Passion Fruit"],
+      "clues": ["Pink", "Seeds", "Exotic", "Scales", "White", "Cactus"],
+      "hint": "Exotic"
     },
     {
       "word": "Passion Fruit",
-      "similar": ["Pomegranate", "Kiwi", "Dragon Fruit"]
+      "similar": ["Pomegranate", "Kiwi", "Dragon Fruit"],
+      "clues": ["Seeds", "Purple", "Tangy", "Pulp", "Wrinkly", "Tropical"],
+      "hint": "Tangy"
     },
     {
       "word": "Avocado",
-      "similar": ["Pear", "Olive", "Mango"]
+      "similar": ["Pear", "Olive", "Mango"],
+      "clues": ["Guacamole", "Green", "Pit", "Creamy", "Toast", "Butter"],
+      "hint": "Creamy"
     },
     {
       "word": "Olive",
-      "similar": ["Grapes", "Avocado", "Date"]
+      "similar": ["Grapes", "Avocado", "Date"],
+      "clues": ["Oil", "Green", "Black", "Pit", "Mediterranean", "Pizza"],
+      "hint": "Salty"
     },
     {
       "word": "Tangerine",
-      "similar": ["Orange", "Lemon", "Grapefruit"]
+      "similar": ["Orange", "Lemon", "Grapefruit"],
+      "clues": ["Citrus", "Orange", "Peel", "Segments", "Small", "Sweet"],
+      "hint": "Bright"
     },
     {
       "word": "Grapefruit",
-      "similar": ["Orange", "Lemon", "Pomelo"]
+      "similar": ["Orange", "Lemon", "Pomelo"],
+      "clues": ["Citrus", "Bitter", "Pink", "Breakfast", "Sour", "Large"],
+      "hint": "Bitter"
     },
     {
       "word": "Muskmelon",
-      "similar": ["Watermelon", "Papaya", "Cucumber"]
+      "similar": ["Watermelon", "Papaya", "Cucumber"],
+      "clues": ["Kharbuja", "Summer", "Seeds", "Orange", "Netted", "Sweet"],
+      "hint": "Fragrant"
     },
     {
       "word": "Cranberry",
-      "similar": ["Cherry", "Raspberry", "Pomegranate"]
+      "similar": ["Cherry", "Raspberry", "Pomegranate"],
+      "clues": ["Red", "Juice", "Sauce", "Tart", "Bog", "Thanksgiving"],
+      "hint": "Tart"
     },
     {
       "word": "Mulberry",
-      "similar": ["Blackberry", "Raspberry", "Jamun"]
+      "similar": ["Blackberry", "Raspberry", "Jamun"],
+      "clues": ["Purple", "Silkworm", "Tree", "Stain", "Berry", "Leaves"],
+      "hint": "Stain"
     },
     {
       "word": "Starfruit",
-      "similar": ["Kiwi", "Lime", "Dragon Fruit"]
+      "similar": ["Kiwi", "Lime", "Dragon Fruit"],
+      "clues": ["Star", "Yellow", "Waxy", "Sour", "Slices", "Carambola"],
+      "hint": "Pointy"
     },
     {
       "word": "Durian",
-      "similar": ["Jackfruit", "Coconut", "Pineapple"]
+      "similar": ["Jackfruit", "Coconut", "Pineapple"],
+      "clues": ["Smelly", "Spiky", "Thailand", "Pungent", "King", "Creamy"],
+      "hint": "Notorious"
     },
     {
       "word": "Persimmon",
-      "similar": ["Tomato", "Peach", "Apricot"]
+      "similar": ["Tomato", "Peach", "Apricot"],
+      "clues": ["Orange", "Astringent", "Autumn", "Japan", "Soft", "Sweet"],
+      "hint": "Autumnal"
     },
     {
       "word": "Quince",
-      "similar": ["Pear", "Apple", "Guava"]
+      "similar": ["Pear", "Apple", "Guava"],
+      "clues": ["Yellow", "Hard", "Jelly", "Fragrant", "Cooked", "Tart"],
+      "hint": "Hard"
     },
     {
       "word": "Nectarine",
-      "similar": ["Peach", "Plum", "Apricot"]
+      "similar": ["Peach", "Plum", "Apricot"],
+      "clues": ["Smooth", "Pit", "Juicy", "Summer", "Orange", "Stone"],
+      "hint": "Smooth"
     },
     {
       "word": "Tomato",
-      "similar": ["Cherry", "Apple", "Persimmon"]
+      "similar": ["Cherry", "Apple", "Persimmon"],
+      "clues": ["Red", "Ketchup", "Salad", "Sauce", "Seeds", "Vine"],
+      "hint": "Confused"
     },
     {
       "word": "Wood Apple",
-      "similar": ["Coconut", "Guava", "Custard Apple"]
+      "similar": ["Coconut", "Guava", "Custard Apple"],
+      "clues": ["Bael", "Hard", "Shell", "Sherbet", "Brown", "Pulp"],
+      "hint": "Woody"
     },
     {
       "word": "Gooseberry",
-      "similar": ["Amla", "Grapes", "Kiwi"]
+      "similar": ["Amla", "Grapes", "Kiwi"],
+      "clues": ["Green", "Sour", "Hairy", "Jam", "Bush", "Tart"],
+      "hint": "Sour"
     },
     {
       "word": "Plantain",
-      "similar": ["Banana", "Jackfruit", "Breadfruit"]
+      "similar": ["Banana", "Jackfruit", "Breadfruit"],
+      "clues": ["Cooking", "Green", "Chips", "Starchy", "Fried", "Kerala"],
+      "hint": "Starchy"
     },
     {
       "word": "Pomelo",
-      "similar": ["Grapefruit", "Orange", "Lime"]
+      "similar": ["Grapefruit", "Orange", "Lime"],
+      "clues": ["Citrus", "Huge", "Pink", "Thick", "Peel", "Mild"],
+      "hint": "Huge"
     },
     {
       "word": "Rambutan",
-      "similar": ["Lychee", "Longan", "Dragon Fruit"]
+      "similar": ["Lychee", "Longan", "Dragon Fruit"],
+      "clues": ["Hairy", "Red", "Shell", "Sweet", "Asia", "Translucent"],
+      "hint": "Hairy"
     },
     {
       "word": "Longan",
-      "similar": ["Lychee", "Rambutan", "Grapes"]
+      "similar": ["Lychee", "Rambutan", "Grapes"],
+      "clues": ["Brown", "Shell", "Translucent", "Sweet", "Seed", "Dragon"],
+      "hint": "Eyeball"
     },
     {
       "word": "Mangosteen",
-      "similar": ["Lychee", "Pomegranate", "Plum"]
+      "similar": ["Lychee", "Pomegranate", "Plum"],
+      "clues": ["Purple", "White", "Segments", "Thailand", "Queen", "Thick"],
+      "hint": "Regal"
     },
     {
       "word": "Kumquat",
-      "similar": ["Orange", "Lime", "Tangerine"]
+      "similar": ["Orange", "Lime", "Tangerine"],
+      "clues": ["Orange", "Tiny", "Peel", "Sour", "Citrus", "Whole"],
+      "hint": "Tiny"
     },
     {
       "word": "Cantaloupe",
-      "similar": ["Muskmelon", "Watermelon", "Papaya"]
+      "similar": ["Muskmelon", "Watermelon", "Papaya"],
+      "clues": ["Orange", "Netted", "Summer", "Seeds", "Sweet", "Rind"],
+      "hint": "Mellow"
     }
   ]
 }

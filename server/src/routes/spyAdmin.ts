@@ -41,7 +41,7 @@ function parseWordId(value: unknown): string {
 
 async function wordsOf(slug: string): Promise<SpyAdminWord[]> {
   const docs = await SpyWordModel.find({ categorySlug: slug }).sort({ word: 1 }).collation({ locale: "en" }).lean();
-  return docs.map((doc) => ({ id: String(doc._id), word: doc.word, similar: doc.similar }));
+  return docs.map((doc) => ({ id: String(doc._id), word: doc.word, similar: doc.similar, clues: doc.clues ?? [], hint: doc.hint ?? "" }));
 }
 
 export function spyAdminRouter(): Router {
@@ -87,7 +87,7 @@ export function spyAdminRouter(): Router {
   });
 
   // Words are matched by name (ignoring case): an existing word gets the new
-  // similar words, a new one is added. Nothing is saved unless every line is valid.
+  // similar words, clue words and hint, a new one is added. Nothing is saved unless every line is valid.
   router.post("/categories/:slug/import", async (req, res) => {
     const slug = parseSlug(req.params.slug);
     const csv: unknown = (req.body as { csv?: unknown } | undefined)?.csv;
@@ -108,7 +108,10 @@ export function spyAdminRouter(): Router {
       parsed.words.map((entry) => ({
         updateOne: {
           filter: { categorySlug: slug, word: entry.word },
-          update: { $set: { similar: entry.similar }, $setOnInsert: { word: entry.word, categorySlug: slug } },
+          update: {
+            $set: { similar: entry.similar, clues: entry.clues, hint: entry.hint },
+            $setOnInsert: { word: entry.word, categorySlug: slug },
+          },
           upsert: true,
           collation: CASE_INSENSITIVE,
         },

@@ -1,0 +1,341 @@
+{
+  "slug": "cricket",
+  "words": [
+    {
+      "word": "Sachin Tendulkar",
+      "similar": ["Virat Kohli", "Brian Lara", "Sunil Gavaskar"],
+      "clues": ["Master", "Blaster", "Hundred", "Centuries", "Ten", "Mumbai"],
+      "hint": "Godlike"
+    },
+    {
+      "word": "Virat Kohli",
+      "similar": ["Sachin Tendulkar", "Rohit Sharma", "Babar Azam"],
+      "clues": ["King", "Chase", "Fitness", "Delhi", "Captain", "Aggressive"],
+      "hint": "Intense"
+    },
+    {
+      "word": "MS Dhoni",
+      "similar": ["Kapil Dev", "Rohit Sharma", "Adam Gilchrist"],
+      "clues": ["Helicopter", "Captain", "Cool", "Ranchi", "Keeper", "Finisher"],
+      "hint": "Calm"
+    },
+    {
+      "word": "Rohit Sharma",
+      "similar": ["Virat Kohli", "Virender Sehwag", "Shikhar Dhawan"],
+      "clues": ["Hitman", "Pull", "Opener", "Mumbai", "Doubles", "Captain"],
+      "hint": "Lazy"
+    },
+    {
+      "word": "Kapil Dev",
+      "similar": ["MS Dhoni", "Imran Khan", "Ian Botham"],
+      "clues": ["Captain", "Allrounder", "Haryana", "Hurricane", "Lord's", "Natraj"],
+      "hint": "Pioneering"
+    },
+    {
+      "word": "Sunil Gavaskar",
+      "similar": ["Sachin Tendulkar", "Rahul Dravid", "Geoffrey Boycott"],
+      "clues": ["Opener", "Sunny", "Test", "Mumbai", "Commentator", "Technique"],
+      "hint": "Classic"
+    },
+    {
+      "word": "Rahul Dravid",
+      "similar": ["VVS Laxman", "Sunil Gavaskar", "Jacques Kallis"],
+      "clues": ["Wall", "Defence", "Test", "Coach", "Patience", "Bengaluru"],
+      "hint": "Solid"
+    },
+    {
+      "word": "Sourav Ganguly",
+      "similar": ["Rahul Dravid", "MS Dhoni", "Yuvraj Singh"],
+      "clues": ["Dada", "Kolkata", "Offside", "Shirt", "Lord's", "Captain"],
+      "hint": "Fiery"
+    },
+    {
+      "word": "Anil Kumble",
+      "similar": ["Harbhajan Singh", "Shane Warne", "Muttiah Muralitharan"],
+      "clues": ["Spinner", "Ten", "Wickets", "Jumbo", "Bengaluru", "Leg"],
+      "hint": "Determined"
+    },
+    {
+      "word": "Jasprit Bumrah",
+      "similar": ["Mohammed Shami", "Lasith Malinga", "Mitchell Starc"],
+      "clues": ["Yorkers", "Fast", "Action", "Gujarat", "Pace", "Wickets"],
+      "hint": "Lethal"
+    },
+    {
+      "word": "Yuvraj Singh",
+      "similar": ["Ben Stokes", "Hardik Pandya", "Chris Gayle"],
+      "clues": ["Sixes", "Six", "Broad", "Punjab", "Allrounder", "Comeback"],
+      "hint": "Fearless"
+    },
+    {
+      "word": "Virender Sehwag",
+      "similar": ["Chris Gayle", "Rohit Sharma", "Matthew Hayden"],
+      "clues": ["Opener", "Triple", "Nawab", "Najafgarh", "Aggressive", "Delhi"],
+      "hint": "Fearless"
+    },
+    {
+      "word": "Shane Warne",
+      "similar": ["Anil Kumble", "Muttiah Muralitharan", "Abdul Qadir"],
+      "clues": ["Spin", "Leg", "Australia", "Ball", "Century", "Wizard"],
+      "hint": "Magical"
+    },
+    {
+      "word": "Don Bradman",
+      "similar": ["Sachin Tendulkar", "Jack Hobbs", "Brian Lara"],
+      "clues": ["Average", "Australia", "Legend", "Test", "Invincibles", "Ninety"],
+      "hint": "Legendary"
+    },
+    {
+      "word": "Brian Lara",
+      "similar": ["Sachin Tendulkar", "Don Bradman", "Kumar Sangakkara"],
+      "clues": ["Caribbean", "Record", "Trinidad", "Left", "Elegant", "Quadruple"],
+      "hint": "Elegant"
+    },
+    {
+      "word": "Muttiah Muralitharan",
+      "similar": ["Shane Warne", "Anil Kumble", "Saqlain Mushtaq"],
+      "clues": ["Spin", "Wickets", "Lanka", "Doosra", "Record", "Smile"],
+      "hint": "Wristy"
+    },
+    {
+      "word": "AB de Villiers",
+      "similar": ["Glenn Maxwell", "Suryakumar Yadav", "Kevin Pietersen"],
+      "clues": ["Mister", "Shots", "Africa", "Bengaluru", "Keeper", "Innovative"],
+      "hint": "Innovative"
+    },
+    {
+      "word": "Chris Gayle",
+      "similar": ["Virender Sehwag", "Kieron Pollard", "Yuvraj Singh"],
+      "clues": ["Universe", "Boss", "Sixes", "Jamaica", "Opener", "Dance"],
+      "hint": "Swaggering"
+    },
+    {
+      "word": "Ben Stokes",
+      "similar": ["Jacques Kallis", "Andrew Flintoff", "Yuvraj Singh"],
+      "clues": ["England", "Allrounder", "Final", "Headingley", "Ginger", "Clutch"],
+      "hint": "Clutch"
+    },
+    {
+      "word": "Steve Smith",
+      "similar": ["Virat Kohli", "Kane Williamson", "Joe Root"],
+      "clues": ["Australia", "Fidget", "Test", "Unorthodox", "Captain", "Runs"],
+      "hint": "Quirky"
+    },
+    {
+      "word": "Wasim Akram",
+      "similar": ["Waqar Younis", "Shoaib Akhtar", "Imran Khan"],
+      "clues": ["Swing", "Sultan", "Pakistan", "Left", "Reverse", "Pace"],
+      "hint": "Swinging"
+    },
+    {
+      "word": "Shoaib Akhtar",
+      "similar": ["Brett Lee", "Wasim Akram", "Shaun Tait"],
+      "clues": ["Express", "Rawalpindi", "Fast", "Speed", "Pakistan", "Runup"],
+      "hint": "Express"
+    },
+    {
+      "word": "Ravindra Jadeja",
+      "similar": ["Axar Patel", "Hardik Pandya", "Ben Stokes"],
+      "clues": ["Sir", "Sword", "Fielding", "Allrounder", "Gujarat", "Spin"],
+      "hint": "Sharp"
+    },
+    {
+      "word": "Hardik Pandya",
+      "similar": ["Ravindra Jadeja", "Ben Stokes", "Andre Russell"],
+      "clues": ["Allrounder", "Gujarat", "Pace", "Finisher", "Flashy", "Sixes"],
+      "hint": "Flashy"
+    },
+    {
+      "word": "Shubman Gill",
+      "similar": ["Prithvi Shaw", "Yashasvi Jaiswal", "Rishabh Pant"],
+      "clues": ["Prince", "Punjab", "Opener", "Young", "Elegant", "Double"],
+      "hint": "Promising"
+    },
+    {
+      "word": "Rishabh Pant",
+      "similar": ["MS Dhoni", "Adam Gilchrist", "Shubman Gill"],
+      "clues": ["Keeper", "Flick", "Fearless", "Delhi", "Gabba", "Comeback"],
+      "hint": "Daredevil"
+    },
+    {
+      "word": "Smriti Mandhana",
+      "similar": ["Mithali Raj", "Harmanpreet Kaur", "Meg Lanning"],
+      "clues": ["Opener", "Women", "Left", "Elegant", "Sangli", "Captain"],
+      "hint": "Graceful"
+    },
+    {
+      "word": "Mithali Raj",
+      "similar": ["Smriti Mandhana", "Jhulan Goswami", "Harmanpreet Kaur"],
+      "clues": ["Women", "Captain", "Runs", "Record", "Hyderabad", "Legend"],
+      "hint": "Pioneering"
+    },
+    {
+      "word": "IPL",
+      "similar": ["Big Bash", "PSL", "World Cup"],
+      "clues": ["Auction", "Franchises", "T20", "Cheerleaders", "Season", "Trophy"],
+      "hint": "Glamorous"
+    },
+    {
+      "word": "World Cup",
+      "similar": ["Champions Trophy", "IPL", "Asia Cup"],
+      "clues": ["Trophy", "Teams", "Final", "Every", "Four", "Years"],
+      "hint": "Prestigious"
+    },
+    {
+      "word": "Test Match",
+      "similar": ["ODI", "T20", "First Class"],
+      "clues": ["Five", "Days", "Whites", "Red", "Ball", "Draw"],
+      "hint": "Patient"
+    },
+    {
+      "word": "T20",
+      "similar": ["ODI", "Test Match", "The Hundred"],
+      "clues": ["Twenty", "Overs", "Short", "Sixes", "Fast", "Powerplay"],
+      "hint": "Explosive"
+    },
+    {
+      "word": "Yorker",
+      "similar": ["Bouncer", "Googly", "Full Toss"],
+      "clues": ["Toes", "Fast", "Full", "Death", "Overs", "Bumrah"],
+      "hint": "Lethal"
+    },
+    {
+      "word": "Googly",
+      "similar": ["Doosra", "Leg Spin", "Carrom Ball"],
+      "clues": ["Spin", "Wrong", "Deceive", "Leg", "Turn", "Mystery"],
+      "hint": "Deceptive"
+    },
+    {
+      "word": "Bouncer",
+      "similar": ["Yorker", "Beamer", "Short Ball"],
+      "clues": ["Short", "Head", "Helmet", "Fast", "Duck", "Hook"],
+      "hint": "Hostile"
+    },
+    {
+      "word": "Golden Duck",
+      "similar": ["Run Out", "LBW", "Stumping"],
+      "clues": ["Zero", "Nought", "Out", "First", "Scoreless", "Embarrassing"],
+      "hint": "Embarrassing"
+    },
+    {
+      "word": "Hat-trick",
+      "similar": ["Five Wicket Haul", "Double Century", "Maiden Over"],
+      "clues": ["Three", "Wickets", "Consecutive", "Balls", "Bowler", "Celebrate"],
+      "hint": "Triple"
+    },
+    {
+      "word": "Century",
+      "similar": ["Half Century", "Double Century", "Hat-trick"],
+      "clues": ["Hundred", "Runs", "Helmet", "Raise", "Milestone", "Bat"],
+      "hint": "Milestone"
+    },
+    {
+      "word": "Run Out",
+      "similar": ["Stumping", "LBW", "Caught Behind"],
+      "clues": ["Direct", "Hit", "Throw", "Crease", "Short", "Mixup"],
+      "hint": "Careless"
+    },
+    {
+      "word": "LBW",
+      "similar": ["Run Out", "Stumping", "Caught Behind"],
+      "clues": ["Pads", "Umpire", "Stumps", "Review", "Leg", "Appeal"],
+      "hint": "Disputed"
+    },
+    {
+      "word": "Stumping",
+      "similar": ["Run Out", "LBW", "Caught Behind"],
+      "clues": ["Keeper", "Gloves", "Crease", "Bails", "Spinner", "Quick"],
+      "hint": "Swift"
+    },
+    {
+      "word": "Helicopter Shot",
+      "similar": ["Scoop", "Reverse Sweep", "Switch Hit"],
+      "clues": ["Dhoni", "Wrist", "Yorker", "Flick", "Six", "Twirl"],
+      "hint": "Signature"
+    },
+    {
+      "word": "Super Over",
+      "similar": ["Tiebreaker", "Penalty Shootout", "Golden Goal"],
+      "clues": ["Tie", "Six", "Balls", "Extra", "Decider", "Tense"],
+      "hint": "Tense"
+    },
+    {
+      "word": "Third Umpire",
+      "similar": ["DRS", "Match Referee", "Video Referee"],
+      "clues": ["Replay", "Screen", "Television", "Decision", "Review", "Big"],
+      "hint": "Watchful"
+    },
+    {
+      "word": "DRS",
+      "similar": ["Third Umpire", "Hawk-Eye", "Snickometer"],
+      "clues": ["Review", "Technology", "Tracking", "Edge", "Umpire", "Signal"],
+      "hint": "Technical"
+    },
+    {
+      "word": "Ashes",
+      "similar": ["World Cup", "Border-Gavaskar Trophy", "Champions Trophy"],
+      "clues": ["England", "Australia", "Urn", "Rivalry", "Test", "Series"],
+      "hint": "Historic"
+    },
+    {
+      "word": "Lord's",
+      "similar": ["Eden Gardens", "Wankhede", "The Oval"],
+      "clues": ["London", "Balcony", "Home", "Honours", "Board", "Historic"],
+      "hint": "Hallowed"
+    },
+    {
+      "word": "Eden Gardens",
+      "similar": ["Wankhede", "Lord's", "Chepauk"],
+      "clues": ["Kolkata", "Stadium", "Crowd", "Historic", "Roaring", "Bengal"],
+      "hint": "Roaring"
+    },
+    {
+      "word": "Wankhede",
+      "similar": ["Eden Gardens", "Chinnaswamy", "Brabourne"],
+      "clues": ["Mumbai", "Stadium", "Final", "Marine", "Sixes", "Crowd"],
+      "hint": "Electric"
+    },
+    {
+      "word": "Chennai Super Kings",
+      "similar": ["Mumbai Indians", "Kolkata Knight Riders", "Rajasthan Royals"],
+      "clues": ["Yellow", "Whistle", "Dhoni", "Podu", "Chepauk", "Lions"],
+      "hint": "Yellow"
+    },
+    {
+      "word": "Mumbai Indians",
+      "similar": ["Chennai Super Kings", "Royal Challengers Bengaluru", "Sunrisers Hyderabad"],
+      "clues": ["Blue", "Rohit", "Ambani", "Paltan", "Wankhede", "Trophies"],
+      "hint": "Blue"
+    },
+    {
+      "word": "Royal Challengers Bengaluru",
+      "similar": ["Delhi Capitals", "Punjab Kings", "Mumbai Indians"],
+      "clues": ["Red", "Kohli", "Ee", "Sala", "Cup", "Namde"],
+      "hint": "Hopeful"
+    },
+    {
+      "word": "Kolkata Knight Riders",
+      "similar": ["Mumbai Indians", "Rajasthan Royals", "Sunrisers Hyderabad"],
+      "clues": ["Purple", "Shah", "Korbo", "Lorbo", "Jeetbo", "Eden"],
+      "hint": "Purple"
+    },
+    {
+      "word": "Free Hit",
+      "similar": ["No Ball", "Wide", "Bonus"],
+      "clues": ["Bonus", "Delivery", "Overstep", "Swing", "Safe", "Six"],
+      "hint": "Lucky"
+    },
+    {
+      "word": "Maiden Over",
+      "similar": ["Dot Ball", "Hat-trick", "Wicket Maiden"],
+      "clues": ["Six", "Dots", "Bowler", "Economy", "Tight", "Scoreless"],
+      "hint": "Stingy"
+    },
+    {
+      "word": "Cover Drive",
+      "similar": ["Pull Shot", "Square Cut", "Straight Drive"],
+      "clues": ["Elegant", "Offside", "Boundary", "Shot", "Kohli", "Classic"],
+      "hint": "Elegant"
+    }
+  ]
+}

@@ -3,231 +3,345 @@
   "words": [
     {
       "word": "Cricket",
-      "similar": ["Baseball", "Softball", "Rounders"]
+      "similar": ["Baseball", "Softball", "Rounders"],
+      "clues": ["Bat", "Wicket", "Pitch", "Overs", "Stumps", "Umpire"],
+      "hint": "Gentleman"
     },
     {
       "word": "Football",
-      "similar": ["Futsal", "Rugby", "Hockey"]
+      "similar": ["Futsal", "Rugby", "Hockey"],
+      "clues": ["Goal", "Kick", "Striker", "Penalty", "Pitch", "Messi"],
+      "hint": "Beautiful"
     },
     {
       "word": "Hockey",
-      "similar": ["Ice Hockey", "Football", "Polo"]
+      "similar": ["Ice Hockey", "Football", "Polo"],
+      "clues": ["Stick", "Puck", "Goal", "Turf", "Dribble", "Dhyanchand"],
+      "hint": "Swift"
     },
     {
       "word": "Tennis",
-      "similar": ["Badminton", "Squash", "Table Tennis"]
+      "similar": ["Badminton", "Squash", "Table Tennis"],
+      "clues": ["Racket", "Court", "Serve", "Wimbledon", "Net", "Ace"],
+      "hint": "Love"
     },
     {
       "word": "Badminton",
-      "similar": ["Tennis", "Squash", "Table Tennis"]
+      "similar": ["Tennis", "Squash", "Table Tennis"],
+      "clues": ["Shuttlecock", "Racket", "Smash", "Net", "Court", "Rally"],
+      "hint": "Feathery"
     },
     {
       "word": "Table Tennis",
-      "similar": ["Tennis", "Badminton", "Squash"]
+      "similar": ["Tennis", "Badminton", "Squash"],
+      "clues": ["Paddle", "Ping", "Pong", "Spin", "Net", "Bounce"],
+      "hint": "Quick"
     },
     {
       "word": "Squash",
-      "similar": ["Tennis", "Badminton", "Racquetball"]
+      "similar": ["Tennis", "Badminton", "Racquetball"],
+      "clues": ["Racket", "Wall", "Court", "Ball", "Rebound", "Indoor"],
+      "hint": "Enclosed"
     },
     {
       "word": "Basketball",
-      "similar": ["Netball", "Volleyball", "Handball"]
+      "similar": ["Netball", "Volleyball", "Handball"],
+      "clues": ["Hoop", "Dunk", "Dribble", "Court", "NBA", "Rebound"],
+      "hint": "Tall"
     },
     {
       "word": "Volleyball",
-      "similar": ["Beach Volleyball", "Throwball", "Basketball"]
+      "similar": ["Beach Volleyball", "Throwball", "Basketball"],
+      "clues": ["Net", "Spike", "Beach", "Serve", "Block", "Set"],
+      "hint": "Jumping"
     },
     {
       "word": "Kabaddi",
-      "similar": ["Kho Kho", "Wrestling", "Rugby"]
+      "similar": ["Kho Kho", "Wrestling", "Rugby"],
+      "clues": ["Raid", "Breath", "Tackle", "Mat", "Chant", "Tag"],
+      "hint": "Raider"
     },
     {
       "word": "Kho Kho",
-      "similar": ["Kabaddi", "Tag", "Dodgeball"]
+      "similar": ["Kabaddi", "Tag", "Dodgeball"],
+      "clues": ["Chase", "Tag", "Sit", "Pole", "Run", "Squat"],
+      "hint": "Chasing"
     },
     {
       "word": "Chess",
-      "similar": ["Checkers", "Carrom", "Ludo"]
+      "similar": ["Checkers", "Carrom", "Ludo"],
+      "clues": ["Checkmate", "King", "Queen", "Board", "Pawn", "Strategy"],
+      "hint": "Strategic"
     },
     {
       "word": "Carrom",
-      "similar": ["Pool", "Snooker", "Chess"]
+      "similar": ["Pool", "Snooker", "Chess"],
+      "clues": ["Striker", "Board", "Coins", "Queen", "Pocket", "Flick"],
+      "hint": "Flick"
     },
     {
       "word": "Snooker",
-      "similar": ["Pool", "Billiards", "Carrom"]
+      "similar": ["Pool", "Billiards", "Carrom"],
+      "clues": ["Cue", "Balls", "Table", "Pocket", "Chalk", "Break"],
+      "hint": "Precise"
     },
     {
       "word": "Golf",
-      "similar": ["Mini Golf", "Croquet", "Polo"]
+      "similar": ["Mini Golf", "Croquet", "Polo"],
+      "clues": ["Club", "Hole", "Putt", "Tee", "Course", "Caddie"],
+      "hint": "Leisurely"
     },
     {
       "word": "Boxing",
-      "similar": ["Kickboxing", "Wrestling", "Karate"]
+      "similar": ["Kickboxing", "Wrestling", "Karate"],
+      "clues": ["Gloves", "Punch", "Ring", "Knockout", "Rounds", "Jab"],
+      "hint": "Fierce"
     },
     {
       "word": "Wrestling",
-      "similar": ["Judo", "Sumo", "Boxing"]
+      "similar": ["Judo", "Sumo", "Boxing"],
+      "clues": ["Grapple", "Mat", "Pin", "Akhada", "Takedown", "Dangal"],
+      "hint": "Strong"
     },
     {
       "word": "Judo",
-      "similar": ["Karate", "Taekwondo", "Wrestling"]
+      "similar": ["Karate", "Taekwondo", "Wrestling"],
+      "clues": ["Throw", "Belt", "Mat", "Japan", "Grip", "Gi"],
+      "hint": "Balanced"
     },
     {
       "word": "Karate",
-      "similar": ["Taekwondo", "Judo", "Kung Fu"]
+      "similar": ["Taekwondo", "Judo", "Kung Fu"],
+      "clues": ["Kick", "Belt", "Chop", "Dojo", "Kata", "Black"],
+      "hint": "Disciplined"
     },
     {
       "word": "Swimming",
-      "similar": ["Diving", "Water Polo", "Surfing"]
+      "similar": ["Diving", "Water Polo", "Surfing"],
+      "clues": ["Pool", "Laps", "Strokes", "Goggles", "Freestyle", "Butterfly"],
+      "hint": "Wet"
     },
     {
       "word": "Diving",
-      "similar": ["Swimming", "Snorkelling", "Surfing"]
+      "similar": ["Swimming", "Snorkelling", "Surfing"],
+      "clues": ["Board", "Plunge", "Splash", "Somersault", "Platform", "Pool"],
+      "hint": "Graceful"
     },
     {
       "word": "Surfing",
-      "similar": ["Skateboarding", "Snowboarding", "Windsurfing"]
+      "similar": ["Skateboarding", "Snowboarding", "Windsurfing"],
+      "clues": ["Waves", "Board", "Ocean", "Beach", "Ride", "Tube"],
+      "hint": "Chill"
     },
     {
       "word": "Skateboarding",
-      "similar": ["Surfing", "Roller Skating", "Snowboarding"]
+      "similar": ["Surfing", "Roller Skating", "Snowboarding"],
+      "clues": ["Ramp", "Tricks", "Ollie", "Wheels", "Halfpipe", "Grind"],
+      "hint": "Rebel"
     },
     {
       "word": "Skiing",
-      "similar": ["Snowboarding", "Ice Skating", "Sledding"]
+      "similar": ["Snowboarding", "Ice Skating", "Sledding"],
+      "clues": ["Snow", "Slope", "Poles", "Mountain", "Downhill", "Goggles"],
+      "hint": "Snowy"
     },
     {
       "word": "Ice Skating",
-      "similar": ["Roller Skating", "Skiing", "Ice Hockey"]
+      "similar": ["Roller Skating", "Skiing", "Ice Hockey"],
+      "clues": ["Rink", "Blades", "Glide", "Spin", "Frozen", "Twirl"],
+      "hint": "Slippery"
     },
     {
       "word": "Cycling",
-      "similar": ["Mountain Biking", "BMX", "Running"]
+      "similar": ["Mountain Biking", "BMX", "Running"],
+      "clues": ["Pedal", "Wheels", "Helmet", "Tour", "Race", "Bike"],
+      "hint": "Pedal"
     },
     {
       "word": "Running",
-      "similar": ["Marathon", "Sprinting", "Cycling"]
+      "similar": ["Marathon", "Sprinting", "Cycling"],
+      "clues": ["Sprint", "Track", "Shoes", "Jog", "Race", "Stamina"],
+      "hint": "Fast"
     },
     {
       "word": "Marathon",
-      "similar": ["Running", "Triathlon", "Race Walking"]
+      "similar": ["Running", "Triathlon", "Race Walking"],
+      "clues": ["Long", "Distance", "Endurance", "Finish", "Kilometres", "Run"],
+      "hint": "Endurance"
     },
     {
       "word": "Archery",
-      "similar": ["Shooting", "Darts", "Javelin"]
+      "similar": ["Shooting", "Darts", "Javelin"],
+      "clues": ["Bow", "Arrow", "Target", "Bullseye", "Aim", "Quiver"],
+      "hint": "Focused"
     },
     {
       "word": "Shooting",
-      "similar": ["Archery", "Darts", "Paintball"]
+      "similar": ["Archery", "Darts", "Paintball"],
+      "clues": ["Rifle", "Target", "Aim", "Pistol", "Bullseye", "Trigger"],
+      "hint": "Steady"
     },
     {
       "word": "Darts",
-      "similar": ["Archery", "Bowling", "Shooting"]
+      "similar": ["Archery", "Bowling", "Shooting"],
+      "clues": ["Board", "Throw", "Bullseye", "Pub", "Aim", "Points"],
+      "hint": "Pointy"
     },
     {
       "word": "Bowling",
-      "similar": ["Darts", "Curling", "Skittles"]
+      "similar": ["Darts", "Curling", "Skittles"],
+      "clues": ["Pins", "Strike", "Lane", "Spare", "Alley", "Ball"],
+      "hint": "Strike"
     },
     {
       "word": "Baseball",
-      "similar": ["Cricket", "Softball", "Rounders"]
+      "similar": ["Cricket", "Softball", "Rounders"],
+      "clues": ["Bat", "Pitcher", "Diamond", "Homerun", "Glove", "Inning"],
+      "hint": "American"
     },
     {
       "word": "Rugby",
-      "similar": ["American Football", "Football", "Kabaddi"]
+      "similar": ["American Football", "Football", "Kabaddi"],
+      "clues": ["Scrum", "Tackle", "Oval", "Try", "Muddy", "Rough"],
+      "hint": "Rough"
     },
     {
       "word": "Polo",
-      "similar": ["Horse Riding", "Hockey", "Golf"]
+      "similar": ["Horse Riding", "Hockey", "Golf"],
+      "clues": ["Horse", "Mallet", "Chukker", "Royal", "Ball", "Field"],
+      "hint": "Elite"
     },
     {
       "word": "Horse Riding",
-      "similar": ["Polo", "Horse Racing", "Show Jumping"]
+      "similar": ["Polo", "Horse Racing", "Show Jumping"],
+      "clues": ["Saddle", "Gallop", "Reins", "Jockey", "Stable", "Equestrian"],
+      "hint": "Noble"
     },
     {
       "word": "Formula 1",
-      "similar": ["Go-Karting", "MotoGP", "Rally"]
+      "similar": ["Go-Karting", "MotoGP", "Rally"],
+      "clues": ["Racing", "Speed", "Pit", "Lap", "Ferrari", "Grid"],
+      "hint": "Fast"
     },
     {
       "word": "Rowing",
-      "similar": ["Kayaking", "Canoeing", "Sailing"]
+      "similar": ["Kayaking", "Canoeing", "Sailing"],
+      "clues": ["Oars", "Boat", "River", "Team", "Stroke", "Paddle"],
+      "hint": "Rhythmic"
     },
     {
       "word": "Sailing",
-      "similar": ["Rowing", "Surfing", "Kayaking"]
+      "similar": ["Rowing", "Surfing", "Kayaking"],
+      "clues": ["Wind", "Boat", "Sails", "Ocean", "Mast", "Regatta"],
+      "hint": "Breezy"
     },
     {
       "word": "Gymnastics",
-      "similar": ["Acrobatics", "Yoga", "Trampoline"]
+      "similar": ["Acrobatics", "Yoga", "Trampoline"],
+      "clues": ["Flips", "Beam", "Flexible", "Vault", "Rings", "Balance"],
+      "hint": "Flexible"
     },
     {
       "word": "Yoga",
-      "similar": ["Pilates", "Gymnastics", "Meditation"]
+      "similar": ["Pilates", "Gymnastics", "Meditation"],
+      "clues": ["Asana", "Mat", "Breathe", "Stretch", "Meditation", "Pose"],
+      "hint": "Calm"
     },
     {
       "word": "Weightlifting",
-      "similar": ["Powerlifting", "Bodybuilding", "Wrestling"]
+      "similar": ["Powerlifting", "Bodybuilding", "Wrestling"],
+      "clues": ["Barbell", "Lift", "Heavy", "Plates", "Squat", "Strength"],
+      "hint": "Heavy"
     },
     {
       "word": "Fencing",
-      "similar": ["Kendo", "Boxing", "Archery"]
+      "similar": ["Kendo", "Boxing", "Archery"],
+      "clues": ["Sword", "Mask", "Foil", "Lunge", "Parry", "Duel"],
+      "hint": "Elegant"
     },
     {
       "word": "Handball",
-      "similar": ["Basketball", "Netball", "Volleyball"]
+      "similar": ["Basketball", "Netball", "Volleyball"],
+      "clues": ["Throw", "Goal", "Team", "Court", "Jump", "Pass"],
+      "hint": "Fast"
     },
     {
       "word": "Netball",
-      "similar": ["Basketball", "Handball", "Volleyball"]
+      "similar": ["Basketball", "Handball", "Volleyball"],
+      "clues": ["Hoop", "Pass", "Team", "Court", "Shooter", "Bib"],
+      "hint": "Teamwork"
     },
     {
       "word": "Rock Climbing",
-      "similar": ["Mountaineering", "Bouldering", "Hiking"]
+      "similar": ["Mountaineering", "Bouldering", "Hiking"],
+      "clues": ["Wall", "Harness", "Grip", "Rope", "Boulder", "Ascend"],
+      "hint": "Daring"
     },
     {
       "word": "Hiking",
-      "similar": ["Trekking", "Mountaineering", "Camping"]
+      "similar": ["Trekking", "Mountaineering", "Camping"],
+      "clues": ["Trail", "Backpack", "Mountain", "Boots", "Trek", "Walk"],
+      "hint": "Outdoorsy"
     },
     {
       "word": "Javelin",
-      "similar": ["Shot Put", "Discus", "Archery"]
+      "similar": ["Shot Put", "Discus", "Archery"],
+      "clues": ["Throw", "Spear", "Neeraj", "Distance", "Olympics", "Field"],
+      "hint": "Pointy"
     },
     {
       "word": "High Jump",
-      "similar": ["Long Jump", "Pole Vault", "Hurdles"]
+      "similar": ["Long Jump", "Pole Vault", "Hurdles"],
+      "clues": ["Bar", "Leap", "Mat", "Fosbury", "Height", "Track"],
+      "hint": "Soaring"
     },
     {
       "word": "Long Jump",
-      "similar": ["High Jump", "Triple Jump", "Hurdles"]
+      "similar": ["High Jump", "Triple Jump", "Hurdles"],
+      "clues": ["Sand", "Leap", "Runway", "Pit", "Distance", "Track"],
+      "hint": "Leaping"
     },
     {
       "word": "Pole Vault",
-      "similar": ["High Jump", "Long Jump", "Gymnastics"]
+      "similar": ["High Jump", "Long Jump", "Gymnastics"],
+      "clues": ["Pole", "Bar", "Height", "Leap", "Bend", "Mat"],
+      "hint": "Springy"
     },
     {
       "word": "Hurdles",
-      "similar": ["Sprinting", "High Jump", "Steeplechase"]
+      "similar": ["Sprinting", "High Jump", "Steeplechase"],
+      "clues": ["Jump", "Track", "Barriers", "Sprint", "Obstacles", "Race"],
+      "hint": "Obstacle"
     },
     {
       "word": "Kite Flying",
-      "similar": ["Frisbee", "Paragliding", "Kite Surfing"]
+      "similar": ["Frisbee", "Paragliding", "Kite Surfing"],
+      "clues": ["Manja", "Sky", "String", "Sankranti", "Wind", "Cut"],
+      "hint": "Soaring"
     },
     {
       "word": "Frisbee",
-      "similar": ["Dodgeball", "Kite Flying", "Netball"]
+      "similar": ["Dodgeball", "Kite Flying", "Netball"],
+      "clues": ["Disc", "Throw", "Catch", "Park", "Ultimate", "Spin"],
+      "hint": "Spinning"
     },
     {
       "word": "Dodgeball",
-      "similar": ["Frisbee", "Kho Kho", "Handball"]
+      "similar": ["Frisbee", "Kho Kho", "Handball"],
+      "clues": ["Throw", "Dodge", "Balls", "Team", "Gym", "Out"],
+      "hint": "Dodgy"
     },
     {
       "word": "Paragliding",
-      "similar": ["Skydiving", "Hang Gliding", "Kite Flying"]
+      "similar": ["Skydiving", "Hang Gliding", "Kite Flying"],
+      "clues": ["Wing", "Fly", "Mountain", "Harness", "Glide", "Bir"],
+      "hint": "Floating"
     },
     {
       "word": "Skydiving",
-      "similar": ["Paragliding", "Bungee Jumping", "Hang Gliding"]
+      "similar": ["Paragliding", "Bungee Jumping", "Hang Gliding"],
+      "clues": ["Parachute", "Jump", "Plane", "Freefall", "Altitude", "Adrenaline"],
+      "hint": "Daring"
     }
   ]
 }

@@ -1,5 +1,6 @@
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { SPY_CATEGORIES } from "@budget-draft/shared";
 import { createApp } from "../../app";
 import { SpyWordModel } from "../../models/SpyWord";
 import { RoomStore } from "../../rooms/roomStore";
@@ -27,7 +28,12 @@ function admin() {
   };
 }
 
-const mango = { word: "Mango", similar: ["Papaya", "Peach", "Apricot"] };
+const mango = {
+  word: "Mango",
+  similar: ["Papaya", "Peach", "Apricot"],
+  clues: ["Alphonso", "Summer", "Yellow", "Pulp", "Juicy"],
+  hint: "Royal",
+};
 
 describe("admin Spy words", () => {
   it("needs the admin password", async () => {
@@ -39,17 +45,19 @@ describe("admin Spy words", () => {
     expect(created.status).toBe(201);
     const id: string = created.body.id;
     expect((await admin().post("/api/admin/spy/categories/fruits/words", { ...mango, word: "MANGO" })).status).toBe(409);
-    expect((await admin().post("/api/admin/spy/categories/fruits/words", { word: "Kiwi", similar: ["Lime"] })).status).toBe(400);
+    expect((await admin().post("/api/admin/spy/categories/fruits/words", { ...mango, word: "Kiwi", similar: ["Lime"] })).status).toBe(400);
+    // Clue words and hints can't name a pack.
+    expect((await admin().post("/api/admin/spy/categories/fruits/words", { ...mango, hint: "Fruits" })).status).toBe(400);
     expect((await admin().post("/api/admin/spy/categories/nope/words", mango)).status).toBe(404);
 
     const categories = await admin().get("/api/admin/spy/categories");
-    expect(categories.body).toHaveLength(14);
+    expect(categories.body).toHaveLength(SPY_CATEGORIES.length);
     expect(categories.body.find((c: { slug: string }) => c.slug === "fruits")).toMatchObject({ name: "Fruits", wordCount: 1 });
 
-    const edited = await admin().put(`/api/admin/spy/words/${id}`, { word: "Mango", similar: ["Papaya", "Guava", "Peach"] });
+    const edited = await admin().put(`/api/admin/spy/words/${id}`, { ...mango, similar: ["Papaya", "Guava", "Peach"] });
     expect(edited.status).toBe(200);
     expect((await admin().get("/api/admin/spy/categories/fruits/words")).body).toEqual([
-      { id, word: "Mango", similar: ["Papaya", "Guava", "Peach"] },
+      { id, ...mango, similar: ["Papaya", "Guava", "Peach"] },
     ]);
 
     expect((await admin().delete(`/api/admin/spy/words/${id}`)).status).toBe(204);
@@ -58,28 +66,40 @@ describe("admin Spy words", () => {
   });
 
   it("imports a CSV all-or-nothing and exports it again", async () => {
-    await admin().post("/api/admin/spy/categories/sports/words", { word: "Cricket", similar: ["Baseball", "Golf", "Hockey"] });
+    await admin().post("/api/admin/spy/categories/sports/words", {
+      word: "Cricket",
+      similar: ["Baseball", "Golf", "Hockey"],
+      clues: ["Bat", "Wicket", "Pitch", "Overs", "Stumps"],
+      hint: "Gentleman",
+    });
     const bad = await admin().post("/api/admin/spy/categories/sports/import", {
-      csv: "word,similar\nTennis,Squash|Badminton|Padel\nChess,Go\n",
+      csv: "word,similar,clues,hint\nTennis,Squash|Badminton|Padel,Racket|Court|Serve|Net|Ace,Love\nChess,Go,King|Queen|Board|Pawn|Rook,Calm\n",
     });
     expect(bad.status).toBe(422);
     expect(bad.body.lineErrors[0].line).toBe(3);
     expect(await SpyWordModel.countDocuments({ categorySlug: "sports" })).toBe(1);
 
     const good = await admin().post("/api/admin/spy/categories/sports/import", {
-      csv: "word,similar\ncricket,Baseball|Rounders|Softball\nTennis,Squash|Badminton|Padel\n",
+      csv: "word,similar,clues,hint\ncricket,Baseball|Rounders|Softball,Bat|Wicket|Pitch|Overs|Stumps,Gentleman\nTennis,Squash|Badminton|Padel,Racket|Court|Serve|Net|Ace,Love\n",
     });
     expect(good.body).toEqual({ added: 1, updated: 1 });
 
     const csv = await admin().get("/api/admin/spy/categories/sports/export.csv");
     expect(csv.headers["content-type"]).toContain("text/csv");
-    expect(csv.text).toBe("word,similar\r\nCricket,Baseball|Rounders|Softball\r\nTennis,Squash|Badminton|Padel\r\n");
+    expect(csv.text).toBe(
+      "word,similar,clues,hint\r\nCricket,Baseball|Rounders|Softball,Bat|Wicket|Pitch|Overs|Stumps,Gentleman\r\nTennis,Squash|Badminton|Padel,Racket|Court|Serve|Net|Ace,Love\r\n",
+    );
   });
 
   it("lists every word publicly, for pass-and-play", async () => {
     const response = await request(app).get("/api/spy/words");
     expect(response.status).toBe(200);
     expect(response.body.map((entry: { word: string }) => entry.word)).toEqual(["Cricket", "Tennis"]);
-    expect(response.body[0]).toMatchObject({ categorySlug: "sports", similar: ["Baseball", "Rounders", "Softball"] });
+    expect(response.body[0]).toMatchObject({
+      categorySlug: "sports",
+      similar: ["Baseball", "Rounders", "Softball"],
+      clues: ["Bat", "Wicket", "Pitch", "Overs", "Stumps"],
+      hint: "Gentleman",
+    });
   });
 });

@@ -3,223 +3,333 @@
   "words": [
     {
       "word": "Pizza",
-      "similar": ["Burger", "Pasta", "Calzone"]
+      "similar": ["Burger", "Pasta", "Calzone"],
+      "clues": ["Cheese", "Slice", "Crust", "Toppings", "Oven", "Pepperoni"],
+      "hint": "Party"
     },
     {
       "word": "Burger",
-      "similar": ["Sandwich", "Hot Dog", "Pizza"]
+      "similar": ["Sandwich", "Hot Dog", "Pizza"],
+      "clues": ["Bun", "Patty", "Ketchup", "Fries", "Lettuce", "Grill"],
+      "hint": "Stacked"
     },
     {
       "word": "Pasta",
-      "similar": ["Noodles", "Pizza", "Lasagna"]
+      "similar": ["Noodles", "Pizza", "Lasagna"],
+      "clues": ["Italian", "Sauce", "Penne", "Boil", "Parmesan", "Tomato"],
+      "hint": "Twirl"
     },
     {
       "word": "Noodles",
-      "similar": ["Pasta", "Ramen", "Spaghetti"]
+      "similar": ["Pasta", "Ramen", "Spaghetti"],
+      "clues": ["Slurp", "Chopsticks", "Hakka", "Instant", "Bowl", "Soy"],
+      "hint": "Long"
     },
     {
       "word": "Sandwich",
-      "similar": ["Burger", "Wrap", "Toast"]
+      "similar": ["Burger", "Wrap", "Toast"],
+      "clues": ["Bread", "Layers", "Lunch", "Grilled", "Filling", "Slice"],
+      "hint": "Packed"
     },
     {
       "word": "Hot Dog",
-      "similar": ["Burger", "Sausage", "Sandwich"]
+      "similar": ["Burger", "Sausage", "Sandwich"],
+      "clues": ["Sausage", "Bun", "Mustard", "Stadium", "Ketchup", "Frank"],
+      "hint": "Street"
     },
     {
       "word": "Sushi",
-      "similar": ["Sashimi", "Rice Ball", "Spring Roll"]
+      "similar": ["Sashimi", "Rice Ball", "Spring Roll"],
+      "clues": ["Rice", "Raw", "Seaweed", "Japan", "Chopsticks", "Wasabi"],
+      "hint": "Delicate"
     },
     {
       "word": "Taco",
-      "similar": ["Burrito", "Wrap", "Nachos"]
+      "similar": ["Burrito", "Wrap", "Nachos"],
+      "clues": ["Shell", "Mexican", "Salsa", "Crunchy", "Tuesday", "Folded"],
+      "hint": "Folded"
     },
     {
       "word": "Burrito",
-      "similar": ["Taco", "Wrap", "Quesadilla"]
+      "similar": ["Taco", "Wrap", "Quesadilla"],
+      "clues": ["Wrap", "Mexican", "Beans", "Rice", "Tortilla", "Rolled"],
+      "hint": "Bulky"
     },
     {
       "word": "Nachos",
-      "similar": ["Chips", "Taco", "Fries"]
+      "similar": ["Chips", "Taco", "Fries"],
+      "clues": ["Chips", "Cheese", "Salsa", "Mexican", "Jalapeno", "Crunchy"],
+      "hint": "Shareable"
     },
     {
       "word": "French Fries",
-      "similar": ["Chips", "Wedges", "Hash Browns"]
+      "similar": ["Chips", "Wedges", "Hash Browns"],
+      "clues": ["Potato", "Salty", "Crispy", "Ketchup", "Fried", "Golden"],
+      "hint": "Golden"
     },
     {
       "word": "Ice Cream",
-      "similar": ["Gelato", "Frozen Yogurt", "Kulfi"]
+      "similar": ["Gelato", "Frozen Yogurt", "Kulfi"],
+      "clues": ["Scoop", "Cone", "Cold", "Vanilla", "Sundae", "Melt"],
+      "hint": "Chill"
     },
     {
       "word": "Chocolate",
-      "similar": ["Candy", "Brownie", "Fudge"]
+      "similar": ["Candy", "Brownie", "Fudge"],
+      "clues": ["Cocoa", "Sweet", "Bar", "Dark", "Melt", "Valentine"],
+      "hint": "Indulgent"
     },
     {
       "word": "Cake",
-      "similar": ["Pastry", "Cupcake", "Muffin"]
+      "similar": ["Pastry", "Cupcake", "Muffin"],
+      "clues": ["Birthday", "Candles", "Frosting", "Slice", "Bake", "Layers"],
+      "hint": "Celebrate"
     },
     {
       "word": "Cupcake",
-      "similar": ["Muffin", "Cake", "Donut"]
+      "similar": ["Muffin", "Cake", "Donut"],
+      "clues": ["Frosting", "Small", "Sprinkles", "Baked", "Paper", "Cute"],
+      "hint": "Cute"
     },
     {
       "word": "Donut",
-      "similar": ["Bagel", "Muffin", "Cupcake"]
+      "similar": ["Bagel", "Muffin", "Cupcake"],
+      "clues": ["Glazed", "Hole", "Ring", "Sprinkles", "Fried", "Police"],
+      "hint": "Round"
     },
     {
       "word": "Pancake",
-      "similar": ["Waffle", "Crepe", "French Toast"]
+      "similar": ["Waffle", "Crepe", "French Toast"],
+      "clues": ["Syrup", "Stack", "Flip", "Breakfast", "Butter", "Fluffy"],
+      "hint": "Flat"
     },
     {
       "word": "Waffle",
-      "similar": ["Pancake", "Crepe", "Toast"]
+      "similar": ["Pancake", "Crepe", "Toast"],
+      "clues": ["Grid", "Syrup", "Crispy", "Breakfast", "Belgian", "Squares"],
+      "hint": "Crispy"
     },
     {
       "word": "Omelette",
-      "similar": ["Scrambled Eggs", "Pancake", "Frittata"]
+      "similar": ["Scrambled Eggs", "Pancake", "Frittata"],
+      "clues": ["Eggs", "Fold", "Breakfast", "Cheese", "Pan", "Onion"],
+      "hint": "Quick"
     },
     {
       "word": "Soup",
-      "similar": ["Stew", "Broth", "Curry"]
+      "similar": ["Stew", "Broth", "Curry"],
+      "clues": ["Bowl", "Hot", "Spoon", "Broth", "Tomato", "Winter"],
+      "hint": "Warm"
     },
     {
       "word": "Salad",
-      "similar": ["Coleslaw", "Sandwich", "Soup"]
+      "similar": ["Coleslaw", "Sandwich", "Soup"],
+      "clues": ["Lettuce", "Healthy", "Dressing", "Green", "Bowl", "Raw"],
+      "hint": "Fresh"
     },
     {
       "word": "Steak",
-      "similar": ["Roast", "Chop", "Burger"]
+      "similar": ["Roast", "Chop", "Burger"],
+      "clues": ["Beef", "Grill", "Rare", "Juicy", "Knife", "Sizzle"],
+      "hint": "Hearty"
     },
     {
       "word": "Fried Chicken",
-      "similar": ["Chicken Wings", "Nuggets", "Roast Chicken"]
+      "similar": ["Chicken Wings", "Nuggets", "Roast Chicken"],
+      "clues": ["Crispy", "Drumstick", "Batter", "Oil", "Bucket", "Wings"],
+      "hint": "Crunchy"
     },
     {
       "word": "Popcorn",
-      "similar": ["Chips", "Nachos", "Peanuts"]
+      "similar": ["Chips", "Nachos", "Peanuts"],
+      "clues": ["Cinema", "Butter", "Kernels", "Pop", "Salty", "Bucket"],
+      "hint": "Fluffy"
     },
     {
       "word": "Cookie",
-      "similar": ["Biscuit", "Brownie", "Cracker"]
+      "similar": ["Biscuit", "Brownie", "Cracker"],
+      "clues": ["Baked", "Chips", "Crumbs", "Milk", "Jar", "Crunchy"],
+      "hint": "Snack"
     },
     {
       "word": "Brownie",
-      "similar": ["Cake", "Cookie", "Fudge"]
+      "similar": ["Cake", "Cookie", "Fudge"],
+      "clues": ["Chocolate", "Fudge", "Square", "Baked", "Gooey", "Walnut"],
+      "hint": "Gooey"
     },
     {
       "word": "Bread",
-      "similar": ["Toast", "Bun", "Bagel"]
+      "similar": ["Toast", "Bun", "Bagel"],
+      "clues": ["Loaf", "Slice", "Yeast", "Bakery", "Toast", "Crust"],
+      "hint": "Staple"
     },
     {
       "word": "Cheese",
-      "similar": ["Butter", "Paneer", "Yogurt"]
+      "similar": ["Butter", "Paneer", "Yogurt"],
+      "clues": ["Dairy", "Mouse", "Cheddar", "Melt", "Holes", "Slice"],
+      "hint": "Aged"
     },
     {
       "word": "Yogurt",
-      "similar": ["Cheese", "Milk", "Ice Cream"]
+      "similar": ["Cheese", "Milk", "Ice Cream"],
+      "clues": ["Curd", "Dairy", "Probiotic", "Cup", "Creamy", "Sour"],
+      "hint": "Cool"
     },
     {
       "word": "Cereal",
-      "similar": ["Oats", "Muesli", "Cornflakes"]
+      "similar": ["Oats", "Muesli", "Cornflakes"],
+      "clues": ["Bowl", "Milk", "Breakfast", "Flakes", "Crunchy", "Box"],
+      "hint": "Morning"
     },
     {
       "word": "Oats",
-      "similar": ["Porridge", "Cereal", "Muesli"]
+      "similar": ["Porridge", "Cereal", "Muesli"],
+      "clues": ["Porridge", "Breakfast", "Healthy", "Fibre", "Bowl", "Oatmeal"],
+      "hint": "Wholesome"
     },
     {
       "word": "Spring Roll",
-      "similar": ["Dumpling", "Samosa", "Egg Roll"]
+      "similar": ["Dumpling", "Samosa", "Egg Roll"],
+      "clues": ["Crispy", "Wrapper", "Chinese", "Fried", "Cabbage", "Rolled"],
+      "hint": "Crispy"
     },
     {
       "word": "Dumpling",
-      "similar": ["Momo", "Spring Roll", "Ravioli"]
+      "similar": ["Momo", "Spring Roll", "Ravioli"],
+      "clues": ["Steamed", "Dough", "Filling", "Chinese", "Wrapper", "Dipping"],
+      "hint": "Pouch"
     },
     {
       "word": "Lasagna",
-      "similar": ["Pasta", "Pizza", "Moussaka"]
+      "similar": ["Pasta", "Pizza", "Moussaka"],
+      "clues": ["Layers", "Cheese", "Baked", "Sheets", "Italian", "Garfield"],
+      "hint": "Layered"
     },
     {
       "word": "Ramen",
-      "similar": ["Noodles", "Pho", "Udon"]
+      "similar": ["Noodles", "Pho", "Udon"],
+      "clues": ["Broth", "Japan", "Slurp", "Egg", "Bowl", "Instant"],
+      "hint": "Steamy"
     },
     {
       "word": "Fried Rice",
-      "similar": ["Biryani", "Pilaf", "Noodles"]
+      "similar": ["Biryani", "Pilaf", "Noodles"],
+      "clues": ["Wok", "Chinese", "Egg", "Soy", "Leftover", "Veggies"],
+      "hint": "Quick"
     },
     {
       "word": "Kebab",
-      "similar": ["Shawarma", "Tikka", "Skewer"]
+      "similar": ["Shawarma", "Tikka", "Skewer"],
+      "clues": ["Skewer", "Grill", "Meat", "Smoky", "Tandoor", "Seekh"],
+      "hint": "Smoky"
     },
     {
       "word": "Shawarma",
-      "similar": ["Kebab", "Wrap", "Gyro"]
+      "similar": ["Kebab", "Wrap", "Gyro"],
+      "clues": ["Wrap", "Rotisserie", "Garlic", "Arabic", "Pita", "Chicken"],
+      "hint": "Spinning"
     },
     {
       "word": "Falafel",
-      "similar": ["Croquette", "Pakora", "Meatball"]
+      "similar": ["Croquette", "Pakora", "Meatball"],
+      "clues": ["Chickpea", "Fried", "Balls", "Pita", "Tahini", "Arabic"],
+      "hint": "Crispy"
     },
     {
       "word": "Hummus",
-      "similar": ["Guacamole", "Tahini", "Dip"]
+      "similar": ["Guacamole", "Tahini", "Dip"],
+      "clues": ["Chickpea", "Dip", "Tahini", "Pita", "Creamy", "Garlic"],
+      "hint": "Smooth"
     },
     {
       "word": "Meatball",
-      "similar": ["Kebab", "Sausage", "Falafel"]
+      "similar": ["Kebab", "Sausage", "Falafel"],
+      "clues": ["Spaghetti", "Round", "Sauce", "Mince", "Italian", "Swedish"],
+      "hint": "Round"
     },
     {
       "word": "Sausage",
-      "similar": ["Hot Dog", "Salami", "Bacon"]
+      "similar": ["Hot Dog", "Salami", "Bacon"],
+      "clues": ["Grill", "Breakfast", "Links", "Meat", "Sizzle", "Casing"],
+      "hint": "Tubular"
     },
     {
       "word": "Bacon",
-      "similar": ["Ham", "Sausage", "Salami"]
+      "similar": ["Ham", "Sausage", "Salami"],
+      "clues": ["Crispy", "Breakfast", "Pork", "Strips", "Sizzle", "Eggs"],
+      "hint": "Smoky"
     },
     {
       "word": "Croissant",
-      "similar": ["Bread", "Danish", "Puff"]
+      "similar": ["Bread", "Danish", "Puff"],
+      "clues": ["Flaky", "Butter", "French", "Crescent", "Bakery", "Breakfast"],
+      "hint": "Flaky"
     },
     {
       "word": "Muffin",
-      "similar": ["Cupcake", "Scone", "Donut"]
+      "similar": ["Cupcake", "Scone", "Donut"],
+      "clues": ["Baked", "Blueberry", "Breakfast", "Cup", "Fluffy", "Top"],
+      "hint": "Fluffy"
     },
     {
       "word": "Pie",
-      "similar": ["Tart", "Quiche", "Pastry"]
+      "similar": ["Tart", "Quiche", "Pastry"],
+      "clues": ["Crust", "Filling", "Baked", "Slice", "Apple", "Pumpkin"],
+      "hint": "Homely"
     },
     {
       "word": "Popsicle",
-      "similar": ["Ice Cream", "Kulfi", "Slushie"]
+      "similar": ["Ice Cream", "Kulfi", "Slushie"],
+      "clues": ["Stick", "Frozen", "Summer", "Lick", "Ice", "Colourful"],
+      "hint": "Frozen"
     },
     {
       "word": "Milkshake",
-      "similar": ["Smoothie", "Lassi", "Ice Cream"]
+      "similar": ["Smoothie", "Lassi", "Ice Cream"],
+      "clues": ["Straw", "Thick", "Blend", "Chocolate", "Cold", "Glass"],
+      "hint": "Thick"
     },
     {
       "word": "Smoothie",
-      "similar": ["Milkshake", "Juice", "Lassi"]
+      "similar": ["Milkshake", "Juice", "Lassi"],
+      "clues": ["Blend", "Berries", "Healthy", "Yogurt", "Straw", "Thick"],
+      "hint": "Healthy"
     },
     {
       "word": "Toast",
-      "similar": ["Bread", "Sandwich", "Croissant"]
+      "similar": ["Bread", "Sandwich", "Croissant"],
+      "clues": ["Bread", "Butter", "Breakfast", "Crispy", "Jam", "Golden"],
+      "hint": "Crispy"
     },
     {
       "word": "Mashed Potato",
-      "similar": ["Fries", "Baked Potato", "Hash Browns"]
+      "similar": ["Fries", "Baked Potato", "Hash Browns"],
+      "clues": ["Creamy", "Butter", "Gravy", "Side", "Soft", "Fork"],
+      "hint": "Comfort"
     },
     {
       "word": "Macaroni",
-      "similar": ["Pasta", "Noodles", "Lasagna"]
+      "similar": ["Pasta", "Noodles", "Lasagna"],
+      "clues": ["Cheese", "Elbow", "Pasta", "Baked", "Creamy", "Kids"],
+      "hint": "Cheesy"
     },
     {
       "word": "Cheesecake",
-      "similar": ["Cake", "Pie", "Tart"]
+      "similar": ["Cake", "Pie", "Tart"],
+      "clues": ["Creamy", "Crust", "Dessert", "Slice", "Baked", "Rich"],
+      "hint": "Rich"
     },
     {
       "word": "Jelly",
-      "similar": ["Pudding", "Custard", "Jam"]
+      "similar": ["Pudding", "Custard", "Jam"],
+      "clues": ["Wobbly", "Gelatin", "Colourful", "Dessert", "Mould", "Kids"],
+      "hint": "Wobbly"
     },
     {
       "word": "Pudding",
-      "similar": ["Custard", "Jelly", "Kheer"]
+      "similar": ["Custard", "Jelly", "Kheer"],
+      "clues": ["Dessert", "Creamy", "Spoon", "Custard", "Caramel", "Bowl"],
+      "hint": "Soft"
     }
   ]
 }

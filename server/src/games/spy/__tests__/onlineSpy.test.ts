@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { DEFAULT_SPY_SETTINGS } from "@budget-draft/shared";
+import { DEFAULT_SPY_SETTINGS, SPY_CATEGORY_SLUGS } from "@budget-draft/shared";
+import { loadAllSpySeedFiles } from "../../../seed/spyWords";
 import { readyAll, SocketTestHarness } from "../../../test/socketTestUtils";
 import {
   createSpyRoom as createRoomOn,
@@ -143,6 +144,19 @@ describe("online Spy", () => {
     // One spy is still in: the game goes on.
     await waitFor(() => game(host).phase === "clues" && game(host).round === 2);
     expect(game(host).guess).toBeNull();
+  });
+
+  it("deals only from the packs the host left on, and never says which one", async () => {
+    const onlyAnime = SPY_CATEGORY_SLUGS.filter((slug) => slug !== "anime");
+    const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"], { excludedPacks: onlyAnime });
+    const secret = secretOf(seats);
+    const anime = loadAllSpySeedFiles().find((category) => category.slug === "anime");
+    expect(anime?.words.some((entry) => entry.word === secret)).toBe(true);
+    // The lobby's pack list is public, but the game itself never names the pack.
+    for (const s of seats) {
+      expect(game(s).categorySlug).toBeNull();
+      expect(game(s).categoryName).toBeNull();
+    }
   });
 
   it("checks the spy count when the game starts, and only the host changes settings", async () => {

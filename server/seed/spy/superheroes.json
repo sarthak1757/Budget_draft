@@ -1,0 +1,329 @@
+{
+  "slug": "superheroes",
+  "words": [
+    {
+      "word": "Spider-Man",
+      "similar": ["Ant-Man", "Daredevil", "Venom"],
+      "clues": ["Web", "Swing", "Queens", "Peter", "Spidey", "Mask"],
+      "hint": "Friendly"
+    },
+    {
+      "word": "Batman",
+      "similar": ["Iron Man", "Daredevil", "Moon Knight"],
+      "clues": ["Gotham", "Bat", "Cave", "Wayne", "Gadgets", "Dark"],
+      "hint": "Brooding"
+    },
+    {
+      "word": "Superman",
+      "similar": ["Captain Marvel", "Shazam", "Thor"],
+      "clues": ["Krypton", "Cape", "Clark", "Fly", "Kent", "Steel"],
+      "hint": "Mighty"
+    },
+    {
+      "word": "Iron Man",
+      "similar": ["Batman", "War Machine", "Cyborg"],
+      "clues": ["Suit", "Stark", "Armour", "Billionaire", "Arc", "Reactor"],
+      "hint": "Genius"
+    },
+    {
+      "word": "Captain America",
+      "similar": ["Superman", "Thor", "Wonder Woman"],
+      "clues": ["Shield", "Steve", "Star", "Soldier", "Frozen", "Avengers"],
+      "hint": "Honest"
+    },
+    {
+      "word": "Thor",
+      "similar": ["Hulk", "Superman", "Aquaman"],
+      "clues": ["Hammer", "Thunder", "Asgard", "Lightning", "Mjolnir", "Norse"],
+      "hint": "Thunderous"
+    },
+    {
+      "word": "Hulk",
+      "similar": ["Thor", "Thing", "Juggernaut"],
+      "clues": ["Green", "Smash", "Banner", "Angry", "Gamma", "Giant"],
+      "hint": "Furious"
+    },
+    {
+      "word": "Black Widow",
+      "similar": ["Hawkeye", "Catwoman", "Mystique"],
+      "clues": ["Spy", "Natasha", "Russian", "Red", "Assassin", "Agent"],
+      "hint": "Lethal"
+    },
+    {
+      "word": "Wonder Woman",
+      "similar": ["Captain Marvel", "Supergirl", "Storm"],
+      "clues": ["Amazon", "Lasso", "Diana", "Tiara", "Shield", "Truth"],
+      "hint": "Warrior"
+    },
+    {
+      "word": "Aquaman",
+      "similar": ["Namor", "Thor", "Poseidon"],
+      "clues": ["Ocean", "Trident", "Atlantis", "Fish", "Swim", "King"],
+      "hint": "Oceanic"
+    },
+    {
+      "word": "Flash",
+      "similar": ["Quicksilver", "Sonic", "Superman"],
+      "clues": ["Speed", "Lightning", "Barry", "Red", "Fastest", "Time"],
+      "hint": "Quick"
+    },
+    {
+      "word": "Green Lantern",
+      "similar": ["Silver Surfer", "Doctor Strange", "Nova"],
+      "clues": ["Ring", "Willpower", "Green", "Corps", "Oath", "Light"],
+      "hint": "Willful"
+    },
+    {
+      "word": "Black Panther",
+      "similar": ["Wolverine", "Catwoman", "Batman"],
+      "clues": ["Wakanda", "Vibranium", "King", "Claws", "Forever", "Cat"],
+      "hint": "Royal"
+    },
+    {
+      "word": "Doctor Strange",
+      "similar": ["Scarlet Witch", "Loki", "Green Lantern"],
+      "clues": ["Magic", "Sorcerer", "Cloak", "Portals", "Time", "Multiverse"],
+      "hint": "Mystic"
+    },
+    {
+      "word": "Ant-Man",
+      "similar": ["Wasp", "Spider-Man", "Atom"],
+      "clues": ["Shrink", "Tiny", "Quantum", "Suit", "Insects", "Scott"],
+      "hint": "Tiny"
+    },
+    {
+      "word": "Wolverine",
+      "similar": ["Deadpool", "Black Panther", "Sabretooth"],
+      "clues": ["Claws", "Adamantium", "Healing", "Logan", "Mutant", "Cigar"],
+      "hint": "Gruff"
+    },
+    {
+      "word": "Deadpool",
+      "similar": ["Wolverine", "Spider-Man", "Joker"],
+      "clues": ["Chimichanga", "Katana", "Jokes", "Red", "Mercenary", "Wall"],
+      "hint": "Cheeky"
+    },
+    {
+      "word": "Captain Marvel",
+      "similar": ["Wonder Woman", "Superman", "Supergirl"],
+      "clues": ["Carol", "Cosmic", "Photon", "Air", "Force", "Kree"],
+      "hint": "Radiant"
+    },
+    {
+      "word": "Hawkeye",
+      "similar": ["Green Arrow", "Black Widow", "Bullseye"],
+      "clues": ["Arrows", "Bow", "Archer", "Clint", "Aim", "Purple"],
+      "hint": "Precise"
+    },
+    {
+      "word": "Scarlet Witch",
+      "similar": ["Doctor Strange", "Jean Grey", "Loki"],
+      "clues": ["Chaos", "Magic", "Wanda", "Red", "Hex", "Mind"],
+      "hint": "Unstable"
+    },
+    {
+      "word": "Vision",
+      "similar": ["Ultron", "Cyborg", "Iron Man"],
+      "clues": ["Android", "Stone", "Mind", "Synthezoid", "Wanda", "Cape"],
+      "hint": "Calm"
+    },
+    {
+      "word": "Loki",
+      "similar": ["Thanos", "Joker", "Mystique"],
+      "clues": ["Trickster", "Asgard", "Horns", "Brother", "Mischief", "Lies"],
+      "hint": "Mischievous"
+    },
+    {
+      "word": "Thanos",
+      "similar": ["Darkseid", "Loki", "Ultron"],
+      "clues": ["Gauntlet", "Snap", "Infinity", "Stones", "Purple", "Titan"],
+      "hint": "Inevitable"
+    },
+    {
+      "word": "Joker",
+      "similar": ["Harley Quinn", "Loki", "Green Goblin"],
+      "clues": ["Smile", "Clown", "Gotham", "Cards", "Chaos", "Laugh"],
+      "hint": "Chaotic"
+    },
+    {
+      "word": "Venom",
+      "similar": ["Carnage", "Spider-Man", "Deadpool"],
+      "clues": ["Symbiote", "Black", "Tongue", "Eddie", "Teeth", "Alien"],
+      "hint": "Hungry"
+    },
+    {
+      "word": "Groot",
+      "similar": ["Rocket Raccoon", "Drax", "Gamora"],
+      "clues": ["Tree", "Guardians", "Bark", "Branch", "Twig", "Galaxy"],
+      "hint": "Wooden"
+    },
+    {
+      "word": "Rocket Raccoon",
+      "similar": ["Groot", "Star-Lord", "Drax"],
+      "clues": ["Guardians", "Raccoon", "Guns", "Galaxy", "Snarky", "Pilot"],
+      "hint": "Snarky"
+    },
+    {
+      "word": "Star-Lord",
+      "similar": ["Rocket Raccoon", "Gamora", "Han Solo"],
+      "clues": ["Guardians", "Walkman", "Mixtape", "Quill", "Galaxy", "Dance"],
+      "hint": "Cheesy"
+    },
+    {
+      "word": "Gamora",
+      "similar": ["Nebula", "Black Widow", "Star-Lord"],
+      "clues": ["Guardians", "Green", "Assassin", "Daughter", "Sword", "Galaxy"],
+      "hint": "Fierce"
+    },
+    {
+      "word": "Shaktimaan",
+      "similar": ["Krrish", "Superman", "Captain Vyom"],
+      "clues": ["Gangadhar", "Spinning", "Doordarshan", "Kilvish", "Sorry", "Shaka"],
+      "hint": "Desi"
+    },
+    {
+      "word": "Storm",
+      "similar": ["Jean Grey", "Scarlet Witch", "Thor"],
+      "clues": ["Weather", "Lightning", "Mutant", "Wind", "Ororo", "Clouds"],
+      "hint": "Commanding"
+    },
+    {
+      "word": "Cyclops",
+      "similar": ["Jean Grey", "Wolverine", "Havok"],
+      "clues": ["Visor", "Laser", "Eyes", "Beam", "Leader", "Mutant"],
+      "hint": "Focused"
+    },
+    {
+      "word": "Magneto",
+      "similar": ["Professor X", "Mystique", "Juggernaut"],
+      "clues": ["Metal", "Helmet", "Mutant", "Magnetic", "Brotherhood", "Erik"],
+      "hint": "Magnetic"
+    },
+    {
+      "word": "Professor X",
+      "similar": ["Magneto", "Doctor Strange", "Jean Grey"],
+      "clues": ["Telepathy", "Wheelchair", "Bald", "Mutants", "School", "Cerebro"],
+      "hint": "Wise"
+    },
+    {
+      "word": "Jean Grey",
+      "similar": ["Scarlet Witch", "Storm", "Professor X"],
+      "clues": ["Phoenix", "Telekinesis", "Red", "Mutant", "Fire", "Dark"],
+      "hint": "Fiery"
+    },
+    {
+      "word": "Mystique",
+      "similar": ["Loki", "Black Widow", "Catwoman"],
+      "clues": ["Blue", "Shapeshifter", "Mutant", "Disguise", "Raven", "Spy"],
+      "hint": "Elusive"
+    },
+    {
+      "word": "Daredevil",
+      "similar": ["Batman", "Spider-Man", "Elektra"],
+      "clues": ["Blind", "Lawyer", "Kitchen", "Hell", "Senses", "Matt"],
+      "hint": "Fearless"
+    },
+    {
+      "word": "Silver Surfer",
+      "similar": ["Green Lantern", "Human Torch", "Nova"],
+      "clues": ["Surfboard", "Cosmic", "Herald", "Shiny", "Space", "Galactus"],
+      "hint": "Cosmic"
+    },
+    {
+      "word": "Ghost Rider",
+      "similar": ["Venom", "Spawn", "Blade"],
+      "clues": ["Flaming", "Skull", "Motorbike", "Chains", "Vengeance", "Fire"],
+      "hint": "Fiery"
+    },
+    {
+      "word": "Shazam",
+      "similar": ["Superman", "Captain Marvel", "Thor"],
+      "clues": ["Lightning", "Boy", "Magic", "Word", "Wizard", "Cape"],
+      "hint": "Youthful"
+    },
+    {
+      "word": "Supergirl",
+      "similar": ["Superman", "Wonder Woman", "Captain Marvel"],
+      "clues": ["Kara", "Krypton", "Cape", "Cousin", "Fly", "Danvers"],
+      "hint": "Hopeful"
+    },
+    {
+      "word": "Robin",
+      "similar": ["Nightwing", "Batgirl", "Kid Flash"],
+      "clues": ["Sidekick", "Boy", "Wonder", "Gotham", "Mask", "Partner"],
+      "hint": "Loyal"
+    },
+    {
+      "word": "Catwoman",
+      "similar": ["Black Widow", "Mystique", "Black Cat"],
+      "clues": ["Thief", "Whip", "Cat", "Gotham", "Jewels", "Selina"],
+      "hint": "Sly"
+    },
+    {
+      "word": "Harley Quinn",
+      "similar": ["Joker", "Catwoman", "Poison Ivy"],
+      "clues": ["Mallet", "Pigtails", "Gotham", "Crazy", "Squad", "Joker"],
+      "hint": "Unhinged"
+    },
+    {
+      "word": "Green Arrow",
+      "similar": ["Hawkeye", "Robin", "Batman"],
+      "clues": ["Arrows", "Bow", "Hood", "Archer", "Oliver", "Queen"],
+      "hint": "Sharp"
+    },
+    {
+      "word": "Cyborg",
+      "similar": ["Vision", "Iron Man", "RoboCop"],
+      "clues": ["Metal", "Robot", "Half", "Machine", "Victor", "Titans"],
+      "hint": "Mechanical"
+    },
+    {
+      "word": "Hellboy",
+      "similar": ["Ghost Rider", "Swamp Thing", "Blade"],
+      "clues": ["Horns", "Red", "Demon", "Stone", "Hand", "Paranormal"],
+      "hint": "Gruff"
+    },
+    {
+      "word": "Nick Fury",
+      "similar": ["Professor X", "Commissioner Gordon", "Maria Hill"],
+      "clues": ["Eyepatch", "Agent", "Director", "Avengers", "Leather", "Spy"],
+      "hint": "Secretive"
+    },
+    {
+      "word": "Falcon",
+      "similar": ["Hawkeye", "War Machine", "Captain America"],
+      "clues": ["Wings", "Sam", "Flight", "Redwing", "Shield", "Partner"],
+      "hint": "Loyal"
+    },
+    {
+      "word": "Ms. Marvel",
+      "similar": ["Spider-Man", "Captain Marvel", "Squirrel Girl"],
+      "clues": ["Kamala", "Jersey", "Bangle", "Teen", "Fangirl", "Stretch"],
+      "hint": "Spirited"
+    },
+    {
+      "word": "Moon Knight",
+      "similar": ["Batman", "Daredevil", "Ghost Rider"],
+      "clues": ["Moon", "Egypt", "Khonshu", "White", "Personalities", "Cape"],
+      "hint": "Haunted"
+    },
+    {
+      "word": "Black Adam",
+      "similar": ["Shazam", "Superman", "Thanos"],
+      "clues": ["Antihero", "Lightning", "Kahndaq", "Rock", "Egypt", "Powers"],
+      "hint": "Ruthless"
+    },
+    {
+      "word": "Captain Planet",
+      "similar": ["Aquaman", "Superman", "Shazam"],
+      "clues": ["Planeteers", "Rings", "Earth", "Pollution", "Green", "Mullet"],
+      "hint": "Eco"
+    },
+    {
+      "word": "Ra.One",
+      "similar": ["Shaktimaan", "Superman", "Iron Man"],
+      "clues": ["Glitch", "Villain", "Shah", "Rukh", "Robot", "Virtual"],
+      "hint": "Digital"
+    }
+  ]
+}

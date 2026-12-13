@@ -3,235 +3,351 @@
   "words": [
     {
       "word": "Mumbai",
-      "similar": ["Pune", "Delhi", "Kolkata"]
+      "similar": ["Pune", "Delhi", "Kolkata"],
+      "clues": ["Bandra", "Marine", "Local", "Gateway", "Monsoon", "Dabbawala"],
+      "hint": "Dreamy"
     },
     {
       "word": "Delhi",
-      "similar": ["Gurugram", "Noida", "Mumbai"]
+      "similar": ["Gurugram", "Noida", "Mumbai"],
+      "clues": ["Capital", "Qutub", "Parliament", "Chandni", "Smog", "Metro"],
+      "hint": "Powerful"
     },
     {
       "word": "Bengaluru",
-      "similar": ["Chennai", "Hyderabad", "Mysuru"]
+      "similar": ["Chennai", "Hyderabad", "Mysuru"],
+      "clues": ["Silicon", "Garden", "Startups", "Traffic", "Pubs", "Weather"],
+      "hint": "Techie"
     },
     {
       "word": "Chennai",
-      "similar": ["Bengaluru", "Puducherry", "Madurai"]
+      "similar": ["Bengaluru", "Puducherry", "Madurai"],
+      "clues": ["Marina", "Filter", "Idli", "Tamil", "Heat", "Kollywood"],
+      "hint": "Coastal"
     },
     {
       "word": "Kolkata",
-      "similar": ["Howrah", "Bhubaneswar", "Guwahati"]
+      "similar": ["Howrah", "Bhubaneswar", "Guwahati"],
+      "clues": ["Howrah", "Rasgulla", "Tram", "Durga", "Victoria", "Bengali"],
+      "hint": "Cultural"
     },
     {
       "word": "Hyderabad",
-      "similar": ["Secunderabad", "Bengaluru", "Vijayawada"]
+      "similar": ["Secunderabad", "Bengaluru", "Vijayawada"],
+      "clues": ["Biryani", "Charminar", "Nizam", "Pearls", "Cyberabad", "Haleem"],
+      "hint": "Royal"
     },
     {
       "word": "Pune",
-      "similar": ["Mumbai", "Nashik", "Nagpur"]
+      "similar": ["Mumbai", "Nashik", "Nagpur"],
+      "clues": ["Shaniwar", "Students", "Misal", "Hills", "Wada", "Oxford"],
+      "hint": "Youthful"
     },
     {
       "word": "Ahmedabad",
-      "similar": ["Surat", "Vadodara", "Rajkot"]
+      "similar": ["Surat", "Vadodara", "Rajkot"],
+      "clues": ["Sabarmati", "Gandhi", "Kite", "Dhokla", "Textiles", "Gujarat"],
+      "hint": "Enterprising"
     },
     {
       "word": "Surat",
-      "similar": ["Ahmedabad", "Vadodara", "Rajkot"]
+      "similar": ["Ahmedabad", "Vadodara", "Rajkot"],
+      "clues": ["Diamonds", "Textiles", "Gujarat", "Locho", "Silk", "Tapi"],
+      "hint": "Sparkling"
     },
     {
       "word": "Jaipur",
-      "similar": ["Udaipur", "Jodhpur", "Ajmer"]
+      "similar": ["Udaipur", "Jodhpur", "Ajmer"],
+      "clues": ["Pink", "Hawa", "Mahal", "Amber", "Rajasthan", "Forts"],
+      "hint": "Pink"
     },
     {
       "word": "Udaipur",
-      "similar": ["Jaipur", "Jodhpur", "Mount Abu"]
+      "similar": ["Jaipur", "Jodhpur", "Mount Abu"],
+      "clues": ["Lakes", "Palace", "Pichola", "Romantic", "Rajasthan", "Venice"],
+      "hint": "Romantic"
     },
     {
       "word": "Jodhpur",
-      "similar": ["Jaipur", "Udaipur", "Bikaner"]
+      "similar": ["Jaipur", "Udaipur", "Bikaner"],
+      "clues": ["Blue", "Mehrangarh", "Fort", "Rajasthan", "Desert", "Breeches"],
+      "hint": "Blue"
     },
     {
       "word": "Lucknow",
-      "similar": ["Kanpur", "Varanasi", "Prayagraj"]
+      "similar": ["Kanpur", "Varanasi", "Prayagraj"],
+      "clues": ["Nawabs", "Kebabs", "Tehzeeb", "Chikankari", "Imambara", "Awadh"],
+      "hint": "Courteous"
     },
     {
       "word": "Varanasi",
-      "similar": ["Prayagraj", "Lucknow", "Haridwar"]
+      "similar": ["Prayagraj", "Lucknow", "Haridwar"],
+      "clues": ["Ghats", "Ganga", "Aarti", "Kashi", "Holy", "Temples"],
+      "hint": "Spiritual"
     },
     {
       "word": "Agra",
-      "similar": ["Mathura", "Delhi", "Jaipur"]
+      "similar": ["Mathura", "Delhi", "Jaipur"],
+      "clues": ["Taj", "Mahal", "Petha", "Mughal", "Yamuna", "Marble"],
+      "hint": "Eternal"
     },
     {
       "word": "Amritsar",
-      "similar": ["Ludhiana", "Chandigarh", "Jalandhar"]
+      "similar": ["Ludhiana", "Chandigarh", "Jalandhar"],
+      "clues": ["Golden", "Temple", "Langar", "Wagah", "Kulcha", "Punjab"],
+      "hint": "Golden"
     },
     {
       "word": "Chandigarh",
-      "similar": ["Mohali", "Panchkula", "Amritsar"]
+      "similar": ["Mohali", "Panchkula", "Amritsar"],
+      "clues": ["Planned", "Corbusier", "Rock", "Garden", "Sectors", "Sukhna"],
+      "hint": "Orderly"
     },
     {
       "word": "Shimla",
-      "similar": ["Manali", "Mussoorie", "Dharamshala"]
+      "similar": ["Manali", "Mussoorie", "Dharamshala"],
+      "clues": ["Hills", "Mall", "Toy", "Train", "Snow", "Himachal"],
+      "hint": "Chilly"
     },
     {
       "word": "Manali",
-      "similar": ["Shimla", "Kullu", "Leh"]
+      "similar": ["Shimla", "Kullu", "Leh"],
+      "clues": ["Snow", "Rohtang", "Himachal", "Hills", "Paragliding", "Beas"],
+      "hint": "Snowy"
     },
     {
       "word": "Leh",
-      "similar": ["Manali", "Srinagar", "Kargil"]
+      "similar": ["Manali", "Srinagar", "Kargil"],
+      "clues": ["Ladakh", "Monastery", "Pangong", "Bikes", "Altitude", "Cold"],
+      "hint": "Remote"
     },
     {
       "word": "Srinagar",
-      "similar": ["Leh", "Jammu", "Gulmarg"]
+      "similar": ["Leh", "Jammu", "Gulmarg"],
+      "clues": ["Dal", "Shikara", "Houseboat", "Kashmir", "Tulips", "Gardens"],
+      "hint": "Paradise"
     },
     {
       "word": "Panaji",
-      "similar": ["Margao", "Mangaluru", "Puducherry"]
+      "similar": ["Margao", "Mangaluru", "Puducherry"],
+      "clues": ["Goa", "Beaches", "Churches", "Portuguese", "Carnival", "Feni"],
+      "hint": "Laidback"
     },
     {
       "word": "Kochi",
-      "similar": ["Thiruvananthapuram", "Kozhikode", "Mangaluru"]
+      "similar": ["Thiruvananthapuram", "Kozhikode", "Mangaluru"],
+      "clues": ["Kerala", "Backwaters", "Fishing", "Nets", "Spice", "Fort"],
+      "hint": "Spicy"
     },
     {
       "word": "Thiruvananthapuram",
-      "similar": ["Kochi", "Kollam", "Madurai"]
+      "similar": ["Kochi", "Kollam", "Madurai"],
+      "clues": ["Kerala", "Padmanabhaswamy", "Capital", "Beach", "Kovalam", "Coconut"],
+      "hint": "Southern"
     },
     {
       "word": "Mysuru",
-      "similar": ["Bengaluru", "Mangaluru", "Ooty"]
+      "similar": ["Bengaluru", "Mangaluru", "Ooty"],
+      "clues": ["Palace", "Dasara", "Silk", "Sandalwood", "Pak", "Karnataka"],
+      "hint": "Regal"
     },
     {
       "word": "Ooty",
-      "similar": ["Kodaikanal", "Munnar", "Mysuru"]
+      "similar": ["Kodaikanal", "Munnar", "Mysuru"],
+      "clues": ["Nilgiri", "Tea", "Hills", "Toy", "Train", "Lake"],
+      "hint": "Misty"
     },
     {
       "word": "Puducherry",
-      "similar": ["Chennai", "Panaji", "Mahabalipuram"]
+      "similar": ["Chennai", "Panaji", "Mahabalipuram"],
+      "clues": ["French", "Promenade", "Auroville", "Beach", "Colonial", "Yellow"],
+      "hint": "French"
     },
     {
       "word": "Madurai",
-      "similar": ["Coimbatore", "Tiruchirappalli", "Chennai"]
+      "similar": ["Coimbatore", "Tiruchirappalli", "Chennai"],
+      "clues": ["Meenakshi", "Temple", "Jigarthanda", "Tamil", "Ancient", "Jasmine"],
+      "hint": "Ancient"
     },
     {
       "word": "Coimbatore",
-      "similar": ["Madurai", "Tiruppur", "Salem"]
+      "similar": ["Madurai", "Tiruppur", "Salem"],
+      "clues": ["Textiles", "Kovai", "Mills", "Tamil", "Isha", "Pumps"],
+      "hint": "Industrious"
     },
     {
       "word": "Visakhapatnam",
-      "similar": ["Vijayawada", "Bhubaneswar", "Chennai"]
+      "similar": ["Vijayawada", "Bhubaneswar", "Chennai"],
+      "clues": ["Vizag", "Port", "Beach", "Navy", "Araku", "Andhra"],
+      "hint": "Coastal"
     },
     {
       "word": "Bhubaneswar",
-      "similar": ["Cuttack", "Konark", "Kolkata"]
+      "similar": ["Cuttack", "Konark", "Kolkata"],
+      "clues": ["Temples", "Odisha", "Lingaraj", "Capital", "Smart", "Konark"],
+      "hint": "Templed"
     },
     {
       "word": "Patna",
-      "similar": ["Gaya", "Ranchi", "Varanasi"]
+      "similar": ["Gaya", "Ranchi", "Varanasi"],
+      "clues": ["Bihar", "Ganga", "Litti", "Golghar", "Ancient", "Pataliputra"],
+      "hint": "Ancient"
     },
     {
       "word": "Ranchi",
-      "similar": ["Jamshedpur", "Patna", "Dhanbad"]
+      "similar": ["Jamshedpur", "Patna", "Dhanbad"],
+      "clues": ["Jharkhand", "Waterfalls", "Dhoni", "Plateau", "Tribal", "Hills"],
+      "hint": "Breezy"
     },
     {
       "word": "Guwahati",
-      "similar": ["Shillong", "Dibrugarh", "Siliguri"]
+      "similar": ["Shillong", "Dibrugarh", "Siliguri"],
+      "clues": ["Assam", "Brahmaputra", "Kamakhya", "Tea", "Northeast", "Gateway"],
+      "hint": "Gateway"
     },
     {
       "word": "Shillong",
-      "similar": ["Guwahati", "Gangtok", "Darjeeling"]
+      "similar": ["Guwahati", "Gangtok", "Darjeeling"],
+      "clues": ["Meghalaya", "Clouds", "Rain", "Rock", "Guitars", "Pines"],
+      "hint": "Cloudy"
     },
     {
       "word": "Darjeeling",
-      "similar": ["Gangtok", "Shimla", "Siliguri"]
+      "similar": ["Gangtok", "Shimla", "Siliguri"],
+      "clues": ["Tea", "Toy", "Train", "Himalayas", "Kanchenjunga", "Hills"],
+      "hint": "Misty"
     },
     {
       "word": "Gangtok",
-      "similar": ["Darjeeling", "Shillong", "Siliguri"]
+      "similar": ["Darjeeling", "Shillong", "Siliguri"],
+      "clues": ["Sikkim", "Monastery", "Himalayas", "Momos", "MG", "Clean"],
+      "hint": "Serene"
     },
     {
       "word": "Bhopal",
-      "similar": ["Indore", "Jabalpur", "Gwalior"]
+      "similar": ["Indore", "Jabalpur", "Gwalior"],
+      "clues": ["Lakes", "Madhya", "Nawabs", "Capital", "Poha", "Upper"],
+      "hint": "Lakeside"
     },
     {
       "word": "Indore",
-      "similar": ["Bhopal", "Ujjain", "Nagpur"]
+      "similar": ["Bhopal", "Ujjain", "Nagpur"],
+      "clues": ["Poha", "Clean", "Sarafa", "Namkeen", "Madhya", "Rajwada"],
+      "hint": "Foodie"
     },
     {
       "word": "Nagpur",
-      "similar": ["Pune", "Indore", "Raipur"]
+      "similar": ["Pune", "Indore", "Raipur"],
+      "clues": ["Oranges", "Zero", "Mile", "Vidarbha", "Tigers", "Hot"],
+      "hint": "Central"
     },
     {
       "word": "Nashik",
-      "similar": ["Pune", "Aurangabad", "Shirdi"]
+      "similar": ["Pune", "Aurangabad", "Shirdi"],
+      "clues": ["Grapes", "Wine", "Kumbh", "Godavari", "Temples", "Vineyards"],
+      "hint": "Fruity"
     },
     {
       "word": "Aurangabad",
-      "similar": ["Nashik", "Pune", "Nagpur"]
+      "similar": ["Nashik", "Pune", "Nagpur"],
+      "clues": ["Ajanta", "Ellora", "Caves", "Bibi", "Maqbara", "Marathwada"],
+      "hint": "Historic"
     },
     {
       "word": "Raipur",
-      "similar": ["Bilaspur", "Nagpur", "Bhopal"]
+      "similar": ["Bilaspur", "Nagpur", "Bhopal"],
+      "clues": ["Chhattisgarh", "Capital", "Steel", "Rice", "Tribal", "Central"],
+      "hint": "Central"
     },
     {
       "word": "Dehradun",
-      "similar": ["Mussoorie", "Haridwar", "Rishikesh"]
+      "similar": ["Mussoorie", "Haridwar", "Rishikesh"],
+      "clues": ["Doon", "Uttarakhand", "Valley", "Schools", "Mussoorie", "Forest"],
+      "hint": "Leafy"
     },
     {
       "word": "Rishikesh",
-      "similar": ["Haridwar", "Dehradun", "Varanasi"]
+      "similar": ["Haridwar", "Dehradun", "Varanasi"],
+      "clues": ["Yoga", "Ganga", "Rafting", "Laxman", "Jhula", "Ashram"],
+      "hint": "Spiritual"
     },
     {
       "word": "Haridwar",
-      "similar": ["Rishikesh", "Varanasi", "Dehradun"]
+      "similar": ["Rishikesh", "Varanasi", "Dehradun"],
+      "clues": ["Ganga", "Aarti", "Kumbh", "Ghats", "Pilgrims", "Holy"],
+      "hint": "Holy"
     },
     {
       "word": "Kanpur",
-      "similar": ["Lucknow", "Prayagraj", "Agra"]
+      "similar": ["Lucknow", "Prayagraj", "Agra"],
+      "clues": ["Leather", "Industrial", "Ganga", "Cotton", "Mills", "Uttar"],
+      "hint": "Industrial"
     },
     {
       "word": "Prayagraj",
-      "similar": ["Varanasi", "Kanpur", "Lucknow"]
+      "similar": ["Varanasi", "Kanpur", "Lucknow"],
+      "clues": ["Sangam", "Kumbh", "Confluence", "Allahabad", "Triveni", "Rivers"],
+      "hint": "Confluence"
     },
     {
       "word": "Mangaluru",
-      "similar": ["Udupi", "Kochi", "Mysuru"]
+      "similar": ["Udupi", "Kochi", "Mysuru"],
+      "clues": ["Coastal", "Ghee", "Roast", "Karnataka", "Port", "Fish"],
+      "hint": "Coastal"
     },
     {
       "word": "Udupi",
-      "similar": ["Mangaluru", "Manipal", "Kochi"]
+      "similar": ["Mangaluru", "Manipal", "Kochi"],
+      "clues": ["Krishna", "Temple", "Masala", "Dosa", "Hotels", "Coastal"],
+      "hint": "Vegetarian"
     },
     {
       "word": "Vijayawada",
-      "similar": ["Visakhapatnam", "Guntur", "Hyderabad"]
+      "similar": ["Visakhapatnam", "Guntur", "Hyderabad"],
+      "clues": ["Krishna", "River", "Kanaka", "Durga", "Andhra", "Bridges"],
+      "hint": "Riverside"
     },
     {
       "word": "Gurugram",
-      "similar": ["Noida", "Delhi", "Faridabad"]
+      "similar": ["Noida", "Delhi", "Faridabad"],
+      "clues": ["Corporate", "Cyber", "Malls", "Haryana", "Towers", "Offices"],
+      "hint": "Corporate"
     },
     {
       "word": "Noida",
-      "similar": ["Gurugram", "Ghaziabad", "Delhi"]
+      "similar": ["Gurugram", "Ghaziabad", "Delhi"],
+      "clues": ["Sector", "Expressway", "Film", "Offices", "Metro", "Uttar"],
+      "hint": "Planned"
     },
     {
       "word": "Ludhiana",
-      "similar": ["Amritsar", "Jalandhar", "Chandigarh"]
+      "similar": ["Amritsar", "Jalandhar", "Chandigarh"],
+      "clues": ["Hosiery", "Punjab", "Cycles", "Woollens", "Industry", "Paneer"],
+      "hint": "Industrious"
     },
     {
       "word": "Jammu",
-      "similar": ["Srinagar", "Pathankot", "Udhampur"]
+      "similar": ["Srinagar", "Pathankot", "Udhampur"],
+      "clues": ["Temples", "Vaishno", "Tawi", "Winter", "Capital", "Dogra"],
+      "hint": "Devout"
     },
     {
       "word": "Dwarka",
-      "similar": ["Somnath", "Porbandar", "Udupi"]
+      "similar": ["Somnath", "Porbandar", "Udupi"],
+      "clues": ["Krishna", "Gujarat", "Temple", "Coast", "Pilgrimage", "Ancient"],
+      "hint": "Legendary"
     },
     {
       "word": "Mussoorie",
-      "similar": ["Shimla", "Nainital", "Dehradun"]
+      "similar": ["Shimla", "Nainital", "Dehradun"],
+      "clues": ["Hills", "Mall", "Queen", "Uttarakhand", "Kempty", "Mist"],
+      "hint": "Misty"
     },
     {
       "word": "Nainital",
-      "similar": ["Mussoorie", "Almora", "Shimla"]
+      "similar": ["Mussoorie", "Almora", "Shimla"],
+      "clues": ["Lake", "Hills", "Boating", "Naina", "Kumaon", "Uttarakhand"],
+      "hint": "Scenic"
     }
   ]
 }

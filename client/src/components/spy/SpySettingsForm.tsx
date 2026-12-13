@@ -4,6 +4,7 @@ import {
   MAX_DISCUSSION_MINUTES,
   maxSpiesFor,
   MIN_DISCUSSION_MINUTES,
+  SPY_CATEGORIES,
   SPY_MAX_SPIES,
   type SpySettings,
 } from "@budget-draft/shared";
@@ -19,15 +20,16 @@ interface SpySettingsFormProps {
   disabled?: boolean;
 }
 
-// The rules, for the pass-and-play setup and the online lobby. There's no
-// category to pick: the word comes from every category, so it's no hint.
+// The rules, for the pass-and-play setup and the online lobby. The host turns
+// word packs on or off here; this is the only place pack names show before a
+// game ends, and nobody is ever told which pack the secret came from.
 export function SpySettingsForm({ settings, onChange, playerCount, mode, disabled = false }: SpySettingsFormProps) {
   const maxSpies = Math.max(1, maxSpiesFor(playerCount));
   const update = (patch: Partial<SpySettings>) => onChange({ ...settings, ...patch });
 
   return (
     <div className="grid gap-6">
-      <p className="text-sm text-mist">The secret word can come from any category, and nobody is told which.</p>
+      <WordPacks settings={settings} onChange={update} disabled={disabled} />
       <Stepper
         label="Spies"
         value={Math.min(settings.spyCount, SPY_MAX_SPIES)}
@@ -97,6 +99,56 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
           )}
         </>
       )}
+    </div>
+  );
+}
+
+function WordPacks({
+  settings,
+  onChange,
+  disabled,
+}: {
+  settings: SpySettings;
+  onChange: (patch: Partial<SpySettings>) => void;
+  disabled: boolean;
+}) {
+  const on = SPY_CATEGORIES.filter((pack) => !settings.excludedPacks.includes(pack.slug));
+  const toggle = (slug: string) => {
+    const excluded = settings.excludedPacks.includes(slug)
+      ? settings.excludedPacks.filter((other) => other !== slug)
+      : [...settings.excludedPacks, slug];
+    // At least one pack stays on.
+    if (excluded.length < SPY_CATEGORIES.length) {
+      onChange({ excludedPacks: excluded });
+    }
+  };
+  return (
+    <div className="grid gap-3">
+      <div className="flex items-baseline justify-between gap-4">
+        <Label>Word packs</Label>
+        <span className="text-xs text-mist">
+          {on.length === SPY_CATEGORIES.length ? "All on" : `${on.length} of ${SPY_CATEGORIES.length} on`}
+        </span>
+      </div>
+      <ul className="flex flex-wrap gap-2" aria-label="Word packs">
+        {SPY_CATEGORIES.map((pack) => {
+          const isOn = !settings.excludedPacks.includes(pack.slug);
+          return (
+            <li key={pack.slug}>
+              <button
+                type="button"
+                aria-pressed={isOn}
+                disabled={disabled || (isOn && on.length === 1)}
+                onClick={() => toggle(pack.slug)}
+                className={`rounded-full px-3 py-1.5 text-sm transition disabled:opacity-60 ${isOn ? "bg-ivory text-ink" : "text-mist ring-1 ring-mist/40 hover:text-ivory"}`}
+              >
+                <span aria-hidden>{pack.emoji}</span> {pack.name}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="text-xs text-mist">The secret word comes from any pack that's on. Nobody is told which one until the game ends.</p>
     </div>
   );
 }

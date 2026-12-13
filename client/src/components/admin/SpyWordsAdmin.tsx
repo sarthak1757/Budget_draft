@@ -131,7 +131,9 @@ function SpyWordsEditor({ slug, onWordsChanged }: { slug: string; onWordsChanged
 
   const needle = filter.trim().toLowerCase();
   const shown =
-    words?.filter((entry) => needle === "" || [entry.word, ...entry.similar].some((word) => word.toLowerCase().includes(needle))) ?? null;
+    words?.filter(
+      (entry) => needle === "" || [entry.word, ...entry.similar, ...entry.clues].some((word) => word.toLowerCase().includes(needle)),
+    ) ?? null;
 
   return (
     <>
@@ -143,12 +145,12 @@ function SpyWordsEditor({ slug, onWordsChanged }: { slug: string; onWordsChanged
         fileName={`spy-${slug}-words.csv`}
         help={
           <>
-            Columns: <span className="font-mono text-ivory">{SPY_WORD_CSV_COLUMNS.join(",")}</span>, with similar words separated by{" "}
-            <span className="font-mono text-ivory">|</span>. Words are matched by name: existing ones get the new similar words, new ones
-            are added.
+            Columns: <span className="font-mono text-ivory">{SPY_WORD_CSV_COLUMNS.join(",")}</span>, with similar words and clue words
+            separated by <span className="font-mono text-ivory">|</span>. Words are matched by name: existing ones get the new similar
+            words, clue words and hint, new ones are added.
           </>
         }
-        placeholder={"word,similar\nMango,Papaya|Peach|Apricot"}
+        placeholder={"word,similar,clues,hint\nMango,Papaya|Peach|Apricot,Alphonso|Summer|Yellow|Pulp|Juicy,Royal"}
         exportCsv={() => adminApi.exportSpyWords(slug)}
         importCsv={(csv) => adminApi.importSpyWords(slug, csv)}
         onImported={() => {

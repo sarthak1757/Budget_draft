@@ -1,20 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { createSeededRandom } from "../../budget-draft/seededRandom";
+import { DEFAULT_SPY_SETTINGS } from "../constants";
 import { castSpyVote, createSpyGame, getCurrentClueGiver, submitClue } from "../engine";
 import type { SpyGameState, SpyWordEntry } from "../types";
 import { toSpyPrivateView, toSpyPublicState } from "../views";
 
 const WORDS: SpyWordEntry[] = [
-  { word: "Mango", categorySlug: "fruits", similar: ["Papaya", "Peach", "Apricot"] },
-  { word: "Banana", categorySlug: "fruits", similar: ["Plantain", "Papaya", "Fig"] },
-  { word: "Apple", categorySlug: "fruits", similar: ["Pear", "Guava", "Quince"] },
-  { word: "Grapes", categorySlug: "fruits", similar: ["Berries", "Cherry", "Olive"] },
+  { word: "Mango", categorySlug: "fruits", similar: ["Papaya", "Peach", "Apricot"], clues: [], hint: null },
+  { word: "Banana", categorySlug: "fruits", similar: ["Plantain", "Papaya", "Fig"], clues: [], hint: null },
+  { word: "Apple", categorySlug: "fruits", similar: ["Pear", "Guava", "Quince"], clues: [], hint: null },
+  { word: "Grapes", categorySlug: "fruits", similar: ["Berries", "Cherry", "Olive"], clues: [], hint: null },
 ];
 
 function game(undercover: boolean): SpyGameState {
   return createSpyGame({
     players: ["a", "b", "c", "d", "e", "f"].map((id) => ({ id, name: id.toUpperCase(), avatar: "cat" as const })),
-    settings: { spyCount: 2, undercover, cluesPerVote: 1, clueSeconds: 30, discussionMinutes: null },
+    settings: { ...DEFAULT_SPY_SETTINGS, spyCount: 2, undercover },
     words: WORDS,
     clocks: null,
     now: 0,

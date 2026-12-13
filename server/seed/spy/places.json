@@ -3,231 +3,345 @@
   "words": [
     {
       "word": "Beach",
-      "similar": ["Island", "Coast", "Lake"]
+      "similar": ["Island", "Coast", "Lake"],
+      "clues": ["Sand", "Waves", "Sunscreen", "Shells", "Tide", "Umbrella"],
+      "hint": "Sunny"
     },
     {
       "word": "Hospital",
-      "similar": ["Clinic", "Nursing Home", "Pharmacy"]
+      "similar": ["Clinic", "Nursing Home", "Pharmacy"],
+      "clues": ["Doctor", "Ward", "Ambulance", "Nurse", "Surgery", "Beds"],
+      "hint": "Healing"
     },
     {
       "word": "School",
-      "similar": ["College", "University", "Library"]
+      "similar": ["College", "University", "Library"],
+      "clues": ["Teacher", "Classroom", "Exam", "Uniform", "Recess", "Students"],
+      "hint": "Learning"
     },
     {
       "word": "Library",
-      "similar": ["Bookstore", "School", "Museum"]
+      "similar": ["Bookstore", "School", "Museum"],
+      "clues": ["Books", "Quiet", "Shelves", "Borrow", "Reading", "Silence"],
+      "hint": "Quiet"
     },
     {
       "word": "Museum",
-      "similar": ["Art Gallery", "Library", "Zoo"]
+      "similar": ["Art Gallery", "Library", "Zoo"],
+      "clues": ["Exhibit", "History", "Artifacts", "Gallery", "Statue", "Ancient"],
+      "hint": "Curated"
     },
     {
       "word": "Zoo",
-      "similar": ["Safari", "Aquarium", "Farm"]
+      "similar": ["Safari", "Aquarium", "Farm"],
+      "clues": ["Cages", "Zebras", "Keeper", "Enclosure", "Safari", "Visit"],
+      "hint": "Wild"
     },
     {
       "word": "Airport",
-      "similar": ["Railway Station", "Bus Stand", "Harbour"]
+      "similar": ["Railway Station", "Bus Stand", "Harbour"],
+      "clues": ["Flight", "Terminal", "Runway", "Boarding", "Luggage", "Security"],
+      "hint": "Departure"
     },
     {
       "word": "Railway Station",
-      "similar": ["Airport", "Bus Stand", "Metro Station"]
+      "similar": ["Airport", "Bus Stand", "Metro Station"],
+      "clues": ["Platform", "Train", "Ticket", "Coolie", "Tracks", "Announcement"],
+      "hint": "Bustling"
     },
     {
       "word": "Cinema Hall",
-      "similar": ["Theatre", "Auditorium", "Drive-in"]
+      "similar": ["Theatre", "Auditorium", "Drive-in"],
+      "clues": ["Screen", "Popcorn", "Tickets", "Seats", "Dark", "Interval"],
+      "hint": "Dark"
     },
     {
       "word": "Restaurant",
-      "similar": ["Cafe", "Dhaba", "Canteen"]
+      "similar": ["Cafe", "Dhaba", "Canteen"],
+      "clues": ["Menu", "Waiter", "Table", "Chef", "Bill", "Dinner"],
+      "hint": "Dining"
     },
     {
       "word": "Cafe",
-      "similar": ["Restaurant", "Bakery", "Tea Stall"]
+      "similar": ["Restaurant", "Bakery", "Tea Stall"],
+      "clues": ["Coffee", "Latte", "Barista", "Cozy", "Pastry", "Wifi"],
+      "hint": "Cozy"
     },
     {
       "word": "Bank",
-      "similar": ["ATM", "Post Office", "Office"]
+      "similar": ["ATM", "Post Office", "Office"],
+      "clues": ["Money", "Vault", "Loan", "Cashier", "Deposit", "Cheque"],
+      "hint": "Secure"
     },
     {
       "word": "Post Office",
-      "similar": ["Bank", "Courier Office", "Office"]
+      "similar": ["Bank", "Courier Office", "Office"],
+      "clues": ["Letters", "Stamps", "Parcel", "Postman", "Mail", "Pincode"],
+      "hint": "Slow"
     },
     {
       "word": "Temple",
-      "similar": ["Church", "Mosque", "Gurudwara"]
+      "similar": ["Church", "Mosque", "Gurudwara"],
+      "clues": ["Prayer", "Bell", "Idol", "Priest", "Prasad", "Diya"],
+      "hint": "Sacred"
     },
     {
       "word": "Church",
-      "similar": ["Temple", "Mosque", "Cathedral"]
+      "similar": ["Temple", "Mosque", "Cathedral"],
+      "clues": ["Prayer", "Cross", "Priest", "Choir", "Sunday", "Mass"],
+      "hint": "Holy"
     },
     {
       "word": "Park",
-      "similar": ["Garden", "Playground", "Forest"]
+      "similar": ["Garden", "Playground", "Forest"],
+      "clues": ["Bench", "Swings", "Grass", "Jogging", "Trees", "Picnic"],
+      "hint": "Green"
     },
     {
       "word": "Garden",
-      "similar": ["Park", "Farm", "Greenhouse"]
+      "similar": ["Park", "Farm", "Greenhouse"],
+      "clues": ["Flowers", "Plants", "Soil", "Hose", "Roses", "Butterflies"],
+      "hint": "Blooming"
     },
     {
       "word": "Gym",
-      "similar": ["Stadium", "Yoga Studio", "Swimming Pool"]
+      "similar": ["Stadium", "Yoga Studio", "Swimming Pool"],
+      "clues": ["Weights", "Treadmill", "Workout", "Trainer", "Sweat", "Muscles"],
+      "hint": "Sweaty"
     },
     {
       "word": "Swimming Pool",
-      "similar": ["Beach", "Water Park", "Gym"]
+      "similar": ["Beach", "Water Park", "Gym"],
+      "clues": ["Water", "Lanes", "Diving", "Chlorine", "Lifeguard", "Splash"],
+      "hint": "Splashy"
     },
     {
       "word": "Stadium",
-      "similar": ["Arena", "Playground", "Gym"]
+      "similar": ["Arena", "Playground", "Gym"],
+      "clues": ["Crowd", "Match", "Seats", "Floodlights", "Cheer", "Pitch"],
+      "hint": "Roaring"
     },
     {
       "word": "Mall",
-      "similar": ["Market", "Supermarket", "Bazaar"]
+      "similar": ["Market", "Supermarket", "Bazaar"],
+      "clues": ["Shopping", "Escalator", "Stores", "Foodcourt", "Sale", "Cinema"],
+      "hint": "Busy"
     },
     {
       "word": "Supermarket",
-      "similar": ["Grocery Store", "Mall", "Market"]
+      "similar": ["Grocery Store", "Mall", "Market"],
+      "clues": ["Groceries", "Trolley", "Aisles", "Checkout", "Shelves", "Discount"],
+      "hint": "Stocked"
     },
     {
       "word": "Hotel",
-      "similar": ["Motel", "Resort", "Hostel"]
+      "similar": ["Motel", "Resort", "Hostel"],
+      "clues": ["Room", "Reception", "Checkin", "Stay", "Lobby", "Suite"],
+      "hint": "Comfy"
     },
     {
       "word": "Hostel",
-      "similar": ["Hotel", "Dormitory", "Guest House"]
+      "similar": ["Hotel", "Dormitory", "Guest House"],
+      "clues": ["Dorm", "Bunk", "Students", "Mess", "Backpacker", "Roommates"],
+      "hint": "Cheap"
     },
     {
       "word": "Office",
-      "similar": ["Bank", "Co-working Space", "Factory"]
+      "similar": ["Bank", "Co-working Space", "Factory"],
+      "clues": ["Desk", "Meeting", "Boss", "Computer", "Cubicle", "Deadline"],
+      "hint": "Busy"
     },
     {
       "word": "Factory",
-      "similar": ["Warehouse", "Workshop", "Office"]
+      "similar": ["Warehouse", "Workshop", "Office"],
+      "clues": ["Machines", "Workers", "Assembly", "Production", "Smoke", "Shift"],
+      "hint": "Industrial"
     },
     {
       "word": "Farm",
-      "similar": ["Garden", "Ranch", "Barn"]
+      "similar": ["Garden", "Ranch", "Barn"],
+      "clues": ["Crops", "Tractor", "Barn", "Harvest", "Cattle", "Fields"],
+      "hint": "Rural"
     },
     {
       "word": "Forest",
-      "similar": ["Jungle", "Park", "Mountain"]
+      "similar": ["Jungle", "Park", "Mountain"],
+      "clues": ["Trees", "Wildlife", "Jungle", "Leaves", "Dense", "Trail"],
+      "hint": "Wild"
     },
     {
       "word": "Mountain",
-      "similar": ["Hill", "Volcano", "Cliff"]
+      "similar": ["Hill", "Volcano", "Cliff"],
+      "clues": ["Peak", "Climb", "Snow", "Summit", "Altitude", "Trek"],
+      "hint": "Tall"
     },
     {
       "word": "Desert",
-      "similar": ["Beach", "Savanna", "Canyon"]
+      "similar": ["Beach", "Savanna", "Canyon"],
+      "clues": ["Sand", "Dunes", "Camel", "Hot", "Cactus", "Oasis"],
+      "hint": "Dry"
     },
     {
       "word": "Island",
-      "similar": ["Beach", "Peninsula", "Lagoon"]
+      "similar": ["Beach", "Peninsula", "Lagoon"],
+      "clues": ["Ocean", "Surrounded", "Palm", "Remote", "Beach", "Boat"],
+      "hint": "Isolated"
     },
     {
       "word": "Waterfall",
-      "similar": ["River", "Lake", "Fountain"]
+      "similar": ["River", "Lake", "Fountain"],
+      "clues": ["Cascade", "Cliff", "Splash", "Mist", "Rocks", "Plunge"],
+      "hint": "Roaring"
     },
     {
       "word": "Lake",
-      "similar": ["Pond", "River", "Reservoir"]
+      "similar": ["Pond", "River", "Reservoir"],
+      "clues": ["Water", "Boating", "Calm", "Shore", "Fishing", "Reflection"],
+      "hint": "Still"
     },
     {
       "word": "River",
-      "similar": ["Lake", "Canal", "Stream"]
+      "similar": ["Lake", "Canal", "Stream"],
+      "clues": ["Flow", "Banks", "Bridge", "Current", "Delta", "Ganga"],
+      "hint": "Flowing"
     },
     {
       "word": "Cave",
-      "similar": ["Tunnel", "Mine", "Cliff"]
+      "similar": ["Tunnel", "Mine", "Cliff"],
+      "clues": ["Dark", "Rocks", "Stalactite", "Echo", "Bats", "Underground"],
+      "hint": "Hidden"
     },
     {
       "word": "Police Station",
-      "similar": ["Court", "Jail", "Fire Station"]
+      "similar": ["Court", "Jail", "Fire Station"],
+      "clues": ["Cops", "Complaint", "Cell", "Uniform", "Arrest", "Siren"],
+      "hint": "Lawful"
     },
     {
       "word": "Fire Station",
-      "similar": ["Police Station", "Hospital", "Garage"]
+      "similar": ["Police Station", "Hospital", "Garage"],
+      "clues": ["Firefighters", "Siren", "Hose", "Truck", "Alarm", "Pole"],
+      "hint": "Ready"
     },
     {
       "word": "Court",
-      "similar": ["Police Station", "Parliament", "Office"]
+      "similar": ["Police Station", "Parliament", "Office"],
+      "clues": ["Judge", "Lawyer", "Verdict", "Trial", "Witness", "Gavel"],
+      "hint": "Justice"
     },
     {
       "word": "Jail",
-      "similar": ["Police Station", "Court", "Fort"]
+      "similar": ["Police Station", "Court", "Fort"],
+      "clues": ["Bars", "Prisoner", "Cell", "Guard", "Escape", "Sentence"],
+      "hint": "Locked"
     },
     {
       "word": "Fort",
-      "similar": ["Palace", "Castle", "Jail"]
+      "similar": ["Palace", "Castle", "Jail"],
+      "clues": ["Walls", "Cannon", "Ramparts", "Rajasthan", "Siege", "Gates"],
+      "hint": "Mighty"
     },
     {
       "word": "Palace",
-      "similar": ["Fort", "Castle", "Mansion"]
+      "similar": ["Fort", "Castle", "Mansion"],
+      "clues": ["King", "Royal", "Throne", "Chandelier", "Grand", "Courtyard"],
+      "hint": "Royal"
     },
     {
       "word": "Castle",
-      "similar": ["Fort", "Palace", "Tower"]
+      "similar": ["Fort", "Palace", "Tower"],
+      "clues": ["Towers", "Knights", "Moat", "Drawbridge", "Medieval", "Turrets"],
+      "hint": "Medieval"
     },
     {
       "word": "Lighthouse",
-      "similar": ["Tower", "Harbour", "Beach"]
+      "similar": ["Tower", "Harbour", "Beach"],
+      "clues": ["Beam", "Coast", "Ships", "Tower", "Night", "Keeper"],
+      "hint": "Guiding"
     },
     {
       "word": "Harbour",
-      "similar": ["Port", "Dock", "Marina"]
+      "similar": ["Port", "Dock", "Marina"],
+      "clues": ["Ships", "Docks", "Port", "Anchor", "Cargo", "Sailors"],
+      "hint": "Sheltered"
     },
     {
       "word": "Bus Stop",
-      "similar": ["Railway Station", "Metro Station", "Taxi Stand"]
+      "similar": ["Railway Station", "Metro Station", "Taxi Stand"],
+      "clues": ["Waiting", "Shelter", "Queue", "Route", "Timetable", "Roadside"],
+      "hint": "Waiting"
     },
     {
       "word": "Petrol Pump",
-      "similar": ["Garage", "Car Wash", "Charging Station"]
+      "similar": ["Garage", "Car Wash", "Charging Station"],
+      "clues": ["Fuel", "Diesel", "Nozzle", "Tank", "Attendant", "Litre"],
+      "hint": "Refuel"
     },
     {
       "word": "Hair Salon",
-      "similar": ["Spa", "Barber Shop", "Beauty Parlour"]
+      "similar": ["Spa", "Barber Shop", "Beauty Parlour"],
+      "clues": ["Haircut", "Mirror", "Scissors", "Stylist", "Shampoo", "Blowdry"],
+      "hint": "Stylish"
     },
     {
       "word": "Spa",
-      "similar": ["Hair Salon", "Gym", "Resort"]
+      "similar": ["Hair Salon", "Gym", "Resort"],
+      "clues": ["Massage", "Relax", "Steam", "Aroma", "Facial", "Sauna"],
+      "hint": "Relaxing"
     },
     {
       "word": "Bakery",
-      "similar": ["Cafe", "Sweet Shop", "Restaurant"]
+      "similar": ["Cafe", "Sweet Shop", "Restaurant"],
+      "clues": ["Bread", "Oven", "Cakes", "Pastries", "Flour", "Aroma"],
+      "hint": "Warm"
     },
     {
       "word": "Pharmacy",
-      "similar": ["Hospital", "Clinic", "Grocery Store"]
+      "similar": ["Hospital", "Clinic", "Grocery Store"],
+      "clues": ["Medicine", "Prescription", "Chemist", "Tablets", "Counter", "Syrup"],
+      "hint": "Healing"
     },
     {
       "word": "Circus",
-      "similar": ["Carnival", "Theatre", "Zoo"]
+      "similar": ["Carnival", "Theatre", "Zoo"],
+      "clues": ["Clown", "Tent", "Trapeze", "Ringmaster", "Juggler", "Acrobats"],
+      "hint": "Colourful"
     },
     {
       "word": "Amusement Park",
-      "similar": ["Water Park", "Carnival", "Zoo"]
+      "similar": ["Water Park", "Carnival", "Zoo"],
+      "clues": ["Rides", "Rollercoaster", "Tickets", "Thrill", "Ferris", "Fun"],
+      "hint": "Thrilling"
     },
     {
       "word": "Aquarium",
-      "similar": ["Zoo", "Museum", "Swimming Pool"]
+      "similar": ["Zoo", "Museum", "Swimming Pool"],
+      "clues": ["Fish", "Tanks", "Glass", "Shark", "Coral", "Underwater"],
+      "hint": "Blue"
     },
     {
       "word": "Classroom",
-      "similar": ["Library", "Laboratory", "Staff Room"]
+      "similar": ["Library", "Laboratory", "Staff Room"],
+      "clues": ["Desks", "Blackboard", "Teacher", "Students", "Lesson", "Attendance"],
+      "hint": "Learning"
     },
     {
       "word": "Kitchen",
-      "similar": ["Restaurant", "Bakery", "Canteen"]
+      "similar": ["Restaurant", "Bakery", "Canteen"],
+      "clues": ["Stove", "Cooking", "Utensils", "Sink", "Recipe", "Chef"],
+      "hint": "Homely"
     },
     {
       "word": "Space Station",
-      "similar": ["Rocket", "Observatory", "Airport"]
+      "similar": ["Rocket", "Observatory", "Airport"],
+      "clues": ["Orbit", "Astronaut", "Zero", "Gravity", "Earth", "Modules"],
+      "hint": "Floating"
     },
     {
       "word": "Market",
-      "similar": ["Bazaar", "Mall", "Supermarket"]
+      "similar": ["Bazaar", "Mall", "Supermarket"],
+      "clues": ["Vendors", "Bargain", "Stalls", "Vegetables", "Crowd", "Haggle"],
+      "hint": "Noisy"
     }
   ]
 }

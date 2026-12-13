@@ -40,9 +40,7 @@ export function loadAllSpySeedFiles(dir: string = SPY_SEED_DIR): SeedSpyCategory
 export async function seedSpyWords(categories: SeedSpyCategory[]): Promise<{ words: number }> {
   await SpyWordModel.syncIndexes();
   await SpyWordModel.deleteMany({});
-  const docs = categories.flatMap((category) =>
-    category.words.map((entry) => ({ word: entry.word, similar: entry.similar, categorySlug: category.slug })),
-  );
+  const docs = categories.flatMap((category) => category.words.map((entry) => ({ ...entry, categorySlug: category.slug })));
   await SpyWordModel.insertMany(docs);
   return { words: docs.length };
 }

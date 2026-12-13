@@ -1,4 +1,4 @@
-import { setPlayerConnected, setSpyPlayerConnected, type GameState, type SpySettings } from "@budget-draft/shared";
+import { normalizeSpySettings, setPlayerConnected, setSpyPlayerConnected, type GameState, type SpySettings } from "@budget-draft/shared";
 import { bumpChatIds, type Room } from "./room";
 
 // Live rooms survive a server restart (a deploy, or Render waking up):
@@ -30,10 +30,19 @@ export function serializeRoom(room: Room): string {
 // with the old process), the clocks restart with a grace period, and the host
 // keeps the role for that long so they can get back first.
 // Spy settings saved before the category was dropped still carry one; it must
-// not reach players in the lobby snapshot.
-function withoutCategory(settings: SpySettings): SpySettings {
+// not reach players in the lobby snapshot. Settings saved before newer rules
+// existed get those rules' defaults (off), so the game plays as it did.
+function reviveSpySettings(settings: SpySettings): SpySettings {
   const { categorySlug: _old, ...rest } = settings as SpySettings & { categorySlug?: string };
-  return rest;
+  return normalizeSpySettings(rest);
+}
+
+function reviveSpy(spy: NonNullable<Room["spy"]>): NonNullable<Room["spy"]> {
+  return {
+    ...spy,
+    settings: reviveSpySettings(spy.settings),
+    game: spy.game === null ? null : { ...spy.game, settings: reviveSpySettings(spy.game.settings) },
+  };
 }
 
 export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_GRACE_MS): Room {
@@ -46,7 +55,7 @@ export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_
   const room: Room = {
     ...saved,
     gameType: saved.gameType ?? "budget-draft",
-    spy: saved.spy ? { ...saved.spy, settings: withoutCategory(saved.spy.settings) } : null,
+    spy: saved.spy ? reviveSpy(saved.spy) : null,
     kickedIds: new Set(saved.kickedIds),
   };
   for (const player of room.players) {

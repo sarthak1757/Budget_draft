@@ -1,0 +1,329 @@
+{
+  "slug": "tech",
+  "words": [
+    {
+      "word": "Wi-Fi",
+      "similar": ["Bluetooth", "Hotspot", "Router"],
+      "clues": ["Internet", "Wireless", "Password", "Signal", "Bars", "Router"],
+      "hint": "Invisible"
+    },
+    {
+      "word": "Bluetooth",
+      "similar": ["Wi-Fi", "NFC", "Infrared"],
+      "clues": ["Wireless", "Pairing", "Earbuds", "Speaker", "Blue", "Connect"],
+      "hint": "Pairing"
+    },
+    {
+      "word": "Cloud",
+      "similar": ["Server", "Hard Drive", "Database"],
+      "clues": ["Storage", "Upload", "Backup", "Online", "Sync", "Data"],
+      "hint": "Fluffy"
+    },
+    {
+      "word": "Robot",
+      "similar": ["Android", "Cyborg", "Drone"],
+      "clues": ["Machine", "Metal", "Automation", "Arms", "Beep", "AI"],
+      "hint": "Mechanical"
+    },
+    {
+      "word": "Computer Virus",
+      "similar": ["Malware", "Spam", "Bug"],
+      "clues": ["Infection", "Antivirus", "Hacker", "Malware", "Spread", "Crash"],
+      "hint": "Contagious"
+    },
+    {
+      "word": "Password",
+      "similar": ["PIN", "OTP", "Captcha"],
+      "clues": ["Secret", "Login", "Characters", "Forgot", "Security", "Lock"],
+      "hint": "Secret"
+    },
+    {
+      "word": "Emoji",
+      "similar": ["Sticker", "GIF", "Meme"],
+      "clues": ["Smiley", "Faces", "Chat", "Heart", "Icons", "Expressions"],
+      "hint": "Expressive"
+    },
+    {
+      "word": "Hashtag",
+      "similar": ["Mention", "Trend", "Caption"],
+      "clues": ["Trending", "Social", "Pound", "Tag", "Viral", "Twitter"],
+      "hint": "Trendy"
+    },
+    {
+      "word": "Selfie",
+      "similar": ["Photo", "Portrait", "Snapshot"],
+      "clues": ["Camera", "Front", "Pose", "Stick", "Filter", "Smile"],
+      "hint": "Vain"
+    },
+    {
+      "word": "Smartwatch",
+      "similar": ["Fitness Band", "Smartphone", "Earbuds"],
+      "clues": ["Wrist", "Steps", "Heart", "Notifications", "Fitness", "Strap"],
+      "hint": "Wearable"
+    },
+    {
+      "word": "Router",
+      "similar": ["Modem", "Wi-Fi", "Switch"],
+      "clues": ["Internet", "Antenna", "Lights", "Signal", "Network", "Reset"],
+      "hint": "Blinking"
+    },
+    {
+      "word": "USB",
+      "similar": ["HDMI", "Bluetooth", "Charger"],
+      "clues": ["Port", "Plug", "Cable", "Stick", "Transfer", "Flash"],
+      "hint": "Universal"
+    },
+    {
+      "word": "Keyboard",
+      "similar": ["Mouse", "Touchpad", "Typewriter"],
+      "clues": ["Keys", "Typing", "QWERTY", "Space", "Enter", "Shortcuts"],
+      "hint": "Clicky"
+    },
+    {
+      "word": "Computer Mouse",
+      "similar": ["Keyboard", "Touchpad", "Trackball"],
+      "clues": ["Click", "Scroll", "Cursor", "Pointer", "Pad", "Wheel"],
+      "hint": "Clicky"
+    },
+    {
+      "word": "Printer",
+      "similar": ["Scanner", "Photocopier", "Fax"],
+      "clues": ["Paper", "Ink", "Cartridge", "Print", "Jam", "Pages"],
+      "hint": "Jammed"
+    },
+    {
+      "word": "Charger",
+      "similar": ["Power Bank", "Cable", "Adapter"],
+      "clues": ["Plug", "Battery", "Socket", "Cable", "Fast", "Wire"],
+      "hint": "Essential"
+    },
+    {
+      "word": "Battery",
+      "similar": ["Power Bank", "Charger", "Cell"],
+      "clues": ["Charge", "Power", "Percent", "Low", "Drain", "Lithium"],
+      "hint": "Draining"
+    },
+    {
+      "word": "Algorithm",
+      "similar": ["Code", "Formula", "Recipe"],
+      "clues": ["Steps", "Logic", "Feed", "Instructions", "Sorting", "Computer"],
+      "hint": "Logical"
+    },
+    {
+      "word": "Artificial Intelligence",
+      "similar": ["Machine Learning", "Robot", "Chatbot"],
+      "clues": ["Smart", "Learning", "Neural", "Data", "Future", "Bots"],
+      "hint": "Smart"
+    },
+    {
+      "word": "Chatbot",
+      "similar": ["Virtual Assistant", "Artificial Intelligence", "Siri"],
+      "clues": ["Conversation", "Answers", "Help", "Bot", "Typing", "Support"],
+      "hint": "Chatty"
+    },
+    {
+      "word": "Blockchain",
+      "similar": ["Bitcoin", "Database", "Ledger"],
+      "clues": ["Crypto", "Ledger", "Blocks", "Chain", "Decentralised", "Mining"],
+      "hint": "Decentralised"
+    },
+    {
+      "word": "Bitcoin",
+      "similar": ["Ethereum", "Dogecoin", "Blockchain"],
+      "clues": ["Crypto", "Mining", "Wallet", "Satoshi", "Coin", "Volatile"],
+      "hint": "Volatile"
+    },
+    {
+      "word": "Hacker",
+      "similar": ["Programmer", "Coder", "Cracker"],
+      "clues": ["Hoodie", "Breach", "Code", "Dark", "Terminal", "Attack"],
+      "hint": "Shadowy"
+    },
+    {
+      "word": "Firewall",
+      "similar": ["Antivirus", "Password", "VPN"],
+      "clues": ["Security", "Block", "Network", "Protection", "Wall", "Traffic"],
+      "hint": "Protective"
+    },
+    {
+      "word": "Website",
+      "similar": ["App", "Blog", "Webpage"],
+      "clues": ["Internet", "Browser", "Domain", "Homepage", "Link", "Online"],
+      "hint": "Online"
+    },
+    {
+      "word": "Email",
+      "similar": ["Letter", "Message", "Chat"],
+      "clues": ["Inbox", "Spam", "Subject", "Send", "Attachment", "Gmail"],
+      "hint": "Formal"
+    },
+    {
+      "word": "Spam",
+      "similar": ["Junk", "Scam", "Phishing"],
+      "clues": ["Junk", "Inbox", "Unwanted", "Ads", "Filter", "Delete"],
+      "hint": "Annoying"
+    },
+    {
+      "word": "Server",
+      "similar": ["Database", "Cloud", "Data Centre"],
+      "clues": ["Host", "Rack", "Uptime", "Backend", "Network", "Down"],
+      "hint": "Backstage"
+    },
+    {
+      "word": "Database",
+      "similar": ["Spreadsheet", "Server", "Cloud"],
+      "clues": ["Tables", "Records", "Query", "Data", "SQL", "Rows"],
+      "hint": "Organised"
+    },
+    {
+      "word": "Pixel",
+      "similar": ["Dot", "Bit", "Resolution"],
+      "clues": ["Screen", "Tiny", "Square", "Resolution", "Image", "Colour"],
+      "hint": "Tiny"
+    },
+    {
+      "word": "Touchscreen",
+      "similar": ["Keypad", "Trackpad", "Stylus"],
+      "clues": ["Swipe", "Tap", "Finger", "Glass", "Pinch", "Screen"],
+      "hint": "Responsive"
+    },
+    {
+      "word": "Hard Drive",
+      "similar": ["Pen Drive", "Cloud", "Memory Card"],
+      "clues": ["Storage", "Data", "Disk", "Gigabytes", "Files", "Backup"],
+      "hint": "Spacious"
+    },
+    {
+      "word": "Pen Drive",
+      "similar": ["Hard Drive", "Memory Card", "CD"],
+      "clues": ["USB", "Storage", "Portable", "Files", "Plug", "Stick"],
+      "hint": "Portable"
+    },
+    {
+      "word": "Webcam",
+      "similar": ["Camera", "Microphone", "Selfie"],
+      "clues": ["Video", "Call", "Zoom", "Laptop", "Lens", "Meeting"],
+      "hint": "Watching"
+    },
+    {
+      "word": "Virtual Reality",
+      "similar": ["Augmented Reality", "Metaverse", "Hologram"],
+      "clues": ["Headset", "Immersive", "Goggles", "Simulation", "Oculus", "Metaverse"],
+      "hint": "Immersive"
+    },
+    {
+      "word": "3D Printer",
+      "similar": ["Printer", "Laser Cutter", "CNC Machine"],
+      "clues": ["Layers", "Plastic", "Model", "Filament", "Prototype", "Print"],
+      "hint": "Layered"
+    },
+    {
+      "word": "GPS",
+      "similar": ["Map", "Compass", "Satnav"],
+      "clues": ["Location", "Navigation", "Satellite", "Directions", "Route", "Tracking"],
+      "hint": "Guiding"
+    },
+    {
+      "word": "QR Code",
+      "similar": ["Barcode", "UPI", "NFC"],
+      "clues": ["Scan", "Square", "Payment", "Camera", "Pattern", "Link"],
+      "hint": "Scannable"
+    },
+    {
+      "word": "Satellite",
+      "similar": ["Rocket", "Space Station", "Moon"],
+      "clues": ["Orbit", "Space", "Signal", "Dish", "GPS", "ISRO"],
+      "hint": "Orbiting"
+    },
+    {
+      "word": "Processor",
+      "similar": ["Motherboard", "RAM", "Graphics Card"],
+      "clues": ["Chip", "Cores", "Speed", "CPU", "Silicon", "Intel"],
+      "hint": "Brainy"
+    },
+    {
+      "word": "Motherboard",
+      "similar": ["Processor", "RAM", "Circuit Board"],
+      "clues": ["Circuit", "Chip", "Slots", "Board", "Components", "Green"],
+      "hint": "Central"
+    },
+    {
+      "word": "Download",
+      "similar": ["Upload", "Stream", "Install"],
+      "clues": ["Progress", "Bar", "Files", "Speed", "Arrow", "Save"],
+      "hint": "Patient"
+    },
+    {
+      "word": "Software Update",
+      "similar": ["Patch", "Upgrade", "Reboot"],
+      "clues": ["Install", "Version", "Restart", "Bugs", "Notification", "New"],
+      "hint": "Pending"
+    },
+    {
+      "word": "Screenshot",
+      "similar": ["Screen Recording", "Photo", "Snip"],
+      "clues": ["Capture", "Screen", "Image", "Proof", "Buttons", "Crop"],
+      "hint": "Proof"
+    },
+    {
+      "word": "Podcast",
+      "similar": ["Radio", "Audiobook", "Talk Show"],
+      "clues": ["Episodes", "Listen", "Hosts", "Audio", "Spotify", "Interview"],
+      "hint": "Talky"
+    },
+    {
+      "word": "Livestream",
+      "similar": ["Broadcast", "Webinar", "Video Call"],
+      "clues": ["Live", "Chat", "Viewers", "Twitch", "Streamer", "Realtime"],
+      "hint": "Live"
+    },
+    {
+      "word": "Meme",
+      "similar": ["GIF", "Emoji", "Joke"],
+      "clues": ["Funny", "Viral", "Template", "Caption", "Internet", "Image"],
+      "hint": "Viral"
+    },
+    {
+      "word": "Captcha",
+      "similar": ["Password", "OTP", "Puzzle"],
+      "clues": ["Robot", "Verify", "Traffic", "Lights", "Squares", "Human"],
+      "hint": "Annoying"
+    },
+    {
+      "word": "Earbuds",
+      "similar": ["Headphones", "Speaker", "Hearing Aid"],
+      "clues": ["Wireless", "Ears", "Case", "Pairing", "Tiny", "Pods"],
+      "hint": "Tiny"
+    },
+    {
+      "word": "Power Bank",
+      "similar": ["Charger", "Battery", "Generator"],
+      "clues": ["Charge", "Portable", "Phone", "Battery", "Mah", "Travel"],
+      "hint": "Lifesaver"
+    },
+    {
+      "word": "Smartphone",
+      "similar": ["Tablet", "Smartwatch", "Feature Phone"],
+      "clues": ["Apps", "Touch", "Screen", "Calls", "Camera", "Android"],
+      "hint": "Constant"
+    },
+    {
+      "word": "Laptop Stand",
+      "similar": ["Monitor Arm", "Tablet Stand", "Desk"],
+      "clues": ["Desk", "Height", "Ergonomic", "Metal", "Neck", "Tilt"],
+      "hint": "Elevated"
+    },
+    {
+      "word": "Video Call",
+      "similar": ["Phone Call", "Livestream", "Webinar"],
+      "clues": ["Zoom", "Camera", "Meeting", "Mute", "Screen", "Faces"],
+      "hint": "Remote"
+    },
+    {
+      "word": "Hologram",
+      "similar": ["Virtual Reality", "Projection", "Mirage"],
+      "clues": ["Laser", "Three", "Dimensional", "Light", "Futuristic", "Floating"],
+      "hint": "Futuristic"
+    }
+  ]
+}

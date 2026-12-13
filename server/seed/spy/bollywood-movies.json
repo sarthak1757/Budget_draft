@@ -3,263 +3,393 @@
   "words": [
     {
       "word": "Sholay",
-      "similar": ["Deewaar", "Don", "Zanjeer"]
+      "similar": ["Deewaar", "Don", "Zanjeer"],
+      "clues": ["Gabbar", "Jai", "Veeru", "Basanti", "Thakur", "Ramgarh"],
+      "hint": "Legendary"
     },
     {
       "word": "Deewaar",
-      "similar": ["Sholay", "Zanjeer", "Trishul"]
+      "similar": ["Sholay", "Zanjeer", "Trishul"],
+      "clues": ["Bachchan", "Mother", "Brothers", "Smuggler", "Police", "Angry"],
+      "hint": "Intense"
     },
     {
       "word": "Don",
-      "similar": ["Sholay", "Agneepath", "Zanjeer"]
+      "similar": ["Sholay", "Agneepath", "Zanjeer"],
+      "clues": ["Bachchan", "Gangster", "Double", "Khaike", "Paan", "Remake"],
+      "hint": "Slick"
     },
     {
       "word": "Zanjeer",
-      "similar": ["Deewaar", "Don", "Sholay"]
+      "similar": ["Deewaar", "Don", "Sholay"],
+      "clues": ["Bachchan", "Inspector", "Angry", "Pran", "Revenge", "Seventies"],
+      "hint": "Angry"
     },
     {
       "word": "Dilwale Dulhania Le Jayenge",
-      "similar": ["Kuch Kuch Hota Hai", "Kabhi Khushi Kabhie Gham", "Dil To Pagal Hai"]
+      "similar": ["Kuch Kuch Hota Hai", "Kabhi Khushi Kabhie Gham", "Dil To Pagal Hai"],
+      "clues": ["Raj", "Simran", "Mustard", "Train", "Europe", "Palat"],
+      "hint": "Romantic"
     },
     {
       "word": "Kuch Kuch Hota Hai",
-      "similar": ["Dilwale Dulhania Le Jayenge", "Kabhi Khushi Kabhie Gham", "Kal Ho Naa Ho"]
+      "similar": ["Dilwale Dulhania Le Jayenge", "Kabhi Khushi Kabhie Gham", "Kal Ho Naa Ho"],
+      "clues": ["Rahul", "Anjali", "Tina", "Summer", "Camp", "Friendship"],
+      "hint": "Nostalgic"
     },
     {
       "word": "Kabhi Khushi Kabhie Gham",
-      "similar": ["Kuch Kuch Hota Hai", "Hum Saath-Saath Hain", "Kal Ho Naa Ho"]
+      "similar": ["Kuch Kuch Hota Hai", "Hum Saath-Saath Hain", "Kal Ho Naa Ho"],
+      "clues": ["Family", "Shah", "Rukh", "Poo", "London", "Rich"],
+      "hint": "Emotional"
     },
     {
       "word": "Kal Ho Naa Ho",
-      "similar": ["Kuch Kuch Hota Hai", "Veer-Zaara", "Kabhi Alvida Naa Kehna"]
+      "similar": ["Kuch Kuch Hota Hai", "Veer-Zaara", "Kabhi Alvida Naa Kehna"],
+      "clues": ["Aman", "Naina", "New", "York", "Terminal", "Heart"],
+      "hint": "Bittersweet"
     },
     {
       "word": "Veer-Zaara",
-      "similar": ["Kal Ho Naa Ho", "Mohabbatein", "Dilwale Dulhania Le Jayenge"]
+      "similar": ["Kal Ho Naa Ho", "Mohabbatein", "Dilwale Dulhania Le Jayenge"],
+      "clues": ["Pakistan", "Love", "Lawyer", "Prison", "Border", "Yash"],
+      "hint": "Timeless"
     },
     {
       "word": "Mohabbatein",
-      "similar": ["Veer-Zaara", "Dil To Pagal Hai", "Kabhi Khushi Kabhie Gham"]
+      "similar": ["Veer-Zaara", "Dil To Pagal Hai", "Kabhi Khushi Kabhie Gham"],
+      "clues": ["Gurukul", "Violin", "Principal", "Love", "Rules", "Students"],
+      "hint": "Romantic"
     },
     {
       "word": "Lagaan",
-      "similar": ["Chak De! India", "Dangal", "Swades"]
+      "similar": ["Chak De! India", "Dangal", "Swades"],
+      "clues": ["Bhuvan", "Village", "British", "Tax", "Aamir", "Drought"],
+      "hint": "Underdog"
     },
     {
       "word": "Chak De! India",
-      "similar": ["Lagaan", "Dangal", "Bhaag Milkha Bhaag"]
+      "similar": ["Lagaan", "Dangal", "Bhaag Milkha Bhaag"],
+      "clues": ["Hockey", "Women", "Coach", "Kabir", "Team", "Seventy"],
+      "hint": "Inspiring"
     },
     {
       "word": "Dangal",
-      "similar": ["Sultan", "Chak De! India", "Bhaag Milkha Bhaag"]
+      "similar": ["Sultan", "Chak De! India", "Bhaag Milkha Bhaag"],
+      "clues": ["Wrestling", "Daughters", "Aamir", "Haryana", "Gold", "Phogat"],
+      "hint": "Inspiring"
     },
     {
       "word": "Sultan",
-      "similar": ["Dangal", "Bhaag Milkha Bhaag", "Mary Kom"]
+      "similar": ["Dangal", "Bhaag Milkha Bhaag", "Mary Kom"],
+      "clues": ["Wrestling", "Salman", "Haryana", "Comeback", "Arfa", "Akhada"],
+      "hint": "Comeback"
     },
     {
       "word": "Bhaag Milkha Bhaag",
-      "similar": ["Mary Kom", "Dangal", "M.S. Dhoni: The Untold Story"]
+      "similar": ["Mary Kom", "Dangal", "M.S. Dhoni: The Untold Story"],
+      "clues": ["Running", "Farhan", "Sprinter", "Flying", "Sikh", "Olympics"],
+      "hint": "Determined"
     },
     {
       "word": "Mary Kom",
-      "similar": ["Bhaag Milkha Bhaag", "Dangal", "Saina"]
+      "similar": ["Bhaag Milkha Bhaag", "Dangal", "Saina"],
+      "clues": ["Boxing", "Priyanka", "Manipur", "Champion", "Women", "Gloves"],
+      "hint": "Fierce"
     },
     {
       "word": "3 Idiots",
-      "similar": ["Taare Zameen Par", "Munna Bhai M.B.B.S.", "Chhichhore"]
+      "similar": ["Taare Zameen Par", "Munna Bhai M.B.B.S.", "Chhichhore"],
+      "clues": ["Engineering", "Rancho", "College", "Virus", "Aal", "Izz"],
+      "hint": "Wellness"
     },
     {
       "word": "Taare Zameen Par",
-      "similar": ["3 Idiots", "Stanley Ka Dabba", "I Am Kalam"]
+      "similar": ["3 Idiots", "Stanley Ka Dabba", "I Am Kalam"],
+      "clues": ["Dyslexia", "Ishaan", "Teacher", "Art", "Child", "Boarding"],
+      "hint": "Gentle"
     },
     {
       "word": "Munna Bhai M.B.B.S.",
-      "similar": ["Lage Raho Munna Bhai", "3 Idiots", "PK"]
+      "similar": ["Lage Raho Munna Bhai", "3 Idiots", "PK"],
+      "clues": ["Circuit", "Doctor", "Jadoo", "Hug", "Sanjay", "Medical"],
+      "hint": "Heartwarming"
     },
     {
       "word": "Lage Raho Munna Bhai",
-      "similar": ["Munna Bhai M.B.B.S.", "PK", "3 Idiots"]
+      "similar": ["Munna Bhai M.B.B.S.", "PK", "3 Idiots"],
+      "clues": ["Gandhigiri", "Circuit", "Radio", "Gandhi", "Sanjay", "Ghost"],
+      "hint": "Peaceful"
     },
     {
       "word": "PK",
-      "similar": ["3 Idiots", "OMG – Oh My God!", "Lage Raho Munna Bhai"]
+      "similar": ["3 Idiots", "OMG – Oh My God!", "Lage Raho Munna Bhai"],
+      "clues": ["Alien", "Remote", "Aamir", "Religion", "Rajasthan", "Ears"],
+      "hint": "Curious"
     },
     {
       "word": "Zindagi Na Milegi Dobara",
-      "similar": ["Dil Chahta Hai", "Yeh Jawaani Hai Deewani", "Queen"]
+      "similar": ["Dil Chahta Hai", "Yeh Jawaani Hai Deewani", "Queen"],
+      "clues": ["Spain", "Friends", "Roadtrip", "Tomatina", "Skydiving", "Bachelor"],
+      "hint": "Carefree"
     },
     {
       "word": "Dil Chahta Hai",
-      "similar": ["Zindagi Na Milegi Dobara", "Rang De Basanti", "Wake Up Sid"]
+      "similar": ["Zindagi Na Milegi Dobara", "Rang De Basanti", "Wake Up Sid"],
+      "clues": ["Goa", "Friends", "Aamir", "Saif", "Akshaye", "Trip"],
+      "hint": "Breezy"
     },
     {
       "word": "Yeh Jawaani Hai Deewani",
-      "similar": ["Zindagi Na Milegi Dobara", "Wake Up Sid", "Jab We Met"]
+      "similar": ["Zindagi Na Milegi Dobara", "Wake Up Sid", "Jab We Met"],
+      "clues": ["Bunny", "Naina", "Manali", "Trek", "Wedding", "Ranbir"],
+      "hint": "Youthful"
     },
     {
       "word": "Jab We Met",
-      "similar": ["Yeh Jawaani Hai Deewani", "Love Aaj Kal", "Queen"]
+      "similar": ["Yeh Jawaani Hai Deewani", "Love Aaj Kal", "Queen"],
+      "clues": ["Geet", "Train", "Aditya", "Ratlam", "Kareena", "Bhatinda"],
+      "hint": "Bubbly"
     },
     {
       "word": "Queen",
-      "similar": ["Jab We Met", "English Vinglish", "Piku"]
+      "similar": ["Jab We Met", "English Vinglish", "Piku"],
+      "clues": ["Kangana", "Paris", "Amsterdam", "Honeymoon", "Solo", "Rani"],
+      "hint": "Empowering"
     },
     {
       "word": "Rang De Basanti",
-      "similar": ["Dil Chahta Hai", "Lakshya", "Swades"]
+      "similar": ["Dil Chahta Hai", "Lakshya", "Swades"],
+      "clues": ["Students", "Patriotic", "Revolution", "Aamir", "Freedom", "Radio"],
+      "hint": "Rebellious"
     },
     {
       "word": "Swades",
-      "similar": ["Lagaan", "Rang De Basanti", "Pad Man"]
+      "similar": ["Lagaan", "Rang De Basanti", "Pad Man"],
+      "clues": ["NASA", "Village", "Electricity", "Shah", "Gita", "Return"],
+      "hint": "Rooted"
     },
     {
       "word": "Gully Boy",
-      "similar": ["Rock On!!", "Dil Dhadakne Do", "Udaan"]
+      "similar": ["Rock On!!", "Dil Dhadakne Do", "Udaan"],
+      "clues": ["Rap", "Mumbai", "Ranveer", "Hiphop", "Dharavi", "Murad"],
+      "hint": "Gritty"
     },
     {
       "word": "Rock On!!",
-      "similar": ["Gully Boy", "Dil Chahta Hai", "Rockstar"]
+      "similar": ["Gully Boy", "Dil Chahta Hai", "Rockstar"],
+      "clues": ["Band", "Gig", "Farhan", "Guitar", "Reunion", "Concert"],
+      "hint": "Loud"
     },
     {
       "word": "Rockstar",
-      "similar": ["Rock On!!", "Aashiqui 2", "Tamasha"]
+      "similar": ["Rock On!!", "Aashiqui 2", "Tamasha"],
+      "clues": ["Jordan", "Ranbir", "Guitar", "Heer", "Fame", "Prague"],
+      "hint": "Intense"
     },
     {
       "word": "Aashiqui 2",
-      "similar": ["Rockstar", "Ek Villain", "Kabir Singh"]
+      "similar": ["Rockstar", "Ek Villain", "Kabir Singh"],
+      "clues": ["Singer", "Romance", "Tumhi", "Aditya", "Shraddha", "Tragic"],
+      "hint": "Tragic"
     },
     {
       "word": "Kabir Singh",
-      "similar": ["Aashiqui 2", "Animal", "Ek Villain"]
+      "similar": ["Aashiqui 2", "Animal", "Ek Villain"],
+      "clues": ["Surgeon", "Shahid", "Anger", "Preeti", "Remake", "Breakup"],
+      "hint": "Volatile"
     },
     {
       "word": "Bajrangi Bhaijaan",
-      "similar": ["PK", "Sultan", "Ek Tha Tiger"]
+      "similar": ["PK", "Sultan", "Ek Tha Tiger"],
+      "clues": ["Munni", "Salman", "Pakistan", "Lost", "Hanuman", "Girl"],
+      "hint": "Heartfelt"
     },
     {
       "word": "Ek Tha Tiger",
-      "similar": ["Tiger Zinda Hai", "War", "Pathaan"]
+      "similar": ["Tiger Zinda Hai", "War", "Pathaan"],
+      "clues": ["Spy", "Salman", "Katrina", "RAW", "ISI", "Action"],
+      "hint": "Daring"
     },
     {
       "word": "Tiger Zinda Hai",
-      "similar": ["Ek Tha Tiger", "War", "Pathaan"]
+      "similar": ["Ek Tha Tiger", "War", "Pathaan"],
+      "clues": ["Spy", "Salman", "Iraq", "Nurses", "Rescue", "Sequel"],
+      "hint": "Explosive"
     },
     {
       "word": "War",
-      "similar": ["Pathaan", "Bang Bang!", "Dhoom"]
+      "similar": ["Pathaan", "Bang Bang!", "Dhoom"],
+      "clues": ["Hrithik", "Tiger", "Shroff", "Spy", "Chase", "Action"],
+      "hint": "Explosive"
     },
     {
       "word": "Pathaan",
-      "similar": ["War", "Jawan", "Tiger Zinda Hai"]
+      "similar": ["War", "Jawan", "Tiger Zinda Hai"],
+      "clues": ["Shah", "Rukh", "Spy", "Comeback", "Deepika", "Action"],
+      "hint": "Comeback"
     },
     {
       "word": "Jawan",
-      "similar": ["Pathaan", "Chennai Express", "Don"]
+      "similar": ["Pathaan", "Chennai Express", "Don"],
+      "clues": ["Shah", "Rukh", "Bald", "Atlee", "Vigilante", "Action"],
+      "hint": "Massy"
     },
     {
       "word": "Dhoom",
-      "similar": ["Dhoom 2", "Race", "War"]
+      "similar": ["Dhoom 2", "Race", "War"],
+      "clues": ["Bikes", "Heist", "Abhishek", "Uday", "Chase", "Robbers"],
+      "hint": "Speedy"
     },
     {
       "word": "Chennai Express",
-      "similar": ["Jawan", "Dilwale", "Happy New Year"]
+      "similar": ["Jawan", "Dilwale", "Happy New Year"],
+      "clues": ["Train", "Meenamma", "Rahul", "Lungi", "Dance", "Comedy"],
+      "hint": "Fun"
     },
     {
       "word": "Om Shanti Om",
-      "similar": ["Main Hoon Na", "Happy New Year", "Chennai Express"]
+      "similar": ["Main Hoon Na", "Happy New Year", "Chennai Express"],
+      "clues": ["Reincarnation", "Shah", "Rukh", "Deepika", "Seventies", "Filmy"],
+      "hint": "Filmy"
     },
     {
       "word": "Main Hoon Na",
-      "similar": ["Om Shanti Om", "Kal Ho Naa Ho", "Chennai Express"]
+      "similar": ["Om Shanti Om", "Kal Ho Naa Ho", "Chennai Express"],
+      "clues": ["Army", "College", "Shah", "Rukh", "Sushmita", "Undercover"],
+      "hint": "Masala"
     },
     {
       "word": "Andhadhun",
-      "similar": ["Drishyam", "Kahaani", "Badla"]
+      "similar": ["Drishyam", "Kahaani", "Badla"],
+      "clues": ["Piano", "Blind", "Thriller", "Ayushmann", "Tabu", "Twist"],
+      "hint": "Twisty"
     },
     {
       "word": "Drishyam",
-      "similar": ["Andhadhun", "Kahaani", "Talaash"]
+      "similar": ["Andhadhun", "Kahaani", "Talaash"],
+      "clues": ["Thriller", "Ajay", "Alibi", "Cable", "Family", "Cover"],
+      "hint": "Clever"
     },
     {
       "word": "Kahaani",
-      "similar": ["Drishyam", "Andhadhun", "Talaash"]
+      "similar": ["Drishyam", "Andhadhun", "Talaash"],
+      "clues": ["Kolkata", "Pregnant", "Vidya", "Thriller", "Bob", "Durga"],
+      "hint": "Twisty"
     },
     {
       "word": "Gangs of Wasseypur",
-      "similar": ["Omkara", "Haider", "Satya"]
+      "similar": ["Omkara", "Haider", "Satya"],
+      "clues": ["Dhanbad", "Coal", "Revenge", "Faizal", "Sardar", "Gangsters"],
+      "hint": "Gritty"
     },
     {
       "word": "Omkara",
-      "similar": ["Haider", "Maqbool", "Gangs of Wasseypur"]
+      "similar": ["Haider", "Maqbool", "Gangs of Wasseypur"],
+      "clues": ["Othello", "Shakespeare", "Langda", "Ajay", "Saif", "Dolly"],
+      "hint": "Dark"
     },
     {
       "word": "Haider",
-      "similar": ["Omkara", "Maqbool", "Rang De Basanti"]
+      "similar": ["Omkara", "Maqbool", "Rang De Basanti"],
+      "clues": ["Hamlet", "Kashmir", "Shahid", "Shakespeare", "Revenge", "Tabu"],
+      "hint": "Dark"
     },
     {
       "word": "Padmaavat",
-      "similar": ["Bajirao Mastani", "Jodhaa Akbar", "Devdas"]
+      "similar": ["Bajirao Mastani", "Jodhaa Akbar", "Devdas"],
+      "clues": ["Rani", "Khilji", "Rajput", "Deepika", "Ranveer", "Ghoomar"],
+      "hint": "Grand"
     },
     {
       "word": "Bajirao Mastani",
-      "similar": ["Padmaavat", "Jodhaa Akbar", "Devdas"]
+      "similar": ["Padmaavat", "Jodhaa Akbar", "Devdas"],
+      "clues": ["Peshwa", "Maratha", "Ranveer", "Deepika", "Priyanka", "Pinga"],
+      "hint": "Grand"
     },
     {
       "word": "Jodhaa Akbar",
-      "similar": ["Bajirao Mastani", "Mughal-e-Azam", "Padmaavat"]
+      "similar": ["Bajirao Mastani", "Mughal-e-Azam", "Padmaavat"],
+      "clues": ["Mughal", "Hrithik", "Aishwarya", "Emperor", "Rajput", "Queen"],
+      "hint": "Regal"
     },
     {
       "word": "Devdas",
-      "similar": ["Bajirao Mastani", "Mughal-e-Azam", "Hum Dil De Chuke Sanam"]
+      "similar": ["Bajirao Mastani", "Mughal-e-Azam", "Hum Dil De Chuke Sanam"],
+      "clues": ["Paro", "Chandramukhi", "Alcohol", "Shah", "Rukh", "Tragic"],
+      "hint": "Tragic"
     },
     {
       "word": "Mughal-e-Azam",
-      "similar": ["Jodhaa Akbar", "Devdas", "Pakeezah"]
+      "similar": ["Jodhaa Akbar", "Devdas", "Pakeezah"],
+      "clues": ["Anarkali", "Salim", "Akbar", "Classic", "Pyar", "Mughal"],
+      "hint": "Classic"
     },
     {
       "word": "Hum Dil De Chuke Sanam",
-      "similar": ["Devdas", "Kuch Kuch Hota Hai", "Hum Aapke Hain Koun..!"]
+      "similar": ["Devdas", "Kuch Kuch Hota Hai", "Hum Aapke Hain Koun..!"],
+      "clues": ["Nandini", "Sameer", "Italy", "Aishwarya", "Salman", "Ajay"],
+      "hint": "Melodic"
     },
     {
       "word": "Hum Aapke Hain Koun..!",
-      "similar": ["Hum Saath-Saath Hain", "Maine Pyar Kiya", "Vivah"]
+      "similar": ["Hum Saath-Saath Hain", "Maine Pyar Kiya", "Vivah"],
+      "clues": ["Wedding", "Family", "Songs", "Salman", "Madhuri", "Tuffy"],
+      "hint": "Festive"
     },
     {
       "word": "Maine Pyar Kiya",
-      "similar": ["Hum Aapke Hain Koun..!", "Qayamat Se Qayamat Tak", "Dilwale Dulhania Le Jayenge"]
+      "similar": ["Hum Aapke Hain Koun..!", "Qayamat Se Qayamat Tak", "Dilwale Dulhania Le Jayenge"],
+      "clues": ["Prem", "Suman", "Salman", "Pigeon", "Friendship", "Debut"],
+      "hint": "Innocent"
     },
     {
       "word": "Hera Pheri",
-      "similar": ["Phir Hera Pheri", "Welcome", "Golmaal"]
+      "similar": ["Phir Hera Pheri", "Welcome", "Golmaal"],
+      "clues": ["Babu", "Bhaiya", "Raju", "Shyam", "Comedy", "Kidnap"],
+      "hint": "Hilarious"
     },
     {
       "word": "Golmaal",
-      "similar": ["Hera Pheri", "Dhamaal", "Welcome"]
+      "similar": ["Hera Pheri", "Dhamaal", "Welcome"],
+      "clues": ["Comedy", "Gang", "Ajay", "Sequels", "Mute", "Lucky"],
+      "hint": "Silly"
     },
     {
       "word": "Welcome",
-      "similar": ["Hera Pheri", "Golmaal", "Housefull"]
+      "similar": ["Hera Pheri", "Golmaal", "Housefull"],
+      "clues": ["Uday", "Majnu", "Bhai", "Comedy", "Akshay", "Paintings"],
+      "hint": "Silly"
     },
     {
       "word": "Stree",
-      "similar": ["Bhool Bhulaiyaa", "Bhediya", "Go Goa Gone"]
+      "similar": ["Bhool Bhulaiyaa", "Bhediya", "Go Goa Gone"],
+      "clues": ["Ghost", "Chanderi", "Rajkummar", "Horror", "Comedy", "Kal"],
+      "hint": "Spooky"
     },
     {
       "word": "Bhool Bhulaiyaa",
-      "similar": ["Stree", "Raaz", "Bhediya"]
+      "similar": ["Stree", "Raaz", "Bhediya"],
+      "clues": ["Manjulika", "Ghost", "Haveli", "Akshay", "Psychiatrist", "Horror"],
+      "hint": "Spooky"
     },
     {
       "word": "Chhichhore",
-      "similar": ["3 Idiots", "Kai Po Che!", "Student of the Year"]
+      "similar": ["3 Idiots", "Kai Po Che!", "Student of the Year"],
+      "clues": ["College", "Friends", "Hostel", "Sushant", "Loser", "Tournament"],
+      "hint": "Nostalgic"
     },
     {
       "word": "Krrish",
-      "similar": ["Koi... Mil Gaya", "Ra.One", "Mr. India"]
+      "similar": ["Koi... Mil Gaya", "Ra.One", "Mr. India"],
+      "clues": ["Powers", "Hrithik", "Mask", "Jaadoo", "Singapore", "Flying"],
+      "hint": "Heroic"
     },
     {
       "word": "Mr. India",
-      "similar": ["Krrish", "Ra.One", "Koi... Mil Gaya"]
+      "similar": ["Krrish", "Ra.One", "Koi... Mil Gaya"],
+      "clues": ["Invisible", "Mogambo", "Anil", "Watch", "Hawa", "Kids"],
+      "hint": "Invisible"
     }
   ]
 }

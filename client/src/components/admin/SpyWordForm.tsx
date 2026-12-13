@@ -11,8 +11,8 @@ interface SpyWordFormProps {
   onCancel?: () => void;
 }
 
-// Similar words are typed as one comma-separated list.
-function splitSimilar(text: string): string[] {
+// Similar words and clue words are each typed as one comma-separated list.
+function splitList(text: string): string[] {
   return text
     .split(/[,|]/)
     .map((word) => word.trim())
@@ -23,12 +23,14 @@ export function SpyWordForm({ initial, onSave, onCancel }: SpyWordFormProps) {
   const isEditing = initial !== undefined;
   const [word, setWord] = useState(initial?.word ?? "");
   const [similar, setSimilar] = useState(initial?.similar.join(", ") ?? "");
+  const [clues, setClues] = useState(initial?.clues.join(", ") ?? "");
+  const [hint, setHint] = useState(initial?.hint ?? "");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [saving, setSaving] = useState(false);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    const result = validateForm(spyWordSchema, { word, similar: splitSimilar(similar) });
+    const result = validateForm(spyWordSchema, { word, similar: splitList(similar), clues: splitList(clues), hint });
     if (!result.ok) {
       setErrors(result.errors);
       return;
@@ -40,6 +42,8 @@ export function SpyWordForm({ initial, onSave, onCancel }: SpyWordFormProps) {
       if (!isEditing) {
         setWord("");
         setSimilar("");
+        setClues("");
+        setHint("");
       }
     } catch (error) {
       setErrors({ form: error instanceof Error ? error.message : "Couldn't save" });
@@ -59,6 +63,16 @@ export function SpyWordForm({ initial, onSave, onCancel }: SpyWordFormProps) {
           error={errors.similar}
           placeholder="Papaya, Peach, Apricot"
         />
+      </div>
+      <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">
+        <Field
+          label="Clue words, 5–10 (comma-separated)"
+          value={clues}
+          onChange={setClues}
+          error={errors.clues}
+          placeholder="Alphonso, Summer, Yellow, Pulp, Juicy"
+        />
+        <Field label="Imposter hint (one vague word)" value={hint} onChange={setHint} error={errors.hint} placeholder="Royal" />
       </div>
       {errors.form && (
         <p role="alert">

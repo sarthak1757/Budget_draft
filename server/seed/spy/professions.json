@@ -3,231 +3,345 @@
   "words": [
     {
       "word": "Doctor",
-      "similar": ["Nurse", "Surgeon", "Dentist"]
+      "similar": ["Nurse", "Surgeon", "Dentist"],
+      "clues": ["Stethoscope", "Clinic", "Patient", "Prescription", "Hospital", "Medicine"],
+      "hint": "Healer"
     },
     {
       "word": "Nurse",
-      "similar": ["Doctor", "Paramedic", "Caretaker"]
+      "similar": ["Doctor", "Paramedic", "Caretaker"],
+      "clues": ["Hospital", "Injection", "Care", "Patient", "Ward", "Scrubs"],
+      "hint": "Caring"
     },
     {
       "word": "Teacher",
-      "similar": ["Professor", "Tutor", "Principal"]
+      "similar": ["Professor", "Tutor", "Principal"],
+      "clues": ["Classroom", "Chalk", "Students", "Homework", "Exam", "Lesson"],
+      "hint": "Guide"
     },
     {
       "word": "Engineer",
-      "similar": ["Architect", "Mechanic", "Technician"]
+      "similar": ["Architect", "Mechanic", "Technician"],
+      "clues": ["Design", "Build", "Bridge", "Machines", "Technical", "Blueprint"],
+      "hint": "Builder"
     },
     {
       "word": "Lawyer",
-      "similar": ["Judge", "Notary", "Politician"]
+      "similar": ["Judge", "Notary", "Politician"],
+      "clues": ["Court", "Case", "Client", "Argue", "Legal", "Advocate"],
+      "hint": "Persuasive"
     },
     {
       "word": "Judge",
-      "similar": ["Lawyer", "Referee", "Jury"]
+      "similar": ["Lawyer", "Referee", "Jury"],
+      "clues": ["Gavel", "Verdict", "Court", "Robe", "Justice", "Sentence"],
+      "hint": "Fair"
     },
     {
       "word": "Police Officer",
-      "similar": ["Detective", "Soldier", "Security Guard"]
+      "similar": ["Detective", "Soldier", "Security Guard"],
+      "clues": ["Uniform", "Badge", "Arrest", "Patrol", "Siren", "Crime"],
+      "hint": "Protector"
     },
     {
       "word": "Firefighter",
-      "similar": ["Police Officer", "Paramedic", "Lifeguard"]
+      "similar": ["Police Officer", "Paramedic", "Lifeguard"],
+      "clues": ["Hose", "Flames", "Rescue", "Siren", "Helmet", "Ladder"],
+      "hint": "Brave"
     },
     {
       "word": "Soldier",
-      "similar": ["Commando", "Sailor", "Police Officer"]
+      "similar": ["Commando", "Sailor", "Police Officer"],
+      "clues": ["Army", "Uniform", "Border", "Rifle", "Salute", "Camp"],
+      "hint": "Disciplined"
     },
     {
       "word": "Pilot",
-      "similar": ["Astronaut", "Air Hostess", "Captain"]
+      "similar": ["Astronaut", "Air Hostess", "Captain"],
+      "clues": ["Cockpit", "Plane", "Fly", "Captain", "Runway", "Uniform"],
+      "hint": "Airborne"
     },
     {
       "word": "Astronaut",
-      "similar": ["Pilot", "Scientist", "Cosmonaut"]
+      "similar": ["Pilot", "Scientist", "Cosmonaut"],
+      "clues": ["Space", "Rocket", "Moon", "Spacesuit", "Orbit", "NASA"],
+      "hint": "Explorer"
     },
     {
       "word": "Scientist",
-      "similar": ["Researcher", "Professor", "Chemist"]
+      "similar": ["Researcher", "Professor", "Chemist"],
+      "clues": ["Lab", "Experiment", "Research", "Microscope", "Theory", "Coat"],
+      "hint": "Curious"
     },
     {
       "word": "Chef",
-      "similar": ["Cook", "Baker", "Waiter"]
+      "similar": ["Cook", "Baker", "Waiter"],
+      "clues": ["Kitchen", "Cook", "Recipe", "Apron", "Hat", "Restaurant"],
+      "hint": "Creative"
     },
     {
       "word": "Baker",
-      "similar": ["Chef", "Confectioner", "Cook"]
+      "similar": ["Chef", "Confectioner", "Cook"],
+      "clues": ["Bread", "Oven", "Dough", "Cakes", "Flour", "Early"],
+      "hint": "Early"
     },
     {
       "word": "Waiter",
-      "similar": ["Chef", "Bartender", "Cashier"]
+      "similar": ["Chef", "Bartender", "Cashier"],
+      "clues": ["Tray", "Menu", "Order", "Tips", "Restaurant", "Serve"],
+      "hint": "Attentive"
     },
     {
       "word": "Farmer",
-      "similar": ["Gardener", "Shepherd", "Fisherman"]
+      "similar": ["Gardener", "Shepherd", "Fisherman"],
+      "clues": ["Crops", "Fields", "Tractor", "Harvest", "Village", "Plough"],
+      "hint": "Rooted"
     },
     {
       "word": "Fisherman",
-      "similar": ["Sailor", "Farmer", "Diver"]
+      "similar": ["Sailor", "Farmer", "Diver"],
+      "clues": ["Net", "Boat", "Catch", "Sea", "Bait", "Rod"],
+      "hint": "Patient"
     },
     {
       "word": "Carpenter",
-      "similar": ["Plumber", "Mason", "Blacksmith"]
+      "similar": ["Plumber", "Mason", "Blacksmith"],
+      "clues": ["Wood", "Hammer", "Furniture", "Saw", "Nails", "Workshop"],
+      "hint": "Handy"
     },
     {
       "word": "Plumber",
-      "similar": ["Electrician", "Carpenter", "Mechanic"]
+      "similar": ["Electrician", "Carpenter", "Mechanic"],
+      "clues": ["Pipes", "Leak", "Tap", "Wrench", "Drain", "Water"],
+      "hint": "Handy"
     },
     {
       "word": "Electrician",
-      "similar": ["Plumber", "Engineer", "Technician"]
+      "similar": ["Plumber", "Engineer", "Technician"],
+      "clues": ["Wires", "Current", "Switch", "Shock", "Fuse", "Circuit"],
+      "hint": "Wired"
     },
     {
       "word": "Mechanic",
-      "similar": ["Engineer", "Electrician", "Driver"]
+      "similar": ["Engineer", "Electrician", "Driver"],
+      "clues": ["Garage", "Engine", "Repair", "Grease", "Tools", "Wrench"],
+      "hint": "Greasy"
     },
     {
       "word": "Driver",
-      "similar": ["Pilot", "Conductor", "Mechanic"]
+      "similar": ["Pilot", "Conductor", "Mechanic"],
+      "clues": ["Steering", "Road", "Car", "Licence", "Passenger", "Chauffeur"],
+      "hint": "Steady"
     },
     {
       "word": "Tailor",
-      "similar": ["Fashion Designer", "Weaver", "Cobbler"]
+      "similar": ["Fashion Designer", "Weaver", "Cobbler"],
+      "clues": ["Stitch", "Needle", "Thread", "Fabric", "Measure", "Sew"],
+      "hint": "Precise"
     },
     {
       "word": "Barber",
-      "similar": ["Hairdresser", "Beautician", "Tailor"]
+      "similar": ["Hairdresser", "Beautician", "Tailor"],
+      "clues": ["Haircut", "Shave", "Razor", "Scissors", "Salon", "Beard"],
+      "hint": "Trimmed"
     },
     {
       "word": "Photographer",
-      "similar": ["Cameraman", "Painter", "Journalist"]
+      "similar": ["Cameraman", "Painter", "Journalist"],
+      "clues": ["Camera", "Lens", "Click", "Portrait", "Shoot", "Flash"],
+      "hint": "Observant"
     },
     {
       "word": "Journalist",
-      "similar": ["Writer", "News Anchor", "Photographer"]
+      "similar": ["Writer", "News Anchor", "Photographer"],
+      "clues": ["News", "Report", "Interview", "Story", "Press", "Headline"],
+      "hint": "Inquisitive"
     },
     {
       "word": "Writer",
-      "similar": ["Poet", "Journalist", "Editor"]
+      "similar": ["Poet", "Journalist", "Editor"],
+      "clues": ["Pen", "Books", "Story", "Novel", "Author", "Words"],
+      "hint": "Imaginative"
     },
     {
       "word": "Painter",
-      "similar": ["Sculptor", "Photographer", "Designer"]
+      "similar": ["Sculptor", "Photographer", "Designer"],
+      "clues": ["Canvas", "Brush", "Colours", "Easel", "Art", "Palette"],
+      "hint": "Artistic"
     },
     {
       "word": "Singer",
-      "similar": ["Musician", "Rapper", "Dancer"]
+      "similar": ["Musician", "Rapper", "Dancer"],
+      "clues": ["Voice", "Song", "Microphone", "Stage", "Concert", "Melody"],
+      "hint": "Melodious"
     },
     {
       "word": "Dancer",
-      "similar": ["Singer", "Actor", "Choreographer"]
+      "similar": ["Singer", "Actor", "Choreographer"],
+      "clues": ["Moves", "Stage", "Rhythm", "Choreography", "Ballet", "Steps"],
+      "hint": "Graceful"
     },
     {
       "word": "Actor",
-      "similar": ["Model", "Dancer", "Comedian"]
+      "similar": ["Model", "Dancer", "Comedian"],
+      "clues": ["Film", "Stage", "Role", "Script", "Camera", "Drama"],
+      "hint": "Dramatic"
     },
     {
       "word": "Comedian",
-      "similar": ["Actor", "Magician", "Clown"]
+      "similar": ["Actor", "Magician", "Clown"],
+      "clues": ["Jokes", "Laugh", "Standup", "Funny", "Stage", "Mic"],
+      "hint": "Funny"
     },
     {
       "word": "Magician",
-      "similar": ["Comedian", "Clown", "Juggler"]
+      "similar": ["Comedian", "Clown", "Juggler"],
+      "clues": ["Tricks", "Wand", "Rabbit", "Illusion", "Cards", "Hat"],
+      "hint": "Mysterious"
     },
     {
       "word": "Dentist",
-      "similar": ["Doctor", "Orthodontist", "Surgeon"]
+      "similar": ["Doctor", "Orthodontist", "Surgeon"],
+      "clues": ["Teeth", "Cavity", "Drill", "Braces", "Chair", "Floss"],
+      "hint": "Painful"
     },
     {
       "word": "Pharmacist",
-      "similar": ["Doctor", "Chemist", "Nurse"]
+      "similar": ["Doctor", "Chemist", "Nurse"],
+      "clues": ["Medicine", "Prescription", "Chemist", "Pills", "Counter", "Dosage"],
+      "hint": "Precise"
     },
     {
       "word": "Accountant",
-      "similar": ["Banker", "Cashier", "Auditor"]
+      "similar": ["Banker", "Cashier", "Auditor"],
+      "clues": ["Numbers", "Tax", "Ledger", "Audit", "Balance", "Finance"],
+      "hint": "Meticulous"
     },
     {
       "word": "Banker",
-      "similar": ["Accountant", "Cashier", "Investor"]
+      "similar": ["Accountant", "Cashier", "Investor"],
+      "clues": ["Money", "Loan", "Interest", "Vault", "Accounts", "Finance"],
+      "hint": "Rich"
     },
     {
       "word": "Cashier",
-      "similar": ["Accountant", "Shopkeeper", "Banker"]
+      "similar": ["Accountant", "Shopkeeper", "Banker"],
+      "clues": ["Counter", "Money", "Change", "Receipt", "Billing", "Register"],
+      "hint": "Quick"
     },
     {
       "word": "Shopkeeper",
-      "similar": ["Cashier", "Vendor", "Salesman"]
+      "similar": ["Cashier", "Vendor", "Salesman"],
+      "clues": ["Store", "Counter", "Goods", "Customers", "Kirana", "Sell"],
+      "hint": "Friendly"
     },
     {
       "word": "Postman",
-      "similar": ["Courier", "Delivery Person", "Milkman"]
+      "similar": ["Courier", "Delivery Person", "Milkman"],
+      "clues": ["Letters", "Mail", "Bicycle", "Parcel", "Delivery", "Stamps"],
+      "hint": "Reliable"
     },
     {
       "word": "Architect",
-      "similar": ["Engineer", "Interior Designer", "Builder"]
+      "similar": ["Engineer", "Interior Designer", "Builder"],
+      "clues": ["Blueprint", "Design", "Building", "Drawing", "Plans", "Structure"],
+      "hint": "Visionary"
     },
     {
       "word": "Lifeguard",
-      "similar": ["Swimmer", "Firefighter", "Coast Guard"]
+      "similar": ["Swimmer", "Firefighter", "Coast Guard"],
+      "clues": ["Beach", "Pool", "Rescue", "Whistle", "Swim", "Watch"],
+      "hint": "Alert"
     },
     {
       "word": "Security Guard",
-      "similar": ["Police Officer", "Bouncer", "Watchman"]
+      "similar": ["Police Officer", "Bouncer", "Watchman"],
+      "clues": ["Gate", "Uniform", "Watch", "Night", "Patrol", "Whistle"],
+      "hint": "Vigilant"
     },
     {
       "word": "Librarian",
-      "similar": ["Teacher", "Archivist", "Bookseller"]
+      "similar": ["Teacher", "Archivist", "Bookseller"],
+      "clues": ["Books", "Quiet", "Shelves", "Catalogue", "Borrow", "Shush"],
+      "hint": "Quiet"
     },
     {
       "word": "Veterinarian",
-      "similar": ["Doctor", "Zookeeper", "Farmer"]
+      "similar": ["Doctor", "Zookeeper", "Farmer"],
+      "clues": ["Paws", "Pets", "Clinic", "Vaccine", "Dogs", "Cats"],
+      "hint": "Kind"
     },
     {
       "word": "Zookeeper",
-      "similar": ["Veterinarian", "Farmer", "Shepherd"]
+      "similar": ["Veterinarian", "Farmer", "Shepherd"],
+      "clues": ["Elephants", "Zoo", "Feed", "Cages", "Enclosure", "Care"],
+      "hint": "Wild"
     },
     {
       "word": "Gardener",
-      "similar": ["Farmer", "Florist", "Landscaper"]
+      "similar": ["Farmer", "Florist", "Landscaper"],
+      "clues": ["Plants", "Flowers", "Soil", "Watering", "Hose", "Seeds"],
+      "hint": "Green"
     },
     {
       "word": "Florist",
-      "similar": ["Gardener", "Shopkeeper", "Decorator"]
+      "similar": ["Gardener", "Shopkeeper", "Decorator"],
+      "clues": ["Flowers", "Bouquet", "Roses", "Arrangement", "Petals", "Shop"],
+      "hint": "Fragrant"
     },
     {
       "word": "Detective",
-      "similar": ["Investigator", "Police Officer", "Lawyer"]
+      "similar": ["Investigator", "Police Officer", "Lawyer"],
+      "clues": ["Clues", "Mystery", "Magnifying", "Case", "Investigate", "Suspect"],
+      "hint": "Sharp"
     },
     {
       "word": "Priest",
-      "similar": ["Monk", "Pandit", "Preacher"]
+      "similar": ["Monk", "Pandit", "Preacher"],
+      "clues": ["Temple", "Prayer", "Rituals", "Church", "Holy", "Blessing"],
+      "hint": "Devout"
     },
     {
       "word": "Coach",
-      "similar": ["Teacher", "Referee", "Trainer"]
+      "similar": ["Teacher", "Referee", "Trainer"],
+      "clues": ["Team", "Training", "Whistle", "Strategy", "Players", "Practice"],
+      "hint": "Motivating"
     },
     {
       "word": "Referee",
-      "similar": ["Judge", "Umpire", "Coach"]
+      "similar": ["Judge", "Umpire", "Coach"],
+      "clues": ["Whistle", "Foul", "Card", "Match", "Rules", "Fair"],
+      "hint": "Neutral"
     },
     {
       "word": "Programmer",
-      "similar": ["Software Tester", "Data Scientist", "Engineer"]
+      "similar": ["Software Tester", "Data Scientist", "Engineer"],
+      "clues": ["Code", "Computer", "Bugs", "Software", "Keyboard", "Laptop"],
+      "hint": "Logical"
     },
     {
       "word": "YouTuber",
-      "similar": ["Influencer", "Blogger", "Actor"]
+      "similar": ["Influencer", "Blogger", "Actor"],
+      "clues": ["Videos", "Subscribe", "Channel", "Vlog", "Views", "Camera"],
+      "hint": "Viral"
     },
     {
       "word": "Cricketer",
-      "similar": ["Footballer", "Athlete", "Coach"]
+      "similar": ["Footballer", "Athlete", "Coach"],
+      "clues": ["Bat", "Ball", "Pitch", "Wicket", "Runs", "Stadium"],
+      "hint": "Sporty"
     },
     {
       "word": "Sculptor",
-      "similar": ["Painter", "Potter", "Carpenter"]
+      "similar": ["Painter", "Potter", "Carpenter"],
+      "clues": ["Statue", "Chisel", "Stone", "Clay", "Marble", "Carve"],
+      "hint": "Artistic"
     },
     {
       "word": "Potter",
-      "similar": ["Sculptor", "Carpenter", "Weaver"]
+      "similar": ["Sculptor", "Carpenter", "Weaver"],
+      "clues": ["Clay", "Wheel", "Pots", "Kiln", "Mud", "Vase"],
+      "hint": "Earthy"
     }
   ]
 }

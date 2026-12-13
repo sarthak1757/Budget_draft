@@ -3,247 +3,369 @@
   "words": [
     {
       "word": "Nike",
-      "similar": ["Adidas", "Puma", "Reebok"]
+      "similar": ["Adidas", "Puma", "Reebok"],
+      "clues": ["Swoosh", "Sneakers", "Jordan", "Sportswear", "Running", "Just"],
+      "hint": "Victory"
     },
     {
       "word": "Adidas",
-      "similar": ["Nike", "Puma", "Reebok"]
+      "similar": ["Nike", "Puma", "Reebok"],
+      "clues": ["Stripes", "Sneakers", "Football", "Sportswear", "German", "Trefoil"],
+      "hint": "Sporty"
     },
     {
       "word": "Puma",
-      "similar": ["Adidas", "Nike", "Skechers"]
+      "similar": ["Adidas", "Nike", "Skechers"],
+      "clues": ["Cat", "Sneakers", "Sportswear", "Leap", "German", "Bolt"],
+      "hint": "Agile"
     },
     {
       "word": "Samsung",
-      "similar": ["Sony", "LG", "OnePlus"]
+      "similar": ["Sony", "LG", "OnePlus"],
+      "clues": ["Galaxy", "Korean", "Phones", "Fold", "Televisions", "Android"],
+      "hint": "Korean"
     },
     {
       "word": "Sony",
-      "similar": ["Samsung", "LG", "Panasonic"]
+      "similar": ["Samsung", "LG", "Panasonic"],
+      "clues": ["PlayStation", "Walkman", "Japanese", "Bravia", "Camera", "Speakers"],
+      "hint": "Japanese"
     },
     {
       "word": "LG",
-      "similar": ["Samsung", "Sony", "Whirlpool"]
+      "similar": ["Samsung", "Sony", "Whirlpool"],
+      "clues": ["Korean", "Fridge", "Television", "Appliances", "Washing", "Life"],
+      "hint": "Appliance"
     },
     {
       "word": "OnePlus",
-      "similar": ["Xiaomi", "Samsung", "Oppo"]
+      "similar": ["Xiaomi", "Samsung", "Oppo"],
+      "clues": ["Phones", "Never", "Settle", "Red", "Android", "Flagship"],
+      "hint": "Smooth"
     },
     {
       "word": "Xiaomi",
-      "similar": ["OnePlus", "Realme", "Oppo"]
+      "similar": ["OnePlus", "Realme", "Oppo"],
+      "clues": ["Redmi", "Phones", "Chinese", "Budget", "Mi", "Android"],
+      "hint": "Budget"
     },
     {
       "word": "Google",
-      "similar": ["Microsoft", "Amazon", "Yahoo"]
+      "similar": ["Microsoft", "Amazon", "Yahoo"],
+      "clues": ["Search", "Android", "Maps", "Chrome", "Gmail", "Doodle"],
+      "hint": "Curious"
     },
     {
       "word": "Microsoft",
-      "similar": ["Google", "IBM", "Intel"]
+      "similar": ["Google", "IBM", "Intel"],
+      "clues": ["Windows", "Office", "Xbox", "Gates", "Excel", "Azure"],
+      "hint": "Corporate"
     },
     {
       "word": "Amazon",
-      "similar": ["Flipkart", "eBay", "Walmart"]
+      "similar": ["Flipkart", "eBay", "Walmart"],
+      "clues": ["Prime", "Delivery", "Alexa", "Bezos", "Parcel", "Kindle"],
+      "hint": "Everything"
     },
     {
       "word": "Flipkart",
-      "similar": ["Amazon", "Myntra", "Meesho"]
+      "similar": ["Amazon", "Myntra", "Meesho"],
+      "clues": ["Sale", "Delivery", "Billion", "Online", "Bengaluru", "Cart"],
+      "hint": "Desi"
     },
     {
       "word": "Myntra",
-      "similar": ["Flipkart", "Ajio", "Nykaa"]
+      "similar": ["Flipkart", "Ajio", "Nykaa"],
+      "clues": ["Fashion", "Clothes", "Sale", "Online", "Trends", "Shopping"],
+      "hint": "Stylish"
     },
     {
       "word": "Nykaa",
-      "similar": ["Myntra", "Sephora", "Lakme"]
+      "similar": ["Myntra", "Sephora", "Lakme"],
+      "clues": ["Makeup", "Beauty", "Cosmetics", "Lipstick", "Skincare", "Online"],
+      "hint": "Glam"
     },
     {
       "word": "Facebook",
-      "similar": ["Instagram", "Twitter", "Snapchat"]
+      "similar": ["Instagram", "Twitter", "Snapchat"],
+      "clues": ["Zuckerberg", "Likes", "Friends", "Profile", "Meta", "Feed"],
+      "hint": "Social"
     },
     {
       "word": "Instagram",
-      "similar": ["Facebook", "Snapchat", "TikTok"]
+      "similar": ["Facebook", "Snapchat", "TikTok"],
+      "clues": ["Reels", "Photos", "Stories", "Filters", "Influencer", "Likes"],
+      "hint": "Filtered"
     },
     {
       "word": "WhatsApp",
-      "similar": ["Telegram", "Signal", "Messenger"]
+      "similar": ["Telegram", "Signal", "Messenger"],
+      "clues": ["Chats", "Groups", "Ticks", "Forward", "Status", "Messages"],
+      "hint": "Chatty"
     },
     {
       "word": "YouTube",
-      "similar": ["Netflix", "Instagram", "TikTok"]
+      "similar": ["Netflix", "Instagram", "TikTok"],
+      "clues": ["Videos", "Subscribe", "Creators", "Watch", "Play", "Shorts"],
+      "hint": "Endless"
     },
     {
       "word": "Netflix",
-      "similar": ["Amazon Prime Video", "Hotstar", "YouTube"]
+      "similar": ["Amazon Prime Video", "Hotstar", "YouTube"],
+      "clues": ["Streaming", "Binge", "Series", "Chill", "Shows", "Subscription"],
+      "hint": "Bingeworthy"
     },
     {
       "word": "Spotify",
-      "similar": ["Apple Music", "JioSaavn", "YouTube Music"]
+      "similar": ["Apple Music", "JioSaavn", "YouTube Music"],
+      "clues": ["Wrapped", "Playlist", "Streaming", "Podcasts", "Green", "Songs"],
+      "hint": "Musical"
     },
     {
       "word": "Coca-Cola",
-      "similar": ["Pepsi", "Thums Up", "Sprite"]
+      "similar": ["Pepsi", "Thums Up", "Sprite"],
+      "clues": ["Fizzy", "Red", "Bottle", "Soda", "Santa", "Secret"],
+      "hint": "Fizzy"
     },
     {
       "word": "Pepsi",
-      "similar": ["Coca-Cola", "Thums Up", "Sprite"]
+      "similar": ["Coca-Cola", "Thums Up", "Sprite"],
+      "clues": ["Fizzy", "Blue", "Soda", "Cola", "Can", "Challenge"],
+      "hint": "Fizzy"
     },
     {
       "word": "Thums Up",
-      "similar": ["Coca-Cola", "Pepsi", "Limca"]
+      "similar": ["Coca-Cola", "Pepsi", "Limca"],
+      "clues": ["Fizzy", "Strong", "Cola", "Toofani", "Desi", "Thunder"],
+      "hint": "Bold"
     },
     {
       "word": "Maggi",
-      "similar": ["Yippee", "Top Ramen", "Knorr"]
+      "similar": ["Yippee", "Top Ramen", "Knorr"],
+      "clues": ["Noodles", "Minutes", "Instant", "Masala", "Hostel", "Yellow"],
+      "hint": "Quick"
     },
     {
       "word": "Amul",
-      "similar": ["Mother Dairy", "Nestle", "Britannia"]
+      "similar": ["Mother Dairy", "Nestle", "Britannia"],
+      "clues": ["Butter", "Milk", "Girl", "Dairy", "Gujarat", "Cheese"],
+      "hint": "Utterly"
     },
     {
       "word": "Britannia",
-      "similar": ["Parle", "Sunfeast", "Amul"]
+      "similar": ["Parle", "Sunfeast", "Amul"],
+      "clues": ["Biscuits", "Good", "Day", "Marie", "Bread", "Cake"],
+      "hint": "Crumbly"
     },
     {
       "word": "Parle",
-      "similar": ["Britannia", "Sunfeast", "Haldiram's"]
+      "similar": ["Britannia", "Sunfeast", "Haldiram's"],
+      "clues": ["Biscuits", "Glucose", "Candy", "Melody", "Kids", "Orange"],
+      "hint": "Nostalgic"
     },
     {
       "word": "Cadbury",
-      "similar": ["Nestle", "Ferrero Rocher", "Amul"]
+      "similar": ["Nestle", "Ferrero Rocher", "Amul"],
+      "clues": ["Chocolate", "Dairy", "Purple", "Silk", "Gems", "Celebration"],
+      "hint": "Sweet"
     },
     {
       "word": "Nestle",
-      "similar": ["Cadbury", "Amul", "Britannia"]
+      "similar": ["Cadbury", "Amul", "Britannia"],
+      "clues": ["KitKat", "Coffee", "Milkmaid", "Chocolate", "Swiss", "Cerelac"],
+      "hint": "Global"
     },
     {
       "word": "Haldiram's",
-      "similar": ["Bikanervala", "Lay's", "Bikaji"]
+      "similar": ["Bikanervala", "Lay's", "Bikaji"],
+      "clues": ["Namkeen", "Bhujia", "Snacks", "Sweets", "Packets", "Mithai"],
+      "hint": "Crunchy"
     },
     {
       "word": "Lay's",
-      "similar": ["Kurkure", "Pringles", "Bingo!"]
+      "similar": ["Kurkure", "Pringles", "Bingo!"],
+      "clues": ["Chips", "Potato", "Crispy", "Packet", "Magic", "Flavours"],
+      "hint": "Crispy"
     },
     {
       "word": "Kurkure",
-      "similar": ["Lay's", "Bingo!", "Uncle Chipps"]
+      "similar": ["Lay's", "Bingo!", "Uncle Chipps"],
+      "clues": ["Crunchy", "Masala", "Twisted", "Snack", "Packet", "Tedha"],
+      "hint": "Twisted"
     },
     {
       "word": "McDonald's",
-      "similar": ["Burger King", "KFC", "Subway"]
+      "similar": ["Burger King", "KFC", "Subway"],
+      "clues": ["Burger", "Fries", "Golden", "Arches", "Happy", "Clown"],
+      "hint": "Golden"
     },
     {
       "word": "KFC",
-      "similar": ["McDonald's", "Burger King", "Domino's"]
+      "similar": ["McDonald's", "Burger King", "Domino's"],
+      "clues": ["Chicken", "Colonel", "Bucket", "Crispy", "Fried", "Finger"],
+      "hint": "Crispy"
     },
     {
       "word": "Domino's",
-      "similar": ["Pizza Hut", "KFC", "McDonald's"]
+      "similar": ["Pizza Hut", "KFC", "McDonald's"],
+      "clues": ["Pizza", "Delivery", "Thirty", "Minutes", "Garlic", "Cheese"],
+      "hint": "Speedy"
     },
     {
       "word": "Pizza Hut",
-      "similar": ["Domino's", "Papa John's", "KFC"]
+      "similar": ["Domino's", "Papa John's", "KFC"],
+      "clues": ["Pizza", "Red", "Roof", "Pan", "Dinein", "Cheesy"],
+      "hint": "Cheesy"
     },
     {
       "word": "Starbucks",
-      "similar": ["Cafe Coffee Day", "Costa Coffee", "Barista"]
+      "similar": ["Cafe Coffee Day", "Costa Coffee", "Barista"],
+      "clues": ["Coffee", "Frappuccino", "Green", "Mermaid", "Latte", "Expensive"],
+      "hint": "Pricey"
     },
     {
       "word": "Cafe Coffee Day",
-      "similar": ["Starbucks", "Barista", "Costa Coffee"]
+      "similar": ["Starbucks", "Barista", "Costa Coffee"],
+      "clues": ["Coffee", "Conversations", "CCD", "Hangout", "Cappuccino", "Desi"],
+      "hint": "Chatty"
     },
     {
       "word": "Toyota",
-      "similar": ["Honda", "Hyundai", "Suzuki"]
+      "similar": ["Honda", "Hyundai", "Suzuki"],
+      "clues": ["Fortuner", "Innova", "Japanese", "Reliable", "Cars", "Corolla"],
+      "hint": "Reliable"
     },
     {
       "word": "Honda",
-      "similar": ["Toyota", "Hyundai", "Yamaha"]
+      "similar": ["Toyota", "Hyundai", "Yamaha"],
+      "clues": ["City", "Activa", "Japanese", "Bikes", "Cars", "Civic"],
+      "hint": "Dependable"
     },
     {
       "word": "Hyundai",
-      "similar": ["Kia", "Toyota", "Maruti Suzuki"]
+      "similar": ["Kia", "Toyota", "Maruti Suzuki"],
+      "clues": ["Creta", "Korean", "Cars", "Santro", "SUV", "i20"],
+      "hint": "Korean"
     },
     {
       "word": "Maruti Suzuki",
-      "similar": ["Hyundai", "Tata Motors", "Toyota"]
+      "similar": ["Hyundai", "Tata Motors", "Toyota"],
+      "clues": ["Swift", "Alto", "Cars", "Wagon", "Desi", "Popular"],
+      "hint": "Everyday"
     },
     {
       "word": "Tata",
-      "similar": ["Reliance", "Mahindra", "Birla"]
+      "similar": ["Reliance", "Mahindra", "Birla"],
+      "clues": ["Nexon", "Salt", "Steel", "Trucks", "Group", "Ratan"],
+      "hint": "Trusted"
     },
     {
       "word": "Mahindra",
-      "similar": ["Tata", "Maruti Suzuki", "Bajaj"]
+      "similar": ["Tata", "Maruti Suzuki", "Bajaj"],
+      "clues": ["Thar", "Scorpio", "SUV", "Tractors", "Rugged", "Anand"],
+      "hint": "Rugged"
     },
     {
       "word": "BMW",
-      "similar": ["Mercedes-Benz", "Audi", "Lexus"]
+      "similar": ["Mercedes-Benz", "Audi", "Lexus"],
+      "clues": ["Luxury", "German", "Bavarian", "Cars", "Roundel", "Speed"],
+      "hint": "Luxury"
     },
     {
       "word": "Mercedes-Benz",
-      "similar": ["BMW", "Audi", "Jaguar"]
+      "similar": ["BMW", "Audi", "Jaguar"],
+      "clues": ["Luxury", "German", "Star", "Cars", "Sedan", "Prestige"],
+      "hint": "Prestige"
     },
     {
       "word": "Audi",
-      "similar": ["BMW", "Mercedes-Benz", "Volkswagen"]
+      "similar": ["BMW", "Mercedes-Benz", "Volkswagen"],
+      "clues": ["Rings", "German", "Luxury", "Quattro", "Cars", "Sleek"],
+      "hint": "Sleek"
     },
     {
       "word": "Tesla",
-      "similar": ["Ather", "BYD", "BMW"]
+      "similar": ["Ather", "BYD", "BMW"],
+      "clues": ["Electric", "Musk", "Autopilot", "Cars", "Battery", "Model"],
+      "hint": "Futuristic"
     },
     {
       "word": "Royal Enfield",
-      "similar": ["Harley-Davidson", "Bajaj", "Yamaha"]
+      "similar": ["Harley-Davidson", "Bajaj", "Yamaha"],
+      "clues": ["Bullet", "Thump", "Bike", "Classic", "Ladakh", "Cruiser"],
+      "hint": "Thumping"
     },
     {
       "word": "Bajaj",
-      "similar": ["Hero", "TVS", "Royal Enfield"]
+      "similar": ["Hero", "TVS", "Royal Enfield"],
+      "clues": ["Pulsar", "Scooter", "Bikes", "Chetak", "Pune", "Autos"],
+      "hint": "Desi"
     },
     {
       "word": "Hero",
-      "similar": ["Bajaj", "TVS", "Honda"]
+      "similar": ["Bajaj", "TVS", "Honda"],
+      "clues": ["Splendor", "Bikes", "Mileage", "Honda", "Commuter", "Motorcycles"],
+      "hint": "Commuter"
     },
     {
       "word": "Lego",
-      "similar": ["Hot Wheels", "Barbie", "Funskool"]
+      "similar": ["Hot Wheels", "Barbie", "Funskool"],
+      "clues": ["Bricks", "Build", "Blocks", "Toy", "Danish", "Minifigure"],
+      "hint": "Creative"
     },
     {
       "word": "Barbie",
-      "similar": ["Lego", "Hot Wheels", "Disney"]
+      "similar": ["Lego", "Hot Wheels", "Disney"],
+      "clues": ["Doll", "Pink", "Ken", "Dreamhouse", "Fashion", "Plastic"],
+      "hint": "Pink"
     },
     {
       "word": "Disney",
-      "similar": ["Pixar", "Marvel", "Warner Bros"]
+      "similar": ["Pixar", "Marvel", "Warner Bros"],
+      "clues": ["Mickey", "Princess", "Castle", "Magic", "Cartoons", "Pixar"],
+      "hint": "Magical"
     },
     {
       "word": "Zomato",
-      "similar": ["Swiggy", "Uber Eats", "Zepto"]
+      "similar": ["Swiggy", "Uber Eats", "Zepto"],
+      "clues": ["Cravings", "Delivery", "Red", "Reviews", "Restaurants", "Order"],
+      "hint": "Hungry"
     },
     {
       "word": "Swiggy",
-      "similar": ["Zomato", "Zepto", "Blinkit"]
+      "similar": ["Zomato", "Zepto", "Blinkit"],
+      "clues": ["Hunger", "Delivery", "Orange", "Instamart", "Order", "Rider"],
+      "hint": "Hungry"
     },
     {
       "word": "Uber",
-      "similar": ["Ola", "Rapido", "Lyft"]
+      "similar": ["Ola", "Rapido", "Lyft"],
+      "clues": ["Cab", "Ride", "App", "Driver", "Booking", "Surge"],
+      "hint": "Ride"
     },
     {
       "word": "Ola",
-      "similar": ["Uber", "Rapido", "Meru"]
+      "similar": ["Uber", "Rapido", "Meru"],
+      "clues": ["Cab", "Ride", "App", "Auto", "Booking", "Electric"],
+      "hint": "Ride"
     },
     {
       "word": "Paytm",
-      "similar": ["PhonePe", "Google Pay", "Amazon Pay"]
+      "similar": ["PhonePe", "Google Pay", "Amazon Pay"],
+      "clues": ["Wallet", "Payment", "QR", "UPI", "Cashback", "Recharge"],
+      "hint": "Cashless"
     },
     {
       "word": "Dettol",
-      "similar": ["Lifebuoy", "Savlon", "Dove"]
+      "similar": ["Lifebuoy", "Savlon", "Dove"],
+      "clues": ["Antiseptic", "Germs", "Soap", "Hygiene", "Green", "Liquid"],
+      "hint": "Clean"
     },
     {
       "word": "Colgate",
-      "similar": ["Pepsodent", "Close-Up", "Sensodyne"]
+      "similar": ["Pepsodent", "Close-Up", "Sensodyne"],
+      "clues": ["Toothpaste", "Teeth", "Smile", "Brush", "Fresh", "Red"],
+      "hint": "Fresh"
     }
   ]
 }

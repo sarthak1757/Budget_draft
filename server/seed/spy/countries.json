@@ -3,231 +3,345 @@
   "words": [
     {
       "word": "India",
-      "similar": ["Nepal", "Bangladesh", "Sri Lanka"]
+      "similar": ["Nepal", "Bangladesh", "Sri Lanka"],
+      "clues": ["Delhi", "Taj", "Curry", "Rupee", "Monsoon", "Himalayas"],
+      "hint": "Diverse"
     },
     {
       "word": "Pakistan",
-      "similar": ["India", "Afghanistan", "Bangladesh"]
+      "similar": ["India", "Afghanistan", "Bangladesh"],
+      "clues": ["Islamabad", "Lahore", "Karachi", "Indus", "Kebabs", "Urdu"],
+      "hint": "Neighbour"
     },
     {
       "word": "Nepal",
-      "similar": ["Bhutan", "India", "Sri Lanka"]
+      "similar": ["Bhutan", "India", "Sri Lanka"],
+      "clues": ["Everest", "Kathmandu", "Himalayas", "Sherpa", "Buddha", "Trek"],
+      "hint": "Mountainous"
     },
     {
       "word": "Bhutan",
-      "similar": ["Nepal", "Myanmar", "Mongolia"]
+      "similar": ["Nepal", "Myanmar", "Mongolia"],
+      "clues": ["Thimphu", "Happiness", "Dragon", "Monastery", "Himalayas", "Thunder"],
+      "hint": "Peaceful"
     },
     {
       "word": "Sri Lanka",
-      "similar": ["Maldives", "India", "Mauritius"]
+      "similar": ["Maldives", "India", "Mauritius"],
+      "clues": ["Colombo", "Tea", "Island", "Ceylon", "Cinnamon", "Elephants"],
+      "hint": "Teardrop"
     },
     {
       "word": "Bangladesh",
-      "similar": ["India", "Myanmar", "Pakistan"]
+      "similar": ["India", "Myanmar", "Pakistan"],
+      "clues": ["Dhaka", "Rivers", "Jute", "Bengali", "Delta", "Rickshaws"],
+      "hint": "Riverine"
     },
     {
       "word": "China",
-      "similar": ["Japan", "South Korea", "Mongolia"]
+      "similar": ["Japan", "South Korea", "Mongolia"],
+      "clues": ["Beijing", "Wall", "Dragon", "Panda", "Mandarin", "Dynasty"],
+      "hint": "Ancient"
     },
     {
       "word": "Japan",
-      "similar": ["South Korea", "China", "Taiwan"]
+      "similar": ["South Korea", "China", "Taiwan"],
+      "clues": ["Tokyo", "Sushi", "Samurai", "Manga", "Fuji", "Cherry"],
+      "hint": "Rising"
     },
     {
       "word": "South Korea",
-      "similar": ["Japan", "North Korea", "China"]
+      "similar": ["Japan", "North Korea", "China"],
+      "clues": ["Seoul", "Kpop", "Kimchi", "Samsung", "Peninsula", "Dramas"],
+      "hint": "Trendy"
     },
     {
       "word": "Thailand",
-      "similar": ["Vietnam", "Malaysia", "Cambodia"]
+      "similar": ["Vietnam", "Malaysia", "Cambodia"],
+      "clues": ["Bangkok", "Temples", "Elephants", "Beaches", "Phuket", "Tuktuk"],
+      "hint": "Smiling"
     },
     {
       "word": "Vietnam",
-      "similar": ["Thailand", "Cambodia", "Laos"]
+      "similar": ["Thailand", "Cambodia", "Laos"],
+      "clues": ["Hanoi", "Pho", "Halong", "Mekong", "Motorbikes", "Conical"],
+      "hint": "Lush"
     },
     {
       "word": "Malaysia",
-      "similar": ["Singapore", "Indonesia", "Thailand"]
+      "similar": ["Singapore", "Indonesia", "Thailand"],
+      "clues": ["Kuala", "Petronas", "Twin", "Rainforest", "Satay", "Lumpur"],
+      "hint": "Tropical"
     },
     {
       "word": "Singapore",
-      "similar": ["Malaysia", "Brunei", "Indonesia"]
+      "similar": ["Malaysia", "Brunei", "Indonesia"],
+      "clues": ["Merlion", "Clean", "Marina", "Island", "Hawker", "Gardens"],
+      "hint": "Tidy"
     },
     {
       "word": "Indonesia",
-      "similar": ["Malaysia", "Philippines", "Singapore"]
+      "similar": ["Malaysia", "Philippines", "Singapore"],
+      "clues": ["Bali", "Jakarta", "Islands", "Volcanoes", "Komodo", "Archipelago"],
+      "hint": "Scattered"
     },
     {
       "word": "Philippines",
-      "similar": ["Indonesia", "Vietnam", "Malaysia"]
+      "similar": ["Indonesia", "Vietnam", "Malaysia"],
+      "clues": ["Manila", "Islands", "Jeepney", "Mango", "Archipelago", "Typhoon"],
+      "hint": "Tropical"
     },
     {
       "word": "Australia",
-      "similar": ["New Zealand", "Canada", "South Africa"]
+      "similar": ["New Zealand", "Canada", "South Africa"],
+      "clues": ["Kangaroo", "Sydney", "Outback", "Koala", "Opera", "Reef"],
+      "hint": "Down"
     },
     {
       "word": "New Zealand",
-      "similar": ["Australia", "Fiji", "Ireland"]
+      "similar": ["Australia", "Fiji", "Ireland"],
+      "clues": ["Kiwi", "Auckland", "Hobbit", "Maori", "Sheep", "Fjords"],
+      "hint": "Scenic"
     },
     {
       "word": "USA",
-      "similar": ["Canada", "Mexico", "United Kingdom"]
+      "similar": ["Canada", "Mexico", "United Kingdom"],
+      "clues": ["America", "Liberty", "Hollywood", "Washington", "Stars", "Burgers"],
+      "hint": "Superpower"
     },
     {
       "word": "Canada",
-      "similar": ["USA", "Australia", "Russia"]
+      "similar": ["USA", "Australia", "Russia"],
+      "clues": ["Maple", "Toronto", "Moose", "Hockey", "Snow", "Niagara"],
+      "hint": "Polite"
     },
     {
       "word": "Mexico",
-      "similar": ["Spain", "Brazil", "USA"]
+      "similar": ["Spain", "Brazil", "USA"],
+      "clues": ["Tacos", "Sombrero", "Aztec", "Cancun", "Mariachi", "Tequila"],
+      "hint": "Spicy"
     },
     {
       "word": "Brazil",
-      "similar": ["Argentina", "Portugal", "Mexico"]
+      "similar": ["Argentina", "Portugal", "Mexico"],
+      "clues": ["Samba", "Rio", "Football", "Amazon", "Carnival", "Christ"],
+      "hint": "Festive"
     },
     {
       "word": "Argentina",
-      "similar": ["Brazil", "Chile", "Uruguay"]
+      "similar": ["Brazil", "Chile", "Uruguay"],
+      "clues": ["Tango", "Messi", "Buenos", "Steak", "Pampas", "Patagonia"],
+      "hint": "Passionate"
     },
     {
       "word": "Chile",
-      "similar": ["Peru", "Argentina", "Bolivia"]
+      "similar": ["Peru", "Argentina", "Bolivia"],
+      "clues": ["Andes", "Santiago", "Long", "Narrow", "Atacama", "Wine"],
+      "hint": "Narrow"
     },
     {
       "word": "Peru",
-      "similar": ["Chile", "Bolivia", "Ecuador"]
+      "similar": ["Chile", "Bolivia", "Ecuador"],
+      "clues": ["Machu", "Picchu", "Inca", "Lima", "Llama", "Andes"],
+      "hint": "Ancient"
     },
     {
       "word": "Colombia",
-      "similar": ["Venezuela", "Peru", "Ecuador"]
+      "similar": ["Venezuela", "Peru", "Ecuador"],
+      "clues": ["Coffee", "Bogota", "Shakira", "Andes", "Emeralds", "Cartagena"],
+      "hint": "Vibrant"
     },
     {
       "word": "United Kingdom",
-      "similar": ["Ireland", "Australia", "USA"]
+      "similar": ["Ireland", "Australia", "USA"],
+      "clues": ["London", "Queen", "Tea", "Rain", "Thames", "Royal"],
+      "hint": "Rainy"
     },
     {
       "word": "Ireland",
-      "similar": ["United Kingdom", "Iceland", "Netherlands"]
+      "similar": ["United Kingdom", "Iceland", "Netherlands"],
+      "clues": ["Dublin", "Green", "Shamrock", "Leprechaun", "Celtic", "Guinness"],
+      "hint": "Lucky"
     },
     {
       "word": "France",
-      "similar": ["Belgium", "Italy", "Spain"]
+      "similar": ["Belgium", "Italy", "Spain"],
+      "clues": ["Paris", "Eiffel", "Wine", "Croissant", "Louvre", "Baguette"],
+      "hint": "Romantic"
     },
     {
       "word": "Germany",
-      "similar": ["Austria", "Switzerland", "Netherlands"]
+      "similar": ["Austria", "Switzerland", "Netherlands"],
+      "clues": ["Berlin", "Beer", "Autobahn", "Oktoberfest", "Pretzel", "Wall"],
+      "hint": "Efficient"
     },
     {
       "word": "Italy",
-      "similar": ["Spain", "Greece", "France"]
+      "similar": ["Spain", "Greece", "France"],
+      "clues": ["Rome", "Pizza", "Pasta", "Venice", "Colosseum", "Boot"],
+      "hint": "Artistic"
     },
     {
       "word": "Spain",
-      "similar": ["Portugal", "Mexico", "Italy"]
+      "similar": ["Portugal", "Mexico", "Italy"],
+      "clues": ["Madrid", "Flamenco", "Paella", "Bullfight", "Barcelona", "Siesta"],
+      "hint": "Sunny"
     },
     {
       "word": "Portugal",
-      "similar": ["Spain", "Brazil", "Italy"]
+      "similar": ["Spain", "Brazil", "Italy"],
+      "clues": ["Lisbon", "Ronaldo", "Porto", "Fado", "Tiles", "Explorers"],
+      "hint": "Coastal"
     },
     {
       "word": "Greece",
-      "similar": ["Italy", "Turkey", "Cyprus"]
+      "similar": ["Italy", "Turkey", "Cyprus"],
+      "clues": ["Athens", "Olympics", "Myths", "Feta", "Islands", "Acropolis"],
+      "hint": "Mythical"
     },
     {
       "word": "Netherlands",
-      "similar": ["Belgium", "Denmark", "Germany"]
+      "similar": ["Belgium", "Denmark", "Germany"],
+      "clues": ["Amsterdam", "Tulips", "Windmills", "Canals", "Bicycles", "Dutch"],
+      "hint": "Flat"
     },
     {
       "word": "Switzerland",
-      "similar": ["Austria", "Germany", "Norway"]
+      "similar": ["Austria", "Germany", "Norway"],
+      "clues": ["Alps", "Chocolate", "Watches", "Cheese", "Banks", "Neutral"],
+      "hint": "Neutral"
     },
     {
       "word": "Sweden",
-      "similar": ["Norway", "Finland", "Denmark"]
+      "similar": ["Norway", "Finland", "Denmark"],
+      "clues": ["Stockholm", "Ikea", "Viking", "Abba", "Nordic", "Meatballs"],
+      "hint": "Nordic"
     },
     {
       "word": "Norway",
-      "similar": ["Sweden", "Iceland", "Finland"]
+      "similar": ["Sweden", "Iceland", "Finland"],
+      "clues": ["Fjords", "Oslo", "Vikings", "Aurora", "Salmon", "Nordic"],
+      "hint": "Northern"
     },
     {
       "word": "Russia",
-      "similar": ["Ukraine", "Canada", "Kazakhstan"]
+      "similar": ["Ukraine", "Canada", "Kazakhstan"],
+      "clues": ["Moscow", "Kremlin", "Vodka", "Siberia", "Winter", "Bear"],
+      "hint": "Vast"
     },
     {
       "word": "Turkey",
-      "similar": ["Greece", "Iran", "Egypt"]
+      "similar": ["Greece", "Iran", "Egypt"],
+      "clues": ["Istanbul", "Kebab", "Bazaar", "Balloons", "Cappadocia", "Ottoman"],
+      "hint": "Crossroads"
     },
     {
       "word": "Egypt",
-      "similar": ["Morocco", "Turkey", "Saudi Arabia"]
+      "similar": ["Morocco", "Turkey", "Saudi Arabia"],
+      "clues": ["Pyramids", "Pharaoh", "Nile", "Sphinx", "Mummy", "Cairo"],
+      "hint": "Ancient"
     },
     {
       "word": "Saudi Arabia",
-      "similar": ["UAE", "Qatar", "Oman"]
+      "similar": ["UAE", "Qatar", "Oman"],
+      "clues": ["Desert", "Oil", "Mecca", "Riyadh", "Dates", "Camels"],
+      "hint": "Oilrich"
     },
     {
       "word": "UAE",
-      "similar": ["Saudi Arabia", "Qatar", "Oman"]
+      "similar": ["Saudi Arabia", "Qatar", "Oman"],
+      "clues": ["Dubai", "Burj", "Desert", "Abu", "Skyscrapers", "Gold"],
+      "hint": "Glitzy"
     },
     {
       "word": "Qatar",
-      "similar": ["UAE", "Bahrain", "Kuwait"]
+      "similar": ["UAE", "Bahrain", "Kuwait"],
+      "clues": ["Doha", "Gas", "Desert", "Worldcup", "Rich", "Peninsula"],
+      "hint": "Small"
     },
     {
       "word": "Iran",
-      "similar": ["Iraq", "Afghanistan", "Turkey"]
+      "similar": ["Iraq", "Afghanistan", "Turkey"],
+      "clues": ["Tehran", "Persian", "Carpets", "Saffron", "Ancient", "Shiraz"],
+      "hint": "Persian"
     },
     {
       "word": "Afghanistan",
-      "similar": ["Pakistan", "Iran", "Tajikistan"]
+      "similar": ["Pakistan", "Iran", "Tajikistan"],
+      "clues": ["Kabul", "Mountains", "Pomegranates", "Taliban", "Hindu", "Kush"],
+      "hint": "Rugged"
     },
     {
       "word": "South Africa",
-      "similar": ["Kenya", "Zimbabwe", "Australia"]
+      "similar": ["Kenya", "Zimbabwe", "Australia"],
+      "clues": ["Cape", "Mandela", "Safari", "Johannesburg", "Rainbow", "Table"],
+      "hint": "Rainbow"
     },
     {
       "word": "Kenya",
-      "similar": ["Tanzania", "Uganda", "Ethiopia"]
+      "similar": ["Tanzania", "Uganda", "Ethiopia"],
+      "clues": ["Nairobi", "Safari", "Maasai", "Marathon", "Savanna", "Kilimanjaro"],
+      "hint": "Wild"
     },
     {
       "word": "Nigeria",
-      "similar": ["Ghana", "Kenya", "Cameroon"]
+      "similar": ["Ghana", "Kenya", "Cameroon"],
+      "clues": ["Lagos", "Nollywood", "Jollof", "Afrobeats", "Abuja", "Oil"],
+      "hint": "Lively"
     },
     {
       "word": "Ghana",
-      "similar": ["Nigeria", "Ivory Coast", "Senegal"]
+      "similar": ["Nigeria", "Ivory Coast", "Senegal"],
+      "clues": ["Accra", "Cocoa", "Gold", "Jollof", "Kente", "Coast"],
+      "hint": "Golden"
     },
     {
       "word": "Morocco",
-      "similar": ["Egypt", "Tunisia", "Algeria"]
+      "similar": ["Egypt", "Tunisia", "Algeria"],
+      "clues": ["Marrakech", "Sahara", "Tagine", "Souks", "Casablanca", "Atlas"],
+      "hint": "Exotic"
     },
     {
       "word": "Maldives",
-      "similar": ["Sri Lanka", "Mauritius", "Seychelles"]
+      "similar": ["Sri Lanka", "Mauritius", "Seychelles"],
+      "clues": ["Islands", "Beach", "Resorts", "Turquoise", "Honeymoon", "Atolls"],
+      "hint": "Paradise"
     },
     {
       "word": "Mauritius",
-      "similar": ["Maldives", "Seychelles", "Madagascar"]
+      "similar": ["Maldives", "Seychelles", "Madagascar"],
+      "clues": ["Island", "Beaches", "Dodo", "Lagoon", "Sugar", "Creole"],
+      "hint": "Paradise"
     },
     {
       "word": "Jamaica",
-      "similar": ["Cuba", "Trinidad and Tobago", "Barbados"]
+      "similar": ["Cuba", "Trinidad and Tobago", "Barbados"],
+      "clues": ["Reggae", "Bolt", "Marley", "Kingston", "Jerk", "Caribbean"],
+      "hint": "Laidback"
     },
     {
       "word": "Cuba",
-      "similar": ["Jamaica", "Mexico", "Dominican Republic"]
+      "similar": ["Jamaica", "Mexico", "Dominican Republic"],
+      "clues": ["Havana", "Cigars", "Castro", "Salsa", "Caribbean", "Rum"],
+      "hint": "Retro"
     },
     {
       "word": "Iceland",
-      "similar": ["Norway", "Ireland", "Finland"]
+      "similar": ["Norway", "Ireland", "Finland"],
+      "clues": ["Volcanoes", "Glaciers", "Geysers", "Reykjavik", "Aurora", "Ice"],
+      "hint": "Icy"
     },
     {
       "word": "Finland",
-      "similar": ["Sweden", "Estonia", "Norway"]
+      "similar": ["Sweden", "Estonia", "Norway"],
+      "clues": ["Helsinki", "Sauna", "Lakes", "Nokia", "Santa", "Nordic"],
+      "hint": "Quiet"
     },
     {
       "word": "Poland",
-      "similar": ["Czech Republic", "Ukraine", "Germany"]
+      "similar": ["Czech Republic", "Ukraine", "Germany"],
+      "clues": ["Warsaw", "Pierogi", "Krakow", "Chopin", "Vodka", "Amber"],
+      "hint": "Resilient"
     }
   ]
 }

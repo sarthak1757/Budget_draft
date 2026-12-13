@@ -3,223 +3,333 @@
   "words": [
     {
       "word": "Car",
-      "similar": ["Taxi", "Jeep", "Van"]
+      "similar": ["Taxi", "Jeep", "Van"],
+      "clues": ["Drive", "Wheels", "Steering", "Road", "Petrol", "Parking"],
+      "hint": "Everyday"
     },
     {
       "word": "Bus",
-      "similar": ["Coach", "Tram", "Train"]
+      "similar": ["Coach", "Tram", "Train"],
+      "clues": ["Passengers", "Stop", "Conductor", "Route", "Ticket", "Seats"],
+      "hint": "Crowded"
     },
     {
       "word": "Train",
-      "similar": ["Metro", "Tram", "Bus"]
+      "similar": ["Metro", "Tram", "Bus"],
+      "clues": ["Tracks", "Platform", "Coaches", "Engine", "Railway", "Whistle"],
+      "hint": "Long"
     },
     {
       "word": "Metro",
-      "similar": ["Train", "Tram", "Monorail"]
+      "similar": ["Train", "Tram", "Monorail"],
+      "clues": ["Underground", "Card", "Station", "Rapid", "City", "Doors"],
+      "hint": "Rapid"
     },
     {
       "word": "Aeroplane",
-      "similar": ["Helicopter", "Jet", "Glider"]
+      "similar": ["Helicopter", "Jet", "Glider"],
+      "clues": ["Wings", "Fly", "Airport", "Pilot", "Runway", "Sky"],
+      "hint": "Soaring"
     },
     {
       "word": "Helicopter",
-      "similar": ["Aeroplane", "Drone", "Jet"]
+      "similar": ["Aeroplane", "Drone", "Jet"],
+      "clues": ["Rotor", "Hover", "Blades", "Chopper", "Rescue", "Pad"],
+      "hint": "Hovering"
     },
     {
       "word": "Bicycle",
-      "similar": ["Motorcycle", "Scooter", "Tricycle"]
+      "similar": ["Motorcycle", "Scooter", "Tricycle"],
+      "clues": ["Pedal", "Wheels", "Chain", "Bell", "Ride", "Handlebar"],
+      "hint": "Pedal"
     },
     {
       "word": "Motorcycle",
-      "similar": ["Scooter", "Bicycle", "Moped"]
+      "similar": ["Scooter", "Bicycle", "Moped"],
+      "clues": ["Bike", "Helmet", "Engine", "Throttle", "Rider", "Kickstart"],
+      "hint": "Roaring"
     },
     {
       "word": "Scooter",
-      "similar": ["Motorcycle", "Moped", "Bicycle"]
+      "similar": ["Motorcycle", "Moped", "Bicycle"],
+      "clues": ["Scooty", "Helmet", "Ride", "Kick", "Small", "Petrol"],
+      "hint": "Zippy"
     },
     {
       "word": "Auto Rickshaw",
-      "similar": ["Cycle Rickshaw", "Taxi", "E-Rickshaw"]
+      "similar": ["Cycle Rickshaw", "Taxi", "E-Rickshaw"],
+      "clues": ["Three", "Wheels", "Meter", "Yellow", "Tuktuk", "Fare"],
+      "hint": "Bumpy"
     },
     {
       "word": "Cycle Rickshaw",
-      "similar": ["Auto Rickshaw", "Tonga", "Bicycle"]
+      "similar": ["Auto Rickshaw", "Tonga", "Bicycle"],
+      "clues": ["Pedal", "Three", "Puller", "Seat", "Slow", "Lanes"],
+      "hint": "Slow"
     },
     {
       "word": "Taxi",
-      "similar": ["Car", "Auto Rickshaw", "Limousine"]
+      "similar": ["Car", "Auto Rickshaw", "Limousine"],
+      "clues": ["Cab", "Meter", "Fare", "Yellow", "Driver", "Hail"],
+      "hint": "Hired"
     },
     {
       "word": "Truck",
-      "similar": ["Lorry", "Van", "Tractor"]
+      "similar": ["Lorry", "Van", "Tractor"],
+      "clues": ["Cargo", "Lorry", "Highway", "Load", "Heavy", "Diesel"],
+      "hint": "Heavy"
     },
     {
       "word": "Tractor",
-      "similar": ["Truck", "Bulldozer", "Harvester"]
+      "similar": ["Truck", "Bulldozer", "Harvester"],
+      "clues": ["Farm", "Fields", "Plough", "Tyres", "Village", "Harvest"],
+      "hint": "Rural"
     },
     {
       "word": "Ambulance",
-      "similar": ["Fire Engine", "Police Car", "Van"]
+      "similar": ["Fire Engine", "Police Car", "Van"],
+      "clues": ["Siren", "Hospital", "Emergency", "Patient", "Stretcher", "Rush"],
+      "hint": "Urgent"
     },
     {
       "word": "Fire Engine",
-      "similar": ["Ambulance", "Truck", "Police Car"]
+      "similar": ["Ambulance", "Truck", "Police Car"],
+      "clues": ["Siren", "Hose", "Ladder", "Red", "Firefighters", "Water"],
+      "hint": "Urgent"
     },
     {
       "word": "Police Car",
-      "similar": ["Ambulance", "Taxi", "Fire Engine"]
+      "similar": ["Ambulance", "Taxi", "Fire Engine"],
+      "clues": ["Siren", "Patrol", "Lights", "Cops", "Chase", "Arrest"],
+      "hint": "Urgent"
     },
     {
       "word": "Ship",
-      "similar": ["Boat", "Ferry", "Submarine"]
+      "similar": ["Boat", "Ferry", "Submarine"],
+      "clues": ["Ocean", "Captain", "Deck", "Anchor", "Cargo", "Port"],
+      "hint": "Massive"
     },
     {
       "word": "Boat",
-      "similar": ["Ship", "Canoe", "Raft"]
+      "similar": ["Ship", "Canoe", "Raft"],
+      "clues": ["Oars", "River", "Row", "Float", "Paddle", "Lake"],
+      "hint": "Floating"
     },
     {
       "word": "Submarine",
-      "similar": ["Ship", "Boat", "Hovercraft"]
+      "similar": ["Ship", "Boat", "Hovercraft"],
+      "clues": ["Underwater", "Periscope", "Navy", "Deep", "Torpedo", "Sonar"],
+      "hint": "Hidden"
     },
     {
       "word": "Ferry",
-      "similar": ["Ship", "Boat", "Cruise Ship"]
+      "similar": ["Ship", "Boat", "Cruise Ship"],
+      "clues": ["Passengers", "Crossing", "Island", "Jetty", "Water", "Commute"],
+      "hint": "Routine"
     },
     {
       "word": "Cruise Ship",
-      "similar": ["Ferry", "Yacht", "Ship"]
+      "similar": ["Ferry", "Yacht", "Ship"],
+      "clues": ["Vacation", "Luxury", "Deck", "Ocean", "Cabins", "Buffet"],
+      "hint": "Luxurious"
     },
     {
       "word": "Yacht",
-      "similar": ["Sailboat", "Cruise Ship", "Speedboat"]
+      "similar": ["Sailboat", "Cruise Ship", "Speedboat"],
+      "clues": ["Luxury", "Sail", "Rich", "Marina", "Deck", "Party"],
+      "hint": "Luxurious"
     },
     {
       "word": "Speedboat",
-      "similar": ["Jet Ski", "Yacht", "Boat"]
+      "similar": ["Jet Ski", "Yacht", "Boat"],
+      "clues": ["Fast", "Waves", "Engine", "Splash", "Zoom", "Water"],
+      "hint": "Zippy"
     },
     {
       "word": "Jet Ski",
-      "similar": ["Speedboat", "Motorcycle", "Surfboard"]
+      "similar": ["Speedboat", "Motorcycle", "Surfboard"],
+      "clues": ["Waves", "Splash", "Beach", "Ride", "Fast", "Water"],
+      "hint": "Splashy"
     },
     {
       "word": "Canoe",
-      "similar": ["Kayak", "Raft", "Boat"]
+      "similar": ["Kayak", "Raft", "Boat"],
+      "clues": ["Paddle", "River", "Narrow", "Row", "Wooden", "Lake"],
+      "hint": "Narrow"
     },
     {
       "word": "Kayak",
-      "similar": ["Canoe", "Raft", "Rowboat"]
+      "similar": ["Canoe", "Raft", "Rowboat"],
+      "clues": ["Paddle", "River", "Rapids", "Narrow", "Solo", "Splash"],
+      "hint": "Narrow"
     },
     {
       "word": "Hot Air Balloon",
-      "similar": ["Airship", "Parachute", "Glider"]
+      "similar": ["Airship", "Parachute", "Glider"],
+      "clues": ["Basket", "Float", "Sky", "Burner", "Colourful", "Drift"],
+      "hint": "Floating"
     },
     {
       "word": "Rocket",
-      "similar": ["Spaceship", "Aeroplane", "Missile"]
+      "similar": ["Spaceship", "Aeroplane", "Missile"],
+      "clues": ["Launch", "Space", "Countdown", "Fuel", "Blast", "ISRO"],
+      "hint": "Explosive"
     },
     {
       "word": "Spaceship",
-      "similar": ["Rocket", "Space Shuttle", "UFO"]
+      "similar": ["Rocket", "Space Shuttle", "UFO"],
+      "clues": ["Space", "Aliens", "Galaxy", "Orbit", "Astronaut", "Futuristic"],
+      "hint": "Futuristic"
     },
     {
       "word": "Tram",
-      "similar": ["Train", "Bus", "Metro"]
+      "similar": ["Train", "Bus", "Metro"],
+      "clues": ["Tracks", "Kolkata", "Rails", "Wires", "Slow", "Street"],
+      "hint": "Old"
     },
     {
       "word": "Cable Car",
-      "similar": ["Ski Lift", "Tram", "Elevator"]
+      "similar": ["Ski Lift", "Tram", "Elevator"],
+      "clues": ["Ropeway", "Mountain", "Wire", "Cabin", "View", "Hanging"],
+      "hint": "Hanging"
     },
     {
       "word": "Elevator",
-      "similar": ["Escalator", "Cable Car", "Stairs"]
+      "similar": ["Escalator", "Cable Car", "Stairs"],
+      "clues": ["Lift", "Floors", "Buttons", "Up", "Down", "Building"],
+      "hint": "Vertical"
     },
     {
       "word": "Escalator",
-      "similar": ["Elevator", "Travelator", "Stairs"]
+      "similar": ["Elevator", "Travelator", "Stairs"],
+      "clues": ["Moving", "Stairs", "Mall", "Steps", "Up", "Handrail"],
+      "hint": "Moving"
     },
     {
       "word": "Skateboard",
-      "similar": ["Roller Skates", "Scooter", "Surfboard"]
+      "similar": ["Roller Skates", "Scooter", "Surfboard"],
+      "clues": ["Wheels", "Deck", "Ollie", "Ramp", "Tricks", "Board"],
+      "hint": "Rolling"
     },
     {
       "word": "Roller Skates",
-      "similar": ["Skateboard", "Ice Skates", "Scooter"]
+      "similar": ["Skateboard", "Ice Skates", "Scooter"],
+      "clues": ["Wheels", "Rink", "Glide", "Boots", "Rolling", "Laces"],
+      "hint": "Rolling"
     },
     {
       "word": "Horse Cart",
-      "similar": ["Bullock Cart", "Tonga", "Chariot"]
+      "similar": ["Bullock Cart", "Tonga", "Chariot"],
+      "clues": ["Tonga", "Hooves", "Wheels", "Reins", "Village", "Ride"],
+      "hint": "Rustic"
     },
     {
       "word": "Bullock Cart",
-      "similar": ["Horse Cart", "Tonga", "Tractor"]
+      "similar": ["Horse Cart", "Tonga", "Tractor"],
+      "clues": ["Oxen", "Village", "Wooden", "Wheels", "Farm", "Slow"],
+      "hint": "Rustic"
     },
     {
       "word": "Chariot",
-      "similar": ["Horse Cart", "Carriage", "Tonga"]
+      "similar": ["Horse Cart", "Carriage", "Tonga"],
+      "clues": ["Horses", "Ancient", "War", "Wheels", "Mahabharata", "Race"],
+      "hint": "Ancient"
     },
     {
       "word": "Limousine",
-      "similar": ["Car", "Taxi", "Bus"]
+      "similar": ["Car", "Taxi", "Bus"],
+      "clues": ["Long", "Luxury", "Stretch", "Chauffeur", "Prom", "Black"],
+      "hint": "Fancy"
     },
     {
       "word": "Jeep",
-      "similar": ["Car", "Van", "Truck"]
+      "similar": ["Car", "Van", "Truck"],
+      "clues": ["Offroad", "Safari", "Rugged", "Army", "Mud", "Thar"],
+      "hint": "Rugged"
     },
     {
       "word": "Van",
-      "similar": ["Bus", "Jeep", "Truck"]
+      "similar": ["Bus", "Jeep", "Truck"],
+      "clues": ["Delivery", "Seats", "Family", "Sliding", "Cargo", "Omni"],
+      "hint": "Roomy"
     },
     {
       "word": "Bulldozer",
-      "similar": ["Tractor", "Crane", "Excavator"]
+      "similar": ["Tractor", "Crane", "Excavator"],
+      "clues": ["Construction", "Push", "Demolish", "Blade", "Heavy", "Dirt"],
+      "hint": "Destructive"
     },
     {
       "word": "Crane",
-      "similar": ["Bulldozer", "Forklift", "Excavator"]
+      "similar": ["Bulldozer", "Forklift", "Excavator"],
+      "clues": ["Lift", "Construction", "Tall", "Hook", "Heavy", "Boom"],
+      "hint": "Towering"
     },
     {
       "word": "Forklift",
-      "similar": ["Crane", "Tractor", "Trolley"]
+      "similar": ["Crane", "Tractor", "Trolley"],
+      "clues": ["Warehouse", "Lift", "Pallets", "Prongs", "Cargo", "Boxes"],
+      "hint": "Lifting"
     },
     {
       "word": "Sledge",
-      "similar": ["Snowmobile", "Toboggan", "Skis"]
+      "similar": ["Snowmobile", "Toboggan", "Skis"],
+      "clues": ["Snow", "Slide", "Dogs", "Winter", "Santa", "Ice"],
+      "hint": "Snowy"
     },
     {
       "word": "Snowmobile",
-      "similar": ["Sledge", "Jet Ski", "Quad Bike"]
+      "similar": ["Sledge", "Jet Ski", "Quad Bike"],
+      "clues": ["Snow", "Engine", "Winter", "Ice", "Ride", "Tracks"],
+      "hint": "Snowy"
     },
     {
       "word": "Quad Bike",
-      "similar": ["Motorcycle", "Go-Kart", "Jeep"]
+      "similar": ["Motorcycle", "Go-Kart", "Jeep"],
+      "clues": ["Offroad", "Four", "Wheels", "Sand", "ATV", "Dunes"],
+      "hint": "Rugged"
     },
     {
       "word": "Go-Kart",
-      "similar": ["Quad Bike", "Car", "Bumper Car"]
+      "similar": ["Quad Bike", "Car", "Bumper Car"],
+      "clues": ["Racing", "Track", "Small", "Fun", "Helmet", "Laps"],
+      "hint": "Zippy"
     },
     {
       "word": "Drone",
-      "similar": ["Helicopter", "Aeroplane", "Kite"]
+      "similar": ["Helicopter", "Aeroplane", "Kite"],
+      "clues": ["Remote", "Fly", "Camera", "Propellers", "Aerial", "Hover"],
+      "hint": "Buzzing"
     },
     {
       "word": "Parachute",
-      "similar": ["Hot Air Balloon", "Paraglider", "Glider"]
+      "similar": ["Hot Air Balloon", "Paraglider", "Glider"],
+      "clues": ["Jump", "Canopy", "Skydive", "Fall", "Land", "Cords"],
+      "hint": "Drifting"
     },
     {
       "word": "Glider",
-      "similar": ["Aeroplane", "Paraglider", "Kite"]
+      "similar": ["Aeroplane", "Paraglider", "Kite"],
+      "clues": ["Wings", "Soar", "Silent", "Engineless", "Wind", "Float"],
+      "hint": "Silent"
     },
     {
       "word": "Double-Decker Bus",
-      "similar": ["Bus", "Tram", "Coach"]
+      "similar": ["Bus", "Tram", "Coach"],
+      "clues": ["London", "Upstairs", "Red", "Two", "Tour", "Floors"],
+      "hint": "Tall"
     },
     {
       "word": "Bullet Train",
-      "similar": ["Metro", "Train", "Monorail"]
+      "similar": ["Metro", "Train", "Monorail"],
+      "clues": ["Shinkansen", "Fast", "Japan", "Speed", "Rails", "Sleek"],
+      "hint": "Sleek"
     },
     {
       "word": "Hovercraft",
-      "similar": ["Boat", "Speedboat", "Ferry"]
+      "similar": ["Boat", "Speedboat", "Ferry"],
+      "clues": ["Cushion", "Air", "Water", "Land", "Skirt", "Glide"],
+      "hint": "Floating"
     }
   ]
 }
