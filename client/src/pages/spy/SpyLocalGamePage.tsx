@@ -1,3 +1,4 @@
+import { m, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
 import { alivePlayers, getCurrentClueGiver, SPEED_ROUND, toSpyPrivateView, type SpyGameState } from "@budget-draft/shared";
@@ -5,6 +6,7 @@ import { Countdown } from "../../components/Countdown";
 import { HandoffScreen } from "../../components/HandoffScreen";
 import { Avatar } from "../../components/Avatar";
 import { Label, PillButton, UrgentNote } from "../../components/brand/primitives";
+import { CardGrid } from "../../components/spy/CardGrid";
 import { ClueChain } from "../../components/spy/ClueChain";
 import { EmergencyBanner, EmergencyButton } from "../../components/spy/EmergencyMeeting";
 import { GuessPicker } from "../../components/spy/GuessPicker";
@@ -68,7 +70,8 @@ export function SpyLocalGamePage() {
 
 function RevealStep({ game }: { game: SpyGameState }) {
   const step = useSpyLocalStore((store) => store.step);
-  const { handOver, toggleCard, nextReveal } = useSpyLocalStore();
+  const { handOver, toggleCard, nextReveal, pickCard } = useSpyLocalStore();
+  const reduce = useReducedMotion() === true;
   if (step?.kind !== "reveal") {
     return null;
   }
@@ -88,10 +91,35 @@ function RevealStep({ game }: { game: SpyGameState }) {
     );
   }
   const view = toSpyPrivateView(game, player.id);
+  // Pick-a-card: first choose one of the face-down cards.
+  if (step.picked === null && step.used !== undefined) {
+    return (
+      <div className="grid justify-items-center gap-5">
+        <div className="grid gap-1 text-center">
+          <Label>
+            Card {step.index + 1} of {game.players.length}
+          </Label>
+          <p className="display-serif text-4xl text-ivory">{player.name}, pick a card</p>
+          <p className="text-sm text-mist">Any card. Only you should look at it.</p>
+        </div>
+        <CardGrid count={game.players.length} used={step.used} onPick={pickCard} />
+      </div>
+    );
+  }
   return (
     <div className="grid justify-items-center gap-6">
       <Label>{player.name}'s card</Label>
-      {view && <RoleCard secret={view} shown={step.shown} onToggle={toggleCard} />}
+      {view && (
+        <m.div
+          className="w-full"
+          // Pick-a-card: the picked card comes up from the grid.
+          initial={step.picked === undefined || reduce ? false : { opacity: 0, scale: 0.55, y: 40 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ type: "spring", stiffness: 260, damping: 22 }}
+        >
+          <RoleCard secret={view} shown={step.shown} onToggle={toggleCard} />
+        </m.div>
+      )}
       <PillButton onClick={nextReveal} disabled={!step.seen || step.shown} className="px-8 py-4">
         {step.index + 1 < game.players.length ? "Hidden. Pass it on →" : "Everyone's seen theirs. Start →"}
       </PillButton>
@@ -315,7 +343,13 @@ function ResultsStep({ game, players }: { game: SpyGameState; players: SpyPlayer
     setDealing(true);
     try {
       const customWords = setup.customWords ?? null;
-      start({ players: setup.players, settings: setup.settings, customWords, words: customWords === null ? await loadAllSpyWords() : [] });
+      start({
+        players: setup.players,
+        settings: setup.settings,
+        customWords,
+        reveal: setup.reveal ?? "cards",
+        words: customWords === null ? await loadAllSpyWords() : [],
+      });
     } catch (dealError) {
       setError(dealError instanceof Error ? dealError.message : "Couldn't load the words");
     } finally {

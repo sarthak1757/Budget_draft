@@ -26,7 +26,7 @@ const players = ["Asha", "Ben", "Chen", "Dev"].map((name) => ({ id: name.toLower
 describe("Spy pass-and-play store", () => {
   it("hands out cards, takes spoken clues and secret votes, and scores a finished game once", () => {
     const s = () => useSpyLocalStore.getState();
-    s().start({ players, settings: DEFAULT_SPY_SETTINGS, words });
+    s().start({ players, settings: DEFAULT_SPY_SETTINGS, words, reveal: "oneByOne" });
 
     // Each card: hand over, flip, hide, pass on. "Pass on" needs the card seen and hidden.
     for (let i = 0; i < players.length; i++) {
@@ -89,7 +89,7 @@ describe("Spy pass-and-play store", () => {
     vi.useFakeTimers({ now: 1_000_000 });
     try {
       const settings = { ...DEFAULT_SPY_SETTINGS, speedRound: true, cluesPerVote: 3 };
-      s().start({ players, settings, words });
+      s().start({ players, settings, words, reveal: "oneByOne" });
       for (let i = 0; i < players.length; i++) {
         s().handOver();
         s().toggleCard();
@@ -121,7 +121,7 @@ describe("Spy pass-and-play store", () => {
 
   it("Emergency meeting: whoever calls it stops the clues, and it goes to the talk before the vote", () => {
     const s = () => useSpyLocalStore.getState();
-    s().start({ players, settings: { ...DEFAULT_SPY_SETTINGS, emergencyMeeting: true }, words });
+    s().start({ players, settings: { ...DEFAULT_SPY_SETTINGS, emergencyMeeting: true }, words, reveal: "oneByOne" });
     for (let i = 0; i < players.length; i++) {
       s().handOver();
       s().toggleCard();
@@ -138,5 +138,38 @@ describe("Spy pass-and-play store", () => {
     s().start({ players, settings: DEFAULT_SPY_SETTINGS, words });
     s().emergency("chen");
     expect(s().error).toBe("Emergency meetings are off in this game");
+  });
+
+  it("Pick-a-card: each player taps a face-down card, sees their own role, hides it, and the card is used up", () => {
+    const s = () => useSpyLocalStore.getState();
+    s().start({ players, settings: DEFAULT_SPY_SETTINGS, words });
+    expect(s().setup?.reveal).toBe("cards");
+    expect(s().step).toEqual({ kind: "reveal", index: 0, handedOver: false, shown: false, seen: false, picked: null, used: [] });
+    s().toggleCard(); // nothing to flip before a card is picked
+    s().handOver();
+    s().toggleCard();
+    expect(s().step).toMatchObject({ shown: false, seen: false });
+    s().nextReveal(); // can't move on without seeing a card
+    expect(s().step).toMatchObject({ index: 0 });
+    s().pickCard(2);
+    expect(s().step).toMatchObject({ picked: 2, shown: true, seen: true });
+    s().nextReveal(); // still face up
+    expect(s().step).toMatchObject({ index: 0 });
+    s().toggleCard();
+    s().nextReveal();
+    expect(s().step).toEqual({ kind: "reveal", index: 1, handedOver: false, shown: false, seen: false, picked: null, used: [2] });
+    s().handOver();
+    s().pickCard(2); // taken
+    expect(s().step).toMatchObject({ picked: null });
+    for (let i = 1; i < players.length; i++) {
+      if (i > 1) s().handOver();
+      const step = s().step;
+      const used = step?.kind === "reveal" ? (step.used ?? []) : [];
+      const free = [0, 1, 2, 3].find((card) => !used.includes(card)) ?? 0;
+      s().pickCard(free);
+      s().toggleCard();
+      s().nextReveal();
+    }
+    expect(s().step).toEqual({ kind: "clues", endsAt: null });
   });
 });

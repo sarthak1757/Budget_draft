@@ -29,7 +29,9 @@ import {
 // role or a vote is only on screen while the right person holds it.
 
 export type SpyLocalStep =
-  | { kind: "reveal"; index: number; handedOver: boolean; shown: boolean; seen: boolean } // handing out roles, seat by seat
+  // Handing out roles, seat by seat. Pick-a-card: each player taps a face-down
+  // card (picked), and used cards fade out; without them it's one card each in turn.
+  | { kind: "reveal"; index: number; handedOver: boolean; shown: boolean; seen: boolean; picked?: number | null; used?: number[] }
   | { kind: "clues"; endsAt?: number | null } // clues are said out loud; "Next" moves on (Speed Round: or the timer)
   | { kind: "discussion"; endsAt: number | null } // talk it over before the vote (timer optional)
   | { kind: "vote"; index: number; handedOver: boolean; endsAt?: number | null } // alive players vote one at a time
@@ -38,7 +40,10 @@ export type SpyLocalStep =
   | { kind: "guessResult"; guess: SpyGuess }
   | { kind: "results" };
 
+export type SpyRevealStyle = "cards" | "oneByOne";
+
 export interface StartSpyLocalInput {
+  reveal?: SpyRevealStyle; // pick-a-card (the default) or one by one
   players: SpyNewPlayer[];
   settings: SpySettings;
   words: SpyWordEntry[]; // every word from every pack (ignored with custom words)
@@ -50,7 +55,7 @@ interface SpyLocalStore {
   step: SpyLocalStep | null;
   // The last setup, for "Play again" with the same people.
   // Custom words stay in memory only: they're never written to localStorage.
-  setup: { players: SpyNewPlayer[]; settings: SpySettings; customWords: CustomSpyWord[] | null } | null;
+  setup: { players: SpyNewPlayer[]; settings: SpySettings; customWords: CustomSpyWord[] | null; reveal?: SpyRevealStyle } | null;
   // Points across games on this phone, by player (ids are the lower-cased names).
   scoreboard: SpyScoreboardEntry[];
   // Secret words dealt on this phone this session, for No repeats.
@@ -60,6 +65,7 @@ interface SpyLocalStore {
   start: (input: StartSpyLocalInput) => void;
   handOver: () => void;
   toggleCard: () => void;
+  pickCard: (card: number) => void; // pick-a-card: tap one of the face-down cards
   nextReveal: () => void;
   nextClue: () => void;
   startVoting: () => void;
@@ -77,6 +83,11 @@ interface SpyLocalStore {
 // Who should be holding the phone during a vote.
 export function currentVoterId(game: SpyGameState, step: SpyLocalStep): string | null {
   return step.kind === "vote" ? (alivePlayers(game)[step.index]?.id ?? null) : null;
+}
+
+function firstReveal(index: number, reveal: SpyRevealStyle, used: number[] = []): SpyLocalStep {
+  const step = { kind: "reveal" as const, index, handedOver: false, shown: false, seen: false };
+  return reveal === "cards" ? { ...step, picked: null, used } : step;
 }
 
 // Speed Round: when a timed screen runs out (null: no timer).
@@ -122,15 +133,15 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
         usedWords: [],
         error: null,
 
-        start: ({ players, settings, words: packWords, customWords = null }) => {
+        start: ({ players, settings, words: packWords, customWords = null, reveal = "cards" }) => {
           const words = customWords !== null ? customWordEntries(customWords) : packWords;
           const usedWords = get().usedWords;
           const game = createSpyGame({ players, settings, words, clocks: null, now: Date.now(), usedWords });
           set({
             game,
             usedWords: withUsedWord(usedWords, game.secretWord, words, settings),
-            setup: { players, settings, customWords },
-            step: { kind: "reveal", index: 0, handedOver: false, shown: false, seen: false },
+            setup: { players, settings, customWords, reveal },
+            step: firstReveal(0, reveal),
             error: null,
           });
         },
@@ -148,9 +159,27 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
 
         toggleCard: () => {
           const step = get().step;
-          if (step?.kind === "reveal") {
+          // Pick-a-card: there's no card to flip until one is picked.
+          if (step?.kind === "reveal" && step.handedOver && step.picked !== null) {
             set({ step: { ...step, shown: !step.shown, seen: true } });
           }
+        },
+
+        pickCard: (card) => {
+          const { step, game } = get();
+          if (
+            !game ||
+            step?.kind !== "reveal" ||
+            !step.handedOver ||
+            step.picked !== null ||
+            step.used === undefined ||
+            step.used.includes(card) ||
+            card < 0 ||
+            card >= game.players.length
+          ) {
+            return;
+          }
+          set({ step: { ...step, picked: card, shown: true, seen: true } });
         },
 
         nextReveal: () => {
@@ -158,10 +187,19 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
           if (step?.kind !== "reveal" || !game) {
             return;
           }
+          // The card was seen and hidden again (pick-a-card: and it fades out).
+          if (!step.seen || step.shown) {
+            return;
+          }
           const next = step.index + 1;
+          const cards = step.used !== undefined && step.picked !== undefined && step.picked !== null;
           set({
             step:
-              next < game.players.length ? { kind: "reveal", index: next, handedOver: false, shown: false, seen: false } : cluesStep(game),
+              next >= game.players.length
+                ? cluesStep(game)
+                : cards
+                  ? firstReveal(next, "cards", [...(step.used ?? []), step.picked ?? -1])
+                  : firstReveal(next, "oneByOne"),
           });
         },
 

@@ -20,10 +20,11 @@ import { INPUT_CLASS, PillButton, UrgentNote } from "../../components/brand/prim
 import { Sheet } from "../../components/Sheet";
 import { CustomWordsField } from "../../components/spy/CustomWordsField";
 import { SpySettingsForm } from "../../components/spy/SpySettingsForm";
+import { Toggle } from "../../components/Toggle";
 import { Button, Card, CardTitle, PageShell } from "../../components/ui";
 import { loadAllSpyWords } from "../../data/spyWords";
 import { SPY } from "../../lib/routes";
-import { useSpyLocalStore } from "../../store/spyLocalStore";
+import { useSpyLocalStore, type SpyRevealStyle } from "../../store/spyLocalStore";
 
 // The problems with a setup, in the order they're shown.
 export function spySetupProblems(names: string[], settings: SpySettings): string[] {
@@ -65,6 +66,7 @@ export function SpySetupPage() {
   });
   const [settings, setSettings] = useState<SpySettings>(() => normalizeSpySettings(previous?.settings ?? DEFAULT_SPY_SETTINGS));
   const [customWords, setCustomWords] = useState<CustomSpyWord[] | null>(() => previous?.customWords ?? null);
+  const [reveal, setReveal] = useState<SpyRevealStyle>(() => previous?.reveal ?? "cards");
   const [pickingFor, setPickingFor] = useState<number | null>(null);
   const [problems, setProblems] = useState<string[]>([]);
   const [starting, setStarting] = useState(false);
@@ -97,7 +99,7 @@ export function SpySetupPage() {
         name: name.trim(),
         avatar: avatars[index] ?? AVATAR_IDS[0],
       }));
-      start({ players, settings, words, customWords });
+      start({ players, settings, words, customWords, reveal });
       void navigate(`${SPY}/play`);
     } catch (error) {
       setProblems([error instanceof Error ? error.message : "Couldn't load the words"]);
@@ -156,6 +158,16 @@ export function SpySetupPage() {
             customWordCount={customWords?.length ?? null}
           />
           <CustomWordsField activeCount={customWords?.length ?? null} onApply={setCustomWords} />
+          <Toggle
+            label="Pick-a-card reveal"
+            description={
+              reveal === "cards"
+                ? "Everyone taps a face-down card to see their role, then hides it."
+                : "Off: the phone shows each player's card in turn."
+            }
+            checked={reveal === "cards"}
+            onChange={(on) => setReveal(on ? "cards" : "oneByOne")}
+          />
         </Card>
 
         {problems.length > 0 && (

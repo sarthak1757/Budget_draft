@@ -171,3 +171,8 @@ body {
     animation-name: reaction-fade;
   }
 }
+
+/* Spy pick-a-card: the pattern on a face-down card. */
+.card-back-pattern {
+  background-image: repeating-linear-gradient(45deg, transparent 0 6px, --alpha(var(--color-gold) / 8%) 6px 12px);
+}
