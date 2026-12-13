@@ -43,8 +43,7 @@ export function registerSpyHandlers(socket: GameSocket, ctx: SocketContext): voi
       return;
     }
     if (room.spy) {
-      // The discussion timer is for pass-and-play only.
-      room.spy.settings = { ...parsed.data, discussionMinutes: null };
+      room.spy.settings = parsed.data;
     }
     resetReady(room);
     reply({ ok: true, data: null });
@@ -111,6 +110,22 @@ export function registerSpyHandlers(socket: GameSocket, ctx: SocketContext): voi
       return;
     }
     const result = ctx.spy.handleVote(seat.room, seat.playerId, parsed.data.targetId);
+    reply(result.ok ? { ok: true, data: null } : result);
+  });
+
+  // The host starts the vote before the discussion time is up.
+  socket.on("spy:endDiscussion", (ack) => {
+    const reply = safeAck<null>(ack);
+    const seat = spySeat(socket, ctx);
+    if (typeof seat === "string") {
+      reply({ ok: false, error: seat });
+      return;
+    }
+    if (seat.room.hostId !== seat.playerId) {
+      reply({ ok: false, error: "Only the host can start the vote early" });
+      return;
+    }
+    const result = ctx.spy.handleEndDiscussion(seat.room);
     reply(result.ok ? { ok: true, data: null } : result);
   });
 

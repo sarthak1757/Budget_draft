@@ -1,6 +1,7 @@
 import {
   addToSpyScoreboard,
   customWordEntries,
+  endDiscussion,
   applySpyTimeout,
   castSpyVote,
   createSpyGame,
@@ -132,6 +133,14 @@ export class SpyRunner {
 
   handleVote(room: Room, playerId: string, targetId: string): SpyRunnerResult {
     return this.apply(room, (game) => castSpyVote(game, playerId, targetId, this.deps.now()));
+  }
+
+  handleEndDiscussion(room: Room): SpyRunnerResult {
+    return this.apply(room, (game) =>
+      game.phase === "discussion"
+        ? { ok: true, state: endDiscussion(game, this.deps.now()) }
+        : { ok: false, error: "There's no discussion to end" },
+    );
   }
 
   handleGuess(room: Room, playerId: string, word: string): SpyRunnerResult {

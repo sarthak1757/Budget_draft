@@ -11,7 +11,7 @@ import { useTimeUp } from "../../lib/useTimeUp";
 import { nextAiAction, SOLO_HUMAN_ID, useSpySoloStore } from "../../store/spySoloStore";
 
 // How long an AI player "thinks" before a clue, vote or guess.
-const THINK_MS = { clue: [900, 1600], vote: [400, 900], guess: [1200, 1800] } as const;
+const THINK_MS = { clue: [900, 1600], vote: [400, 900], guess: [1200, 1800], discussion: [600, 900] } as const;
 
 export function SpySoloGamePage() {
   const navigate = useNavigate();

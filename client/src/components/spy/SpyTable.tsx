@@ -34,6 +34,8 @@ interface SpyTableProps {
   thinkingId?: string | null; // Solo vs AI: an AI player is "thinking"
   finishedActions: ReactNode; // the buttons under the results (rematch, back…)
   onRevealOpen?: (open: boolean) => void; // Solo vs AI: the AI waits while a vote result is on screen
+  discussionChat?: ReactNode; // online: the chat during the discussion
+  onEndDiscussion?: () => void; // the host can start the vote early
 }
 
 // One player's view of a Spy game in progress (and its results): an online
@@ -49,6 +51,8 @@ export function SpyTable({
   thinkingId = null,
   finishedActions,
   onRevealOpen,
+  discussionChat = null,
+  onEndDiscussion,
 }: SpyTableProps) {
   const players = looks(game);
   const me = game.players.find((player) => player.id === playerId);
@@ -166,6 +170,23 @@ export function SpyTable({
           clueSeconds={timers.clueSeconds}
           thinking={thinkingId !== null && thinkingId === game.currentPlayerId}
         />
+      )}
+
+      {game.phase === "discussion" && (
+        <>
+          <Card className="grid gap-4">
+            <Countdown deadline={game.deadline} totalSeconds={timers.discussionSeconds ?? 0} label="Discussion" />
+            <p className="display-serif text-3xl text-ivory">Talk it over</p>
+            <p className="text-mist">Who sounded unsure? The vote opens when the time is up.</p>
+            {onEndDiscussion && (
+              <Button variant="secondary" onClick={onEndDiscussion} disabled={busy}>
+                Start the vote now
+              </Button>
+            )}
+            <ClueChain clues={game.clues} players={players} round={game.round} spoken={false} currentPlayerId={null} />
+          </Card>
+          {discussionChat}
+        </>
       )}
 
       {game.phase === "voting" && (

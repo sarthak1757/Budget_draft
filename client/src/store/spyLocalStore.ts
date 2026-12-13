@@ -5,6 +5,7 @@ import {
   alivePlayers,
   castSpyVote,
   closeVoting,
+  endDiscussion,
   skipGuess,
   SPEED_ROUND,
   createSpyGame,
@@ -90,13 +91,12 @@ function stepAfter(game: SpyGameState): SpyLocalStep {
   switch (game.phase) {
     case "clues":
       return cluesStep(game);
-    case "voting": {
-      if (game.settings.speedRound) {
-        return { kind: "discussion", endsAt: speedEndsAt(game, SPEED_ROUND.discussionSeconds) };
-      }
-      const minutes = game.settings.discussionMinutes;
-      return { kind: "discussion", endsAt: minutes === null ? null : Date.now() + minutes * 60_000 };
-    }
+    case "discussion":
+      // The timed discussion (Discussion or Speed Round): the engine keeps the clock.
+      return { kind: "discussion", endsAt: game.deadline };
+    case "voting":
+      // No timed discussion: still a moment to talk before the phone goes round.
+      return { kind: "discussion", endsAt: null };
     case "guess":
       return { kind: "guess", handedOver: false };
     case "finished":
@@ -172,7 +172,14 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
           set({ game: next, step: stepAfter(next) });
         },
 
-        startVoting: () => set({ step: { kind: "vote", index: 0, handedOver: false } }),
+        startVoting: () => {
+          const game = get().game;
+          if (!game) {
+            return;
+          }
+          // Ends a timed discussion early (or on time); without one the vote is already open.
+          set({ game: endDiscussion(game, Date.now()), step: { kind: "vote", index: 0, handedOver: false } });
+        },
 
         vote: (targetId) => {
           const { game, step } = get();

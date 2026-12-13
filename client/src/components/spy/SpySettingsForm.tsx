@@ -1,6 +1,7 @@
 import {
   CLUE_SECONDS_OPTIONS,
   CLUES_PER_VOTE_OPTIONS,
+  DEFAULT_DISCUSSION_MINUTES,
   MAX_DISCUSSION_MINUTES,
   maxSpiesFor,
   MIN_DISCUSSION_MINUTES,
@@ -114,14 +115,18 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
           </div>
         </div>
       )}
-      {mode === "local" && !settings.speedRound && (
+      {mode !== "solo" && !settings.speedRound && (
         <>
           <Toggle
-            label="Discussion timer"
-            description="A countdown to talk things over before each vote."
+            label="Discussion"
+            description={
+              mode === "online"
+                ? "A timed chat after the clues, before each vote. The host can start the vote early."
+                : "A countdown to talk things over after the clues, before each vote."
+            }
             checked={settings.discussionMinutes !== null}
             disabled={disabled}
-            onChange={(on) => update({ discussionMinutes: on ? 3 : null })}
+            onChange={(on) => update({ discussionMinutes: on ? DEFAULT_DISCUSSION_MINUTES : null })}
           />
           {settings.discussionMinutes !== null && (
             <Stepper

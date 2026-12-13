@@ -1,6 +1,7 @@
 import { RotateCcw } from "lucide-react";
 import { spyTimers, type RoomSnapshot } from "@budget-draft/shared";
 import { ICON_STROKE, Label } from "../../components/brand/primitives";
+import { LobbyChat } from "../../components/LobbyChat";
 import { LobbyView } from "../../components/LobbyView";
 import { CustomWordsField } from "../../components/spy/CustomWordsField";
 import { SpyScoreboard } from "../../components/spy/SpyScoreboard";
@@ -75,6 +76,16 @@ export function SpyRoomView({ room, playerId, busy, onLeave }: SpyRoomViewProps)
       actions={{ clue: store.spyClue, vote: (id) => void store.spyVote(id), guess: (word) => void store.spyGuess(word) }}
       scoreboard={spy.scoreboard}
       timers={spyTimers(spy.settings)}
+      discussionChat={
+        <LobbyChat
+          title="Discussion"
+          messages={room.chat}
+          playerId={playerId}
+          onSend={store.sendChat}
+          readOnly={!spy.game.players.some((player) => player.id === playerId && player.alive)}
+        />
+      }
+      onEndDiscussion={isHost ? () => void store.spyEndDiscussion() : undefined}
       finishedActions={
         <>
           <div className="grid gap-2 sm:grid-cols-2">

@@ -10,6 +10,7 @@ import {
   castSpyVote,
   createSpyGame,
   customWordEntries,
+  endDiscussion,
   getCurrentClueGiver,
   sameWord,
   skipClue,
@@ -48,7 +49,7 @@ export interface StartSoloInput extends SoloSetup {
   customWords?: CustomSpyWord[] | null; // kept in memory only
 }
 
-export type SoloAiAction = { kind: "clue" | "vote" | "guess"; playerId: string };
+export type SoloAiAction = { kind: "clue" | "vote" | "guess" | "discussion"; playerId: string };
 
 interface SpySoloStore {
   game: SpyGameState | null;
@@ -89,6 +90,10 @@ export function nextAiAction(game: SpyGameState): SoloAiAction | null {
   if (game.phase === "clues") {
     const id = getCurrentClueGiver(game);
     return id !== null && id !== SOLO_HUMAN_ID ? { kind: "clue", playerId: id } : null;
+  }
+  if (game.phase === "discussion") {
+    // Nobody to talk to: the AI moves straight on to the vote.
+    return { kind: "discussion", playerId: "" };
   }
   if (game.phase === "voting") {
     const voter = game.players.find((player) => player.alive && player.id !== SOLO_HUMAN_ID && game.votes[player.id] === undefined);
@@ -184,6 +189,10 @@ export const useSpySoloStore = create<SpySoloStore>()(
           }
           const ctx = { words, difficulty: setup.difficulty, random };
           const now = Date.now();
+          if (action.kind === "discussion") {
+            set(advance(endDiscussion(game, now)));
+            return;
+          }
           const result =
             action.kind === "clue"
               ? submitClue(game, action.playerId, aiClueFor(game, action.playerId, ctx), now)

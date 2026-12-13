@@ -486,13 +486,19 @@ export function bumpChatIds(chat: ChatMessage[]): void {
 }
 
 // Lobby chat. Returns an error message, or null once the message is added.
+// Spy: players still in the game talk it over in the chat during the discussion.
+function inSpyDiscussion(room: Room, playerId: string): boolean {
+  const game = room.spy?.game ?? null;
+  return game !== null && game.phase === "discussion" && game.players.some((player) => player.id === playerId && player.alive);
+}
+
 export function addChatMessage(room: Room, playerId: string, text: string, now: number): string | null {
   const player = findRoomPlayer(room, playerId);
   if (!player) {
     return "You're not in this room";
   }
-  if (hasStarted(room)) {
-    return "Chat is only open in the lobby";
+  if (hasStarted(room) && !inSpyDiscussion(room, playerId)) {
+    return room.spy?.game ? "Chat opens during the discussion" : "Chat is only open in the lobby";
   }
   const last = room.lastChatAt[playerId];
   if (last !== undefined && now - last < CHAT_COOLDOWN_MS) {

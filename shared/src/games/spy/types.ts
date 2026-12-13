@@ -8,7 +8,7 @@ export interface SpySettings {
   undercover: boolean; // spies get a similar word instead of being told
   cluesPerVote: number; // clue rounds before each vote, 1–3
   clueSeconds: number; // online: seconds per clue
-  discussionMinutes: number | null; // pass-and-play: timer before each vote, or none
+  discussionMinutes: number | null; // a timed discussion after the clues, before each vote (1–5 min), or none
   excludedPacks: string[]; // word packs (category slugs) the host turned off; [] = every pack
   noRepeats: boolean; // words dealt earlier in the session aren't picked again until all have been
   imposterHint: boolean; // the spy is told one vague hint word (never with Undercover)
@@ -43,7 +43,7 @@ export interface SpyClue {
   round: number; // which vote this clue led up to
 }
 
-export type SpyPhase = "clues" | "voting" | "guess" | "finished";
+export type SpyPhase = "clues" | "discussion" | "voting" | "guess" | "finished";
 
 // The result of one vote, revealed once everyone has voted.
 export interface SpyVoteResult {

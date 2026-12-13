@@ -76,6 +76,8 @@ export interface ClientToServerEvents {
   "spy:clue": (payload: SpyCluePayload, ack: Ack<null>) => void;
   // Secret until everyone has voted.
   "spy:vote": (payload: SpyVotePayload, ack: Ack<null>) => void;
+  // Host only, during the discussion: start the vote now.
+  "spy:endDiscussion": (ack: Ack<null>) => void;
   // Only the spy who was just voted out.
   "spy:guess": (payload: SpyGuessPayload, ack: Ack<null>) => void;
 }

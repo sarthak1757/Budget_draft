@@ -6,6 +6,7 @@ import {
   CLUE_MAX_LENGTH,
   CLUES_PER_VOTE_OPTIONS,
   GUESS_OPTION_COUNT,
+  discussionMsFor,
   MAX_DISCUSSION_MINUTES,
   MIN_DISCUSSION_MINUTES,
   DEFAULT_SPY_SETTINGS,
@@ -206,8 +207,13 @@ function turnOrderFrom(state: SpyGameState, startId: string): string[] {
   return order;
 }
 
-// Sets the deadline for the phase the game is now in (online only).
+// Sets the deadline for the phase the game is now in (online only, except
+// the discussion, which is timed everywhere).
 function withDeadline(state: SpyGameState, now: number): SpyGameState {
+  if (state.phase === "discussion") {
+    const ms = discussionMsFor(state.settings);
+    return { ...state, deadline: ms === null ? null : now + ms };
+  }
   if (state.clocks === null || state.phase === "finished") {
     return { ...state, deadline: null };
   }
@@ -303,7 +309,23 @@ function advanceClue(state: SpyGameState, clue: SpyGameState["clues"][number], n
   if (state.lap < state.settings.cluesPerVote) {
     return withDeadline({ ...state, clues, turnIndex: 0, lap: state.lap + 1 }, now);
   }
-  return withDeadline({ ...state, clues, phase: "voting", votes: {} }, now);
+  return toDiscussionOrVote({ ...state, clues }, now);
+}
+
+// After the clues: a timed discussion if it's on, else straight to the vote.
+function toDiscussionOrVote(state: SpyGameState, now: number): SpyGameState {
+  const phase = discussionMsFor(state.settings) === null ? "voting" : "discussion";
+  return withDeadline({ ...state, phase, votes: {} }, now);
+}
+
+// ---- Discussion ----
+
+// The discussion ends (its time ran out, or the host started the vote early).
+export function endDiscussion(state: SpyGameState, now: number): SpyGameState {
+  if (state.phase !== "discussion") {
+    return state;
+  }
+  return withDeadline({ ...state, phase: "voting", votes: {} }, now);
 }
 
 // ---- Voting ----
@@ -524,6 +546,9 @@ export function setSpyPlayerConnected(state: SpyGameState, playerId: string, isC
 export function applySpyTimeout(state: SpyGameState, now: number): SpyGameState {
   if (state.phase === "clues") {
     return skipClue(state, now);
+  }
+  if (state.phase === "discussion") {
+    return endDiscussion(state, now);
   }
   if (state.phase === "voting") {
     return closeVoting(state, now);

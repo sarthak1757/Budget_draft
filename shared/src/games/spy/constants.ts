@@ -19,9 +19,10 @@ export const SPY_GUESS_SECONDS = 30;
 // Speed Round: short timers everywhere, and one clue round before each vote.
 export const SPEED_ROUND = { clueSeconds: 10, discussionSeconds: 30, voteSeconds: 15, guessSeconds: 15 } as const;
 
-// Pass-and-play: an optional discussion timer before each vote.
+// An optional timed discussion after the clues, before each vote (a chat online).
 export const MIN_DISCUSSION_MINUTES = 1;
-export const MAX_DISCUSSION_MINUTES = 10;
+export const MAX_DISCUSSION_MINUTES = 5;
+export const DEFAULT_DISCUSSION_MINUTES = 2;
 
 export const CLUE_MAX_LENGTH = 20;
 // The eliminated spy picks the word from this many options.
@@ -62,14 +63,31 @@ export interface SpyTimers {
   clueSeconds: number;
   voteSeconds: number;
   guessSeconds: number;
+  discussionSeconds: number | null; // null: no timed discussion
 }
 
 // How long a clue, a vote and the caught spy's guess get.
 export function spyTimers(settings: SpySettings): SpyTimers {
+  const discussionMs = discussionMsFor(settings);
+  const discussionSeconds = discussionMs === null ? null : discussionMs / 1000;
   if (settings.speedRound) {
-    return { clueSeconds: SPEED_ROUND.clueSeconds, voteSeconds: SPEED_ROUND.voteSeconds, guessSeconds: SPEED_ROUND.guessSeconds };
+    return {
+      clueSeconds: SPEED_ROUND.clueSeconds,
+      voteSeconds: SPEED_ROUND.voteSeconds,
+      guessSeconds: SPEED_ROUND.guessSeconds,
+      discussionSeconds,
+    };
   }
-  return { clueSeconds: settings.clueSeconds, voteSeconds: SPY_VOTE_SECONDS, guessSeconds: SPY_GUESS_SECONDS };
+  return { clueSeconds: settings.clueSeconds, voteSeconds: SPY_VOTE_SECONDS, guessSeconds: SPY_GUESS_SECONDS, discussionSeconds };
+}
+
+// How long the discussion before each vote lasts, or null for none. Speed
+// Round always has a short one.
+export function discussionMsFor(settings: SpySettings): number | null {
+  if (settings.speedRound) {
+    return SPEED_ROUND.discussionSeconds * 1000;
+  }
+  return settings.discussionMinutes === null ? null : settings.discussionMinutes * 60_000;
 }
 
 // The same, as the engine's clocks.

@@ -16,6 +16,7 @@ import {
   buildGuessOptions,
   castSpyVote,
   createSpyGame,
+  endDiscussion,
   getClueError,
   getCurrentClueGiver,
   getSpySetupError,
@@ -189,7 +190,7 @@ describe("Spy setup", () => {
     expect(getSpySetupError(20, { ...SETTINGS, spyCount: 5 })).toBeNull();
     expect(getSpySetupError(20, { ...SETTINGS, spyCount: 6 })).toMatch(/1–5 spies/);
     expect(getSpySetupError(4, { ...SETTINGS, cluesPerVote: 4 })).toMatch(/1, 2 or 3/);
-    expect(getSpySetupError(4, { ...SETTINGS, discussionMinutes: 11 })).toMatch(/1–10 minutes/);
+    expect(getSpySetupError(4, { ...SETTINGS, discussionMinutes: 6 })).toMatch(/1–5 minutes/);
     expect(getSpySetupError(4, { ...SETTINGS, discussionMinutes: 5 })).toBeNull();
   });
 
@@ -231,9 +232,9 @@ describe("Spy setup", () => {
 describe("Speed Round", () => {
   it("is off by default, and plays one clue round on short clocks", () => {
     expect(DEFAULT_SPY_SETTINGS.speedRound).toBe(false);
-    expect(spyTimers(DEFAULT_SPY_SETTINGS)).toEqual({ clueSeconds: 30, voteSeconds: 60, guessSeconds: 30 });
+    expect(spyTimers(DEFAULT_SPY_SETTINGS)).toEqual({ clueSeconds: 30, voteSeconds: 60, guessSeconds: 30, discussionSeconds: null });
     const speed = { ...DEFAULT_SPY_SETTINGS, speedRound: true, cluesPerVote: 3 };
-    expect(spyTimers(speed)).toEqual({ clueSeconds: 10, voteSeconds: 15, guessSeconds: 15 });
+    expect(spyTimers(speed)).toEqual({ clueSeconds: 10, voteSeconds: 15, guessSeconds: 15, discussionSeconds: 30 });
     expect(SPEED_ROUND.discussionSeconds).toBe(30);
     let game = newGame(4, { speedRound: true, cluesPerVote: 3 }, 7, spyClocksFor(speed));
     expect(game.settings.cluesPerVote).toBe(1);
@@ -241,8 +242,38 @@ describe("Speed Round", () => {
     for (let i = 0; i < 4; i++) {
       game = skipClue(game, 2000);
     }
+    expect(game.phase).toBe("discussion");
+    expect(game.deadline).toBe(2000 + 30_000);
+    game = applySpyTimeout(game, 32_000);
     expect(game.phase).toBe("voting");
-    expect(game.deadline).toBe(2000 + 15_000);
+    expect(game.deadline).toBe(32_000 + 15_000);
+  });
+});
+
+describe("discussion", () => {
+  it("is off by default: the clues go straight to the vote", () => {
+    let game = newGame(4);
+    for (let i = 0; i < 4; i++) game = skipClue(game, 0);
+    expect(game.phase).toBe("voting");
+  });
+
+  it("comes after the clues, timed even with no clocks, and ends on time or early", () => {
+    let game = newGame(4, { discussionMinutes: 2 });
+    for (let i = 0; i < 4; i++) game = skipClue(game, 5000);
+    expect(game.phase).toBe("discussion");
+    expect(game.deadline).toBe(5000 + 120_000);
+    expect(castSpyVote(game, "p1", "p2", 6000)).toEqual({ ok: false, error: "It's not time to vote" });
+    const early = endDiscussion(game, 6000);
+    expect(early.phase).toBe("voting");
+    expect(early.deadline).toBeNull(); // pass-and-play: no vote clock
+    expect(applySpyTimeout(game, 125_000).phase).toBe("voting");
+    expect(endDiscussion(early, 7000)).toBe(early);
+  });
+
+  it("is 1–5 minutes, and older saved settings are brought into range", () => {
+    expect(getSpySetupError(4, { ...SETTINGS, discussionMinutes: 5 })).toBeNull();
+    expect(getSpySetupError(4, { ...SETTINGS, discussionMinutes: 6 })).not.toBeNull();
+    expect(normalizeSpySettings({ ...SETTINGS, discussionMinutes: 10 }).discussionMinutes).toBe(5);
   });
 });
 

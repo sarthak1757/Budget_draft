@@ -105,10 +105,39 @@ describe("online Spy", () => {
     expect(clueLeft).toBeGreaterThan(5_000);
     expect(clueLeft).toBeLessThanOrEqual(10_000);
     await playClues(seats);
-    expect(game(a).phase).toBe("voting");
+    await waitFor(() => game(a).phase === "discussion");
+    const talkLeft = (game(a).deadline ?? 0) - Date.now();
+    expect(talkLeft).toBeGreaterThan(25_000);
+    expect(talkLeft).toBeLessThanOrEqual(30_000);
+    expect(await a.client.emitWithAck("spy:endDiscussion")).toEqual({ ok: true, data: null });
+    await waitFor(() => game(a).phase === "voting");
     const voteLeft = (game(a).deadline ?? 0) - Date.now();
     expect(voteLeft).toBeGreaterThan(10_000);
     expect(voteLeft).toBeLessThanOrEqual(15_000);
+  });
+
+  it("Discussion: a timed chat after the clues for players still in, and only the host ends it early", async () => {
+    const { seats } = await startSpyGame(["Asha", "Ben", "Chen", "Dev"], { discussionMinutes: 2 });
+    const [host, guest] = seats as [Seat, Seat];
+    expect(game(host).deadline).not.toBeNull();
+    // No chat during the clues.
+    expect(await guest.client.emitWithAck("chat:send", { text: "psst" })).toEqual({ ok: false, error: "Chat opens during the discussion" });
+    await playClues(seats);
+    await waitFor(() => seats.every((s) => game(s).phase === "discussion"));
+    const left = (game(host).deadline ?? 0) - Date.now();
+    expect(left).toBeGreaterThan(100_000);
+    expect(left).toBeLessThanOrEqual(120_000);
+    expect(await guest.client.emitWithAck("spy:vote", { targetId: host.id })).toEqual({ ok: false, error: "It's not time to vote" });
+    expect(await guest.client.emitWithAck("chat:send", { text: "It's Ben, surely" })).toEqual({ ok: true, data: null });
+    await waitFor(() => host.room.chat.some((message) => message.text === "It's Ben, surely"));
+    expect(await guest.client.emitWithAck("spy:endDiscussion")).toEqual({ ok: false, error: "Only the host can start the vote early" });
+    expect(await host.client.emitWithAck("spy:endDiscussion")).toEqual({ ok: true, data: null });
+    await waitFor(() => seats.every((s) => game(s).phase === "voting"));
+    expect(await host.client.emitWithAck("spy:endDiscussion")).toEqual({ ok: false, error: "There's no discussion to end" });
+    expect(await guest.client.emitWithAck("chat:send", { text: "too late" })).toEqual({
+      ok: false,
+      error: "Chat opens during the discussion",
+    });
   });
 
   it("keeps votes secret until everyone has voted", async () => {
