@@ -10,6 +10,7 @@ import {
   SPY_MIN_PLAYERS,
   SPY_RECOMMENDED_PLAYERS,
   type AvatarId,
+  type CustomSpyWord,
   type SpyNewPlayer,
   type SpySettings,
 } from "@budget-draft/shared";
@@ -17,6 +18,7 @@ import { Avatar } from "../../components/Avatar";
 import { AvatarPicker } from "../../components/AvatarPicker";
 import { INPUT_CLASS, PillButton, UrgentNote } from "../../components/brand/primitives";
 import { Sheet } from "../../components/Sheet";
+import { CustomWordsField } from "../../components/spy/CustomWordsField";
 import { SpySettingsForm } from "../../components/spy/SpySettingsForm";
 import { Button, Card, CardTitle, PageShell } from "../../components/ui";
 import { loadAllSpyWords } from "../../data/spyWords";
@@ -62,6 +64,7 @@ export function SpySetupPage() {
     return picked;
   });
   const [settings, setSettings] = useState<SpySettings>(() => normalizeSpySettings(previous?.settings ?? DEFAULT_SPY_SETTINGS));
+  const [customWords, setCustomWords] = useState<CustomSpyWord[] | null>(() => previous?.customWords ?? null);
   const [pickingFor, setPickingFor] = useState<number | null>(null);
   const [problems, setProblems] = useState<string[]>([]);
   const [starting, setStarting] = useState(false);
@@ -88,13 +91,13 @@ export function SpySetupPage() {
     }
     setStarting(true);
     try {
-      const words = await loadAllSpyWords();
+      const words = customWords === null ? await loadAllSpyWords() : [];
       const players: SpyNewPlayer[] = names.map((name, index) => ({
         id: name.trim().toLowerCase(),
         name: name.trim(),
         avatar: avatars[index] ?? AVATAR_IDS[0],
       }));
-      start({ players, settings, words });
+      start({ players, settings, words, customWords });
       void navigate(`${SPY}/play`);
     } catch (error) {
       setProblems([error instanceof Error ? error.message : "Couldn't load the words"]);
@@ -145,7 +148,14 @@ export function SpySetupPage() {
 
         <Card className="grid gap-5">
           <CardTitle>Rules</CardTitle>
-          <SpySettingsForm settings={settings} onChange={setSettings} playerCount={names.length} mode="local" />
+          <SpySettingsForm
+            settings={settings}
+            onChange={setSettings}
+            playerCount={names.length}
+            mode="local"
+            customWordCount={customWords?.length ?? null}
+          />
+          <CustomWordsField activeCount={customWords?.length ?? null} onApply={setCustomWords} />
         </Card>
 
         {problems.length > 0 && (

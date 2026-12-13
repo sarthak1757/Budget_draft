@@ -149,6 +149,7 @@ export interface SpyRoomSnapshot {
   settings: SpySettings;
   game: SpyPublicState | null; // null in the lobby
   scoreboard: SpyScoreboardEntry[]; // the running total across rematches
+  customWordCount: number | null; // the host's own word list is in use (its words are never sent)
 }
 
 export interface SpyScoreboardEntry {

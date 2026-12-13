@@ -17,6 +17,7 @@ import {
   toSpyPublicState,
   type AvatarId,
   type ChatMessage,
+  type CustomSpyWord,
   type GameResults,
   type GameSettings,
   type GameState,
@@ -56,6 +57,9 @@ export interface SpyRoom {
   scoreboard: SpyScoreboardEntry[]; // the running total across rematches
   // Secret words dealt this session, for No repeats. Server only: never in a snapshot.
   usedWords: string[];
+  // The host's own words for this room, or null for the packs. Server only:
+  // never in a snapshot (only the count) and never saved (see serializeRoom).
+  customWords: CustomSpyWord[] | null;
 }
 
 export interface Room {
@@ -126,7 +130,8 @@ export function createRoom(
     lastChatAt: {},
     createdAt: now,
     emptySince: now, // nobody is connected yet
-    spy: gameType === "spy" ? { settings: { ...DEFAULT_SPY_SETTINGS }, game: null, scoreboard: [], usedWords: [] } : null,
+    spy:
+      gameType === "spy" ? { settings: { ...DEFAULT_SPY_SETTINGS }, game: null, scoreboard: [], usedWords: [], customWords: null } : null,
     hostGraceUntil: null,
   };
 }
@@ -437,6 +442,7 @@ export function toRoomSnapshot(room: Room): RoomSnapshot {
             // Always the public view: no secret word, no unrevealed roles.
             game: room.spy.game === null ? null : toSpyPublicState(room.spy.game),
             scoreboard: room.spy.scoreboard,
+            customWordCount: room.spy.customWords === null ? null : room.spy.customWords.length,
           },
   };
 }

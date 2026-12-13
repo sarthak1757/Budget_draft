@@ -1,5 +1,6 @@
 import {
   addToSpyScoreboard,
+  customWordEntries,
   applySpyTimeout,
   castSpyVote,
   createSpyGame,
@@ -69,7 +70,8 @@ export class SpyRunner {
     if (setupError !== null) {
       return { ok: false, error: setupError };
     }
-    const words = await this.deps.loadWords();
+    // The host's own list, or every word from the database (packs are picked in the engine).
+    const words = spy.customWords !== null ? customWordEntries(spy.customWords) : await this.deps.loadWords();
     if (words.length === 0) {
       return { ok: false, error: "There are no Spy words yet" };
     }
@@ -90,7 +92,13 @@ export class SpyRunner {
     });
     spy.usedWords = withUsedWord(spy.usedWords, spy.game.secretWord, words, spy.settings);
     logger.info(
-      { room: room.code, players: seated.length, spies: spy.settings.spyCount, undercover: spy.settings.undercover },
+      {
+        room: room.code,
+        players: seated.length,
+        spies: spy.settings.spyCount,
+        undercover: spy.settings.undercover,
+        customWords: spy.customWords?.length ?? null,
+      },
       "spy game started",
     );
     this.afterChange(room);

@@ -270,7 +270,8 @@ function ResultsStep({ game, players }: { game: SpyGameState; players: SpyPlayer
     }
     setDealing(true);
     try {
-      start({ players: setup.players, settings: setup.settings, words: await loadAllSpyWords() });
+      const customWords = setup.customWords ?? null;
+      start({ players: setup.players, settings: setup.settings, customWords, words: customWords === null ? await loadAllSpyWords() : [] });
     } catch (dealError) {
       setError(dealError instanceof Error ? dealError.message : "Couldn't load the words");
     } finally {

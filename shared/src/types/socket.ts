@@ -3,6 +3,7 @@ import type { PublicItem } from "./item";
 import type { Ack, ChatMessage, LobbyPlayer, Reaction, Spectator } from "./lobby";
 import type { GameType } from "../lobby/gameTypes";
 import type { SpyPrivateView, SpyRoomSnapshot } from "../games/spy/types";
+import type { SpyCustomWordsPayload } from "../games/spy/customWords";
 import type { SpyCluePayload, SpyGuessPayload, SpySettingsPayload, SpyVotePayload } from "../games/spy/schemas";
 import type { SeriesLength, SeriesState } from "../games/budget-draft/series";
 import type {
@@ -69,6 +70,8 @@ export interface ClientToServerEvents {
   // ---- Spy ----
   // Host only, lobby only.
   "spy:settings": (payload: SpySettingsPayload, ack: Ack<null>) => void;
+  // Host only, lobby only: the host's own words for this room (null: back to the packs). Never broadcast.
+  "spy:customWords": (payload: SpyCustomWordsPayload, ack: Ack<null>) => void;
   // Your turn only: one word.
   "spy:clue": (payload: SpyCluePayload, ack: Ack<null>) => void;
   // Secret until everyone has voted.

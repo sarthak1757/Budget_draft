@@ -6,6 +6,7 @@ import { ICON_STROKE, INPUT_CLASS, Label, PillButton } from "../../components/br
 import { Countdown } from "../../components/Countdown";
 import { LobbyView } from "../../components/LobbyView";
 import { ClueChain } from "../../components/spy/ClueChain";
+import { CustomWordsField } from "../../components/spy/CustomWordsField";
 import { GuessPicker } from "../../components/spy/GuessPicker";
 import { RoleCard } from "../../components/spy/RoleCard";
 import { SpyResults } from "../../components/spy/SpyResults";
@@ -60,7 +61,9 @@ export function SpyRoomView({ room, playerId, busy, onLeave }: SpyRoomViewProps)
               playerCount={connected}
               mode="online"
               disabled={!isHost || busy}
+              customWordCount={spy.customWordCount}
             />
+            {isHost && <CustomWordsField activeCount={spy.customWordCount} onApply={store.spyCustomWords} disabled={busy} />}
             {spy.scoreboard.length > 0 && (
               <div className="grid gap-2">
                 <Label>Scoreboard</Label>

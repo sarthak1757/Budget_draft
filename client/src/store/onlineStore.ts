@@ -9,6 +9,7 @@ import type {
   SeriesLength,
   SpyPrivateView,
   SpySettings,
+  CustomSpyWord,
   TurnActionPayload,
   TurnMove,
 } from "@budget-draft/shared";
@@ -74,6 +75,7 @@ interface OnlineStore {
   react: (emoji: ReactionPayload["emoji"]) => void;
   clearActionError: () => void;
   spySettings: (settings: SpySettings) => Promise<void>;
+  spyCustomWords: (words: CustomSpyWord[] | null) => Promise<boolean>; // true once the server accepted it
   spyClue: (text: string) => Promise<boolean>; // true once the server accepted it
   spyVote: (targetId: string) => Promise<void>;
   spyGuess: (word: string) => Promise<void>;
@@ -346,6 +348,10 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
     startGame: () => run(() => socket.emitWithAck("game:start")),
     rematch: () => run(() => socket.emitWithAck("game:rematch")),
     spySettings: (settings) => run(() => socket.emitWithAck("spy:settings", settings)),
+    spyCustomWords: async (words) => {
+      await run(() => socket.emitWithAck("spy:customWords", { words }));
+      return get().actionError === null;
+    },
     spyClue: async (text) => {
       await run(() => socket.emitWithAck("spy:clue", { text }));
       return get().actionError === null;

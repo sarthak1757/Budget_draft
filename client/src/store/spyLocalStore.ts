@@ -14,6 +14,8 @@ import {
   type SpyScoreboardEntry,
   type SpySettings,
   type SpyWordEntry,
+  customWordEntries,
+  type CustomSpyWord,
   withUsedWord,
 } from "@budget-draft/shared";
 
@@ -34,14 +36,16 @@ export type SpyLocalStep =
 export interface StartSpyLocalInput {
   players: SpyNewPlayer[];
   settings: SpySettings;
-  words: SpyWordEntry[]; // every word from every category
+  words: SpyWordEntry[]; // every word from every pack (ignored with custom words)
+  customWords?: CustomSpyWord[] | null; // the host's own list, kept in memory only
 }
 
 interface SpyLocalStore {
   game: SpyGameState | null;
   step: SpyLocalStep | null;
   // The last setup, for "Play again" with the same people.
-  setup: { players: SpyNewPlayer[]; settings: SpySettings } | null;
+  // Custom words stay in memory only: they're never written to localStorage.
+  setup: { players: SpyNewPlayer[]; settings: SpySettings; customWords: CustomSpyWord[] | null } | null;
   // Points across games on this phone, by player (ids are the lower-cased names).
   scoreboard: SpyScoreboardEntry[];
   // Secret words dealt on this phone this session, for No repeats.
@@ -100,13 +104,14 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
         usedWords: [],
         error: null,
 
-        start: ({ players, settings, words }) => {
+        start: ({ players, settings, words: packWords, customWords = null }) => {
+          const words = customWords !== null ? customWordEntries(customWords) : packWords;
           const usedWords = get().usedWords;
           const game = createSpyGame({ players, settings, words, clocks: null, now: Date.now(), usedWords });
           set({
             game,
             usedWords: withUsedWord(usedWords, game.secretWord, words, settings),
-            setup: { players, settings },
+            setup: { players, settings, customWords },
             step: { kind: "reveal", index: 0, handedOver: false, shown: false, seen: false },
             error: null,
           });
@@ -215,7 +220,7 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
       partialize: (state) => ({
         game: state.game,
         step: state.step,
-        setup: state.setup,
+        setup: state.setup === null ? null : { ...state.setup, customWords: null },
         scoreboard: state.scoreboard,
         usedWords: state.usedWords,
       }),

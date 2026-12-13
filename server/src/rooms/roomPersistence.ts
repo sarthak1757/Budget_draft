@@ -22,8 +22,10 @@ export interface RoomSnapshotStore {
 // The room as JSON. kickedIds is a Set, so it's written as an array.
 // The PIN is already only a salted hash, and the custom list and pool are
 // needed to carry on the game, so everything else is kept as it is.
+// A Spy room's custom words are never saved: they live only in this process.
 export function serializeRoom(room: Room): string {
-  return JSON.stringify({ ...room, kickedIds: [...room.kickedIds] });
+  const spy = room.spy === null ? null : { ...room.spy, customWords: null };
+  return JSON.stringify({ ...room, spy, kickedIds: [...room.kickedIds] });
 }
 
 // Brings a saved room back. Nobody is connected yet (their sockets went down
@@ -41,6 +43,7 @@ function reviveSpy(spy: NonNullable<Room["spy"]>): NonNullable<Room["spy"]> {
   return {
     ...spy,
     usedWords: spy.usedWords ?? [],
+    customWords: null,
     settings: reviveSpySettings(spy.settings),
     game: spy.game === null ? null : { ...spy.game, settings: reviveSpySettings(spy.game.settings) },
   };

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { DEFAULT_SPY_SETTINGS } from "@budget-draft/shared";
 import { addPlayer, createRoom, passHostIfNeeded } from "../room";
 import { reviveRoom, RoomSaver, serializeRoom, type RoomSnapshotStore } from "../roomPersistence";
 
@@ -59,6 +60,23 @@ describe("room snapshots", () => {
     const revived = reviveRoom(JSON.stringify(saved), 5000);
     expect(revived.spy?.settings).not.toHaveProperty("categorySlug");
     expect(serializeRoom(revived)).not.toContain("animals");
+  });
+
+  it("never saves a Spy room's custom words, and fills in settings saved before newer rules", () => {
+    const room = createRoom("SPY456", "spy", 1000, null, null, "spy");
+    if (!room.spy) throw new Error("no spy");
+    room.spy.customWords = [{ word: "Zanzibar", clues: [] }];
+    room.spy.usedWords = ["Mango"];
+    const data = serializeRoom(room);
+    expect(data).not.toContain("Zanzibar");
+    expect(room.spy.customWords).toHaveLength(1); // the live room keeps them
+    const saved = JSON.parse(data) as { spy: { settings: Record<string, unknown> } };
+    delete saved.spy.settings.excludedPacks;
+    delete saved.spy.settings.noRepeats;
+    const revived = reviveRoom(JSON.stringify(saved), 5000);
+    expect(revived.spy?.customWords).toBeNull();
+    expect(revived.spy?.usedWords).toEqual(["Mango"]);
+    expect(revived.spy?.settings).toEqual(DEFAULT_SPY_SETTINGS);
   });
 
   it("saves at most once per throttle window, always the latest state", async () => {

@@ -18,18 +18,26 @@ interface SpySettingsFormProps {
   playerCount: number;
   mode: "local" | "online";
   disabled?: boolean;
+  customWordCount?: number | null; // the host's own list replaces the packs
 }
 
 // The rules, for the pass-and-play setup and the online lobby. The host turns
 // word packs on or off here; this is the only place pack names show before a
 // game ends, and nobody is ever told which pack the secret came from.
-export function SpySettingsForm({ settings, onChange, playerCount, mode, disabled = false }: SpySettingsFormProps) {
+export function SpySettingsForm({ settings, onChange, playerCount, mode, disabled = false, customWordCount = null }: SpySettingsFormProps) {
   const maxSpies = Math.max(1, maxSpiesFor(playerCount));
   const update = (patch: Partial<SpySettings>) => onChange({ ...settings, ...patch });
 
   return (
     <div className="grid gap-6">
-      <WordPacks settings={settings} onChange={update} disabled={disabled} />
+      {customWordCount === null ? (
+        <WordPacks settings={settings} onChange={update} disabled={disabled} />
+      ) : (
+        <p className="flex items-baseline justify-between gap-4">
+          <Label>Word list</Label>
+          <span className="display-serif text-2xl text-ivory">Custom · {customWordCount} words</span>
+        </p>
+      )}
       <Stepper
         label="Spies"
         value={Math.min(settings.spyCount, SPY_MAX_SPIES)}
@@ -55,7 +63,9 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
         description={
           settings.undercover
             ? "Off while Undercover is on: spies get a similar word instead."
-            : "The spy gets one vague hint word. Never the pack name."
+            : customWordCount !== null
+              ? "The spy gets one vague hint word. Custom words have no hints, so it stays empty."
+              : "The spy gets one vague hint word. Never the pack name."
         }
         checked={settings.imposterHint && !settings.undercover}
         disabled={disabled || settings.undercover}

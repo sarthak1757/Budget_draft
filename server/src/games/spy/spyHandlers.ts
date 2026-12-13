@@ -1,4 +1,4 @@
-import { spyClueSchema, spyGuessSchema, spySettingsSchema, spyVoteSchema } from "@budget-draft/shared";
+import { spyClueSchema, spyCustomWordsPayloadSchema, spyGuessSchema, spySettingsSchema, spyVoteSchema } from "@budget-draft/shared";
 import { hasStarted, resetReady, type Room } from "../../rooms/room";
 import type { SocketContext } from "../../sockets/context";
 import { safeAck, type GameSocket } from "../../sockets/types";
@@ -45,6 +45,37 @@ export function registerSpyHandlers(socket: GameSocket, ctx: SocketContext): voi
     if (room.spy) {
       // The discussion timer is for pass-and-play only.
       room.spy.settings = { ...parsed.data, discussionMinutes: null };
+    }
+    resetReady(room);
+    reply({ ok: true, data: null });
+    ctx.runner.broadcastRoom(room);
+  });
+
+  socket.on("spy:customWords", (payload, ack) => {
+    const reply = safeAck<null>(ack);
+    const seat = spySeat(socket, ctx);
+    if (typeof seat === "string") {
+      reply({ ok: false, error: seat });
+      return;
+    }
+    const { room, playerId } = seat;
+    if (room.hostId !== playerId) {
+      reply({ ok: false, error: "Only the host can change the word list" });
+      return;
+    }
+    if (hasStarted(room)) {
+      reply({ ok: false, error: "The word list is locked once the game starts" });
+      return;
+    }
+    const parsed = spyCustomWordsPayloadSchema.safeParse(payload);
+    if (!parsed.success) {
+      reply({ ok: false, error: issueMessage(parsed.error, "Invalid word list") });
+      return;
+    }
+    if (room.spy) {
+      // Kept on the server only: the snapshot carries just the count.
+      room.spy.customWords = parsed.data.words;
+      room.spy.usedWords = [];
     }
     resetReady(room);
     reply({ ok: true, data: null });

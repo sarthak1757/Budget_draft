@@ -1,5 +1,6 @@
 import { shuffle } from "../budget-draft/shuffle";
 import { findSpyCategory, SPY_CATEGORY_SLUGS } from "./categories";
+import { CUSTOM_WORDS_NAME, CUSTOM_WORDS_SLUG } from "./customWords";
 import type { SpyScoreboardEntry } from "./types";
 import {
   CLUE_MAX_LENGTH,
@@ -94,10 +95,19 @@ function pick<T>(items: readonly T[], random: () => number): T {
   return item;
 }
 
-// The undercover word: one of the secret's similar words (one that isn't the secret itself).
-function undercoverWordFor(entry: SpyWordEntry, random: () => number): string {
-  const candidates = entry.similar.filter((word) => sameWord(word, entry.word) === false);
-  return candidates.length > 0 ? pick(candidates, random) : entry.word;
+// The undercover word: one of the secret's similar words (one that isn't the
+// secret itself). Custom words have none: another word from the list stands in.
+function undercoverWordFor(entry: SpyWordEntry, pool: readonly SpyWordEntry[], random: () => number): string {
+  const similar = entry.similar.filter((word) => !sameWord(word, entry.word));
+  if (similar.length > 0) {
+    return pick(similar, random);
+  }
+  const others = pool.filter((other) => !sameWord(other.word, entry.word)).map((other) => other.word);
+  return others.length > 0 ? pick(others, random) : entry.word;
+}
+
+function packName(slug: string): string {
+  return slug === CUSTOM_WORDS_SLUG ? CUSTOM_WORDS_NAME : (findSpyCategory(slug)?.name ?? slug);
 }
 
 export interface NewSpyGame {
@@ -133,7 +143,7 @@ export function createSpyGame(input: NewSpyGame): SpyGameState {
       .slice(0, input.settings.spyCount)
       .map((player) => player.id),
   );
-  const undercoverWord = input.settings.undercover ? undercoverWordFor(entry, random) : null;
+  const undercoverWord = input.settings.undercover ? undercoverWordFor(entry, pool, random) : null;
 
   const players: SpyPlayer[] = input.players.map((player) => {
     const isSpy = spyIds.has(player.id);
@@ -155,7 +165,7 @@ export function createSpyGame(input: NewSpyGame): SpyGameState {
     phase: "clues",
     settings: input.settings,
     categorySlug: entry.categorySlug,
-    categoryName: findSpyCategory(entry.categorySlug)?.name ?? entry.categorySlug,
+    categoryName: packName(entry.categorySlug),
     secretWord: entry.word,
     // Undercover spies get a word instead (a hint would tell them they're the spy).
     hint: input.settings.imposterHint && !input.settings.undercover ? entry.hint : null,

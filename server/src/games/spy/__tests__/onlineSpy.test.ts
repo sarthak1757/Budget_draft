@@ -205,6 +205,58 @@ describe("online Spy", () => {
     }
   });
 
+  it("custom words: host only, never sent to players, and the secret comes from the list", async () => {
+    const custom = [
+      "Mango",
+      "Chai",
+      "Rickshaw",
+      "Monsoon",
+      "Cricket",
+      "Diwali",
+      "Samosa",
+      "Kite",
+      "Lantern",
+      "Pillow",
+      "Hammock",
+      "Teapot",
+    ];
+    const words = custom.map((word) => ({ word, clues: [] }));
+    const code = await createSpyRoom();
+    const seats = [await seat(code, "Asha"), await seat(code, "Ben"), await seat(code, "Chen"), await seat(code, "Dev")];
+    const [host, guest] = seats as [Seat, Seat];
+    expect(await guest.client.emitWithAck("spy:customWords", { words })).toEqual({
+      ok: false,
+      error: "Only the host can change the word list",
+    });
+    expect((await host.client.emitWithAck("spy:customWords", { words: words.slice(0, 5) })).ok).toBe(false);
+    expect(await host.client.emitWithAck("spy:customWords", { words })).toEqual({ ok: true, data: null });
+    await waitFor(() => guest.room.spy?.customWordCount === custom.length);
+
+    await readyAll(seats.map((s) => s.client));
+    expect(await host.client.emitWithAck("game:start")).toEqual({ ok: true, data: null });
+    await waitFor(() => seats.every((s) => (s.room.spy?.game ?? null) !== null && s.view !== null));
+    const secret = secretOf(seats);
+    expect(custom).toContain(secret);
+    // Nobody ever received the list: a word that isn't the secret appears in no event
+    // (the eliminated spy's guess options would be the only place, and nobody was voted out).
+    const others = custom.filter((word) => word !== secret);
+    const spy = spiesOf(seats)[0] as Seat;
+    for (const s of seats) {
+      for (const { json } of s.events) {
+        for (const word of others) {
+          expect(json).not.toContain(`"${word}"`);
+        }
+        if (s === spy) {
+          expect(json).not.toContain(`"${secret}"`);
+        }
+      }
+    }
+    expect(await host.client.emitWithAck("spy:customWords", { words: null })).toEqual({
+      ok: false,
+      error: "The word list is locked once the game starts",
+    });
+  });
+
   it("checks the spy count when the game starts, and only the host changes settings", async () => {
     const code = await createSpyRoom();
     const seats = [await seat(code, "Asha"), await seat(code, "Ben"), await seat(code, "Chen")];
