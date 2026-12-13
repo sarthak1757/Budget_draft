@@ -15,6 +15,7 @@ import {
   submitClue,
   submitGuess,
   type SpyResult,
+  withUsedWord,
   wordsInPlay,
 } from "../engine";
 import { SPY_CATEGORY_SLUGS } from "../categories";
@@ -127,6 +128,40 @@ describe("Spy setup", () => {
       expect(game.guessOptions.every((option) => inPlay.has(option))).toBe(true);
     }
     expect(getSpySetupError(4, { ...SETTINGS, excludedPacks: [...SPY_CATEGORY_SLUGS] })).toMatch(/at least one word pack/);
+  });
+
+  it("No repeats: deals every word once before any comes back", () => {
+    const settings = { ...SETTINGS, noRepeats: true };
+    let used: string[] = [];
+    const dealt: string[] = [];
+    for (let i = 0; i < WORDS.length; i++) {
+      const game = createSpyGame({
+        players: players(4),
+        settings,
+        words: WORDS,
+        clocks: null,
+        now: 0,
+        random: createSeededRandom(i),
+        usedWords: used,
+      });
+      dealt.push(game.secretWord);
+      used = withUsedWord(used, game.secretWord, WORDS, settings);
+    }
+    expect(new Set(dealt).size).toBe(WORDS.length);
+    // Every word has been dealt: the list starts over.
+    expect(used).toEqual([]);
+    // Off: the used list is ignored (the same seed deals the same word).
+    const a = createSpyGame({ players: players(4), settings: SETTINGS, words: WORDS, clocks: null, now: 0, random: createSeededRandom(3) });
+    const b = createSpyGame({
+      players: players(4),
+      settings: SETTINGS,
+      words: WORDS,
+      clocks: null,
+      now: 0,
+      random: createSeededRandom(3),
+      usedWords: [a.secretWord],
+    });
+    expect(b.secretWord).toBe(a.secretWord);
   });
 
   it("fills in settings saved by an older version with the defaults", () => {

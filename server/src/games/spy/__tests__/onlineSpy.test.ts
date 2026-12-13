@@ -159,6 +159,30 @@ describe("online Spy", () => {
     }
   });
 
+  it("No repeats: a rematch deals a new word, and the used words never reach a player", async () => {
+    const { seats, host } = await startSpyGame(["Asha", "Ben", "Chen"], { noRepeats: true });
+    const firstWord = secretOf(seats);
+    const spy = spiesOf(seats)[0] as Seat;
+    await playClues(seats);
+    // Everyone votes the spy out; the spy votes for someone else and then guesses wrong.
+    const other = seats.find((s) => s !== spy) as Seat;
+    await voteAll(seats, (voter) => (voter === spy ? other.id : spy.id));
+    await waitFor(() => spy.view?.guessOptions !== null && spy.view?.guessOptions !== undefined);
+    const wrong = spy.view?.guessOptions?.find((option) => option !== firstWord) ?? "";
+    expect((await spy.client.emitWithAck("spy:guess", { word: wrong })).ok).toBe(true);
+    await waitFor(() => game(host).phase === "finished");
+
+    // Wait for each player's new private view (it comes after the snapshot).
+    const privates = (s: Seat) => s.events.filter((e) => e.event === "spy:private").length;
+    const before = seats.map(privates);
+    expect(await host.client.emitWithAck("game:rematch")).toEqual({ ok: true, data: null });
+    await waitFor(() => game(host).phase === "clues" && seats.every((s, i) => privates(s) > (before[i] ?? 0)));
+    expect(secretOf(seats)).not.toBe(firstWord);
+    for (const s of seats) {
+      expect(s.events.some((e) => e.json.includes("usedWords"))).toBe(false);
+    }
+  });
+
   it("checks the spy count when the game starts, and only the host changes settings", async () => {
     const code = await createSpyRoom();
     const seats = [await seat(code, "Asha"), await seat(code, "Ben"), await seat(code, "Chen")];

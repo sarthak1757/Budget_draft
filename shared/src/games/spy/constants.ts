@@ -50,4 +50,5 @@ export const DEFAULT_SPY_SETTINGS: SpySettings = {
   clueSeconds: DEFAULT_CLUE_SECONDS,
   discussionMinutes: null,
   excludedPacks: [],
+  noRepeats: false,
 };

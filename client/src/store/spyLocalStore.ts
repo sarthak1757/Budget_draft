@@ -14,6 +14,7 @@ import {
   type SpyScoreboardEntry,
   type SpySettings,
   type SpyWordEntry,
+  withUsedWord,
 } from "@budget-draft/shared";
 
 // Spy pass-and-play: the whole game lives on this one phone. The shared engine
@@ -43,6 +44,8 @@ interface SpyLocalStore {
   setup: { players: SpyNewPlayer[]; settings: SpySettings } | null;
   // Points across games on this phone, by player (ids are the lower-cased names).
   scoreboard: SpyScoreboardEntry[];
+  // Secret words dealt on this phone this session, for No repeats.
+  usedWords: string[];
   error: string | null;
 
   start: (input: StartSpyLocalInput) => void;
@@ -94,12 +97,15 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
         step: null,
         setup: null,
         scoreboard: [],
+        usedWords: [],
         error: null,
 
         start: ({ players, settings, words }) => {
-          const game = createSpyGame({ players, settings, words, clocks: null, now: Date.now() });
+          const usedWords = get().usedWords;
+          const game = createSpyGame({ players, settings, words, clocks: null, now: Date.now(), usedWords });
           set({
             game,
+            usedWords: withUsedWord(usedWords, game.secretWord, words, settings),
             setup: { players, settings },
             step: { kind: "reveal", index: 0, handedOver: false, shown: false, seen: false },
             error: null,
@@ -198,7 +204,7 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
         },
 
         clearError: () => set({ error: null }),
-        resetScores: () => set({ scoreboard: [] }),
+        resetScores: () => set({ scoreboard: [], usedWords: [] }),
         quit: () => set({ game: null, step: null, error: null }),
       };
     },
@@ -206,7 +212,13 @@ export const useSpyLocalStore = create<SpyLocalStore>()(
       // localStorage: the scoreboard (and a game in progress) survive closing the tab.
       name: "gameverse:spy-local",
       storage: createJSONStorage(() => localStorage),
-      partialize: (state) => ({ game: state.game, step: state.step, setup: state.setup, scoreboard: state.scoreboard }),
+      partialize: (state) => ({
+        game: state.game,
+        step: state.step,
+        setup: state.setup,
+        scoreboard: state.scoreboard,
+        usedWords: state.usedWords,
+      }),
     },
   ),
 );

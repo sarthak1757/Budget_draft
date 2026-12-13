@@ -50,6 +50,13 @@ export function SpySettingsForm({ settings, onChange, playerCount, mode, disable
         disabled={disabled}
         onChange={(undercover) => update({ undercover })}
       />
+      <Toggle
+        label="No repeats"
+        description="Words dealt earlier this session aren't picked again until every word has had a turn."
+        checked={settings.noRepeats}
+        disabled={disabled}
+        onChange={(noRepeats) => update({ noRepeats })}
+      />
       <Stepper
         label="Clue rounds per vote"
         value={settings.cluesPerVote}

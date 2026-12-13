@@ -40,6 +40,7 @@ function reviveSpySettings(settings: SpySettings): SpySettings {
 function reviveSpy(spy: NonNullable<Room["spy"]>): NonNullable<Room["spy"]> {
   return {
     ...spy,
+    usedWords: spy.usedWords ?? [],
     settings: reviveSpySettings(spy.settings),
     game: spy.game === null ? null : { ...spy.game, settings: reviveSpySettings(spy.game.settings) },
   };

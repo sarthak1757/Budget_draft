@@ -54,6 +54,8 @@ export interface SpyRoom {
   settings: SpySettings;
   game: SpyGameState | null; // null in the lobby
   scoreboard: SpyScoreboardEntry[]; // the running total across rematches
+  // Secret words dealt this session, for No repeats. Server only: never in a snapshot.
+  usedWords: string[];
 }
 
 export interface Room {
@@ -124,7 +126,7 @@ export function createRoom(
     lastChatAt: {},
     createdAt: now,
     emptySince: now, // nobody is connected yet
-    spy: gameType === "spy" ? { settings: { ...DEFAULT_SPY_SETTINGS }, game: null, scoreboard: [] } : null,
+    spy: gameType === "spy" ? { settings: { ...DEFAULT_SPY_SETTINGS }, game: null, scoreboard: [], usedWords: [] } : null,
     hostGraceUntil: null,
   };
 }

@@ -14,6 +14,7 @@ import {
   type SpyGameState,
   type SpyResult,
   type SpyWordEntry,
+  withUsedWord,
 } from "@budget-draft/shared";
 import { logger } from "../../logger";
 import { seatSpectators, type Room } from "../../rooms/room";
@@ -85,7 +86,9 @@ export class SpyRunner {
       words,
       clocks: this.clocksFor(room),
       now: this.deps.now(),
+      usedWords: spy.usedWords,
     });
+    spy.usedWords = withUsedWord(spy.usedWords, spy.game.secretWord, words, spy.settings);
     logger.info(
       { room: room.code, players: seated.length, spies: spy.settings.spyCount, undercover: spy.settings.undercover },
       "spy game started",

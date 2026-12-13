@@ -33,6 +33,7 @@ export const spySettingsSchema = z.object({
     .max(SPY_CATEGORIES.length - 1, "Keep at least one word pack on")
     .transform((slugs) => [...new Set(slugs)])
     .default([]),
+  noRepeats: z.boolean().default(false),
 });
 
 // Clue rules (one word, the secret word) are checked by the engine with a clear

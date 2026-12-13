@@ -10,6 +10,7 @@ export interface SpySettings {
   clueSeconds: number; // online: seconds per clue
   discussionMinutes: number | null; // pass-and-play: timer before each vote, or none
   excludedPacks: string[]; // word packs (category slugs) the host turned off; [] = every pack
+  noRepeats: boolean; // words dealt earlier in the session aren't picked again until all have been
 }
 
 // One word of the seed data.

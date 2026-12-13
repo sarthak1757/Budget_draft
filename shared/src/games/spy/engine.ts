@@ -72,6 +72,15 @@ export function normalizeSpySettings(saved: Partial<SpySettings> | null | undefi
   };
 }
 
+// The session's dealt words after a game with `secret`. Kept whether or not
+// No repeats is on, so turning it on mid-session counts earlier games too.
+// Once every word in play has been dealt, the list starts over.
+export function withUsedWord(used: readonly string[], secret: string, words: readonly SpyWordEntry[], settings: SpySettings): string[] {
+  const next = [...used.filter((word) => !sameWord(word, secret)), secret];
+  const allDealt = wordsInPlay(words, settings).every((entry) => next.some((word) => sameWord(word, entry.word)));
+  return allDealt ? [] : next;
+}
+
 // The words a game can be dealt from: those in the packs the host left on.
 export function wordsInPlay(words: readonly SpyWordEntry[], settings: SpySettings): SpyWordEntry[] {
   return words.filter((entry) => !settings.excludedPacks.includes(entry.categorySlug));
@@ -98,6 +107,7 @@ export interface NewSpyGame {
   clocks: SpyClocks | null;
   now: number;
   random?: () => number;
+  usedWords?: readonly string[]; // words dealt earlier this session (see withUsedWord)
 }
 
 // Deals a new game: picks the word, the spies and who starts.
@@ -113,7 +123,11 @@ export function createSpyGame(input: NewSpyGame): SpyGameState {
   if (pool.length === 0) {
     throw new Error("There are no words in the packs that are on");
   }
-  const entry = pick(pool, random);
+  // No repeats: skip words dealt earlier this session (withUsedWord starts
+  // the list over once every word in play has been dealt).
+  const used = input.settings.noRepeats ? (input.usedWords ?? []) : [];
+  const fresh = pool.filter((candidate) => !used.some((word) => sameWord(word, candidate.word)));
+  const entry = pick(fresh.length > 0 ? fresh : pool, random);
   const spyIds = new Set(
     shuffle(input.players, random)
       .slice(0, input.settings.spyCount)
