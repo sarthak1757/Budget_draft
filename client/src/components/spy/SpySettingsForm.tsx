@@ -16,7 +16,7 @@ interface SpySettingsFormProps {
   settings: SpySettings;
   onChange: (settings: SpySettings) => void;
   playerCount: number;
-  mode: "local" | "online";
+  mode: "local" | "online" | "solo";
   disabled?: boolean;
   customWordCount?: number | null; // the host's own list replaces the packs
 }

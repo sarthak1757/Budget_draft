@@ -9,6 +9,7 @@ import { useSpyLocalStore } from "../../store/spyLocalStore";
 const MODES = [
   { to: `${SPY}/setup`, title: "Pass & Play", description: "3–20 players, one phone. Clues are said out loud." },
   { to: `${SPY}/online`, title: "Online Room", description: "Everyone on their own phone. Clues are typed, votes are secret." },
+  { to: `${SPY}/solo`, title: "Solo vs AI", description: "Just you and 2–7 AI players. Easy, medium or hard." },
 ];
 
 export function SpyHomePage() {
