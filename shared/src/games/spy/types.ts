@@ -172,6 +172,17 @@ export interface SpyScoreboardEntry {
   name: string;
   points: number;
   games: number;
+  // Session stats, for the end-of-session awards (0 on entries saved before them).
+  imposterGames: number; // games played as a spy
+  imposterWins: number; // ...and won
+  correctVotes: number; // votes for a spy (or a right "No imposter")
+  votesReceived: number; // votes against this player, every round
+}
+
+export interface SpySessionAwards {
+  bestImposter: SpyScoreboardEntry | null; // most wins as a spy
+  bestDetective: SpyScoreboardEntry | null; // most correct votes
+  mostSuspected: SpyScoreboardEntry | null; // most votes received
 }
 
 // ---- Admin ----

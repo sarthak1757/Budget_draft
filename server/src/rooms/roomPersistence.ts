@@ -1,4 +1,11 @@
-import { normalizeSpySettings, setPlayerConnected, setSpyPlayerConnected, type GameState, type SpySettings } from "@budget-draft/shared";
+import {
+  normalizeScoreboardEntry,
+  normalizeSpySettings,
+  setPlayerConnected,
+  setSpyPlayerConnected,
+  type GameState,
+  type SpySettings,
+} from "@budget-draft/shared";
 import { bumpChatIds, type Room } from "./room";
 
 // Live rooms survive a server restart (a deploy, or Render waking up):
@@ -43,6 +50,7 @@ function reviveSpy(spy: NonNullable<Room["spy"]>): NonNullable<Room["spy"]> {
   return {
     ...spy,
     usedWords: spy.usedWords ?? [],
+    scoreboard: (spy.scoreboard ?? []).map(normalizeScoreboardEntry),
     customWords: null,
     settings: reviveSpySettings(spy.settings),
     game: spy.game === null ? null : { ...spy.game, settings: reviveSpySettings(spy.game.settings), emergency: spy.game.emergency ?? null },

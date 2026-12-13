@@ -16,6 +16,7 @@ import { GuessPicker } from "./GuessPicker";
 import { RoleCard } from "./RoleCard";
 import { SpyResults } from "./SpyResults";
 import { SpyScoreboard } from "./SpyScoreboard";
+import { SpySessionAwards } from "./SpySessionAwards";
 import type { SpyPlayerLook } from "./types";
 import { VoteReveal } from "./VoteReveal";
 import { VotePicker } from "./VotePicker";
@@ -118,7 +119,8 @@ export function SpyTable({
           roleOf={(id) => game.players.find((player) => player.id === id)?.revealedRole ?? null}
         />
         <Card className="grid gap-3">
-          <CardTitle>Scoreboard</CardTitle>
+          <CardTitle>Session so far</CardTitle>
+          <SpySessionAwards entries={scoreboard} />
           <SpyScoreboard entries={scoreboard} highlightId={playerId} />
         </Card>
         {finishedActions}

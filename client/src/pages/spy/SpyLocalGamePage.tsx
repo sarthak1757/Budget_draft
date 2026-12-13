@@ -13,6 +13,7 @@ import { GuessPicker } from "../../components/spy/GuessPicker";
 import { RoleCard } from "../../components/spy/RoleCard";
 import { SpyResults } from "../../components/spy/SpyResults";
 import { SpyScoreboard } from "../../components/spy/SpyScoreboard";
+import { SpySessionAwards } from "../../components/spy/SpySessionAwards";
 import type { SpyPlayerLook } from "../../components/spy/types";
 import { VOTE_REVEAL_MS, VoteReveal } from "../../components/spy/VoteReveal";
 import { VotePicker } from "../../components/spy/VotePicker";
@@ -369,7 +370,8 @@ function ResultsStep({ game, players }: { game: SpyGameState; players: SpyPlayer
         wordOf={(id) => (game.settings.undercover ? (game.players.find((player) => player.id === id)?.word ?? null) : null)}
       />
       <Card className="grid gap-3">
-        <CardTitle>Scoreboard</CardTitle>
+        <CardTitle>Session so far</CardTitle>
+        <SpySessionAwards entries={scoreboard.filter((entry) => game.players.some((player) => player.id === entry.playerId))} />
         <SpyScoreboard entries={scoreboard.filter((entry) => game.players.some((player) => player.id === entry.playerId))} />
       </Card>
       {error !== null && <UrgentNote>{error}</UrgentNote>}

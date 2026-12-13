@@ -1,7 +1,7 @@
 import { shuffle } from "../budget-draft/shuffle";
 import { findSpyCategory, SPY_CATEGORY_SLUGS } from "./categories";
 import { CUSTOM_WORDS_NAME, CUSTOM_WORDS_SLUG } from "./customWords";
-import type { SpyScoreboardEntry } from "./types";
+import type { SpyScoreboardEntry, SpySessionAwards } from "./types";
 import {
   CLUE_MAX_LENGTH,
   CLUES_PER_VOTE_OPTIONS,
@@ -618,18 +618,66 @@ export function applySpyTimeout(state: SpyGameState, now: number): SpyGameState 
 
 // ---- Session scoreboard (across rematches) ----
 
+// A saved entry from before the session stats: the missing counts are 0.
+export function normalizeScoreboardEntry(
+  entry: Partial<SpyScoreboardEntry> & Pick<SpyScoreboardEntry, "playerId" | "name">,
+): SpyScoreboardEntry {
+  return {
+    playerId: entry.playerId,
+    name: entry.name,
+    points: entry.points ?? 0,
+    games: entry.games ?? 0,
+    imposterGames: entry.imposterGames ?? 0,
+    imposterWins: entry.imposterWins ?? 0,
+    correctVotes: entry.correctVotes ?? 0,
+    votesReceived: entry.votesReceived ?? 0,
+  };
+}
+
 export function addToSpyScoreboard(board: readonly SpyScoreboardEntry[], state: SpyGameState): SpyScoreboardEntry[] {
-  const next = board.map((entry) => ({ ...entry }));
+  const hadSpies = state.players.some((player) => player.role === "spy");
+  const next = board.map(normalizeScoreboardEntry);
   for (const player of state.players) {
-    const points = state.scores[player.id] ?? 0;
-    const entry = next.find((existing) => existing.playerId === player.id);
-    if (entry) {
-      entry.points += points;
-      entry.games += 1;
-      entry.name = player.name;
-    } else {
-      next.push({ playerId: player.id, name: player.name, points, games: 1 });
+    let entry = next.find((existing) => existing.playerId === player.id);
+    if (!entry) {
+      entry = normalizeScoreboardEntry({ playerId: player.id, name: player.name });
+      next.push(entry);
+    }
+    entry.name = player.name;
+    entry.points += state.scores[player.id] ?? 0;
+    entry.games += 1;
+    if (player.role === "spy") {
+      entry.imposterGames += 1;
+      if (state.winner === "spies") {
+        entry.imposterWins += 1;
+      }
+    }
+    for (const result of state.voteResults) {
+      const target = result.votes[player.id] ?? null;
+      const targetRole = target === null ? null : getSpyPlayer(state, target)?.role;
+      const right = target === SPY_NO_IMPOSTER ? !hadSpies : targetRole === "spy";
+      if (player.role === "citizen" && right) {
+        entry.correctVotes += 1;
+      }
+      entry.votesReceived += Object.values(result.votes).filter((voted) => voted === player.id).length;
     }
   }
   return next.sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
+}
+
+// The session's awards. Each goes to whoever leads that stat (ties: more
+// points, then the name), and to nobody while the stat is still 0.
+export function spySessionAwards(board: readonly SpyScoreboardEntry[]): SpySessionAwards {
+  const leader = (stat: (entry: SpyScoreboardEntry) => number): SpyScoreboardEntry | null => {
+    const ranked = board
+      .map(normalizeScoreboardEntry)
+      .filter((entry) => stat(entry) > 0)
+      .sort((a, b) => stat(b) - stat(a) || b.points - a.points || a.name.localeCompare(b.name));
+    return ranked[0] ?? null;
+  };
+  return {
+    bestImposter: leader((entry) => entry.imposterWins),
+    bestDetective: leader((entry) => entry.correctVotes),
+    mostSuspected: leader((entry) => entry.votesReceived),
+  };
 }

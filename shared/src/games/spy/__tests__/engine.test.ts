@@ -22,9 +22,11 @@ import {
   getClueError,
   getCurrentClueGiver,
   getSpySetupError,
+  normalizeScoreboardEntry,
   normalizeSpySettings,
   skipClue,
   submitClue,
+  spySessionAwards,
   submitGuess,
   type SpyResult,
   withUsedWord,
@@ -32,7 +34,7 @@ import {
 } from "../engine";
 import { SPY_CATEGORY_SLUGS } from "../categories";
 import { toSpyPublicState } from "../views";
-import type { SpyGameState, SpySettings, SpyWordEntry } from "../types";
+import type { SpyGameState, SpyScoreboardEntry, SpySettings, SpyWordEntry } from "../types";
 
 const WORDS: SpyWordEntry[] = [
   { word: "Mango", categorySlug: "fruits", similar: ["Papaya", "Peach", "Apricot"], clues: [], hint: null },
@@ -606,5 +608,29 @@ describe("session scoreboard", () => {
     const board = addToSpyScoreboard(addToSpyScoreboard([], done), done);
     expect(board[0]).toMatchObject({ playerId: spy, points: 2 * POINTS_SPY_GUESSED, games: 2 });
     expect(board).toHaveLength(4);
+  });
+
+  it("keeps session stats: games and wins as imposter, right votes, and votes received", () => {
+    const state = playClues(newGame(4));
+    const spy = spiesOf(state)[0]?.id ?? "";
+    const victim = citizensOf(state)[0]?.id ?? "";
+    // Round 1: the spy votes for a citizen, the citizens all vote for the spy. The spy guesses right.
+    const afterVote = voteAll(state, (voter) => (voter === spy ? victim : spy));
+    const done = ok(submitGuess(afterVote, spy, state.secretWord, 4000));
+    const board = addToSpyScoreboard([], done);
+    const of = (id: string) => board.find((entry) => entry.playerId === id);
+    expect(of(spy)).toMatchObject({ imposterGames: 1, imposterWins: 1, correctVotes: 0, votesReceived: 3 });
+    expect(of(victim)).toMatchObject({ imposterGames: 0, imposterWins: 0, correctVotes: 1, votesReceived: 1 });
+    const awards = spySessionAwards(board);
+    expect(awards.bestImposter?.playerId).toBe(spy);
+    expect(awards.mostSuspected?.playerId).toBe(spy);
+    expect(awards.bestDetective?.correctVotes).toBe(1);
+  });
+
+  it("gives no award while its stat is 0, and reads scoreboards saved before the stats", () => {
+    expect(spySessionAwards([])).toEqual({ bestImposter: null, bestDetective: null, mostSuspected: null });
+    const old = { playerId: "a", name: "Asha", points: 3, games: 2 } as SpyScoreboardEntry;
+    expect(normalizeScoreboardEntry(old)).toEqual({ ...old, imposterGames: 0, imposterWins: 0, correctVotes: 0, votesReceived: 0 });
+    expect(spySessionAwards([old])).toEqual({ bestImposter: null, bestDetective: null, mostSuspected: null });
   });
 });

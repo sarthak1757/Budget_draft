@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { HeroTitle } from "../../components/brand/HeroTitle";
 import { Hairline, Label, PillButton, PillLink } from "../../components/brand/primitives";
 import { SpyScoreboard } from "../../components/spy/SpyScoreboard";
+import { SpySessionAwards } from "../../components/spy/SpySessionAwards";
 import { Card, CardTitle, PageShell } from "../../components/ui";
 import { SPY } from "../../lib/routes";
 import { useSpyLocalStore } from "../../store/spyLocalStore";
@@ -68,6 +69,7 @@ export function SpyHomePage() {
       {scoreboard.length > 0 && (
         <Card className="mt-10 grid max-w-xl gap-3">
           <CardTitle>Scores on this phone</CardTitle>
+          <SpySessionAwards entries={scoreboard} />
           <SpyScoreboard entries={scoreboard} />
           <PillButton variant="ghost" className="justify-self-start" onClick={resetScores}>
             Reset scores

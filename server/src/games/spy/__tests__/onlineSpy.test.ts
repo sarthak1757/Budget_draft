@@ -276,6 +276,15 @@ describe("online Spy", () => {
     const wrong = spy.view?.guessOptions?.find((option) => option !== firstWord) ?? "";
     expect((await spy.client.emitWithAck("spy:guess", { word: wrong })).ok).toBe(true);
     await waitFor(() => game(host).phase === "finished");
+    // The session table: the citizens caught the spy, and the spy got 2 votes.
+    const board = host.room.spy?.scoreboard ?? [];
+    expect(board.find((entry) => entry.playerId === spy.id)).toMatchObject({
+      games: 1,
+      imposterGames: 1,
+      imposterWins: 0,
+      votesReceived: 2,
+    });
+    expect(board.find((entry) => entry.playerId === other.id)).toMatchObject({ imposterGames: 0, correctVotes: 1, votesReceived: 1 });
 
     await waitFor(() => seats.every((s) => game(s).phase === "finished"));
     // Wait for each player's private view of the new game: the first one after its first snapshot.
