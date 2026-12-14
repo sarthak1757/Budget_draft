@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { HeroTitle } from "../components/brand/HeroTitle";
 import { Hairline, Label, PillLink } from "../components/brand/primitives";
 import { NameField } from "../components/NameField";
+import { PublicRoomsList } from "../components/PublicRoomsList";
 import { QuickPlayButtons, QuickPlayError, SearchingSheet, useOpenMatchedRoom } from "../components/QuickPlay";
 import { PageShell } from "../components/ui";
 import { HUB_GAMES } from "../lib/hubGames";
@@ -66,6 +67,8 @@ export function HubPage() {
           ))}
         </ul>
       </nav>
+
+      <PublicRoomsList nickname={nickname} />
 
       <div className="mt-10 flex flex-wrap gap-3">
         <PillLink to="/join">Join a room with a code</PillLink>

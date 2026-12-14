@@ -21,6 +21,7 @@ import {
   addSpectator,
   findRoomPlayer,
   findSpectator,
+  freeName,
   hasStarted,
   markPlayerConnected,
   removePlayer,
@@ -43,12 +44,15 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       reply({ ok: false, error: parsed.error.issues[0]?.message ?? "Invalid join request" });
       return;
     }
-    const { code, playerName, playerId, avatar, pin } = parsed.data;
+    const { code, playerName, avatar, pin } = parsed.data;
     const room = ctx.rooms.get(code);
     if (!room) {
       reply({ ok: false, error: "No room with that code. It may have expired." });
       return;
     }
+    // One seat per socket and room: a second join sent before the first answer
+    // came back (so without the stored id) gets the seat this socket already has.
+    const playerId = parsed.data.playerId ?? (socket.data.roomCode === room.code ? socket.data.playerId : undefined);
 
     // Joining a different room means leaving the current one first.
     if (socket.data.roomCode !== undefined && socket.data.roomCode !== room.code) {
@@ -96,14 +100,14 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
     } else if (hasStarted(room)) {
       // The game already started: watch it, and play from the next rematch.
       joinedId = randomUUID();
-      const error = addSpectator(room, { id: joinedId, name: playerName, avatar });
+      const error = addSpectator(room, { id: joinedId, name: nameFor(room, playerName), avatar });
       if (error !== null) {
         reply({ ok: false, error });
         return;
       }
     } else {
       joinedId = randomUUID();
-      const error = addPlayer(room, { id: joinedId, name: playerName, avatar }, ctx.now());
+      const error = addPlayer(room, { id: joinedId, name: nameFor(room, playerName), avatar }, ctx.now());
       if (error !== null) {
         reply({ ok: false, error });
         return;
@@ -389,6 +393,11 @@ export function leaveCurrentRoom(socket: GameSocket, ctx: SocketContext): void {
     markPlayerConnected(room, playerId, false, ctx.now());
   }
   ctx.runner.broadcastRoom(room);
+}
+
+// Strangers in a public room can't agree on names first: a taken name gets a number.
+function nameFor(room: Room, name: string): string {
+  return room.publicRoom === null ? name : freeName(room, name);
 }
 
 // Shared checks for the host's lobby controls (kick, hand over host).

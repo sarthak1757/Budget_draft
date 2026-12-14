@@ -57,6 +57,14 @@ function reviveSpy(spy: NonNullable<Room["spy"]>): NonNullable<Room["spy"]> {
   };
 }
 
+// The countdown didn't survive the restart (the host can start the game
+// instead), and fields added later get their defaults.
+function revivePublicRoom(
+  saved: Partial<NonNullable<Room["publicRoom"]>> & Pick<NonNullable<Room["publicRoom"]>, "mode">,
+): NonNullable<Room["publicRoom"]> {
+  return { mode: saved.mode, startsAt: null, botFill: saved.botFill ?? false, botIds: saved.botIds ?? [] };
+}
+
 export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_GRACE_MS): Room {
   const saved = JSON.parse(data) as Omit<Room, "kickedIds" | "gameType" | "spy" | "publicRoom"> & {
     publicRoom?: Room["publicRoom"];
@@ -70,8 +78,7 @@ export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_
     gameType: saved.gameType ?? "budget-draft",
     spy: saved.spy ? reviveSpy(saved.spy) : null,
     kickedIds: new Set(saved.kickedIds),
-    // The countdown didn't survive the restart: the host can start the game instead.
-    publicRoom: saved.publicRoom ? { ...saved.publicRoom, startsAt: null } : null,
+    publicRoom: saved.publicRoom ? revivePublicRoom(saved.publicRoom) : null,
   };
   for (const player of room.players) {
     player.isConnected = false;

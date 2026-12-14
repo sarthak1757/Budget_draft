@@ -291,6 +291,12 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
 
     enterRoom: (code, name) => {
       const upper = code.toUpperCase();
+      // Already joining this room (React runs the room page's effect twice in
+      // development): a second join would arrive before the first stored our
+      // player id, and take a second seat.
+      if (get().code === upper && get().connection === "connecting") {
+        return;
+      }
       storeName(name);
       // A new room forgets the last room's host PIN (the join PIN is kept: the join page sets it just before).
       set({ code: upper, name, room: null, joinError: null, actionError: null, kicked: false, connection: "connecting", hostPin: null });

@@ -58,6 +58,7 @@ export class SocketTestHarness {
       rooms: new RoomStore(this.timers),
       matchmaking: this.matchmaking,
       botDelayMs: this.botDelayMs,
+      publicRoomsTickMs: 50,
       ...(this.snapshots ? { snapshots: new MongoRoomSnapshotStore("test"), snapshotThrottleMs: 20 } : {}),
     });
     await this.server.restoreRooms();

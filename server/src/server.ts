@@ -19,6 +19,7 @@ import { loadAllSpyWords } from "./services/spyWords";
 import type { GameServer } from "./sockets/types";
 import { Matchmaker, type MatchmakingTimings } from "./matchmaking/matchmaker";
 import { registerMatchmakingHandlers } from "./matchmaking/matchmakingHandlers";
+import { PublicRoomsFeed } from "./matchmaking/publicRooms";
 import { limitSocketsPerIp, socketClientIp, type SecurityLimits } from "./security";
 
 const CLEANUP_INTERVAL_MS = 60 * 1000;
@@ -34,6 +35,7 @@ export interface GameServerOptions {
   snapshotThrottleMs?: number; // tests: save sooner than once a second
   matchmaking?: Partial<MatchmakingTimings>; // tests: shorter Quick Play waits
   botDelayMs?: number; // tests: Quick Play bots move this fast (default: about a second)
+  publicRoomsTickMs?: number; // tests: send public room list changes sooner
 }
 
 export interface RunningGameServer {
@@ -112,6 +114,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     startGame: (room) => (room.gameType === "spy" ? spy.startGame(room) : runner.startGame(room)),
     timings: options.matchmaking,
   });
+  const publicRooms = new PublicRoomsFeed(io, () => rooms.all(), options.publicRoomsTickMs ?? 1000);
   const ctx: SocketContext = {
     io,
     rooms,
@@ -123,6 +126,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     pinGuard: new PinGuard(),
     clientIp: (socket) => socketClientIp(socket.request, options.behindProxy === true),
     matchmaker,
+    publicRooms,
   };
 
   io.on("connection", (socket) => {
@@ -186,6 +190,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     runner.clearAllTimers();
     spy.clearAllTimers();
     matchmaker.stop();
+    publicRooms.stop();
     // Save every room as it is now, before closing the sockets changes it.
     await saver?.stop();
     await io.close(); // also closes the HTTP server

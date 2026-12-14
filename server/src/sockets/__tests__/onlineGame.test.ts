@@ -74,6 +74,18 @@ describe("online game over Socket.io", () => {
     expect(benInGame?.isConnected).toBe(true);
   });
 
+  it("gives a socket that joins twice before the first answer one seat, not two", async () => {
+    const code = await harness.createRoom();
+    const client = await harness.newClient();
+    const [first, second] = await Promise.all([
+      client.emitWithAck("room:join", { code, playerName: "Asha" }),
+      client.emitWithAck("room:join", { code, playerName: "Asha" }),
+    ]);
+    if (!first.ok || !second.ok) throw new Error("join failed");
+    expect(second.data.playerId).toBe(first.data.playerId);
+    expect(second.data.room.players.map((p) => p.name)).toEqual(["Asha"]);
+  });
+
   it("seats nobody new once the game has started (they watch instead)", async () => {
     const { code } = await harness.startGame(["Asha", "Ben"]);
     const late = await harness.newClient();

@@ -1,4 +1,5 @@
 import type { Matchmaker } from "../matchmaking/matchmaker";
+import type { PublicRoomsFeed } from "../matchmaking/publicRooms";
 import type { PinGuard } from "../rooms/pin";
 import type { RoomStore } from "../rooms/roomStore";
 import type { SpyRunner } from "../games/spy/spyRunner";
@@ -51,4 +52,5 @@ export interface SocketContext {
   pinGuard: PinGuard; // wrong-PIN limits for private rooms
   clientIp: (socket: GameSocket) => string; // the visitor's IP (from X-Forwarded-For behind Render's proxy)
   matchmaker: Matchmaker; // Quick Play queues
+  publicRooms: PublicRoomsFeed; // the live public room list
 }

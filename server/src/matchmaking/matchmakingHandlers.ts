@@ -1,4 +1,5 @@
-import { queueJoinSchema, toMatchMode, type QueueStatus } from "@budget-draft/shared";
+import { queueJoinSchema, toMatchMode, type PublicRoomInfo, type QueueStatus } from "@budget-draft/shared";
+import { PUBLIC_ROOMS_CHANNEL } from "./publicRooms";
 import { leaveCurrentRoom } from "../sockets/roomHandlers";
 import type { SocketContext } from "../sockets/context";
 import { safeAck, type GameSocket } from "../sockets/types";
@@ -45,6 +46,20 @@ export function registerMatchmakingHandlers(socket: GameSocket, ctx: SocketConte
     const reply = safeAck<null>(ack);
     const error = ctx.matchmaker.acceptBots(socket.id);
     reply(error === null ? { ok: true, data: null } : { ok: false, error });
+  });
+
+  socket.on("rooms:list", (ack) => {
+    safeAck<PublicRoomInfo[]>(ack)({ ok: true, data: ctx.publicRooms.current() });
+  });
+
+  socket.on("rooms:watch", (ack) => {
+    void socket.join(PUBLIC_ROOMS_CHANNEL);
+    safeAck<PublicRoomInfo[]>(ack)({ ok: true, data: ctx.publicRooms.current() });
+  });
+
+  socket.on("rooms:unwatch", (ack) => {
+    void socket.leave(PUBLIC_ROOMS_CHANNEL);
+    safeAck<null>(ack)({ ok: true, data: null });
   });
 
   socket.on("disconnect", () => {
