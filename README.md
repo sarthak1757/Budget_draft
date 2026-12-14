@@ -309,9 +309,10 @@ gameverse/
 │   └── src/
 │       ├── games/budget-draft/   Budget Draft rules, bots, scoring
 │       ├── games/spy/            Spy rules, public/private views, AI players, custom words, word CSV
-│       └── lobby/                game types shared by every room
-├── server/   Express REST API, Socket.io rooms, Mongoose models,
-│             seed data (server/seed/*.json, server/seed/spy/*.json)
+│       ├── lobby/                game types shared by every room
+│       └── matchmaking/          Quick Play modes, sizes, timings and event schemas
+├── server/   Express REST API, Socket.io rooms, Mongoose models, Quick Play
+│             (server/src/matchmaking), seed data (server/seed/*.json, server/seed/spy/*.json)
 └── client/   React + Vite + Tailwind web app, Zustand stores
 ```
 
@@ -401,6 +402,9 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `spy:emergency` (once per game, a player still in: stop the clues and vote now) | |
 | `spy:vote` (a player still in, not yourself; `"no-imposter"` in Chaos) | |
 | `spy:guess` (the caught imposter picks one of 8 words) | |
+| `queue:join` (game, mode, nickname) / `queue:leave` / `queue:acceptBots` | `queue:status` (how many are in your queue), `queue:botOffer`, `match:found` (room code and your player id) |
+| `rooms:list` / `rooms:watch` / `rooms:unwatch` | `rooms:public` (the public room list, when it changes) |
+| `room:voteKick` (Quick Play rooms only) | `presence` (online and in-queue counts, every 5s when they change) |
 
 Every request gets an acknowledgement: `{ ok: true, data }` or `{ ok: false, error }`.
 
@@ -425,6 +429,60 @@ Every request gets an acknowledgement: `{ ok: true, data }` or `{ ok: false, err
 
 No images or logos anywhere: items are names and text, shown with an emoji or a
 generated initials avatar.
+
+## How matchmaking works
+
+Quick Play puts strangers into a game without a room code. It runs entirely in the
+server's memory, on **one server instance only**: the queues, countdowns, vote-kicks and
+disconnect timers live in that one Node process, with no Redis. Running more than one
+instance would split players into separate queues (and rooms) per instance; that would need
+shared state (for example Redis) and the Socket.io Redis adapter.
+
+**Queues.** There is one first-come-first-served queue per game and mode: `budget:classic`,
+`budget:auction`, `spy:classic` and `spy:speed`. A queue never mixes games or modes. A
+socket is in at most one queue at a time; joining another queue moves it, and it leaves the
+queue when it disconnects, joins a room, or sends `queue:leave`. Joining and leaving are
+rate-limited per socket (6 in 10 seconds). The rules are pure functions in
+`server/src/matchmaking/queue.ts`, unit-tested on their own.
+
+**Matching.** After every join, the server first seats waiting players in a public room of
+the same mode that is still counting down and has a free seat. Otherwise, once the queue has
+the minimum (Budget Draft 2, Spy 4) it takes the longest-waiting players, up to the maximum
+(4 and 8). The server creates a public room with that mode's standard settings, adds each
+player, joins their socket to the room, and sends `match:found` with their player id. The
+client stores that id like any join, so the room page reconnects to the same seat. The game
+deals after a 5-second countdown. The host can't change a public room's settings.
+
+**Bots.** After 30 seconds in a queue, a player gets `queue:botOffer`. If they accept, they
+(and anyone else in that queue) get a public room right away. Real players can still take
+seats during the countdown; at the deal, the empty seats get medium bots (Budget Draft up to
+4 seats, Spy up to 6). The bots run on the server with the same shared bot and Spy AI code
+as bot mode and Spy solo, through the same engine, so the rules don't change.
+
+**Public room list.** `rooms:list` (and live `rooms:public` updates for watchers, at most
+once a second) lists Quick Play rooms only, as game, mode, players x/max and status. No
+names, no ids of players, no chat. Code and PIN rooms never appear. Joining from the list is
+a normal `room:join` with the room's id: a seat while it's starting, watching once it plays.
+
+**Presence.** "N online" (every open connection) and, per game, how many people are in its
+rooms and queues. Sent on connect, then every 5 seconds, and only when it changed.
+
+**Moderation (public rooms only).** Nicknames, chat and Spy clues are checked on the server
+with [obscenity](https://github.com/jo3-l/obscenity)'s English word list (which also catches
+l33t spellings); a rude one gets a friendly message instead. A few real words and names
+from our own lists that it would flag are allowed. The host's kick is replaced by a
+vote-kick: it passes on a strict majority of the other connected players (at least 2 votes),
+stays open for 60 seconds, and then that player can't be voted on again for 60 seconds.
+Whoever starts a vote can't start another for 60 seconds. A removed player can't rejoin.
+
+**Disconnects.** In a running public game, a player who drops has 30 seconds to come back.
+After that a bot plays their seat (same name and team) for the rest of the game, so nobody
+waits on an empty seat. If they come back later, they watch as a spectator; the seat stays
+the bot's.
+
+**After a restart.** Public rooms are saved like any room (with their bots), so a game in
+progress comes back. The queues, countdowns and open vote-kicks don't: players waiting in a
+queue simply search again.
 
 ## How Spy works
 
@@ -655,6 +713,8 @@ test). Set `LOG_LEVEL` (`debug`, `info`, `warn`...) to change how much is writte
 - **Render's free plan sleeps.** After about 15 minutes without traffic the service
   stops; rooms come back when it wakes, if that's within 30 minutes. The next visit wakes it, and that first
   page load can take up to a minute.
+- **Quick Play works on one server instance only.** Its queues and timers are in memory
+  (see [How matchmaking works](#how-matchmaking-works)).
 - **Empty rooms are deleted** after 10 minutes with nobody connected.
 - **No accounts.** A player id stored in the browser is what lets you reconnect to your
   seat. Clearing site data or switching device means joining as a new player. The
