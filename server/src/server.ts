@@ -17,7 +17,7 @@ import { registerSpyHandlers } from "./games/spy/spyHandlers";
 import { SpyRunner } from "./games/spy/spyRunner";
 import { loadAllSpyWords } from "./services/spyWords";
 import type { GameServer } from "./sockets/types";
-import { Matchmaker } from "./matchmaking/matchmaker";
+import { Matchmaker, type MatchmakingTimings } from "./matchmaking/matchmaker";
 import { registerMatchmakingHandlers } from "./matchmaking/matchmakingHandlers";
 import { limitSocketsPerIp, socketClientIp, type SecurityLimits } from "./security";
 
@@ -32,6 +32,7 @@ export interface GameServerOptions {
   behindProxy?: boolean; // Render: the visitor's IP is in X-Forwarded-For
   snapshots?: RoomSnapshotStore; // saves live rooms so they survive a restart
   snapshotThrottleMs?: number; // tests: save sooner than once a second
+  matchmaking?: Partial<MatchmakingTimings>; // tests: shorter Quick Play waits
 }
 
 export interface RunningGameServer {
@@ -97,7 +98,15 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
       spy.sendPrivateViews(room);
     }
   });
-  const matchmaker = new Matchmaker({ io, now: () => Date.now() });
+  const matchmaker = new Matchmaker({
+    io,
+    rooms,
+    connections,
+    now: () => Date.now(),
+    broadcastRoom: (room) => runner.broadcastRoom(room),
+    startGame: (room) => (room.gameType === "spy" ? spy.startGame(room) : runner.startGame(room)),
+    timings: options.matchmaking,
+  });
   const ctx: SocketContext = {
     io,
     rooms,
@@ -129,6 +138,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     for (const code of removed) {
       runner.clearTimers(code);
       spy.clearTimers(code);
+      matchmaker.forgetRoom(code);
     }
   }, CLEANUP_INTERVAL_MS);
   cleanup.unref(); // don't keep the process alive just for this
@@ -170,6 +180,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     for (const timer of graceTimers) clearTimeout(timer);
     runner.clearAllTimers();
     spy.clearAllTimers();
+    matchmaker.stop();
     // Save every room as it is now, before closing the sockets changes it.
     await saver?.stop();
     await io.close(); // also closes the HTTP server

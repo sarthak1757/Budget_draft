@@ -6,7 +6,7 @@ import type { SpyPrivateView, SpyRoomSnapshot } from "../games/spy/types";
 import type { SpyCustomWordsPayload } from "../games/spy/customWords";
 import type { SpyCluePayload, SpyGuessPayload, SpySettingsPayload, SpyVotePayload } from "../games/spy/schemas";
 import type { SeriesLength, SeriesState } from "../games/budget-draft/series";
-import type { QueueJoinPayload, QueueStatus } from "../matchmaking";
+import type { MatchFound, PublicRoomSnapshot, QueueJoinPayload, QueueStatus } from "../matchmaking";
 import type {
   GameSettingsPayload,
   PeekPayload,
@@ -40,6 +40,7 @@ export interface RoomSnapshot {
   series: SeriesState | null; // the running (or just finished) series; null for single games
   hasPin: boolean; // private room: newcomers need the PIN (which is never sent to clients)
   spy: SpyRoomSnapshot | null; // Spy rooms only. Public: no secret word, no unrevealed roles
+  publicRoom: PublicRoomSnapshot | null; // Quick Play rooms only; null for code/PIN rooms
 }
 
 export interface ClientToServerEvents {
@@ -103,4 +104,6 @@ export interface ServerToClientEvents {
   "spy:private": (view: SpyPrivateView | null) => void;
   // Quick Play: how many are waiting in your queue (sent when it changes).
   "queue:status": (status: QueueStatus) => void;
+  // Quick Play: you have a seat. The socket is already in the room.
+  "match:found": (match: MatchFound) => void;
 }

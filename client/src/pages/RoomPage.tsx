@@ -17,6 +17,7 @@ import { YourTurnBanner } from "../components/YourTurnBanner";
 import { GameBoard } from "../components/GameBoard";
 import { LobbyView } from "../components/LobbyView";
 import { ReactionBar, ReactionLayer } from "../components/Reactions";
+import { PublicRoomCountdown } from "../components/QuickPlay";
 import { ReconnectingOverlay } from "../components/ReconnectingOverlay";
 import { SeriesScoreboard, SeriesStrip, SeriesWinner } from "../components/SeriesBoard";
 import { Button, ErrorBox, PageShell, Spinner } from "../components/ui";
@@ -103,6 +104,7 @@ export function RoomPage() {
 
   return (
     <PageShell>
+      <PublicRoomCountdown room={room} />
       {room.gameType === "spy" ? (
         <SpyRoomView room={room} playerId={store.playerId} busy={store.busy} onLeave={() => void handleLeave()} />
       ) : (

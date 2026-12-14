@@ -1,6 +1,10 @@
-import type { GameType, QueueModeName } from "@budget-draft/shared";
-import { useMatchmakingStore } from "../store/matchmakingStore";
+import { useEffect } from "react";
+import { useNavigate } from "react-router";
+import type { GameType, QueueModeName, RoomSnapshot } from "@budget-draft/shared";
+import { roomPath } from "../lib/routes";
+import { MATCH_COUNTDOWN_SECONDS, useMatchmakingStore } from "../store/matchmakingStore";
 import { UrgentNote } from "./brand/primitives";
+import { Countdown } from "./Countdown";
 import { Sheet } from "./Sheet";
 import { Button } from "./ui";
 
@@ -61,5 +65,32 @@ export function SearchingSheet() {
         </div>
       )}
     </Sheet>
+  );
+}
+
+// Opens the room as soon as a match is found.
+export function useOpenMatchedRoom(): void {
+  const matched = useMatchmakingStore((state) => state.matched);
+  const clearMatch = useMatchmakingStore((state) => state.clearMatch);
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (matched !== null) {
+      clearMatch();
+      void navigate(roomPath(matched.gameType, matched.code));
+    }
+  }, [matched, clearMatch, navigate]);
+}
+
+// In a Quick Play room's lobby: the deal is coming.
+export function PublicRoomCountdown({ room }: { room: RoomSnapshot }) {
+  if (room.publicRoom === null || room.publicRoom.startsAt === null) {
+    return null;
+  }
+  // The compact timer: the full one says "Hurry" in its last 5 seconds, which is all of this one.
+  return (
+    <div className="mb-6 flex items-baseline justify-between gap-4 text-ivory">
+      <span>Match found! Starting in</span>
+      <Countdown deadline={room.publicRoom.startsAt} totalSeconds={MATCH_COUNTDOWN_SECONDS} label="Starting in" variant="compact" />
+    </div>
   );
 }

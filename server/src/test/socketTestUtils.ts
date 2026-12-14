@@ -4,6 +4,10 @@ import {
   getCurrentPlayerId,
   type ClientToServerEvents,
   type GameSettings,
+  type GameType,
+  type MatchFound,
+  type QueueModeName,
+  type RoomSnapshot,
   type OnlineTimers,
   type PublicGameState,
   type ServerToClientEvents,
@@ -12,6 +16,7 @@ import { RoomStore } from "../rooms/roomStore";
 import { loadAllSeedFiles } from "../seed/loadSeedFiles";
 import { seedDatabase } from "../seed/seedDatabase";
 import { loadAllSpySeedFiles, seedSpyWords } from "../seed/spyWords";
+import type { MatchmakingTimings } from "../matchmaking/matchmaker";
 import { createGameServer, type RunningGameServer } from "../server";
 import { MongoRoomSnapshotStore } from "../services/liveRooms";
 import { startMemoryMongo } from "./memoryMongo";
@@ -27,8 +32,10 @@ export class SocketTestHarness {
 
   // snapshots: save live rooms to MongoDB, like the real server (restart tests).
   // timers: the room timers every game uses (default: 1 second each).
-  async start(options: { snapshots?: boolean; timers?: OnlineTimers } = {}): Promise<void> {
+  // matchmaking: shorter Quick Play waits (countdown, bot offer...).
+  async start(options: { snapshots?: boolean; timers?: OnlineTimers; matchmaking?: Partial<MatchmakingTimings> } = {}): Promise<void> {
     this.timers = options.timers ?? this.timers;
+    this.matchmaking = options.matchmaking ?? {};
     this.stopMongo = await startMemoryMongo();
     await seedDatabase(loadAllSeedFiles());
     await seedSpyWords(loadAllSpySeedFiles());
@@ -37,6 +44,7 @@ export class SocketTestHarness {
   }
 
   private snapshots = false;
+  private matchmaking: Partial<MatchmakingTimings> = {};
   private timers: OnlineTimers = { turnSeconds: 1, bidSeconds: 1, voteSeconds: 1 };
 
   private async listen(): Promise<void> {
@@ -44,6 +52,7 @@ export class SocketTestHarness {
       clientUrl: "http://localhost:5173",
       adminPassword: "test-admin-password",
       rooms: new RoomStore(this.timers),
+      matchmaking: this.matchmaking,
       ...(this.snapshots ? { snapshots: new MongoRoomSnapshotStore("test"), snapshotThrottleMs: 20 } : {}),
     });
     await this.server.restoreRooms();
@@ -113,6 +122,40 @@ export class SocketTestHarness {
     if (!started.ok) throw new Error(started.error);
     return { code, clients, ids, host, state: await firstReveal };
   }
+}
+
+// Quick Play: join a queue and resolve with the match once it's found.
+export function nextMatch(client: Client, timeoutMs = 5000): Promise<MatchFound> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("Timed out waiting for a match")), timeoutMs);
+    client.once("match:found", (match) => {
+      clearTimeout(timer);
+      resolve(match);
+    });
+  });
+}
+
+export async function quickPlay(client: Client, game: GameType, mode: QueueModeName, nickname: string): Promise<void> {
+  const res = await client.emitWithAck("queue:join", { game, mode, nickname });
+  if (!res.ok) throw new Error(res.error);
+}
+
+// The next room snapshot that matches `check`.
+export function waitForRoom(client: Client, check: (room: RoomSnapshot) => boolean, timeoutMs = 5000): Promise<RoomSnapshot> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      client.off("room:update", onRoom);
+      reject(new Error("Timed out waiting for the room"));
+    }, timeoutMs);
+    const onRoom = (room: RoomSnapshot) => {
+      if (check(room)) {
+        clearTimeout(timer);
+        client.off("room:update", onRoom);
+        resolve(room);
+      }
+    };
+    client.on("room:update", onRoom);
+  });
 }
 
 // Everyone taps Ready (needed before the host can start).

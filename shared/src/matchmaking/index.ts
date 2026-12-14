@@ -76,6 +76,12 @@ export interface MatchFound {
   startsAt: number; // when the game is dealt (server clock)
 }
 
+// What every client in a public room sees about it (in the room snapshot).
+export interface PublicRoomSnapshot {
+  mode: MatchMode;
+  startsAt: number | null; // the deal, while counting down (server clock); null otherwise
+}
+
 // A row in the public room list. Deliberately small: no names, no ids of players, no chat.
 export interface PublicRoomInfo {
   id: string;

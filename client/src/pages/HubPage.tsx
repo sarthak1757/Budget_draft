@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { HeroTitle } from "../components/brand/HeroTitle";
 import { Hairline, Label, PillLink } from "../components/brand/primitives";
 import { NameField } from "../components/NameField";
-import { QuickPlayButtons, QuickPlayError, SearchingSheet } from "../components/QuickPlay";
+import { QuickPlayButtons, QuickPlayError, SearchingSheet, useOpenMatchedRoom } from "../components/QuickPlay";
 import { PageShell } from "../components/ui";
 import { HUB_GAMES } from "../lib/hubGames";
 import { getStoredName } from "../lib/playerStorage";
@@ -11,6 +11,7 @@ import { getStoredName } from "../lib/playerStorage";
 // GameVerse's home: one card per game, in the same editorial style as each game's own home.
 export function HubPage() {
   const [nickname, setNickname] = useState(getStoredName);
+  useOpenMatchedRoom();
   return (
     <PageShell>
       <section className="grid gap-8">

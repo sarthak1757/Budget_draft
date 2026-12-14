@@ -1,6 +1,7 @@
 import { spyClueSchema, spyCustomWordsPayloadSchema, spyGuessSchema, spySettingsSchema, spyVoteSchema } from "@budget-draft/shared";
 import { hasStarted, resetReady, type Room } from "../../rooms/room";
 import type { SocketContext } from "../../sockets/context";
+import { PUBLIC_SETTINGS_LOCKED } from "../../sockets/roomHandlers";
 import { safeAck, type GameSocket } from "../../sockets/types";
 
 // This socket's Spy room and player, or why there isn't one.
@@ -29,6 +30,10 @@ export function registerSpyHandlers(socket: GameSocket, ctx: SocketContext): voi
       return;
     }
     const { room, playerId } = seat;
+    if (room.publicRoom !== null) {
+      reply({ ok: false, error: PUBLIC_SETTINGS_LOCKED });
+      return;
+    }
     if (room.hostId !== playerId) {
       reply({ ok: false, error: "Only the host can change settings" });
       return;
@@ -58,6 +63,10 @@ export function registerSpyHandlers(socket: GameSocket, ctx: SocketContext): voi
       return;
     }
     const { room, playerId } = seat;
+    if (room.publicRoom !== null) {
+      reply({ ok: false, error: PUBLIC_SETTINGS_LOCKED });
+      return;
+    }
     if (room.hostId !== playerId) {
       reply({ ok: false, error: "Only the host can change the word list" });
       return;

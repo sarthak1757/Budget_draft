@@ -58,7 +58,8 @@ function reviveSpy(spy: NonNullable<Room["spy"]>): NonNullable<Room["spy"]> {
 }
 
 export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_GRACE_MS): Room {
-  const saved = JSON.parse(data) as Omit<Room, "kickedIds" | "gameType" | "spy"> & {
+  const saved = JSON.parse(data) as Omit<Room, "kickedIds" | "gameType" | "spy" | "publicRoom"> & {
+    publicRoom?: Room["publicRoom"];
     kickedIds: string[];
     gameType?: Room["gameType"];
     spy?: Room["spy"];
@@ -69,6 +70,8 @@ export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_
     gameType: saved.gameType ?? "budget-draft",
     spy: saved.spy ? reviveSpy(saved.spy) : null,
     kickedIds: new Set(saved.kickedIds),
+    // The countdown didn't survive the restart: the host can start the game instead.
+    publicRoom: saved.publicRoom ? { ...saved.publicRoom, startsAt: null } : null,
   };
   for (const player of room.players) {
     player.isConnected = false;

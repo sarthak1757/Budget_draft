@@ -31,6 +31,11 @@ export function registerGameHandlers(socket: GameSocket, ctx: SocketContext): vo
       reply({ ok: false, error: "Only the host can start the game" });
       return;
     }
+    // Quick Play deals on its own when the countdown ends.
+    if (seat.room.publicRoom !== null && seat.room.publicRoom.startsAt !== null) {
+      reply({ ok: false, error: "The game starts on its own in a moment" });
+      return;
+    }
     // Lobby ready check. (A rematch skips it: everyone is on the results screen together.)
     if (!hasStarted(seat.room) && !everyoneReady(seat.room)) {
       reply({ ok: false, error: "Wait until everyone is ready" });

@@ -27,6 +27,8 @@ export function registerMatchmakingHandlers(socket: GameSocket, ctx: SocketConte
       leaveCurrentRoom(socket, ctx);
     }
     reply({ ok: true, data: ctx.matchmaker.join(socket.id, mode, parsed.data.nickname) });
+    // After the reply, so the client hears "queued" before "match found".
+    ctx.matchmaker.match(mode);
   });
 
   socket.on("queue:leave", (ack) => {

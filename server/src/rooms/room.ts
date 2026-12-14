@@ -11,6 +11,8 @@ import {
   ONLINE_VOTE_SECONDS,
   REACTION_COOLDOWN_MS,
   DEFAULT_SPY_SETTINGS,
+  gameOfMode,
+  MATCH_SIZES,
   setPlayerConnected,
   setSpyPlayerConnected,
   toPublicState,
@@ -24,6 +26,7 @@ import {
   type GameType,
   type Item,
   type LobbyPlayer,
+  type MatchMode,
   type OnlineTimers,
   type RoomInfo,
   type RoomSnapshot,
@@ -62,6 +65,12 @@ export interface SpyRoom {
   customWords: CustomSpyWord[] | null;
 }
 
+// A Quick Play room: matched from a public queue, standard settings, listed publicly.
+export interface PublicRoom {
+  mode: MatchMode;
+  startsAt: number | null; // the 5s countdown to the deal; null once dealt (or never set)
+}
+
 export interface Room {
   code: string;
   gameType: GameType; // fixed when the room is created
@@ -92,6 +101,8 @@ export interface Room {
   // Just restored after a restart: until then the host keeps the role even
   // while offline, so whoever reconnects first doesn't take it from them.
   hostGraceUntil: number | null;
+  // Quick Play rooms only. Null for every room made with a code (those are never listed).
+  publicRoom: PublicRoom | null;
 }
 
 export function createRoom(
@@ -133,7 +144,35 @@ export function createRoom(
     spy:
       gameType === "spy" ? { settings: { ...DEFAULT_SPY_SETTINGS }, game: null, scoreboard: [], usedWords: [], customWords: null } : null,
     hostGraceUntil: null,
+    publicRoom: null,
   };
+}
+
+// Turns a fresh room into a Quick Play room with the mode's standard settings.
+export function makePublic(room: Room, mode: MatchMode): void {
+  room.publicRoom = { mode, startsAt: null };
+  if (mode === "budget:auction") {
+    room.settings = { ...room.settings, draftStyle: "auction" };
+  }
+  room.settings = { ...room.settings, botDifficulty: "medium" };
+  if (room.spy !== null) {
+    room.spy.settings = { ...DEFAULT_SPY_SETTINGS, speedRound: mode === "spy:speed" };
+  }
+}
+
+// A name nobody in the room has yet: "Sam", then "Sam 2", "Sam 3"...
+export function freeName(room: Room, name: string): string {
+  const taken = new Set([...room.players, ...room.spectators].map((person) => person.name.toLowerCase()));
+  if (!taken.has(name.toLowerCase())) {
+    return name;
+  }
+  for (let n = 2; ; n++) {
+    const suffix = ` ${n}`;
+    const candidate = `${name.slice(0, 20 - suffix.length).trimEnd()}${suffix}`;
+    if (!taken.has(candidate.toLowerCase())) {
+      return candidate;
+    }
+  }
 }
 
 // Stores the host's settings. The timers come separately, already checked
@@ -213,6 +252,9 @@ export function isRunning(room: Room): boolean {
 }
 
 export function maxPlayers(room: Room): number {
+  if (room.publicRoom !== null) {
+    return MATCH_SIZES[gameOfMode(room.publicRoom.mode)].max;
+  }
   return MAX_PLAYERS_BY_GAME[room.gameType];
 }
 
@@ -434,6 +476,7 @@ export function toRoomSnapshot(room: Room): RoomSnapshot {
     bestOf: room.bestOf,
     series: room.series,
     hasPin: room.pin !== null,
+    publicRoom: room.publicRoom === null ? null : { mode: room.publicRoom.mode, startsAt: room.publicRoom.startsAt },
     spy:
       room.spy === null
         ? null

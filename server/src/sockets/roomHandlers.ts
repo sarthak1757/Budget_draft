@@ -33,6 +33,8 @@ import { hashPin, pinMatches } from "../rooms/pin";
 import type { SocketContext } from "./context";
 import { safeAck, type GameSocket } from "./types";
 
+export const PUBLIC_SETTINGS_LOCKED = "Quick Play games use the standard settings";
+
 export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): void {
   socket.on("room:join", (payload, ack) => {
     const reply = safeAck<{ playerId: string; room: RoomSnapshot }>(ack);
@@ -133,6 +135,10 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       reply({ ok: false, error: "This room plays a different game" });
       return;
     }
+    if (room.publicRoom !== null) {
+      reply({ ok: false, error: PUBLIC_SETTINGS_LOCKED });
+      return;
+    }
     if (room.hostId !== socket.data.playerId) {
       reply({ ok: false, error: "Only the host can change settings" });
       return;
@@ -178,6 +184,10 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       reply({ ok: false, error: "This room plays a different game" });
       return;
     }
+    if (room.publicRoom !== null) {
+      reply({ ok: false, error: PUBLIC_SETTINGS_LOCKED });
+      return;
+    }
     if (room.hostId !== socket.data.playerId) {
       reply({ ok: false, error: "Only the host can change settings" });
       return;
@@ -201,6 +211,10 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
     const room = socket.data.roomCode === undefined ? undefined : ctx.rooms.get(socket.data.roomCode);
     if (!room) {
       reply({ ok: false, error: "You're not in a room" });
+      return;
+    }
+    if (room.publicRoom !== null) {
+      reply({ ok: false, error: PUBLIC_SETTINGS_LOCKED });
       return;
     }
     if (room.hostId !== socket.data.playerId) {
