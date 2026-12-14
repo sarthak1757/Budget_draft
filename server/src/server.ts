@@ -20,6 +20,8 @@ import type { GameServer } from "./sockets/types";
 import { Matchmaker, type MatchmakingTimings } from "./matchmaking/matchmaker";
 import { registerMatchmakingHandlers } from "./matchmaking/matchmakingHandlers";
 import { PublicRoomsFeed } from "./matchmaking/publicRooms";
+import { computePresence, PresenceBroadcaster } from "./matchmaking/presence";
+import { PRESENCE_INTERVAL_MS } from "@budget-draft/shared";
 import { limitSocketsPerIp, socketClientIp, type SecurityLimits } from "./security";
 
 const CLEANUP_INTERVAL_MS = 60 * 1000;
@@ -36,6 +38,7 @@ export interface GameServerOptions {
   matchmaking?: Partial<MatchmakingTimings>; // tests: shorter Quick Play waits
   botDelayMs?: number; // tests: Quick Play bots move this fast (default: about a second)
   publicRoomsTickMs?: number; // tests: send public room list changes sooner
+  presenceMs?: number; // tests: send the online counts sooner than every 5 seconds
 }
 
 export interface RunningGameServer {
@@ -115,6 +118,11 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     timings: options.matchmaking,
   });
   const publicRooms = new PublicRoomsFeed(io, () => rooms.all(), options.publicRoomsTickMs ?? 1000);
+  const presence = new PresenceBroadcaster(
+    io,
+    () => computePresence(rooms.all(), matchmaker.counts(), io.engine.clientsCount),
+    options.presenceMs ?? PRESENCE_INTERVAL_MS,
+  );
   const ctx: SocketContext = {
     io,
     rooms,
@@ -139,6 +147,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     registerGameHandlers(socket, ctx);
     registerSpyHandlers(socket, ctx);
     registerMatchmakingHandlers(socket, ctx);
+    socket.emit("presence", presence.current());
   });
 
   // Rooms nobody has been connected to for 10 minutes are deleted.
@@ -191,6 +200,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     spy.clearAllTimers();
     matchmaker.stop();
     publicRooms.stop();
+    presence.stop();
     // Save every room as it is now, before closing the sockets changes it.
     await saver?.stop();
     await io.close(); // also closes the HTTP server

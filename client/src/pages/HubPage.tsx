@@ -4,7 +4,7 @@ import { HeroTitle } from "../components/brand/HeroTitle";
 import { Hairline, Label, PillLink } from "../components/brand/primitives";
 import { NameField } from "../components/NameField";
 import { PublicRoomsList } from "../components/PublicRoomsList";
-import { QuickPlayButtons, QuickPlayError, SearchingSheet, useOpenMatchedRoom } from "../components/QuickPlay";
+import { OnlineCounter, QuickPlayButtons, QuickPlayError, SearchingSheet, useOpenMatchedRoom } from "../components/QuickPlay";
 import { PageShell } from "../components/ui";
 import { HUB_GAMES } from "../lib/hubGames";
 import { getStoredName } from "../lib/playerStorage";
@@ -26,6 +26,7 @@ export function HubPage() {
 
       {/* Quick Play: play online with strangers, no room code. */}
       <section aria-label="Quick Play" className="mt-10 grid gap-3 sm:max-w-sm">
+        <OnlineCounter />
         <NameField value={nickname} onChange={setNickname} label="Nickname for Quick Play" />
         <QuickPlayError />
       </section>

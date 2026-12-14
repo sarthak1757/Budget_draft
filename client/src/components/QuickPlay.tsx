@@ -102,3 +102,18 @@ export function PublicRoomCountdown({ room }: { room: RoomSnapshot }) {
     </div>
   );
 }
+
+// "N online", and per game how many are around and waiting.
+export function OnlineCounter() {
+  const presence = useMatchmakingStore((state) => state.presence);
+  if (presence === null) {
+    return null;
+  }
+  const { "budget-draft": budget, spy } = presence.games;
+  return (
+    <p className="text-mist" aria-live="polite">
+      {presence.online} online · Budget Draft: {budget.online} online, {budget.inQueue} in queue · Spy: {spy.online} online, {spy.inQueue}{" "}
+      in queue
+    </p>
+  );
+}

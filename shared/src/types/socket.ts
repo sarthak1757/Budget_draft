@@ -6,7 +6,7 @@ import type { SpyPrivateView, SpyRoomSnapshot } from "../games/spy/types";
 import type { SpyCustomWordsPayload } from "../games/spy/customWords";
 import type { SpyCluePayload, SpyGuessPayload, SpySettingsPayload, SpyVotePayload } from "../games/spy/schemas";
 import type { SeriesLength, SeriesState } from "../games/budget-draft/series";
-import type { MatchFound, MatchMode, PublicRoomInfo, PublicRoomSnapshot, QueueJoinPayload, QueueStatus } from "../matchmaking";
+import type { MatchFound, MatchMode, Presence, PublicRoomInfo, PublicRoomSnapshot, QueueJoinPayload, QueueStatus } from "../matchmaking";
 import type {
   GameSettingsPayload,
   PeekPayload,
@@ -117,4 +117,6 @@ export interface ServerToClientEvents {
   "queue:botOffer": (offer: { mode: MatchMode }) => void;
   // The public room list changed (to sockets watching it).
   "rooms:public": (rooms: PublicRoomInfo[]) => void;
+  // "N online" and "N in queue" per game: on connect, then every 5 seconds if it changed.
+  presence: (presence: Presence) => void;
 }

@@ -1,5 +1,12 @@
 import { create } from "zustand";
-import { MATCH_COUNTDOWN_MS, type GameType, type MatchFound, type MatchMode, type QueueModeName } from "@budget-draft/shared";
+import {
+  MATCH_COUNTDOWN_MS,
+  type GameType,
+  type MatchFound,
+  type MatchMode,
+  type Presence,
+  type QueueModeName,
+} from "@budget-draft/shared";
 import { storeName, storePlayerId } from "../lib/playerStorage";
 import { socket } from "../lib/socket";
 import { useOnlineStore } from "./onlineStore";
@@ -10,6 +17,7 @@ interface MatchmakingStore {
   searching: { mode: MatchMode; inQueue: number } | null;
   matched: MatchFound | null; // a seat was found: the page opens the room
   botOffer: boolean; // waited a while: the server offers to fill the game with bots
+  presence: Presence | null; // "N online" and "N in queue", from the server every 5 seconds
   error: string | null;
   joinQueue: (game: GameType, mode: QueueModeName, nickname: string) => Promise<void>;
   cancel: () => Promise<void>;
@@ -53,6 +61,7 @@ export const useMatchmakingStore = create<MatchmakingStore>()((set, get) => {
     storePlayerId(match.code, match.playerId);
     set({ searching: null, matched: match, botOffer: false });
   });
+  socket.on("presence", (presence) => set({ presence }));
   socket.on("queue:botOffer", (offer) => {
     if (get().searching?.mode === offer.mode) {
       set({ botOffer: true });
@@ -69,6 +78,7 @@ export const useMatchmakingStore = create<MatchmakingStore>()((set, get) => {
     searching: null,
     matched: null,
     botOffer: false,
+    presence: null,
     error: null,
 
     joinQueue: async (game, mode, nickname) => {
