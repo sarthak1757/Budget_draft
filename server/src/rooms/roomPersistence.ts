@@ -76,16 +76,23 @@ export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_
   for (const player of room.players) {
     player.isConnected = false;
   }
+  // Bots run on the server, so they're back as soon as the room is.
+  const botIds = room.publicRoom?.botIds ?? [];
+  for (const player of room.players) {
+    if (botIds.includes(player.id)) {
+      player.isConnected = true;
+    }
+  }
   for (const spectator of room.spectators) {
     spectator.isConnected = false;
   }
   if (room.game !== null) {
-    room.game = restartClocks(disconnectAll(room.game), now + graceMs);
+    room.game = restartClocks(disconnectAll(room.game, botIds), now + graceMs);
   }
   if (room.spy?.game) {
     let spyGame = room.spy.game;
     for (const player of spyGame.players) {
-      spyGame = setSpyPlayerConnected(spyGame, player.id, false);
+      spyGame = setSpyPlayerConnected(spyGame, player.id, botIds.includes(player.id));
     }
     room.spy.game = { ...spyGame, deadline: spyGame.deadline === null ? null : now + graceMs };
   }
@@ -95,10 +102,10 @@ export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_
   return room;
 }
 
-function disconnectAll(game: GameState): GameState {
+function disconnectAll(game: GameState, botIds: string[]): GameState {
   let next = game;
   for (const player of game.players) {
-    next = setPlayerConnected(next, player.id, false);
+    next = setPlayerConnected(next, player.id, botIds.includes(player.id));
   }
   return next;
 }

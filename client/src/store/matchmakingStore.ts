@@ -9,9 +9,11 @@ import { useOnlineStore } from "./onlineStore";
 interface MatchmakingStore {
   searching: { mode: MatchMode; inQueue: number } | null;
   matched: MatchFound | null; // a seat was found: the page opens the room
+  botOffer: boolean; // waited a while: the server offers to fill the game with bots
   error: string | null;
   joinQueue: (game: GameType, mode: QueueModeName, nickname: string) => Promise<void>;
   cancel: () => Promise<void>;
+  acceptBots: () => Promise<void>;
   clearError: () => void;
   clearMatch: () => void;
 }
@@ -49,22 +51,28 @@ export const useMatchmakingStore = create<MatchmakingStore>()((set, get) => {
   // page sends room:join with this id and lands back in the same seat.
   socket.on("match:found", (match) => {
     storePlayerId(match.code, match.playerId);
-    set({ searching: null, matched: match });
+    set({ searching: null, matched: match, botOffer: false });
+  });
+  socket.on("queue:botOffer", (offer) => {
+    if (get().searching?.mode === offer.mode) {
+      set({ botOffer: true });
+    }
   });
   // The server forgets the queue when the connection drops.
   socket.on("disconnect", () => {
     if (get().searching !== null) {
-      set({ searching: null, error: "Connection lost. Try Quick Play again." });
+      set({ searching: null, botOffer: false, error: "Connection lost. Try Quick Play again." });
     }
   });
 
   return {
     searching: null,
     matched: null,
+    botOffer: false,
     error: null,
 
     joinQueue: async (game, mode, nickname) => {
-      set({ error: null });
+      set({ error: null, botOffer: false });
       try {
         // Still seated in an old room? Leave it first (that also closes the socket).
         if (useOnlineStore.getState().code !== null) {
@@ -84,9 +92,20 @@ export const useMatchmakingStore = create<MatchmakingStore>()((set, get) => {
     },
 
     cancel: async () => {
-      set({ searching: null });
+      set({ searching: null, botOffer: false });
       if (socket.connected) {
         await socket.emitWithAck("queue:leave").catch(() => undefined);
+      }
+    },
+
+    acceptBots: async () => {
+      try {
+        const response = await socket.emitWithAck("queue:acceptBots");
+        if (!response.ok) {
+          set({ error: response.error, botOffer: false });
+        }
+      } catch {
+        set({ error: "The server didn't answer. Check your connection." });
       }
     },
 

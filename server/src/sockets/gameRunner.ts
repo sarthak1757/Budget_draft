@@ -3,6 +3,7 @@ import {
   castVote,
   computeResults,
   createGame,
+  decideBotMoveAt,
   endVoting,
   getCurrentPlayerId,
   isSeriesOver,
@@ -19,7 +20,7 @@ import {
   type PublicItem,
   type TurnActionPayload,
 } from "@budget-draft/shared";
-import { seatSpectators, settingsForGame, toRoomSnapshot, type Room } from "../rooms/room";
+import { isBotSeat, seatSpectators, settingsForGame, toRoomSnapshot, type Room } from "../rooms/room";
 import { logger } from "../logger";
 import type { GameServer } from "./types";
 
@@ -29,6 +30,13 @@ export interface GameRunnerDeps {
   now: () => number;
   // Called after every change to a room, so its snapshot can be saved.
   onRoomChange?: (room: Room) => void;
+  // How long a Quick Play bot "thinks" before its move.
+  botDelayMs?: () => number;
+}
+
+// Bots wait a moment before acting: instant moves feel robotic and are hard to follow.
+export function humanishDelay(): number {
+  return 700 + Math.random() * 600;
 }
 
 export type RunnerResult = { ok: true } | { ok: false; error: string };
@@ -36,6 +44,7 @@ export type RunnerResult = { ok: true } | { ok: false; error: string };
 interface RoomTimers {
   turn: NodeJS.Timeout | null;
   vote: NodeJS.Timeout | null;
+  bot: NodeJS.Timeout | null; // a Quick Play bot's next move
 }
 
 // Runs online games: applies player actions with the shared engine, sends
@@ -79,7 +88,7 @@ export class GameRunner {
     const seated: NewPlayer[] = [];
     for (const player of room.players) {
       if (player.isConnected) {
-        seated.push({ id: player.id, name: player.name, isBot: false, avatar: player.avatar });
+        seated.push({ id: player.id, name: player.name, isBot: isBotSeat(room, player.id), avatar: player.avatar });
       }
     }
     if (seated.length < 2) {
@@ -217,6 +226,7 @@ export class GameRunner {
     if (timers) {
       if (timers.turn) clearTimeout(timers.turn);
       if (timers.vote) clearTimeout(timers.vote);
+      if (timers.bot) clearTimeout(timers.bot);
     }
     this.timers.delete(code);
   }
@@ -292,7 +302,7 @@ export class GameRunner {
     if (game === null) {
       return;
     }
-    const timers: RoomTimers = { turn: null, vote: null };
+    const timers: RoomTimers = { turn: null, vote: null, bot: null };
     const now = this.deps.now();
 
     if (game.phase === "drafting" && game.turnDeadline !== null) {
@@ -303,7 +313,35 @@ export class GameRunner {
     if (game.phase === "voting" && game.voteDeadline !== null) {
       timers.vote = setTimeout(() => this.onVoteTimeout(room), Math.max(0, game.voteDeadline - now));
     }
+    const botId = getCurrentPlayerId(game);
+    if (botId !== null && game.players.some((player) => player.id === botId && player.isBot)) {
+      const key = turnKey(game);
+      timers.bot = setTimeout(() => this.playBot(room, key, botId), (this.deps.botDelayMs ?? humanishDelay)());
+    }
     this.timers.set(room.code, timers);
+  }
+
+  // A seat changed hands (a bot took over): if it's that seat's turn, the bot plays it.
+  wakeBots(room: Room): void {
+    if (room.game !== null && room.game.phase !== "finished") {
+      this.scheduleTimers(room);
+    }
+  }
+
+  // Quick Play bots play the same medium bot as bot mode, through the same engine.
+  private playBot(room: Room, expectedKey: string, botId: string): void {
+    const game = room.game;
+    // Only if it's still the same turn. (Someone going offline copies the state, but isn't a move.)
+    if (game === null || turnKey(game) !== expectedKey || getCurrentPlayerId(game) !== botId) {
+      return;
+    }
+    const move = decideBotMoveAt(game, botId, "medium");
+    const result = applyAction(game, { ...move, playerId: botId }, this.deps.now());
+    const next = result.ok ? result : applyAction(game, { type: "pass", playerId: botId, auto: true }, this.deps.now());
+    if (next.ok) {
+      room.game = next.state;
+      this.afterChange(room, game.roundNumber);
+    }
   }
 
   private onTurnTimeout(room: Room, deadline: number, playerId: string | null): void {
@@ -327,6 +365,11 @@ export class GameRunner {
     room.game = endVoting(room.game);
     this.afterChange(room, previousRound);
   }
+}
+
+// Identifies one turn: the round, who's up, the clock and the auction so far.
+function turnKey(game: GameState): string {
+  return JSON.stringify([game.roundNumber, game.turnQueue, game.turnDeadline, game.auction]);
 }
 
 // The socket payload says what the player wants; the player id comes from

@@ -18,11 +18,14 @@ import {
   type SpyResult,
   type SpyWordEntry,
   withUsedWord,
+  wordsInPlay,
 } from "@budget-draft/shared";
 import { logger } from "../../logger";
 import { seatSpectators, type Room } from "../../rooms/room";
 import type { PlayerConnections } from "../../sockets/context";
 import type { GameServer } from "../../sockets/types";
+import { humanishDelay } from "../../sockets/gameRunner";
+import { nextSpyBotAction, playSpyBot } from "./spyBots";
 
 export interface SpyRunnerDeps {
   // Every word from every category: the secret word can be any of them.
@@ -32,6 +35,8 @@ export interface SpyRunnerDeps {
   // Sends the room's public snapshot to everyone (and saves it). Spy's private
   // views go out separately, through sendPrivateViews.
   broadcastRoom: (room: Room) => void;
+  // How long a Quick Play bot "thinks" before its move.
+  botDelayMs?: () => number;
 }
 
 export type SpyRunnerResult = { ok: true } | { ok: false; error: string };
@@ -41,6 +46,10 @@ export type SpyRunnerResult = { ok: true } | { ok: false; error: string };
 // player gets their own word or role in "spy:private", sent only to their sockets.
 export class SpyRunner {
   private timers = new Map<string, NodeJS.Timeout>();
+  private botTimers = new Map<string, NodeJS.Timeout>();
+  // The words in play per room, for the bots' clues and guesses. Memory only:
+  // after a restart they're loaded again the first time a bot needs them.
+  private botWords = new Map<string, SpyWordEntry[]>();
 
   constructor(
     private readonly io: GameServer,
@@ -93,6 +102,9 @@ export class SpyRunner {
       usedWords: spy.usedWords,
     });
     spy.usedWords = withUsedWord(spy.usedWords, spy.game.secretWord, words, spy.settings);
+    if (room.publicRoom !== null) {
+      this.botWords.set(room.code, spy.customWords !== null ? words : wordsInPlay(words, spy.settings));
+    }
     logger.info(
       {
         room: room.code,
@@ -155,6 +167,7 @@ export class SpyRunner {
   // After a restore: start the clock again.
   resumeTimers(room: Room): void {
     this.schedule(room);
+    this.scheduleBot(room);
   }
 
   clearTimers(code: string): void {
@@ -163,12 +176,72 @@ export class SpyRunner {
       clearTimeout(timer);
     }
     this.timers.delete(code);
+    this.clearBotTimer(code);
+  }
+
+  // The room is gone for good.
+  forgetRoom(code: string): void {
+    this.clearTimers(code);
+    this.botWords.delete(code);
   }
 
   clearAllTimers(): void {
-    for (const code of [...this.timers.keys()]) {
+    for (const code of new Set([...this.timers.keys(), ...this.botTimers.keys()])) {
       this.clearTimers(code);
     }
+  }
+
+  // A seat changed hands (a bot took over), or a player came or went: a bot may have something to do.
+  wakeBots(room: Room): void {
+    this.scheduleBot(room);
+  }
+
+  private clearBotTimer(code: string): void {
+    const timer = this.botTimers.get(code);
+    if (timer) {
+      clearTimeout(timer);
+    }
+    this.botTimers.delete(code);
+  }
+
+  private scheduleBot(room: Room): void {
+    this.clearBotTimer(room.code);
+    const game = room.spy?.game ?? null;
+    const botIds = room.publicRoom?.botIds ?? [];
+    if (game === null || botIds.length === 0 || nextSpyBotAction(game, botIds) === null) {
+      return;
+    }
+    const timer = setTimeout(
+      () => {
+        this.playBot(room).catch((error: unknown) => logger.error({ err: error, room: room.code }, "Spy bot move failed"));
+      },
+      (this.deps.botDelayMs ?? humanishDelay)(),
+    );
+    this.botTimers.set(room.code, timer);
+  }
+
+  // Works out the move on the state as it is now, so a change in between can't make it stale.
+  private async playBot(room: Room): Promise<void> {
+    this.botTimers.delete(room.code);
+    const spy = room.spy;
+    if (spy === null || spy.game === null || room.publicRoom === null) {
+      return;
+    }
+    let words = this.botWords.get(room.code);
+    if (words === undefined) {
+      words = wordsInPlay(await this.deps.loadWords(), spy.settings);
+      this.botWords.set(room.code, words);
+    }
+    const game = spy.game;
+    if (game === null) {
+      return;
+    }
+    const action = nextSpyBotAction(game, room.publicRoom.botIds);
+    if (action === null) {
+      return;
+    }
+    spy.game = playSpyBot(game, action, { words, difficulty: "medium", random: Math.random }, this.deps.now());
+    this.afterChange(room);
   }
 
   private apply(room: Room, change: (game: SpyGameState) => SpyResult): SpyRunnerResult {
@@ -197,6 +270,7 @@ export class SpyRunner {
       logger.info({ room: room.code, winner: game.winner, rounds: game.round }, "spy game ended");
     } else {
       this.schedule(room);
+      this.scheduleBot(room);
     }
     this.deps.broadcastRoom(room);
   }

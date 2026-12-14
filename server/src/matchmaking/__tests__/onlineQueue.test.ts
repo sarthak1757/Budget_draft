@@ -12,8 +12,17 @@ afterAll(async () => {
   await harness.stop();
 });
 
-function nextStatus(client: Client): Promise<QueueStatus> {
-  return new Promise((resolve) => client.once("queue:status", resolve));
+// The next status with this count (a socket also hears its own join's count).
+function statusWith(client: Client, inQueue: number): Promise<QueueStatus> {
+  return new Promise((resolve) => {
+    const onStatus = (status: QueueStatus) => {
+      if (status.inQueue === inQueue) {
+        client.off("queue:status", onStatus);
+        resolve(status);
+      }
+    };
+    client.on("queue:status", onStatus);
+  });
 }
 
 describe("Quick Play queue", () => {
@@ -23,12 +32,12 @@ describe("Quick Play queue", () => {
     const first = await a.emitWithAck("queue:join", { game: "spy", mode: "speed", nickname: "Ann" });
     expect(first).toEqual({ ok: true, data: { mode: "spy:speed", inQueue: 1 } });
 
-    const aHears = nextStatus(a);
+    const aHears = statusWith(a, 2);
     const second = await b.emitWithAck("queue:join", { game: "spy", mode: "speed", nickname: "Bo" });
     expect(second.ok && second.data.inQueue).toBe(2);
     expect((await aHears).inQueue).toBe(2);
 
-    const afterLeave = nextStatus(b);
+    const afterLeave = statusWith(b, 1);
     expect(await a.emitWithAck("queue:leave")).toEqual({ ok: true, data: null });
     expect((await afterLeave).inQueue).toBe(1);
 

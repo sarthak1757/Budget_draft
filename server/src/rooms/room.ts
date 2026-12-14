@@ -37,6 +37,7 @@ import {
   type SpyScoreboardEntry,
   type SpySettings,
 } from "@budget-draft/shared";
+import { randomUUID } from "node:crypto";
 import type { PinHash } from "./pin";
 
 // One online room. Lives in server memory, with a snapshot in MongoDB so it
@@ -69,6 +70,8 @@ export interface SpyRoom {
 export interface PublicRoom {
   mode: MatchMode;
   startsAt: number | null; // the 5s countdown to the deal; null once dealt (or never set)
+  botFill: boolean; // the players accepted bots: empty seats get bots when the game starts
+  botIds: string[]; // seats the server plays (bots added at the start, or seats taken over)
 }
 
 export interface Room {
@@ -150,7 +153,7 @@ export function createRoom(
 
 // Turns a fresh room into a Quick Play room with the mode's standard settings.
 export function makePublic(room: Room, mode: MatchMode): void {
-  room.publicRoom = { mode, startsAt: null };
+  room.publicRoom = { mode, startsAt: null, botFill: false, botIds: [] };
   if (mode === "budget:auction") {
     room.settings = { ...room.settings, draftStyle: "auction" };
   }
@@ -249,6 +252,26 @@ export function isRunning(room: Room): boolean {
     return game !== null && game.phase !== "finished";
   }
   return room.game !== null && room.game.phase !== "finished";
+}
+
+// True for a seat the server plays (Quick Play bots).
+export function isBotSeat(room: Room, playerId: string): boolean {
+  return room.publicRoom?.botIds.includes(playerId) ?? false;
+}
+
+// Seats a bot in the lobby. Returns its id, or null if there's no seat.
+export function addBot(room: Room, name: string, now: number): string | null {
+  const id = randomUUID();
+  if (addPlayer(room, { id, name: freeName(room, name) }, now) !== null || room.publicRoom === null) {
+    return null;
+  }
+  room.publicRoom.botIds.push(id);
+  return id;
+}
+
+// Connected people, bots left out: a room with only bots in it is empty.
+export function countConnectedHumans(room: Room): number {
+  return room.players.filter((player) => player.isConnected && !isBotSeat(room, player.id)).length;
 }
 
 export function maxPlayers(room: Room): number {
@@ -418,7 +441,7 @@ export function passHostIfNeeded(room: Room, now: number): void {
     return;
   }
   const host = room.hostId === null ? undefined : findRoomPlayer(room, room.hostId);
-  if (host && host.isConnected) {
+  if (host && host.isConnected && !isBotSeat(room, host.id)) {
     return;
   }
 
@@ -429,7 +452,7 @@ export function passHostIfNeeded(room: Room, now: number): void {
   }
   for (let offset = 0; offset < room.players.length; offset++) {
     const candidate = room.players[(startIndex + offset) % room.players.length];
-    if (candidate && candidate.isConnected) {
+    if (candidate && candidate.isConnected && !isBotSeat(room, candidate.id)) {
       room.hostId = candidate.id;
       return;
     }
@@ -439,7 +462,7 @@ export function passHostIfNeeded(room: Room, now: number): void {
 }
 
 function markConnectedChange(room: Room, now: number): void {
-  if (countConnected(room) === 0) {
+  if (countConnectedHumans(room) === 0) {
     if (room.emptySince === null) {
       room.emptySince = now;
     }
@@ -458,6 +481,7 @@ export function toRoomSnapshot(room: Room): RoomSnapshot {
       isHost: player.id === room.hostId,
       isReady: player.isReady,
       avatar: player.avatar,
+      ...(isBotSeat(room, player.id) ? { isBot: true } : {}),
     });
   }
   return {
@@ -476,6 +500,7 @@ export function toRoomSnapshot(room: Room): RoomSnapshot {
     bestOf: room.bestOf,
     series: room.series,
     hasPin: room.pin !== null,
+    // Only these two fields: botFill and the bot list stay on the server (isBot is on each player).
     publicRoom: room.publicRoom === null ? null : { mode: room.publicRoom.mode, startsAt: room.publicRoom.startsAt },
     spy:
       room.spy === null

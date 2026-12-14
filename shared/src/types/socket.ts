@@ -6,7 +6,7 @@ import type { SpyPrivateView, SpyRoomSnapshot } from "../games/spy/types";
 import type { SpyCustomWordsPayload } from "../games/spy/customWords";
 import type { SpyCluePayload, SpyGuessPayload, SpySettingsPayload, SpyVotePayload } from "../games/spy/schemas";
 import type { SeriesLength, SeriesState } from "../games/budget-draft/series";
-import type { MatchFound, PublicRoomSnapshot, QueueJoinPayload, QueueStatus } from "../matchmaking";
+import type { MatchFound, MatchMode, PublicRoomSnapshot, QueueJoinPayload, QueueStatus } from "../matchmaking";
 import type {
   GameSettingsPayload,
   PeekPayload,
@@ -89,6 +89,8 @@ export interface ClientToServerEvents {
   // One queue entry per socket. Joining again moves you to the new queue.
   "queue:join": (payload: QueueJoinPayload, ack: Ack<QueueStatus>) => void;
   "queue:leave": (ack: Ack<null>) => void;
+  // After the bot offer: start now, with bots in the empty seats. match:found follows.
+  "queue:acceptBots": (ack: Ack<null>) => void;
 }
 
 export interface ServerToClientEvents {
@@ -106,4 +108,6 @@ export interface ServerToClientEvents {
   "queue:status": (status: QueueStatus) => void;
   // Quick Play: you have a seat. The socket is already in the room.
   "match:found": (match: MatchFound) => void;
+  // You've waited a while with nobody to match: play with bots?
+  "queue:botOffer": (offer: { mode: MatchMode }) => void;
 }

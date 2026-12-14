@@ -41,6 +41,12 @@ export function registerMatchmakingHandlers(socket: GameSocket, ctx: SocketConte
     reply({ ok: true, data: null });
   });
 
+  socket.on("queue:acceptBots", (ack) => {
+    const reply = safeAck<null>(ack);
+    const error = ctx.matchmaker.acceptBots(socket.id);
+    reply(error === null ? { ok: true, data: null } : { ok: false, error });
+  });
+
   socket.on("disconnect", () => {
     ctx.matchmaker.disconnected(socket.id);
   });

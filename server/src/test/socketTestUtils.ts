@@ -33,9 +33,12 @@ export class SocketTestHarness {
   // snapshots: save live rooms to MongoDB, like the real server (restart tests).
   // timers: the room timers every game uses (default: 1 second each).
   // matchmaking: shorter Quick Play waits (countdown, bot offer...).
-  async start(options: { snapshots?: boolean; timers?: OnlineTimers; matchmaking?: Partial<MatchmakingTimings> } = {}): Promise<void> {
+  async start(
+    options: { snapshots?: boolean; timers?: OnlineTimers; matchmaking?: Partial<MatchmakingTimings>; botDelayMs?: number } = {},
+  ): Promise<void> {
     this.timers = options.timers ?? this.timers;
     this.matchmaking = options.matchmaking ?? {};
+    this.botDelayMs = options.botDelayMs ?? 50;
     this.stopMongo = await startMemoryMongo();
     await seedDatabase(loadAllSeedFiles());
     await seedSpyWords(loadAllSpySeedFiles());
@@ -45,6 +48,7 @@ export class SocketTestHarness {
 
   private snapshots = false;
   private matchmaking: Partial<MatchmakingTimings> = {};
+  private botDelayMs = 50;
   private timers: OnlineTimers = { turnSeconds: 1, bidSeconds: 1, voteSeconds: 1 };
 
   private async listen(): Promise<void> {
@@ -53,6 +57,7 @@ export class SocketTestHarness {
       adminPassword: "test-admin-password",
       rooms: new RoomStore(this.timers),
       matchmaking: this.matchmaking,
+      botDelayMs: this.botDelayMs,
       ...(this.snapshots ? { snapshots: new MongoRoomSnapshotStore("test"), snapshotThrottleMs: 20 } : {}),
     });
     await this.server.restoreRooms();

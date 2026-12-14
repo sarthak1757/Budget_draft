@@ -33,6 +33,7 @@ export interface GameServerOptions {
   snapshots?: RoomSnapshotStore; // saves live rooms so they survive a restart
   snapshotThrottleMs?: number; // tests: save sooner than once a second
   matchmaking?: Partial<MatchmakingTimings>; // tests: shorter Quick Play waits
+  botDelayMs?: number; // tests: Quick Play bots move this fast (default: about a second)
 }
 
 export interface RunningGameServer {
@@ -80,11 +81,14 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     rooms.listen({ created: (room) => saver.schedule(room), removed: (code) => saver.remove(code) });
   }
 
+  const fixedBotDelay = options.botDelayMs;
+  const botDelayMs = fixedBotDelay === undefined ? undefined : () => fixedBotDelay;
   const runner = new GameRunner(io, {
     loadCategory: loadCategoryForGame,
     saveResult: saveGameResult,
     now: () => Date.now(),
     onRoomChange: saver === null ? undefined : (room) => saver.schedule(room),
+    botDelayMs,
   });
   const connections = new PlayerConnections();
   const spy = new SpyRunner(io, {
@@ -92,6 +96,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     now: () => Date.now(),
     connections,
     broadcastRoom: (room) => runner.broadcastRoom(room),
+    botDelayMs,
   });
   runner.onBroadcast((room) => {
     if (room.gameType === "spy") {
@@ -137,7 +142,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     const removed = rooms.removeAbandoned(Date.now());
     for (const code of removed) {
       runner.clearTimers(code);
-      spy.clearTimers(code);
+      spy.forgetRoom(code);
       matchmaker.forgetRoom(code);
     }
   }, CLEANUP_INTERVAL_MS);

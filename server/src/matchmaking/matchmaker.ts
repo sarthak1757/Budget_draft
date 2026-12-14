@@ -1,28 +1,47 @@
 import { randomUUID } from "node:crypto";
 import {
+  BOT_FILL_TARGET,
+  BOT_OFFER_AFTER_MS,
   DEFAULT_SETTINGS,
   MATCH_COUNTDOWN_MS,
   MATCH_MODES,
+  MATCH_SIZES,
   QUEUE_RATE_LIMIT,
+  SPY_AI_NAMES,
   gameOfMode,
   type MatchMode,
   type QueueStatus,
 } from "@budget-draft/shared";
 import { logger } from "../logger";
-import { addPlayer, countConnected, freeName, hasStarted, makePublic, maxPlayers, type Room } from "../rooms/room";
+import { addBot, addPlayer, countConnectedHumans, freeName, hasStarted, makePublic, maxPlayers, type Room } from "../rooms/room";
 import type { RoomStore } from "../rooms/roomStore";
 import type { PlayerConnections } from "../sockets/context";
 import type { GameServer } from "../sockets/types";
-import { emptyQueues, findEntry, joinQueue, leaveQueue, queueLength, takeMatch, type QueueEntry, type QueueState } from "./queue";
+import {
+  dueBotOffers,
+  emptyQueues,
+  findEntry,
+  joinQueue,
+  leaveQueue,
+  queueLength,
+  takeMatch,
+  takeWithBots,
+  type QueueEntry,
+  type QueueState,
+} from "./queue";
 import { RateLimiter } from "./rateLimiter";
 
 // Tests shorten these; the real server uses the shared defaults.
 export interface MatchmakingTimings {
   countdownMs: number;
+  botOfferAfterMs: number;
+  sweepMs: number; // how often waiting players are checked for the bot offer
 }
 
 export const DEFAULT_TIMINGS: MatchmakingTimings = {
   countdownMs: MATCH_COUNTDOWN_MS,
+  botOfferAfterMs: BOT_OFFER_AFTER_MS,
+  sweepMs: 1000,
 };
 
 export interface MatchmakerDeps {
@@ -43,9 +62,42 @@ export class Matchmaker {
   private limiter = new RateLimiter(QUEUE_RATE_LIMIT.actions, QUEUE_RATE_LIMIT.windowMs);
   private countdowns = new Map<string, NodeJS.Timeout>();
   private readonly timings: MatchmakingTimings;
+  private sweep: NodeJS.Timeout;
 
   constructor(private readonly deps: MatchmakerDeps) {
     this.timings = { ...DEFAULT_TIMINGS, ...deps.timings };
+    this.sweep = setInterval(() => this.offerBots(), this.timings.sweepMs);
+    this.sweep.unref();
+  }
+
+  // Anyone who has waited long enough hears the bot offer (once per wait).
+  offerBots(): void {
+    const { state, offers } = dueBotOffers(this.queues, this.deps.now(), this.timings.botOfferAfterMs);
+    this.queues = state;
+    for (const offer of offers) {
+      this.deps.io.to(offer.socketId).emit("queue:botOffer", { mode: offer.mode });
+    }
+  }
+
+  // The player said yes to bots: a public room right away, with them and
+  // anyone else waiting in the same queue. Real players can still join during
+  // the countdown; the seats left at the deal get bots. Returns an error, or null.
+  acceptBots(socketId: string): string | null {
+    const found = findEntry(this.queues, socketId);
+    if (found === null) {
+      return "You're not in the queue any more";
+    }
+    if (!found.entry.botOffered) {
+      return "Keep looking a little longer first";
+    }
+    const { state, mode, taken } = takeWithBots(this.queues, socketId, MATCH_SIZES[gameOfMode(found.mode)].max);
+    if (mode === null) {
+      return "You're not in the queue any more";
+    }
+    this.queues = state;
+    this.createMatch(mode, taken, true);
+    this.sendStatus(mode);
+    return null;
   }
 
   // Counts one join or leave. False when this socket is going too fast.
@@ -59,7 +111,7 @@ export class Matchmaker {
     if (before !== null && before.mode !== mode) {
       this.sendStatus(before.mode);
     }
-    this.sendStatus(mode);
+    // The others in this queue hear the new count from match(), which always runs next.
     return this.status(mode);
   }
 
@@ -125,6 +177,7 @@ export class Matchmaker {
   }
 
   stop(): void {
+    clearInterval(this.sweep);
     for (const code of [...this.countdowns.keys()]) {
       this.forgetRoom(code);
     }
@@ -143,13 +196,16 @@ export class Matchmaker {
       );
   }
 
-  private createMatch(mode: MatchMode, entries: QueueEntry[]): Room {
+  private createMatch(mode: MatchMode, entries: QueueEntry[], botFill = false): Room {
     const game = gameOfMode(mode);
     const room =
       game === "spy"
         ? this.deps.rooms.create("spy", this.deps.now(), null, "spy")
         : this.deps.rooms.create(DEFAULT_SETTINGS.categorySlug, this.deps.now());
     makePublic(room, mode);
+    if (room.publicRoom) {
+      room.publicRoom.botFill = botFill;
+    }
     const startsAt = this.deps.now() + this.timings.countdownMs;
     if (room.publicRoom) {
       room.publicRoom.startsAt = startsAt;
@@ -157,7 +213,7 @@ export class Matchmaker {
     const timer = setTimeout(() => void this.startCountdownGame(room), this.timings.countdownMs);
     timer.unref();
     this.countdowns.set(room.code, timer);
-    logger.info({ room: room.code, mode, players: entries.length }, "quick play match");
+    logger.info({ room: room.code, mode, players: entries.length, bots: botFill }, "quick play match");
     this.seat(room, entries);
     return room;
   }
@@ -192,14 +248,35 @@ export class Matchmaker {
       return;
     }
     room.publicRoom.startsAt = null;
-    if (countConnected(room) === 0) {
+    if (countConnectedHumans(room) === 0) {
       return; // everyone left during the countdown; the room is cleaned up later
     }
+    this.fillWithBots(room);
     const result = await this.deps.startGame(room);
     if (!result.ok) {
       // Not enough players stayed. The host can start once more join.
       logger.info({ room: room.code, error: result.error }, "quick play game didn't start");
       this.deps.broadcastRoom(room);
+    }
+  }
+
+  // Bots take the empty seats: up to the bot target if the players asked for
+  // bots, otherwise only enough to reach the minimum (someone left during the countdown).
+  private fillWithBots(room: Room): void {
+    if (room.publicRoom === null) {
+      return;
+    }
+    const game = gameOfMode(room.publicRoom.mode);
+    // Players who dropped out during the countdown don't get a seat (as in any lobby).
+    room.players = room.players.filter((player) => player.isConnected);
+    const present = room.players.length;
+    const target = room.publicRoom.botFill ? BOT_FILL_TARGET[game] : MATCH_SIZES[game].min;
+    const now = this.deps.now();
+    for (let seat = present, index = 0; seat < Math.min(target, maxPlayers(room)); seat++, index++) {
+      const name = `${SPY_AI_NAMES[index % SPY_AI_NAMES.length] ?? "Bot"} (bot)`;
+      if (addBot(room, name, now) === null) {
+        break;
+      }
     }
   }
 

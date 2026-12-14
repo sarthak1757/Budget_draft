@@ -10,6 +10,7 @@ export interface LobbyPlayer {
   isHost: boolean;
   isReady: boolean; // tapped "Ready" in the lobby
   avatar: AvatarId;
+  isBot?: boolean; // Quick Play: a seat the server plays
 }
 
 export interface ChatMessage {

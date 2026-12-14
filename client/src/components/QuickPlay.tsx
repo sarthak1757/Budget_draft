@@ -52,6 +52,8 @@ export function QuickPlayError() {
 export function SearchingSheet() {
   const searching = useMatchmakingStore((state) => state.searching);
   const cancel = useMatchmakingStore((state) => state.cancel);
+  const botOffer = useMatchmakingStore((state) => state.botOffer);
+  const acceptBots = useMatchmakingStore((state) => state.acceptBots);
   return (
     <Sheet open={searching !== null} onClose={() => void cancel()} title="Quick Play">
       {searching !== null && (
@@ -59,6 +61,12 @@ export function SearchingSheet() {
           <p className="text-ivory" aria-live="polite">
             Searching… ({searching.inQueue} in queue)
           </p>
+          {botOffer && (
+            <>
+              <p>Nobody else yet. Start now with bots in the empty seats?</p>
+              <Button onClick={() => void acceptBots()}>Play with bots</Button>
+            </>
+          )}
           <Button variant="secondary" onClick={() => void cancel()}>
             Cancel
           </Button>
