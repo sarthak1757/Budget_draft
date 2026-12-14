@@ -8,6 +8,7 @@ import {
   MATCH_SIZES,
   QUEUE_RATE_LIMIT,
   SPY_AI_NAMES,
+  VOTE_KICK_MS,
   gameOfMode,
   type MatchMode,
   type QueueStatus,
@@ -30,18 +31,21 @@ import {
   type QueueState,
 } from "./queue";
 import { RateLimiter } from "./rateLimiter";
+import { expireKickVotes } from "./voteKick";
 
 // Tests shorten these; the real server uses the shared defaults.
 export interface MatchmakingTimings {
   countdownMs: number;
   botOfferAfterMs: number;
-  sweepMs: number; // how often waiting players are checked for the bot offer
+  sweepMs: number; // how often waiting players are checked for the bot offer (and vote-kicks for expiry)
+  voteKickMs: number; // how long a vote-kick stays open, and the cooldowns
 }
 
 export const DEFAULT_TIMINGS: MatchmakingTimings = {
   countdownMs: MATCH_COUNTDOWN_MS,
   botOfferAfterMs: BOT_OFFER_AFTER_MS,
   sweepMs: 1000,
+  voteKickMs: VOTE_KICK_MS,
 };
 
 export interface MatchmakerDeps {
@@ -66,7 +70,10 @@ export class Matchmaker {
 
   constructor(private readonly deps: MatchmakerDeps) {
     this.timings = { ...DEFAULT_TIMINGS, ...deps.timings };
-    this.sweep = setInterval(() => this.offerBots(), this.timings.sweepMs);
+    this.sweep = setInterval(() => {
+      this.offerBots();
+      this.expireKickVotes();
+    }, this.timings.sweepMs);
     this.sweep.unref();
   }
 
@@ -76,6 +83,25 @@ export class Matchmaker {
     this.queues = state;
     for (const offer of offers) {
       this.deps.io.to(offer.socketId).emit("queue:botOffer", { mode: offer.mode });
+    }
+  }
+
+  get voteKickMs(): number {
+    return this.timings.voteKickMs;
+  }
+
+  // Vote-kicks that ran out close, and everyone in the room sees it.
+  expireKickVotes(): void {
+    const now = this.deps.now();
+    for (const room of this.deps.rooms.all()) {
+      if (room.publicRoom === null || room.publicRoom.kickVotes.votes.length === 0) {
+        continue;
+      }
+      const next = expireKickVotes(room.publicRoom.kickVotes, now, this.timings.voteKickMs);
+      if (next !== room.publicRoom.kickVotes) {
+        room.publicRoom.kickVotes = next;
+        this.deps.broadcastRoom(room);
+      }
     }
   }
 

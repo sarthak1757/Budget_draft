@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_SPY_SETTINGS } from "@budget-draft/shared";
 import { addBot, addPlayer, createRoom, makePublic, passHostIfNeeded } from "../room";
+import { emptyVoteKicks } from "../../matchmaking/voteKick";
 import { reviveRoom, RoomSaver, serializeRoom, type RoomSnapshotStore } from "../roomPersistence";
 
 function memoryStore() {
@@ -52,14 +53,26 @@ describe("room snapshots", () => {
     if (room.publicRoom) room.publicRoom.startsAt = 5000;
 
     const revived = reviveRoom(serializeRoom(room), 1000);
-    expect(revived.publicRoom).toEqual({ mode: "budget:classic", startsAt: null, botFill: false, botIds: [botId] });
+    expect(revived.publicRoom).toEqual({
+      mode: "budget:classic",
+      startsAt: null,
+      botFill: false,
+      botIds: [botId],
+      kickVotes: emptyVoteKicks(),
+    });
     expect(revived.players.map((player) => player.isConnected)).toEqual([false, true]);
     expect(revived.emptySince).toBe(1000); // the bot alone doesn't keep the room alive
 
     // A snapshot written before bots existed has only the mode and countdown.
     const older = JSON.parse(serializeRoom(room)) as { publicRoom: Record<string, unknown> };
     older.publicRoom = { mode: "spy:speed", startsAt: 123 };
-    expect(reviveRoom(JSON.stringify(older), 1000).publicRoom).toEqual({ mode: "spy:speed", startsAt: null, botFill: false, botIds: [] });
+    expect(reviveRoom(JSON.stringify(older), 1000).publicRoom).toEqual({
+      mode: "spy:speed",
+      startsAt: null,
+      botFill: false,
+      botIds: [],
+      kickVotes: emptyVoteKicks(),
+    });
   });
 
   it("treats a snapshot saved before GameVerse (no gameType) as a Budget Draft room", () => {

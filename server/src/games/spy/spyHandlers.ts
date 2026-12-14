@@ -1,6 +1,7 @@
 import { spyClueSchema, spyCustomWordsPayloadSchema, spyGuessSchema, spySettingsSchema, spyVoteSchema } from "@budget-draft/shared";
 import { hasStarted, resetReady, type Room } from "../../rooms/room";
 import type { SocketContext } from "../../sockets/context";
+import { isProfane, PROFANITY_MESSAGES } from "../../matchmaking/profanity";
 import { PUBLIC_SETTINGS_LOCKED } from "../../sockets/roomHandlers";
 import { safeAck, type GameSocket } from "../../sockets/types";
 
@@ -100,6 +101,10 @@ export function registerSpyHandlers(socket: GameSocket, ctx: SocketContext): voi
     const parsed = spyClueSchema.safeParse(payload);
     if (!parsed.success) {
       reply({ ok: false, error: "Type a one-word clue" });
+      return;
+    }
+    if (seat.room.publicRoom !== null && isProfane(parsed.data.text)) {
+      reply({ ok: false, error: PROFANITY_MESSAGES.clue });
       return;
     }
     const result = ctx.spy.handleClue(seat.room, seat.playerId, parsed.data.text);

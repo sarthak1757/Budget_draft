@@ -6,6 +6,7 @@ import {
   type GameState,
   type SpySettings,
 } from "@budget-draft/shared";
+import { emptyVoteKicks } from "../matchmaking/voteKick";
 import { bumpChatIds, type Room } from "./room";
 
 // Live rooms survive a server restart (a deploy, or Render waking up):
@@ -32,7 +33,9 @@ export interface RoomSnapshotStore {
 // A Spy room's custom words are never saved: they live only in this process.
 export function serializeRoom(room: Room): string {
   const spy = room.spy === null ? null : { ...room.spy, customWords: null };
-  return JSON.stringify({ ...room, spy, kickedIds: [...room.kickedIds] });
+  // Open vote-kicks are memory only, like the queues.
+  const publicRoom = room.publicRoom === null ? null : { ...room.publicRoom, kickVotes: undefined };
+  return JSON.stringify({ ...room, spy, publicRoom, kickedIds: [...room.kickedIds] });
 }
 
 // Brings a saved room back. Nobody is connected yet (their sockets went down
@@ -62,7 +65,7 @@ function reviveSpy(spy: NonNullable<Room["spy"]>): NonNullable<Room["spy"]> {
 function revivePublicRoom(
   saved: Partial<NonNullable<Room["publicRoom"]>> & Pick<NonNullable<Room["publicRoom"]>, "mode">,
 ): NonNullable<Room["publicRoom"]> {
-  return { mode: saved.mode, startsAt: null, botFill: saved.botFill ?? false, botIds: saved.botIds ?? [] };
+  return { mode: saved.mode, startsAt: null, botFill: saved.botFill ?? false, botIds: saved.botIds ?? [], kickVotes: emptyVoteKicks() };
 }
 
 export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_GRACE_MS): Room {

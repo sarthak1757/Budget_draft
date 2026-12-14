@@ -17,7 +17,7 @@ import { YourTurnBanner } from "../components/YourTurnBanner";
 import { GameBoard } from "../components/GameBoard";
 import { LobbyView } from "../components/LobbyView";
 import { ReactionBar, ReactionLayer } from "../components/Reactions";
-import { PublicRoomCountdown } from "../components/QuickPlay";
+import { PublicRoomCountdown, VoteKickPanel } from "../components/QuickPlay";
 import { ReconnectingOverlay } from "../components/ReconnectingOverlay";
 import { SeriesScoreboard, SeriesStrip, SeriesWinner } from "../components/SeriesBoard";
 import { Button, ErrorBox, PageShell, Spinner } from "../components/ui";
@@ -69,7 +69,7 @@ export function RoomPage() {
   if (store.kicked) {
     return (
       <PageShell title="You were removed" backTo={BD}>
-        <p className="text-mist">The host removed you from room {code}. You can start your own game or join another room.</p>
+        <p className="text-mist">You were removed from room {code}. You can start your own game or join another room.</p>
         <div className="mt-8 grid gap-3 sm:max-w-sm">
           <Button onClick={handleLeave}>Back to home</Button>
           <ArrowLink to="/join">Join another room</ArrowLink>
@@ -126,6 +126,7 @@ export function RoomPage() {
           <ReactionBar onReact={store.react} />
         </div>
       )}
+      <VoteKickPanel room={room} playerId={store.playerId} onVote={(targetId) => void store.voteKick(targetId)} />
       <ReactionLayer reactions={store.reactions} />
       {store.connection === "reconnecting" && <ReconnectingOverlay />}
     </PageShell>

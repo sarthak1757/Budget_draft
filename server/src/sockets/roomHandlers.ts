@@ -30,6 +30,7 @@ import {
   toRoomSnapshot,
   type Room,
 } from "../rooms/room";
+import { isProfane, PROFANITY_MESSAGES } from "../matchmaking/profanity";
 import { hashPin, pinMatches } from "../rooms/pin";
 import type { SocketContext } from "./context";
 import { safeAck, type GameSocket } from "./types";
@@ -88,6 +89,12 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
         return;
       }
       ctx.pinGuard.recordSuccess(room.code, ip);
+    }
+
+    // Public rooms: strangers' names go through the profanity filter.
+    if (room.publicRoom !== null && !returning && !returningSpectator && isProfane(playerName)) {
+      reply({ ok: false, error: PROFANITY_MESSAGES.name });
+      return;
     }
 
     if (returning) {
@@ -264,23 +271,17 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       return;
     }
     const { room, targetId } = check;
+    if (room.publicRoom !== null) {
+      reply({ ok: false, error: "In Quick Play games, players vote to kick" });
+      return;
+    }
     if (targetId === socket.data.playerId) {
       reply({ ok: false, error: "You can't remove yourself. Use Leave room." });
       return;
     }
     room.kickedIds.add(targetId);
     removePlayer(room, targetId, ctx.now());
-    // Tell their open tabs, and take those sockets out of the room.
-    for (const socketId of ctx.connections.socketsOf(targetId)) {
-      ctx.connections.remove(targetId, socketId);
-      const kicked = ctx.io.sockets.sockets.get(socketId);
-      if (kicked) {
-        kicked.data.roomCode = undefined;
-        kicked.data.playerId = undefined;
-        void kicked.leave(room.code);
-        kicked.emit("room:kicked", { code: room.code });
-      }
-    }
+    ejectPlayer(ctx, room, targetId);
     reply({ ok: true, data: null });
     ctx.runner.broadcastRoom(room);
   });
@@ -335,6 +336,10 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
     const room = roomCode === undefined ? undefined : ctx.rooms.get(roomCode);
     if (!room || playerId === undefined) {
       reply({ ok: false, error: "You're not in a room" });
+      return;
+    }
+    if (room.publicRoom !== null && isProfane(parsed.data.text)) {
+      reply({ ok: false, error: PROFANITY_MESSAGES.chat });
       return;
     }
     const error = addChatMessage(room, playerId, parsed.data.text, ctx.now());
@@ -393,6 +398,20 @@ export function leaveCurrentRoom(socket: GameSocket, ctx: SocketContext): void {
     markPlayerConnected(room, playerId, false, ctx.now());
   }
   ctx.runner.broadcastRoom(room);
+}
+
+// Tells a removed player's open tabs, and takes those sockets out of the room.
+export function ejectPlayer(ctx: SocketContext, room: Room, playerId: string): void {
+  for (const socketId of ctx.connections.socketsOf(playerId)) {
+    ctx.connections.remove(playerId, socketId);
+    const kicked = ctx.io.sockets.sockets.get(socketId);
+    if (kicked) {
+      kicked.data.roomCode = undefined;
+      kicked.data.playerId = undefined;
+      void kicked.leave(room.code);
+      kicked.emit("room:kicked", { code: room.code });
+    }
+  }
 }
 
 // Strangers in a public room can't agree on names first: a taken name gets a number.

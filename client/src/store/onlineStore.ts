@@ -64,6 +64,7 @@ interface OnlineStore {
   setBestOf: (bestOf: SeriesLength) => Promise<void>;
   setReady: (ready: boolean) => Promise<void>;
   kick: (playerId: string) => Promise<void>;
+  voteKick: (playerId: string) => Promise<void>; // Quick Play rooms: vote to remove a player
   makeHost: (playerId: string) => Promise<void>;
   sendChat: (text: string) => Promise<boolean>; // true once the server accepted it
   setAvatar: (avatar: AvatarId) => Promise<void>;
@@ -335,6 +336,7 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
     setBestOf: (bestOf) => run(() => socket.emitWithAck("room:series", { bestOf })),
     setReady: (ready) => run(() => socket.emitWithAck("room:ready", { ready })),
     kick: (playerId) => run(() => socket.emitWithAck("room:kick", { playerId })),
+    voteKick: (playerId) => run(() => socket.emitWithAck("room:voteKick", { playerId })),
     makeHost: (playerId) => run(() => socket.emitWithAck("room:makeHost", { playerId })),
     setAvatar: (avatar) => {
       storeAvatar(avatar);

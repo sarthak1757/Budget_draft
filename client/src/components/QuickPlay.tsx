@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import type { GameType, QueueModeName, RoomSnapshot } from "@budget-draft/shared";
 import { roomPath } from "../lib/routes";
 import { MATCH_COUNTDOWN_SECONDS, useMatchmakingStore } from "../store/matchmakingStore";
-import { UrgentNote } from "./brand/primitives";
+import { Label, UrgentNote } from "./brand/primitives";
 import { Countdown } from "./Countdown";
 import { Sheet } from "./Sheet";
 import { Button } from "./ui";
@@ -115,5 +115,49 @@ export function OnlineCounter() {
       {presence.online} online · Budget Draft: {budget.online} online, {budget.inQueue} in queue · Spy: {spy.online} online, {spy.inQueue}{" "}
       in queue
     </p>
+  );
+}
+
+// Quick Play rooms: vote to remove someone. A majority of the others removes them.
+export function VoteKickPanel({
+  room,
+  playerId,
+  onVote,
+}: {
+  room: RoomSnapshot;
+  playerId: string | null;
+  onVote: (targetId: string) => void;
+}) {
+  const me = room.players.find((player) => player.id === playerId);
+  if (room.publicRoom === null || !me) {
+    return null;
+  }
+  const others = room.players.filter((player) => player.id !== playerId && player.isBot !== true);
+  if (others.length === 0) {
+    return null;
+  }
+  return (
+    <section aria-label="Vote to kick" className="mt-6 grid gap-2">
+      <Label>Vote to kick</Label>
+      <ul className="grid gap-2">
+        {others.map((player) => {
+          const vote = room.publicRoom?.kickVotes.find((open) => open.targetId === player.id);
+          const voted = vote?.voterIds.includes(me.id) ?? false;
+          return (
+            <li key={player.id} className="flex flex-wrap items-center gap-3">
+              <span className="text-ivory">{player.name}</span>
+              {vote !== undefined && (
+                <span className="text-mist">
+                  {vote.voterIds.length}/{vote.needed} votes
+                </span>
+              )}
+              <Button variant="ghost" disabled={voted} onClick={() => onVote(player.id)}>
+                {voted ? "Voted" : "Vote kick"}
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

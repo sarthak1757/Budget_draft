@@ -96,6 +96,8 @@ export interface ClientToServerEvents {
   "rooms:list": (ack: Ack<PublicRoomInfo[]>) => void;
   "rooms:watch": (ack: Ack<PublicRoomInfo[]>) => void;
   "rooms:unwatch": (ack: Ack<null>) => void;
+  // Quick Play rooms only: vote to remove a player (a majority of the others removes them).
+  "room:voteKick": (payload: RoomTargetPayload, ack: Ack<null>) => void;
 }
 
 export interface ServerToClientEvents {

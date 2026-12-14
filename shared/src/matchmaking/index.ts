@@ -80,6 +80,14 @@ export interface MatchFound {
 export interface PublicRoomSnapshot {
   mode: MatchMode;
   startsAt: number | null; // the deal, while counting down (server clock); null otherwise
+  kickVotes: KickVoteInfo[]; // open vote-kicks
+}
+
+export interface KickVoteInfo {
+  targetId: string;
+  voterIds: string[];
+  needed: number; // votes needed right now (a strict majority of the others, at least 2)
+  expiresAt: number;
 }
 
 // A row in the public room list. Deliberately small: no names, no ids of players, no chat.

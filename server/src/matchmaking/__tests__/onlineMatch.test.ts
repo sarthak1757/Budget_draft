@@ -35,7 +35,7 @@ describe("Quick Play matching", () => {
 
     // The socket is already in the room: it gets the deal without sending room:join.
     const dealt = await waitForRoom(a, (snapshot) => snapshot.game !== null);
-    expect(dealt.publicRoom).toEqual({ mode: "budget:classic", startsAt: null });
+    expect(dealt.publicRoom).toEqual({ mode: "budget:classic", startsAt: null, kickVotes: [] });
     expect(dealt.game?.players.map((player) => player.id).sort()).toEqual([ma.playerId, mb.playerId].sort());
   });
 

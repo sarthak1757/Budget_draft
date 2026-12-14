@@ -38,6 +38,7 @@ import {
   type SpySettings,
 } from "@budget-draft/shared";
 import { randomUUID } from "node:crypto";
+import { emptyVoteKicks, votesNeeded, type VoteKickState } from "../matchmaking/voteKick";
 import type { PinHash } from "./pin";
 
 // One online room. Lives in server memory, with a snapshot in MongoDB so it
@@ -72,6 +73,7 @@ export interface PublicRoom {
   startsAt: number | null; // the 5s countdown to the deal; null once dealt (or never set)
   botFill: boolean; // the players accepted bots: empty seats get bots when the game starts
   botIds: string[]; // seats the server plays (bots added at the start, or seats taken over)
+  kickVotes: VoteKickState; // memory only: never saved with the room
 }
 
 export interface Room {
@@ -153,7 +155,7 @@ export function createRoom(
 
 // Turns a fresh room into a Quick Play room with the mode's standard settings.
 export function makePublic(room: Room, mode: MatchMode): void {
-  room.publicRoom = { mode, startsAt: null, botFill: false, botIds: [] };
+  room.publicRoom = { mode, startsAt: null, botFill: false, botIds: [], kickVotes: emptyVoteKicks() };
   if (mode === "budget:auction") {
     room.settings = { ...room.settings, draftStyle: "auction" };
   }
@@ -267,6 +269,34 @@ export function addBot(room: Room, name: string, now: number): string | null {
   }
   room.publicRoom.botIds.push(id);
   return id;
+}
+
+// Who can vote on kicking this player: connected people in the seats, the target and bots left out.
+export function kickVoters(room: Room, targetId: string): string[] {
+  return room.players
+    .filter((player) => player.isConnected && player.id !== targetId && !isBotSeat(room, player.id))
+    .map((player) => player.id);
+}
+
+// A bot takes this seat for the rest of the game (Quick Play: kicked or gone
+// too long). The seat keeps its name and team; the person can't take it back.
+export function handSeatToBot(room: Room, playerId: string, now: number): boolean {
+  const player = findRoomPlayer(room, playerId);
+  if (room.publicRoom === null || !player || isBotSeat(room, playerId)) {
+    return false;
+  }
+  room.publicRoom.botIds.push(playerId);
+  player.isConnected = true;
+  if (room.game !== null) {
+    const game = setPlayerConnected(room.game, playerId, true);
+    room.game = { ...game, players: game.players.map((seat) => (seat.id === playerId ? { ...seat, isBot: true } : seat)) };
+  }
+  if (room.spy?.game) {
+    room.spy.game = setSpyPlayerConnected(room.spy.game, playerId, true);
+  }
+  markConnectedChange(room, now);
+  passHostIfNeeded(room, now);
+  return true;
 }
 
 // Connected people, bots left out: a room with only bots in it is empty.
@@ -501,7 +531,19 @@ export function toRoomSnapshot(room: Room): RoomSnapshot {
     series: room.series,
     hasPin: room.pin !== null,
     // Only these two fields: botFill and the bot list stay on the server (isBot is on each player).
-    publicRoom: room.publicRoom === null ? null : { mode: room.publicRoom.mode, startsAt: room.publicRoom.startsAt },
+    publicRoom:
+      room.publicRoom === null
+        ? null
+        : {
+            mode: room.publicRoom.mode,
+            startsAt: room.publicRoom.startsAt,
+            kickVotes: room.publicRoom.kickVotes.votes.map((vote) => ({
+              targetId: vote.targetId,
+              voterIds: vote.voterIds,
+              needed: votesNeeded(kickVoters(room, vote.targetId).length),
+              expiresAt: vote.expiresAt,
+            })),
+          },
     spy:
       room.spy === null
         ? null
