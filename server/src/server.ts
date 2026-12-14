@@ -115,6 +115,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     now: () => Date.now(),
     broadcastRoom: (room) => runner.broadcastRoom(room),
     startGame: (room) => (room.gameType === "spy" ? spy.startGame(room) : runner.startGame(room)),
+    wakeBots: (room) => (room.gameType === "spy" ? spy.wakeBots(room) : runner.wakeBots(room)),
     timings: options.matchmaking,
   });
   const publicRooms = new PublicRoomsFeed(io, () => rooms.all(), options.publicRoomsTickMs ?? 1000);
@@ -176,6 +177,10 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
         rooms.restore(room);
         runner.resumeTimers(room);
         spy.resumeTimers(room);
+        // Quick Play: everyone gets the usual time to come back before a bot takes their seat.
+        for (const player of room.players) {
+          matchmaker.playerLeftGame(room, player.id);
+        }
         // When the grace period ends, hand the host role on if the host hasn't come back.
         const timer = setTimeout(() => {
           graceTimers.delete(timer);

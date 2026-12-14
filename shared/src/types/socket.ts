@@ -44,7 +44,8 @@ export interface RoomSnapshot {
 }
 
 export interface ClientToServerEvents {
-  "room:join": (payload: RoomJoinPayload, ack: Ack<{ playerId: string; room: RoomSnapshot }>) => void;
+  // notice: something to tell the player, e.g. a bot took their seat while they were away.
+  "room:join": (payload: RoomJoinPayload, ack: Ack<{ playerId: string; room: RoomSnapshot; notice?: string }>) => void;
   "room:leave": (ack: Ack<null>) => void;
   "room:settings": (payload: GameSettingsPayload, ack: Ack<null>) => void;
   // Lobby only: "I'm ready" (or not any more). The host can start once everyone is.

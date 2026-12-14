@@ -7,6 +7,7 @@ import {
   MATCH_MODES,
   MATCH_SIZES,
   QUEUE_RATE_LIMIT,
+  SEAT_TAKEOVER_MS,
   SPY_AI_NAMES,
   VOTE_KICK_MS,
   gameOfMode,
@@ -14,7 +15,20 @@ import {
   type QueueStatus,
 } from "@budget-draft/shared";
 import { logger } from "../logger";
-import { addBot, addPlayer, countConnectedHumans, freeName, hasStarted, makePublic, maxPlayers, type Room } from "../rooms/room";
+import {
+  addBot,
+  addPlayer,
+  countConnectedHumans,
+  findRoomPlayer,
+  freeName,
+  handSeatToBot,
+  hasStarted,
+  isBotSeat,
+  isRunning,
+  makePublic,
+  maxPlayers,
+  type Room,
+} from "../rooms/room";
 import type { RoomStore } from "../rooms/roomStore";
 import type { PlayerConnections } from "../sockets/context";
 import type { GameServer } from "../sockets/types";
@@ -39,6 +53,7 @@ export interface MatchmakingTimings {
   botOfferAfterMs: number;
   sweepMs: number; // how often waiting players are checked for the bot offer (and vote-kicks for expiry)
   voteKickMs: number; // how long a vote-kick stays open, and the cooldowns
+  takeoverMs: number; // a disconnected player's seat goes to a bot after this
 }
 
 export const DEFAULT_TIMINGS: MatchmakingTimings = {
@@ -46,6 +61,7 @@ export const DEFAULT_TIMINGS: MatchmakingTimings = {
   botOfferAfterMs: BOT_OFFER_AFTER_MS,
   sweepMs: 1000,
   voteKickMs: VOTE_KICK_MS,
+  takeoverMs: SEAT_TAKEOVER_MS,
 };
 
 export interface MatchmakerDeps {
@@ -56,6 +72,8 @@ export interface MatchmakerDeps {
   broadcastRoom: (room: Room) => void;
   // Deals the first game (Budget Draft or Spy runner).
   startGame: (room: Room) => Promise<{ ok: true } | { ok: false; error: string }>;
+  // A seat changed hands: the bots look for something to do.
+  wakeBots: (room: Room) => void;
   timings?: Partial<MatchmakingTimings>;
 }
 
@@ -65,6 +83,7 @@ export class Matchmaker {
   private queues: QueueState = emptyQueues();
   private limiter = new RateLimiter(QUEUE_RATE_LIMIT.actions, QUEUE_RATE_LIMIT.windowMs);
   private countdowns = new Map<string, NodeJS.Timeout>();
+  private takeovers = new Map<string, NodeJS.Timeout>(); // "CODE:playerId" -> the bot takes the seat
   private readonly timings: MatchmakingTimings;
   private sweep: NodeJS.Timeout;
 
@@ -193,12 +212,54 @@ export class Matchmaker {
     return counts;
   }
 
-  // The room was deleted: its countdown goes too.
+  // A player in a public game lost their last connection: they have a while
+  // to come back, then a bot plays their seat so the game isn't stuck.
+  playerLeftGame(room: Room, playerId: string): void {
+    if (room.publicRoom === null || !isRunning(room) || isBotSeat(room, playerId) || !findRoomPlayer(room, playerId)) {
+      return;
+    }
+    const key = `${room.code}:${playerId}`;
+    if (this.takeovers.has(key)) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      this.takeovers.delete(key);
+      const player = findRoomPlayer(room, playerId);
+      if (!player || player.isConnected || !isRunning(room) || this.deps.rooms.get(room.code) !== room) {
+        return;
+      }
+      if (handSeatToBot(room, playerId, this.deps.now())) {
+        logger.info({ room: room.code, player: playerId }, "a bot took a disconnected player's seat");
+        this.deps.wakeBots(room);
+        this.deps.broadcastRoom(room);
+      }
+    }, this.timings.takeoverMs);
+    timer.unref();
+    this.takeovers.set(key, timer);
+  }
+
+  // They came back in time: the seat stays theirs.
+  playerBack(code: string, playerId: string): void {
+    const key = `${code}:${playerId}`;
+    const timer = this.takeovers.get(key);
+    if (timer) {
+      clearTimeout(timer);
+      this.takeovers.delete(key);
+    }
+  }
+
+  // The room was deleted: its countdown and pending takeovers go too.
   forgetRoom(code: string): void {
     const timer = this.countdowns.get(code);
     if (timer) {
       clearTimeout(timer);
       this.countdowns.delete(code);
+    }
+    for (const [key, takeover] of this.takeovers) {
+      if (key.startsWith(`${code}:`)) {
+        clearTimeout(takeover);
+        this.takeovers.delete(key);
+      }
     }
   }
 
@@ -207,6 +268,10 @@ export class Matchmaker {
     for (const code of [...this.countdowns.keys()]) {
       this.forgetRoom(code);
     }
+    for (const timer of this.takeovers.values()) {
+      clearTimeout(timer);
+    }
+    this.takeovers.clear();
   }
 
   // Public rooms of this mode still in their countdown, with a free seat.

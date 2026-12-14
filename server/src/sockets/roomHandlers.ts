@@ -23,6 +23,7 @@ import {
   findSpectator,
   freeName,
   hasStarted,
+  isBotSeat,
   markPlayerConnected,
   removePlayer,
   removeSpectator,
@@ -39,7 +40,7 @@ export const PUBLIC_SETTINGS_LOCKED = "Quick Play games use the standard setting
 
 export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): void {
   socket.on("room:join", (payload, ack) => {
-    const reply = safeAck<{ playerId: string; room: RoomSnapshot }>(ack);
+    const reply = safeAck<{ playerId: string; room: RoomSnapshot; notice?: string }>(ack);
     const parsed = roomJoinSchema.safeParse(payload);
     if (!parsed.success) {
       reply({ ok: false, error: parsed.error.issues[0]?.message ?? "Invalid join request" });
@@ -97,10 +98,22 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       return;
     }
 
-    if (returning) {
+    let notice: string | undefined;
+    if (returning && isBotSeat(room, returning.id)) {
+      // Quick Play: they were away too long and a bot has their seat now. It
+      // stays the bot's; they can watch, and play again from the next rematch.
+      joinedId = randomUUID();
+      const error = addSpectator(room, { id: joinedId, name: freeName(room, playerName), avatar });
+      if (error !== null) {
+        reply({ ok: false, error });
+        return;
+      }
+      notice = "You were away too long, so a bot took your seat. You're watching this game.";
+    } else if (returning) {
       // Reconnect: same seat, same team. The stored id is the only "login" we have.
       joinedId = returning.id;
       markPlayerConnected(room, joinedId, true, ctx.now());
+      ctx.matchmaker.playerBack(room.code, joinedId);
     } else if (returningSpectator) {
       joinedId = returningSpectator.id;
       setSpectatorConnected(room, joinedId, true);
@@ -126,7 +139,8 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
     ctx.connections.add(joinedId, socket.id);
     void socket.join(room.code);
 
-    reply({ ok: true, data: { playerId: joinedId, room: toRoomSnapshot(room) } });
+    const data = { playerId: joinedId, room: toRoomSnapshot(room) };
+    reply({ ok: true, data: notice === undefined ? data : { ...data, notice } });
     ctx.runner.broadcastRoom(room);
   });
 
@@ -369,6 +383,7 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
       setSpectatorConnected(room, playerId, false);
     } else {
       markPlayerConnected(room, playerId, false, ctx.now());
+      ctx.matchmaker.playerLeftGame(room, playerId); // Quick Play: a bot takes over if they stay away
     }
     ctx.runner.broadcastRoom(room);
   });
@@ -396,6 +411,7 @@ export function leaveCurrentRoom(socket: GameSocket, ctx: SocketContext): void {
     removePlayer(room, playerId, ctx.now());
   } else {
     markPlayerConnected(room, playerId, false, ctx.now());
+    ctx.matchmaker.playerLeftGame(room, playerId);
   }
   ctx.runner.broadcastRoom(room);
 }

@@ -118,6 +118,10 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
         showToast("Back online", "success");
       }
       storePlayerId(code, response.data.playerId);
+      // Quick Play: e.g. a bot took the seat while we were away.
+      if (response.data.notice !== undefined) {
+        showToast(response.data.notice);
+      }
       // Seated: reconnects use the stored player id, so the PIN isn't needed any more.
       set({ playerId: response.data.playerId, room: response.data.room, joinError: null, connection: "connected", joinPin: null });
     } else {
