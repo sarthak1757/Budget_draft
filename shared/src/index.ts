@@ -5,6 +5,7 @@ export * from "./types/socket";
 export * from "./lobby/gameTypes";
 export * from "./types/api";
 export * from "./schemas";
+export * from "./matchmaking";
 
 export * from "./games/budget-draft/constants";
 export * from "./games/budget-draft/rules";

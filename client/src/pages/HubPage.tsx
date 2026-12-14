@@ -1,11 +1,16 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import { HeroTitle } from "../components/brand/HeroTitle";
 import { Hairline, Label, PillLink } from "../components/brand/primitives";
+import { NameField } from "../components/NameField";
+import { QuickPlayButtons, QuickPlayError, SearchingSheet } from "../components/QuickPlay";
 import { PageShell } from "../components/ui";
 import { HUB_GAMES } from "../lib/hubGames";
+import { getStoredName } from "../lib/playerStorage";
 
 // GameVerse's home: one card per game, in the same editorial style as each game's own home.
 export function HubPage() {
+  const [nickname, setNickname] = useState(getStoredName);
   return (
     <PageShell>
       <section className="grid gap-8">
@@ -17,10 +22,16 @@ export function HubPage() {
         <p className="max-w-xl text-mist">Pick a game. Play it passed around one phone, or online with everyone on their own.</p>
       </section>
 
-      <nav aria-label="Games" className="mt-14">
+      {/* Quick Play: play online with strangers, no room code. */}
+      <section aria-label="Quick Play" className="mt-10 grid gap-3 sm:max-w-sm">
+        <NameField value={nickname} onChange={setNickname} label="Nickname for Quick Play" />
+        <QuickPlayError />
+      </section>
+
+      <nav aria-label="Games" className="mt-8">
         <ul className="grid gap-4 sm:grid-cols-2">
           {HUB_GAMES.map((game, index) => (
-            <li key={game.to}>
+            <li key={game.to} className="grid gap-3">
               <Link
                 to={game.to}
                 className="group grid h-full gap-5 rounded-[1.75rem] border border-mist/15 bg-ink-raised p-6 transition hover:-translate-y-0.5 hover:border-gold sm:p-8"
@@ -49,6 +60,7 @@ export function HubPage() {
                   </span>
                 </span>
               </Link>
+              <QuickPlayButtons game={game.gameType} nickname={nickname} />
             </li>
           ))}
         </ul>
@@ -57,6 +69,7 @@ export function HubPage() {
       <div className="mt-10 flex flex-wrap gap-3">
         <PillLink to="/join">Join a room with a code</PillLink>
       </div>
+      <SearchingSheet />
     </PageShell>
   );
 }

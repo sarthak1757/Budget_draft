@@ -52,6 +52,8 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
     if (socket.data.roomCode !== undefined && socket.data.roomCode !== room.code) {
       leaveCurrentRoom(socket, ctx);
     }
+    // ...and leaving the Quick Play queue: a socket is in one place at a time.
+    ctx.matchmaker.leave(socket.id);
 
     if (playerId !== undefined && room.kickedIds.has(playerId)) {
       reply({ ok: false, error: "The host removed you from this room" });
@@ -351,7 +353,7 @@ export function registerRoomHandlers(socket: GameSocket, ctx: SocketContext): vo
 
 // Leaving on purpose: in the lobby the seat is freed; mid-game the player
 // stays in the game (their team still counts) but is marked offline.
-function leaveCurrentRoom(socket: GameSocket, ctx: SocketContext): void {
+export function leaveCurrentRoom(socket: GameSocket, ctx: SocketContext): void {
   const { roomCode, playerId } = socket.data;
   socket.data.roomCode = undefined;
   socket.data.playerId = undefined;

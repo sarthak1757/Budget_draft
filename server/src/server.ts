@@ -17,6 +17,8 @@ import { registerSpyHandlers } from "./games/spy/spyHandlers";
 import { SpyRunner } from "./games/spy/spyRunner";
 import { loadAllSpyWords } from "./services/spyWords";
 import type { GameServer } from "./sockets/types";
+import { Matchmaker } from "./matchmaking/matchmaker";
+import { registerMatchmakingHandlers } from "./matchmaking/matchmakingHandlers";
 import { limitSocketsPerIp, socketClientIp, type SecurityLimits } from "./security";
 
 const CLEANUP_INTERVAL_MS = 60 * 1000;
@@ -37,6 +39,7 @@ export interface RunningGameServer {
   httpServer: HttpServer;
   io: GameServer;
   rooms: RoomStore;
+  matchmaker: Matchmaker; // Quick Play queues (tests look inside)
   // Loads the rooms saved before the last restart. Returns how many came back.
   restoreRooms: () => Promise<number>;
   close: () => Promise<void>;
@@ -94,6 +97,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
       spy.sendPrivateViews(room);
     }
   });
+  const matchmaker = new Matchmaker({ io, now: () => Date.now() });
   const ctx: SocketContext = {
     io,
     rooms,
@@ -104,6 +108,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     categoryExists,
     pinGuard: new PinGuard(),
     clientIp: (socket) => socketClientIp(socket.request, options.behindProxy === true),
+    matchmaker,
   };
 
   io.on("connection", (socket) => {
@@ -115,6 +120,7 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     registerRoomHandlers(socket, ctx);
     registerGameHandlers(socket, ctx);
     registerSpyHandlers(socket, ctx);
+    registerMatchmakingHandlers(socket, ctx);
   });
 
   // Rooms nobody has been connected to for 10 minutes are deleted.
@@ -169,5 +175,5 @@ export function createGameServer(options: GameServerOptions): RunningGameServer 
     await io.close(); // also closes the HTTP server
   }
 
-  return { app, httpServer, io, rooms, restoreRooms, close };
+  return { app, httpServer, io, rooms, matchmaker, restoreRooms, close };
 }

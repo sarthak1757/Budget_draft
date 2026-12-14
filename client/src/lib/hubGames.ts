@@ -1,6 +1,8 @@
+import type { GameType } from "@budget-draft/shared";
 import { BD, SPY } from "./routes";
 
 export interface HubGame {
+  gameType: GameType;
   to: string;
   title: string;
   emoji: string;
@@ -11,6 +13,7 @@ export interface HubGame {
 // The cards on GameVerse's home page, in order.
 export const HUB_GAMES: HubGame[] = [
   {
+    gameType: "budget-draft",
     to: BD,
     title: "Budget Draft",
     emoji: "💸",
@@ -18,6 +21,7 @@ export const HUB_GAMES: HubGame[] = [
     tags: ["2–4 players", "Online", "Pass & play", "Bots"],
   },
   {
+    gameType: "spy",
     to: SPY,
     title: "Spy",
     emoji: "🕵️",
