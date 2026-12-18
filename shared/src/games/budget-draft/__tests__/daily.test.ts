@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import type { GameState } from "../../../types/game";
 import type { TurnMove } from "../engine";
 import { applyAction, getCurrentPlayerId } from "../engine";
 import { decideBotAction } from "../bot";
+import { computeResults } from "../scoring";
 import {
   createDailyGame,
   DAILY_BOT_ID,
@@ -16,6 +18,10 @@ import { SIM_SEEDS } from "./simulate";
 
 // Plays a whole daily as a simple human (buys anything rated 70+) and records the moves.
 function playAsHuman(dateKey: string): TurnMove[] {
+  return playDaily(dateKey).moves;
+}
+
+function playDaily(dateKey: string): { moves: TurnMove[]; state: GameState } {
   let state = createDailyGame(dateKey, SIM_SEEDS, "Sam");
   const moves: TurnMove[] = [];
   while (state.phase === "drafting") {
@@ -33,7 +39,7 @@ function playAsHuman(dateKey: string): TurnMove[] {
     if (!result.ok) throw new Error(result.error);
     state = result.state;
   }
-  return moves;
+  return { moves, state };
 }
 
 describe("daily dates", () => {
@@ -62,6 +68,16 @@ describe("the daily game", () => {
     expect(categories.size).toBeGreaterThan(1);
   });
 
+  it("draws the same 20-item pool for everyone on the same day, and another one the next day", () => {
+    const a = createDailyGame("2026-11-20", SIM_SEEDS, "Asha");
+    const b = createDailyGame("2026-11-20", [...SIM_SEEDS].reverse(), "Ben");
+    expect(a.matchPool).toHaveLength(20);
+    expect(a.matchPool).toEqual(b.matchPool);
+    expect(a.notDrawn).toEqual(b.notDrawn);
+    const nextDay = createDailyGame("2026-11-21", SIM_SEEDS, "Asha");
+    expect(nextDay.matchPool.map((item) => item.id)).not.toEqual(a.matchPool.map((item) => item.id));
+  });
+
   it("uses the fixed daily rules against a hard bot", () => {
     const game = createDailyGame("2026-11-20", SIM_SEEDS, "Sam");
     expect(game.settings).toMatchObject({ draftStyle: "classic", startingBudget: 20, slotCount: 5, mysteryItems: true });
@@ -77,6 +93,17 @@ describe("replayDailyGame", () => {
     if (!replay.ok) throw new Error(replay.error);
     expect(replay.state.phase).toBe("finished");
     expect(replay.state.players[0]?.team.every((slot) => slot !== null)).toBe(true);
+  });
+
+  it("rebuilds exactly the game that was played: same pool, same teams, same score", () => {
+    for (const day of ["2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24"]) {
+      const played = playDaily(day);
+      const replay = replayDailyGame(day, SIM_SEEDS, "Sam", played.moves);
+      if (!replay.ok) throw new Error(replay.error);
+      expect(replay.state.matchPool).toEqual(played.state.matchPool);
+      expect(replay.state.players).toEqual(played.state.players);
+      expect(replay.results).toEqual(computeResults(played.state));
+    }
   });
 
   it("rejects missing, extra and illegal moves", () => {
