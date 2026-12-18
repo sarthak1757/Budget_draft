@@ -214,6 +214,8 @@ function RoomContent({ room, playerId, categories, busy, onLeave }: RoomContentP
               viewerId={playerId}
               results={room.results}
               requiredRoles={game.requiredRoles}
+              pool={game.finalPool}
+              categorySize={game.categorySize}
               actions={
                 <>
                   {isHost && (

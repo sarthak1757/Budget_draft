@@ -1,4 +1,4 @@
-import { effectivePoolSize } from "@budget-draft/shared";
+import { effectivePoolSize, type PoolEntry } from "@budget-draft/shared";
 
 export interface PoolSummary {
   summary: string; // "Pool: 20 of 48 items"
@@ -21,4 +21,22 @@ export function describePool(poolSize: number, playerCount: number, slotCount: n
     note = `This category only has ${categorySize} items for ${needed} slots, so some slots will get a $0 bench player.`;
   }
   return { summary: `Pool: ${size} of ${categorySize} items`, note };
+}
+
+// Who got a pool item, for the results: "Alex · $4", "Nobody" or "Not reached".
+export function describeOutcome(entry: PoolEntry, players: readonly { id: string; name: string }[]): string {
+  if (entry.outcome === "bought") {
+    const name = players.find((player) => player.id === entry.playerId)?.name ?? "Someone";
+    return `${name} · $${entry.paidPrice ?? entry.item.price}`;
+  }
+  return entry.outcome === "discarded" ? "Nobody" : "Not reached";
+}
+
+// With Balanced team on: how many of each role the pool had.
+export function describePoolMix(pool: readonly PoolEntry[], roles: readonly string[]): string | null {
+  if (roles.length === 0) {
+    return null;
+  }
+  const counts = roles.map((role) => `${pool.filter((entry) => entry.item.tag === role).length} ${role}`);
+  return `Mix: ${counts.join(" · ")}`;
 }

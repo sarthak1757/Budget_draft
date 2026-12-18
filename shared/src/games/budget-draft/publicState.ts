@@ -1,4 +1,5 @@
 import type { Item, PublicItem } from "../../types/item";
+import { summarizeMatchPool } from "./pool";
 import type { GameEvent, GameState, PlayerState, PublicGameEvent, PublicGameState, PublicPlayerState } from "../../types/game";
 
 // What players are allowed to see of an item. While the draft is running a
@@ -26,8 +27,8 @@ function toPublicEvent(event: GameEvent, draftRunning: boolean): PublicGameEvent
 }
 
 // Strips the secret item pool before a state is sent to players (clients only
-// learn how many items are left and how big the match pool is) and hides
-// mystery ratings during the draft.
+// learn how many items are left and how big the match pool is, until the
+// results show the whole pool) and hides mystery ratings during the draft.
 export function toPublicState(state: GameState): PublicGameState {
   const { itemPool, matchPool, notDrawn: _notDrawn, players, currentItem, lastEvents, ...visible } = state;
   const draftRunning = state.phase === "drafting";
@@ -45,6 +46,7 @@ export function toPublicState(state: GameState): PublicGameState {
     ...visible,
     itemsRemaining: itemPool.length,
     poolSize: matchPool.length,
+    finalPool: state.phase === "finished" ? summarizeMatchPool(state) : null,
     players: publicPlayers,
     currentItem: currentItem === null ? null : toPublicItem(currentItem, draftRunning),
     lastEvents: publicEvents,

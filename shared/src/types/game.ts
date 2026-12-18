@@ -1,4 +1,5 @@
 import type { AvatarId } from "../games/budget-draft/avatars";
+import type { PoolEntry } from "../games/budget-draft/pool";
 import type { RulesPreset } from "../games/budget-draft/presets";
 import type { CategorySlug, Item, PublicItem } from "./item";
 
@@ -107,6 +108,8 @@ export type PublicGameState = Omit<GameState, "itemPool" | "matchPool" | "notDra
   notDrawn?: never;
   itemsRemaining: number;
   poolSize: number; // how many items this game drew (0 for games from before the match pool)
+  // The whole pool with who got what: null until the game is finished.
+  finalPool: PoolEntry[] | null;
   players: PublicPlayerState[];
   currentItem: PublicItem | null;
   lastEvents: PublicGameEvent[];

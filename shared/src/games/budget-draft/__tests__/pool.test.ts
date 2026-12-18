@@ -4,7 +4,7 @@ import type { GameState } from "../../../types/game";
 import { decideBotAction } from "../bot";
 import { DEFAULT_SETTINGS } from "../constants";
 import { applyAction, createGame, getCurrentPlayerId } from "../engine";
-import { buildBalancedBlocks, drawMatchPool, effectivePoolSize } from "../pool";
+import { buildBalancedBlocks, drawMatchPool, effectivePoolSize, summarizeMatchPool } from "../pool";
 import { toPublicState } from "../publicState";
 import { createSeededRandom } from "../seededRandom";
 import { makeItem, makePlayers, makeSettings, NOW } from "./helpers";
@@ -214,5 +214,51 @@ describe("Balanced team: the pool in blocks of 10", () => {
       (counts) => (counts.Wicketkeeper ?? 0) < 2,
     );
     expect(short.length).toBeGreaterThan(0);
+  });
+});
+
+describe("the pool in the results", () => {
+  // 2 players, 2 slots, 6 items: a1 bought, a2 passed to the last one left,
+  // a3 bought, a4 discarded (only p1 could take it), a5 bought; a6 never came up.
+  function playedGame(): GameState {
+    const items = ["a1", "a2", "a3", "a4", "a5", "a6"].map((id) => makeItem(id, 2, 70));
+    let state = createGame({
+      mode: "local",
+      settings: makeSettings({ poolSize: 10, slotCount: 2, startingBudget: 10 }),
+      players: makePlayers(2, ["p1", "p2"]),
+      items,
+      now: NOW,
+      random: () => 0.999999, // keeps the written order
+    });
+    const step = (action: "buy" | "pass", playerId: string) => {
+      const result = applyAction(state, { type: action, playerId }, NOW);
+      if (!result.ok) throw new Error(result.error);
+      state = result.state;
+    };
+    step("buy", "p1"); // a1 -> p1
+    step("pass", "p2"); // a2 -> p1, the last one left
+    step("buy", "p2"); // a3 -> p2; p1 is full now
+    step("pass", "p2"); // a4: only p2 could take it, so it's discarded
+    step("buy", "p2"); // a5 -> p2, and everyone is full
+    return state;
+  }
+
+  it("lists every pool item in the order they came up, with who got it and for how much", () => {
+    const state = playedGame();
+    expect(state.phase).toBe("finished");
+    expect(summarizeMatchPool(state).map((entry) => [entry.item.id, entry.outcome, entry.playerId, entry.paidPrice])).toEqual([
+      ["a1", "bought", "p1", 2],
+      ["a2", "bought", "p1", 2],
+      ["a3", "bought", "p2", 2],
+      ["a4", "discarded", null, null],
+      ["a5", "bought", "p2", 2],
+      ["a6", "not-reached", null, null],
+    ]);
+  });
+
+  it("is only in the public state once the game is over", () => {
+    const state = playedGame();
+    expect(toPublicState(state).finalPool).toHaveLength(6);
+    expect(toPublicState(newGame(3)).finalPool).toBeNull();
   });
 });

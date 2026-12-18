@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Navigate, useNavigate } from "react-router";
-import { computeResults } from "@budget-draft/shared";
+import { computeResults, summarizeMatchPool } from "@budget-draft/shared";
 import { DailyResultPanel } from "../components/DailyResultPanel";
 import { ResultsView } from "../components/ResultsView";
 import { PillLink } from "../components/brand/primitives";
@@ -55,6 +55,8 @@ export function LocalResultsPage() {
         players={game.players}
         results={results}
         requiredRoles={game.requiredRoles}
+        pool={summarizeMatchPool(game)}
+        categorySize={game.categorySize}
         hideShare={daily !== null}
         actions={
           <>

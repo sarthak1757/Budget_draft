@@ -1,4 +1,5 @@
-import type { Item } from "../../types/item";
+import type { GameState } from "../../types/game";
+import { pricePaid, type Item } from "../../types/item";
 import { POOL_BLOCK_SIZE, POOL_PER_ROLE } from "./constants";
 import { shuffle } from "./shuffle";
 
@@ -79,4 +80,32 @@ export function buildBalancedBlocks(items: readonly Item[], size: number, random
     blocks.push(picks.filter((item): item is Item => item !== undefined));
   }
   return blocks;
+}
+
+// What happened to each item of the pool, for the results. In the order they
+// came up; the ones after the last revealed item were never reached.
+export interface PoolEntry {
+  item: Item;
+  outcome: "bought" | "discarded" | "not-reached"; // discarded includes vetoed
+  playerId: string | null; // who got it
+  paidPrice: number | null; // what they paid
+}
+
+export function summarizeMatchPool(state: Pick<GameState, "matchPool" | "itemPool" | "currentItem" | "players">): PoolEntry[] {
+  const owners = new Map<string, { playerId: string; paidPrice: number }>();
+  for (const player of state.players) {
+    for (const item of player.team) {
+      if (item !== null && item.isBench !== true) {
+        owners.set(item.id, { playerId: player.id, paidPrice: pricePaid(item) });
+      }
+    }
+  }
+  const revealed = state.matchPool.length - state.itemPool.length - (state.currentItem === null ? 0 : 1);
+  return state.matchPool.map((item, index) => {
+    const owner = owners.get(item.id);
+    if (owner) {
+      return { item, outcome: "bought", playerId: owner.playerId, paidPrice: owner.paidPrice };
+    }
+    return { item, outcome: index < revealed ? "discarded" : "not-reached", playerId: null, paidPrice: null };
+  });
 }

@@ -1,6 +1,14 @@
 import { Avatar } from "./Avatar";
 import { Award, Bot, Gem, Gift, Share2, Trophy, Vote } from "lucide-react";
-import { ACHIEVEMENTS, achievementsFor, pricePaid, type GameResults, type PublicItem, type PublicPlayerState } from "@budget-draft/shared";
+import {
+  ACHIEVEMENTS,
+  achievementsFor,
+  pricePaid,
+  type GameResults,
+  type PoolEntry,
+  type PublicItem,
+  type PublicPlayerState,
+} from "@budget-draft/shared";
 import { m } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 import { buildResultsShareText } from "../lib/shareResults";
@@ -13,6 +21,7 @@ import { ChromeBlob } from "./brand/ChromeBlob";
 import { ICON_STROKE, Label, PillButton } from "./brand/primitives";
 import { ConfettiBurst } from "./ConfettiBurst";
 import { CountUp } from "./MotionBits";
+import { PoolResults } from "./PoolResults";
 
 interface ResultsViewProps {
   players: PublicPlayerState[];
@@ -26,6 +35,10 @@ interface ResultsViewProps {
   viewerId?: string | null;
   // The game's Balanced team roles, for the Full Squad badge. Empty when that extra was off.
   requiredRoles?: string[];
+  // The whole match pool with who got what, and the category's size. Left
+  // out (or empty) for games from before the match pool.
+  pool?: PoolEntry[] | null;
+  categorySize?: number;
 }
 
 function namesFor(ids: string[], players: PublicPlayerState[]): string {
@@ -58,7 +71,16 @@ export function findBestValue(team: (PublicItem | null)[]): PublicItem | null {
   return best;
 }
 
-export function ResultsView({ players, results, actions, hideShare = false, viewerId, requiredRoles = [] }: ResultsViewProps) {
+export function ResultsView({
+  players,
+  results,
+  actions,
+  hideShare = false,
+  viewerId,
+  requiredRoles = [],
+  pool = null,
+  categorySize = 0,
+}: ResultsViewProps) {
   // A short fanfare when the results first appear, and a buzz for the winner.
   const viewerWon = viewerId === undefined || (viewerId !== null && results.statsWinnerIds.includes(viewerId));
   useEffect(() => {
@@ -203,6 +225,9 @@ export function ResultsView({ players, results, actions, hideShare = false, view
           })}
         </div>
       </div>
+      {pool !== null && pool.length > 0 && (
+        <PoolResults pool={pool} players={players} categorySize={categorySize} requiredRoles={requiredRoles} />
+      )}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { describePool } from "./poolSize";
+import type { PoolEntry } from "@budget-draft/shared";
+import { describeOutcome, describePool, describePoolMix } from "./poolSize";
 
 describe("describePool", () => {
   it("shows the pool against the category", () => {
@@ -20,5 +21,34 @@ describe("describePool", () => {
 
   it("shows just the size while the category is loading", () => {
     expect(describePool(20, 2, 5, null)).toEqual({ summary: "Pool: 20 items", note: null });
+  });
+});
+
+let nextId = 0;
+function entry(tag: string, outcome: PoolEntry["outcome"], playerId: string | null = null, paidPrice: number | null = null): PoolEntry {
+  nextId += 1;
+  return { item: { id: `i${nextId}`, name: "X", category: "c", price: 5, rating: 70, tag }, outcome, playerId, paidPrice };
+}
+
+describe("describeOutcome", () => {
+  const players = [{ id: "p1", name: "Alex" }];
+  it("says who got it and what they paid", () => {
+    expect(describeOutcome(entry("A", "bought", "p1", 1), players)).toBe("Alex · $1");
+  });
+  it("says nobody took it, or that it never came up", () => {
+    expect(describeOutcome(entry("A", "discarded"), players)).toBe("Nobody");
+    expect(describeOutcome(entry("A", "not-reached"), players)).toBe("Not reached");
+  });
+});
+
+describe("describePoolMix", () => {
+  it("counts each role, in the category's order", () => {
+    const pool = [entry("Bowler", "bought"), entry("Batter", "bought"), entry("Batter", "discarded"), entry("Keeper", "not-reached")];
+    expect(describePoolMix(pool, ["Batter", "Bowler", "Keeper", "All-rounder"])).toBe(
+      "Mix: 2 Batter · 1 Bowler · 1 Keeper · 0 All-rounder",
+    );
+  });
+  it("says nothing without Balanced team", () => {
+    expect(describePoolMix([entry("A", "bought")], [])).toBeNull();
   });
 });
