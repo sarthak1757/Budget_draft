@@ -6,13 +6,17 @@ import { playBotGame, seatZeroWinRate, winRate } from "./simulate";
 import type { Item } from "../../../types/item";
 import { makeItem, makeItems, startGame } from "./helpers";
 
-// 200 seeded games on the real seed categories, seats swapping every game.
+// 200 seeded games on the real seed categories, seats swapping every game,
+// with the standard 20-item pool.
 const GAMES = 200;
 
 describe("bot difficulty (simulated)", () => {
-  it("hard beats easy in at least 70% of games, in Classic and in Auction", () => {
-    expect(winRate("hard", "easy", "classic", GAMES)).toBeGreaterThanOrEqual(0.7);
-    expect(winRate("hard", "easy", "auction", GAMES)).toBeGreaterThanOrEqual(0.7);
+  // Two players need 10 of the pool's 20 items, and with last one left gets
+  // it nearly every item revealed goes to one of them, so Classic leaves far
+  // fewer choices to skill than a full category did (hard won 80%+ then).
+  it("hard beats easy in most games in Classic, and in at least 75% in Auction", () => {
+    expect(winRate("hard", "easy", "classic", GAMES)).toBeGreaterThan(0.5);
+    expect(winRate("hard", "easy", "auction", GAMES)).toBeGreaterThanOrEqual(0.75);
   });
 
   it("is fair to both seats: easy vs easy is close to 50%", () => {

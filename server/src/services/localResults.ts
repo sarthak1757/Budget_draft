@@ -63,6 +63,8 @@ export function localResultToState(result: LocalResult): GameState {
     },
     players,
     itemPool: [],
+    matchPool: [],
+    categorySize: 0,
     currentItem: null,
     roundNumber: 0,
     firstPlayerIndex: 0,

@@ -18,5 +18,8 @@ emit("game:state", fullState);
 // @ts-expect-error: not even with itemsRemaining added
 emit("game:state", { ...fullState, itemsRemaining: 0 });
 
+// @ts-expect-error: nor with the match pool, which stays secret until the results
+export const leakedPool: PublicGameState = { ...toPublicState(fullState), matchPool: fullState.matchPool };
+
 // The correct way compiles fine.
 emit("game:state", toPublicState(fullState));

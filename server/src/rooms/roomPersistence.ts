@@ -100,6 +100,9 @@ export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_
   // Saved before the match pool existed: the standard size.
   room.settings = { ...room.settings, poolSize: room.settings.poolSize ?? DEFAULT_POOL_SIZE };
   if (room.game !== null) {
+    // A game saved before the match pool existed: it carries on with no pool to show.
+    room.game.matchPool ??= [];
+    room.game.categorySize ??= 0;
     room.game = restartClocks(disconnectAll(room.game, botIds), now + graceMs);
   }
   if (room.spy?.game) {

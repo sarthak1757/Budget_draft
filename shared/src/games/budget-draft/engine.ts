@@ -8,7 +8,7 @@ import { getRulesPreset } from "./presets";
 import { pickRequiredRoles } from "./roles";
 import { findFirstEmptySlot, getBuyBlockReason } from "./rules";
 import { endRound, finishGame, giveToLastOneLeft, makeTurnDeadline, startRound } from "./rounds";
-import { shuffle } from "./shuffle";
+import { drawMatchPool, effectivePoolSize } from "./pool";
 
 // Every function here is pure: it takes a state and returns a NEW state.
 // It never touches the network, the database, timers or the input object.
@@ -93,12 +93,19 @@ export function createGame(input: CreateGameInput): GameState {
   // so the stored settings say what was really played.
   const requiredRoles = pickRequiredRoles(settings.balancedTeam, input.roles ?? [], settings.slotCount);
 
+  // Each game draws its own pool from the category; only those items come up.
+  const random = input.random ?? Math.random;
+  const { size } = effectivePoolSize(settings.poolSize, players.length, settings.slotCount, items.length);
+  const matchPool = markMysteryItems(drawMatchPool(items, size, random), settings.mysteryItems, random);
+
   const state: GameState = {
     mode,
     phase: "drafting",
     settings: { ...settings, balancedTeam: requiredRoles.length > 0 },
     players: playerStates,
-    itemPool: buildItemPool(items, settings.mysteryItems, input.random ?? Math.random),
+    itemPool: [...matchPool],
+    matchPool,
+    categorySize: items.length,
     currentItem: null,
     roundNumber: 0,
     firstPlayerIndex: 0,
@@ -277,15 +284,14 @@ function everyHumanHasVoted(state: GameState): boolean {
   return true;
 }
 
-// Shuffles the items and, with Mystery items on, marks about 1 in 6 of them.
+// With Mystery items on, marks about 1 in 6 of the pool's items.
 // Each item rolls on its own, so the number of mysteries varies a little per game.
-function buildItemPool(items: Item[], mysteryItems: boolean, random: () => number): Item[] {
-  const shuffled = shuffle(items, random);
+function markMysteryItems(drawn: Item[], mysteryItems: boolean, random: () => number): Item[] {
   if (!mysteryItems) {
-    return shuffled;
+    return drawn;
   }
   const pool: Item[] = [];
-  for (const item of shuffled) {
+  for (const item of drawn) {
     if (random() < MYSTERY_CHANCE) {
       pool.push({ ...item, isMystery: true });
     } else {

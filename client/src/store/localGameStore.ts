@@ -177,6 +177,15 @@ export const useLocalGameStore = create<LocalGameStore>()(
       // sessionStorage: a refresh keeps the game, closing the tab ends it.
       name: "budget-draft-local-game",
       storage: createJSONStorage(() => sessionStorage),
+      // 1: games have a match pool. A game saved before carries on without one to show.
+      version: 1,
+      migrate: (persisted) => {
+        const saved = persisted as { game?: GameState | null };
+        if (saved.game) {
+          saved.game = { ...saved.game, matchPool: saved.game.matchPool ?? [], categorySize: saved.game.categorySize ?? 0 };
+        }
+        return saved as never;
+      },
       partialize: (state) => ({
         game: state.game,
         deviceHolderId: state.deviceHolderId,

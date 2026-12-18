@@ -26,9 +26,10 @@ function toPublicEvent(event: GameEvent, draftRunning: boolean): PublicGameEvent
 }
 
 // Strips the secret item pool before a state is sent to players (clients only
-// learn how many items are left) and hides mystery ratings during the draft.
+// learn how many items are left and how big the match pool is) and hides
+// mystery ratings during the draft.
 export function toPublicState(state: GameState): PublicGameState {
-  const { itemPool, players, currentItem, lastEvents, ...visible } = state;
+  const { itemPool, matchPool, players, currentItem, lastEvents, ...visible } = state;
   const draftRunning = state.phase === "drafting";
 
   const publicPlayers: PublicPlayerState[] = [];
@@ -43,6 +44,7 @@ export function toPublicState(state: GameState): PublicGameState {
   return {
     ...visible,
     itemsRemaining: itemPool.length,
+    poolSize: matchPool.length,
     players: publicPlayers,
     currentItem: currentItem === null ? null : toPublicItem(currentItem, draftRunning),
     lastEvents: publicEvents,
