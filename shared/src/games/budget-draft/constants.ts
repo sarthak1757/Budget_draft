@@ -35,6 +35,15 @@ export const MYSTERY_CHANCE = 1 / 6;
 // Discount power-up: dollars off the listed price (never below $1).
 export const DISCOUNT_AMOUNT = 2;
 
+// Match pool: each game draws this many items from the category (host's
+// choice), and only those are revealed. Raised automatically when it's
+// smaller than everyone's slots put together.
+export const POOL_SIZE_OPTIONS = [10, 20, 30] as const;
+export const DEFAULT_POOL_SIZE = 20;
+// Balanced team pools are built in blocks of 10: 2 of each role, the rest random.
+export const POOL_BLOCK_SIZE = 10;
+export const POOL_PER_ROLE = 2;
+
 export const DEFAULT_SETTINGS: GameSettings = {
   startingBudget: 20,
   slotCount: 5,
@@ -47,6 +56,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   mysteryItems: false,
   powerUps: false,
   botDifficulty: "easy",
+  poolSize: DEFAULT_POOL_SIZE,
 };
 
 // Custom categories: a list the host pastes when creating an online room.

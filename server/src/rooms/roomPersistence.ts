@@ -1,4 +1,5 @@
 import {
+  DEFAULT_POOL_SIZE,
   normalizeScoreboardEntry,
   normalizeSpySettings,
   setPlayerConnected,
@@ -96,6 +97,8 @@ export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_
   for (const spectator of room.spectators) {
     spectator.isConnected = false;
   }
+  // Saved before the match pool existed: the standard size.
+  room.settings = { ...room.settings, poolSize: room.settings.poolSize ?? DEFAULT_POOL_SIZE };
   if (room.game !== null) {
     room.game = restartClocks(disconnectAll(room.game, botIds), now + graceMs);
   }

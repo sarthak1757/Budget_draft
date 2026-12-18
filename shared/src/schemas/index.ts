@@ -6,6 +6,7 @@ import {
   CUSTOM_CATEGORY_SLUG,
   CUSTOM_MAX_ITEMS,
   CUSTOM_MIN_ITEMS,
+  DEFAULT_POOL_SIZE,
   MAX_PLAYERS,
   MAX_PRICE,
   MAX_SLOTS,
@@ -15,6 +16,7 @@ import {
   ONLINE_BID_SECONDS,
   ONLINE_TURN_SECONDS,
   ONLINE_VOTE_SECONDS,
+  POOL_SIZE_OPTIONS,
   REACTION_EMOJIS,
   TURN_SECONDS_OPTIONS,
   VOTE_SECONDS_OPTIONS,
@@ -51,6 +53,13 @@ export const gameSettingsSchema = z
     mysteryItems: z.boolean().default(false),
     powerUps: z.boolean().default(false),
     botDifficulty: z.enum(["easy", "medium", "hard"]).default("easy"),
+    // Older clients don't send it: they get the standard 20.
+    poolSize: z
+      .number()
+      .refine((size) => (POOL_SIZE_OPTIONS as readonly number[]).includes(size), {
+        message: `Pool size must be ${POOL_SIZE_OPTIONS.join(", ")}`,
+      })
+      .default(DEFAULT_POOL_SIZE),
   })
   // The budget rule needs at least $1 per slot, otherwise nobody could fill their team.
   .refine((settings) => settings.startingBudget >= settings.slotCount, {

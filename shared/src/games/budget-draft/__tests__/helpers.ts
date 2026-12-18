@@ -39,6 +39,7 @@ export function makeSettings(overrides: Partial<GameSettings> = {}): GameSetting
     mysteryItems: false,
     powerUps: false,
     botDifficulty: "easy",
+    poolSize: 30, // the most there is, so tests with 30 items use them all
     ...overrides,
   };
 }

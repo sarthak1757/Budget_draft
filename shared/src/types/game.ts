@@ -30,6 +30,7 @@ export interface GameSettings {
   mysteryItems: boolean; // ~1 in 6 items hide their rating until the draft ends
   powerUps: boolean; // Veto, Discount and Peek, once each per game
   botDifficulty: BotDifficulty; // ignored when there are no bots
+  poolSize: number; // 10, 20 or 30 items drawn for each game; raised to fit everyone's slots
 }
 
 // `I` is the item type: Item on the server (and in the local engine),

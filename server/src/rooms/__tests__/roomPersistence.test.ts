@@ -84,6 +84,13 @@ describe("room snapshots", () => {
     expect(revived.players[0]?.name).toBe("Ana");
   });
 
+  it("gives a Budget Draft room saved before the match pool the standard pool size", () => {
+    const room = createRoom("POOL12", "football", 1000);
+    const saved = JSON.parse(serializeRoom(room)) as { settings: Record<string, unknown> };
+    delete saved.settings.poolSize;
+    expect(reviveRoom(JSON.stringify(saved), 5000).settings.poolSize).toBe(20);
+  });
+
   it("drops the category from Spy settings saved before Spy stopped using one", () => {
     const room = createRoom("SPY123", "spy", 1000, null, null, "spy");
     const saved = JSON.parse(serializeRoom(room)) as { spy: { settings: Record<string, unknown> } };
