@@ -1,8 +1,9 @@
+import type { Item } from "../../types/item";
 import type { GameEvent, GameState, PlayerState } from "../../types/game";
 import { secondsPerTurn } from "./timers";
 import { fillEmptySlotsWithBench } from "./bench";
 import { discountedPrice, hasPowerUp } from "./powerUps";
-import { isTeamFull } from "./rules";
+import { canSpend, findFirstEmptySlot, isTeamFull } from "./rules";
 import { shouldHoldVote } from "./scoring";
 import { buildTurnQueue, nextFirstPlayerIndex } from "./turns";
 
@@ -72,6 +73,21 @@ export function startRound(state: GameState, now: number): void {
     state.turnDeadline = makeTurnDeadline(state, now);
     return;
   }
+}
+
+// Last one left gets it: everyone else in the round passed, so the item goes
+// to the one player still in, automatically and without asking, at this
+// price. If they can't take it (no empty slot, or the budget rule doesn't
+// allow the price), it's discarded. The caller ends the round.
+export function giveToLastOneLeft(state: GameState, item: Item, playerId: string, price: number): void {
+  const player = state.players.find((candidate) => candidate.id === playerId);
+  if (!player || !canSpend(player, price)) {
+    state.lastEvents.push({ type: "discarded", item, playerId });
+    return;
+  }
+  player.team[findFirstEmptySlot(player)] = { ...item, paidPrice: price };
+  player.budget -= price;
+  state.lastEvents.push({ type: "bought", playerId, item, price, lastOneLeft: true });
 }
 
 export function finishDraft(state: GameState, now: number): void {

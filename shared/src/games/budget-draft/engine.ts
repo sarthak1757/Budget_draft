@@ -7,7 +7,7 @@ import { discountedPrice, getPowerUpBlockReason } from "./powerUps";
 import { getRulesPreset } from "./presets";
 import { pickRequiredRoles } from "./roles";
 import { findFirstEmptySlot, getBuyBlockReason } from "./rules";
-import { endRound, finishGame, makeTurnDeadline, startRound } from "./rounds";
+import { endRound, finishGame, giveToLastOneLeft, makeTurnDeadline, startRound } from "./rounds";
 import { shuffle } from "./shuffle";
 
 // Every function here is pure: it takes a state and returns a NEW state.
@@ -183,7 +183,12 @@ export function applyAction(state: GameState, action: PlayerAction, now: number)
   next.lastEvents.push({ type: "passed", playerId: player.id, item, auto: action.auto === true });
 
   if (next.turnQueue.length === 0) {
+    // They were the only one who could take it, and they didn't.
     next.lastEvents.push({ type: "discarded", item });
+    endRound(next, now);
+  } else if (next.turnQueue.length === 1) {
+    // Everyone else has passed: the last one left gets it at its price, without choosing.
+    giveToLastOneLeft(next, item, next.turnQueue[0] as string, item.price);
     endRound(next, now);
   } else {
     // Each player gets a full timer for their own decision.

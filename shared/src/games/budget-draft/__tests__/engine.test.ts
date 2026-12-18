@@ -57,29 +57,31 @@ describe("applyAction: turns", () => {
   });
 
   it("passing hands the item to the next player", () => {
-    const state = pass(startGame(), "p1");
+    const state = pass(startGame({ playerCount: 3 }), "p1");
     expect(state.currentItem?.id).toBe("i1");
     expect(getCurrentPlayerId(state)).toBe("p2");
   });
 
   it("restarts the turn timer for the next player after a pass", () => {
-    const state = startGame({ settings: { turnSeconds: 15 } });
+    const state = startGame({ playerCount: 3, settings: { turnSeconds: 15 } });
     const later = NOW + 5_000;
     const next = expectOk(applyAction(state, { type: "pass", playerId: "p1" }, later));
     expect(next.turnDeadline).toBe(later + 15_000);
   });
 
   it("marks auto-passes from timeouts", () => {
-    const next = expectOk(applyAction(startGame(), { type: "pass", playerId: "p1", auto: true }, NOW));
+    const next = expectOk(applyAction(startGame({ playerCount: 3 }), { type: "pass", playerId: "p1", auto: true }, NOW));
     expect(next.lastEvents).toEqual([{ type: "passed", playerId: "p1", item: makeItem("i1", 2, 50), auto: true }]);
   });
 
-  it("discards the item when everyone passes and reveals the next", () => {
-    let state = pass(startGame(), "p1");
+  it("discards the item when the only player who could take it passes, and reveals the next", () => {
+    const items = [makeItem("a", 8, 90), makeItem("b", 5, 60), ...makeItems(10)];
+    let state = startGame({ items, settings: { startingBudget: 10 } });
+    state = buy(state, "p1"); // p1 may now spend $1 at most, so only p2 is asked about "b"
     state = pass(state, "p2");
     expect(state.lastEvents.map((e) => e.type)).toEqual(["passed", "discarded"]);
-    expect(state.currentItem?.id).toBe("i2");
-    expect(state.roundNumber).toBe(2);
+    expect(state.currentItem?.id).toBe("i1");
+    expect(state.roundNumber).toBe(3);
   });
 
   it("rotates who goes first each round", () => {
@@ -113,10 +115,9 @@ describe("applyAction: buying", () => {
     // $10 with 3 slots: max spend on the first item is $8.
     const items = [makeItem("cheap", 2, 50), makeItem("pricey", 9, 95), ...makeItems(10)];
     let state = startGame({ items, settings: { startingBudget: 10 } });
-    state = pass(state, "p1");
-    state = pass(state, "p2"); // "cheap" discarded, then "pricey" revealed...
-    // ...but nobody can afford "pricey", so it is discarded at once and i1 comes up.
-    expect(state.lastEvents.map((e) => e.type)).toEqual(["passed", "discarded", "discarded"]);
+    state = pass(state, "p1"); // p2 is the last one left: "cheap" is theirs. Then "pricey" comes up...
+    // ...but nobody can afford it, so it is discarded at once and i1 comes up.
+    expect(state.lastEvents.map((e) => e.type)).toEqual(["passed", "bought", "discarded"]);
     expect(state.lastEvents[2]).toMatchObject({ type: "discarded", item: { id: "pricey" } });
     expect(state.currentItem?.id).toBe("i1");
   });
@@ -181,14 +182,13 @@ describe("end of the draft", () => {
   it("fills empty slots with $0 bench items when the pool runs out", () => {
     let state = startGame({ items: makeItems(2) });
     state = buy(state, "p1");
-    state = pass(state, "p2");
-    state = pass(state, "p1");
+    state = pass(state, "p2"); // p1 is the last one left: i2 is theirs too
     expect(state.phase).toBe("finished");
     const p1Team = state.players[0]?.team ?? [];
-    expect(p1Team[0]?.id).toBe("i1");
-    expect(p1Team[1]).toMatchObject({ price: 0, rating: 10, isBench: true });
+    expect(p1Team.map((slot) => slot?.id)).toEqual(["i1", "i2", "bench-p1-2"]);
+    expect(p1Team[2]).toMatchObject({ price: 0, rating: 10, isBench: true });
     expect(state.players[1]?.team.every((slot) => slot?.isBench === true)).toBe(true);
-    expect(state.players[0]?.budget).toBe(18); // bench items are free
+    expect(state.players[0]?.budget).toBe(16); // bench items are free
   });
 
   it("rejects actions once the draft is over", () => {

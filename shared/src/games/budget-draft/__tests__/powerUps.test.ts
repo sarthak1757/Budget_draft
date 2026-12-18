@@ -34,8 +34,8 @@ describe("Veto", () => {
     expect(state.players[0]?.usedPowerUps).toEqual(["veto"]);
 
     // Two rounds later it's p1's turn again (seats rotate), but the veto is gone.
+    // (p2 passes on i2, and p1 is the last one left, so i2 is p1's.)
     state = expectOk(applyAction(state, { type: "pass", playerId: "p2" }, NOW));
-    state = expectOk(applyAction(state, { type: "pass", playerId: "p1" }, NOW));
     expect(state.turnQueue[0]).toBe("p1");
     expect(applyAction(state, { type: "veto", playerId: "p1" }, NOW)).toEqual({
       ok: false,
@@ -80,11 +80,11 @@ describe("Discount", () => {
   });
 
   it("still asks a player who can only afford the item with their Discount", () => {
-    // p2 spends $14 first: $6 left with 2 empty slots, so they may spend $5.
+    // p1 passes on "big", so p2 (the last one left) pays $14 for it:
+    // $6 left with 2 empty slots, so they may spend $5.
     const items = [makeItem("big", 14, 90), makeItem("x", 6, 80), ...makeItems(10)];
     let state = powerUpGame({ items });
     state = expectOk(applyAction(state, { type: "pass", playerId: "p1" }, NOW));
-    state = expectOk(applyAction(state, { type: "buy", playerId: "p2" }, NOW));
 
     // $6 is over their limit, but $4 with Discount isn't, so p2 is still in the queue.
     expect(state.currentItem?.id).toBe("x");

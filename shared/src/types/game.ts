@@ -50,10 +50,12 @@ export interface PlayerState<I extends PublicItem = Item> {
 // events (e.g. a pass that ends the round discards the item), so the
 // UI gets a list and can animate each one.
 export type GameEvent<I extends PublicItem = Item> =
-  | { type: "bought"; playerId: string; item: I; price: number } // price = what they actually paid
+  // price = what they actually paid. lastOneLeft: everyone else passed, so it was theirs automatically.
+  | { type: "bought"; playerId: string; item: I; price: number; lastOneLeft?: boolean }
   | { type: "bid"; playerId: string; item: I; amount: number }
   | { type: "passed"; playerId: string; item: I; auto: boolean }
-  | { type: "discarded"; item: I }
+  // playerId: the last one left, who couldn't take it (no empty slot, or the budget rule).
+  | { type: "discarded"; item: I; playerId?: string }
   | { type: "vetoed"; playerId: string; item: I }
   // Everyone learns that a player peeked, but not what they saw.
   | { type: "peeked"; playerId: string };
