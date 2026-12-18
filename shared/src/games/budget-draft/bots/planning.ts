@@ -47,7 +47,8 @@ export function buildPlanTable(candidates: UnseenItem[], maxSlots: number, maxBu
 }
 
 // The value of the best plan to fill `slots` slots with `budget` dollars.
-// If there aren't enough candidates, the rest become bench players (rating 10, free).
+// Slots it can't fill with candidates it can afford become bench players
+// (rating 10, free): too few candidates, or too little money for them.
 export function planValue(table: PlanTable, slots: number, budget: number): number {
   if (slots <= 0) {
     return 0;
@@ -55,9 +56,8 @@ export function planValue(table: PlanTable, slots: number, budget: number): numb
   if (budget < 0) {
     return -Infinity;
   }
-  const benchNeeded = Math.max(0, slots - table.candidateCount);
   let bestValue = -Infinity;
-  for (let realPicks = slots - benchNeeded; realPicks <= slots; realPicks++) {
+  for (let realPicks = 0; realPicks <= Math.min(slots, table.candidateCount); realPicks++) {
     const row = table.best[realPicks];
     if (row === undefined) {
       continue;

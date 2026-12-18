@@ -3,7 +3,7 @@ import type { GameState, PublicGameState, PublicPlayerState } from "../../../typ
 import { minimumBid } from "../auction";
 import { MAX_PRICE, MIN_PRICE } from "../constants";
 import { toPublicState } from "../publicState";
-import { countEmptySlots } from "../rules";
+import { canSpend, countEmptySlots } from "../rules";
 
 // What a bot is allowed to know. Bots must play fair, so they never see the
 // full GameState: they get the same public state a human gets, plus the
@@ -88,4 +88,24 @@ export function countActiveDrafters(view: BotView): number {
     }
   }
   return Math.max(1, active);
+}
+
+// Last one left gets it: if the bot passes now and only one other player is
+// still in the round (and nobody has bid), that player takes the item
+// automatically, at its price in Classic or for $1 in an auction. Returns
+// them and the price, or null when passing hands nothing over.
+export function handOverIfBotPasses(view: BotView): { player: PublicPlayerState; price: number } | null {
+  const { turnQueue, auction, currentItem } = view.game;
+  if (currentItem === null || turnQueue[0] !== view.botId || turnQueue.length !== 2) {
+    return null;
+  }
+  if (auction !== null && auction.highBidderId !== null) {
+    return null; // a bid is on: passing lets the bidding decide, as always
+  }
+  const receiver = view.game.players.find((player) => player.id === turnQueue[1]);
+  const price = auction === null ? currentItem.price : minimumBid(auction);
+  if (!receiver || !canSpend(receiver, price)) {
+    return null; // they couldn't take it, so it would just be discarded
+  }
+  return { player: receiver, price };
 }

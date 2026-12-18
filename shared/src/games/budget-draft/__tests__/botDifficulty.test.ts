@@ -3,6 +3,7 @@ import { decideBotMoveAt } from "../bot";
 import { makeBotView } from "../bots/view";
 import { buildPlanTable, planValue } from "../bots/planning";
 import { playBotGame, seatZeroWinRate, winRate } from "./simulate";
+import type { Item } from "../../../types/item";
 import { makeItem, makeItems, startGame } from "./helpers";
 
 // 200 seeded games on the real seed categories, seats swapping every game.
@@ -77,6 +78,16 @@ describe("hard", () => {
     expect(planValue(table, 4, 100)).toBe(81 + 66 + 58 + 10);
   });
 
+  it("falls back to bench players when its money can't cover the candidates", () => {
+    const pool = [
+      { rating: 80, price: 5, tag: "T" },
+      { rating: 75, price: 5, tag: "T" },
+    ];
+    const table = buildPlanTable(pool, 3, 6);
+    // $6 buys one of them; the other two slots end up as bench players.
+    expect(planValue(table, 3, 6)).toBe(75 + 10 + 10);
+  });
+
   it("bids up to what the item is worth, then stops", () => {
     const state = startGame({
       items: [makeItem("x", 5, 80), ...makeItems(30, 3, 55)],
@@ -87,6 +98,48 @@ describe("hard", () => {
     // Someone has bid $15 already: far more than an 80 is worth with 3 slots to fill.
     const outbid = { ...state, auction: { highBid: 15, highBidderId: "p2" } };
     expect(decideBotMoveAt(outbid, "p1", "hard")).toEqual({ type: "pass" });
+  });
+
+  // Last one left gets it. Same item, same teams: the only difference is
+  // whether passing hands the item to the other player.
+  describe("knows a pass hands the item over", () => {
+    const gk = (id: string, price: number, rating: number) => ({ ...makeItem(id, price, rating), tag: "GK" });
+    const out = (id: string, price: number, rating: number) => ({ ...makeItem(id, price, rating), tag: "OUT" });
+
+    function decideBoth(first: Item, botTeam: Item[], theirTeam: Item[]) {
+      const pile = makeItems(30, 3, 66).map((item) => ({ ...item, tag: "OUT" }));
+      const state = startGame({
+        items: [first, ...pile],
+        settings: { balancedTeam: true, slotCount: 3 },
+        roles: ["GK", "OUT"],
+        botIds: ["p1"],
+      });
+      for (const [index, team] of [botTeam, theirTeam].entries()) {
+        const player = state.players[index];
+        for (const [slot, item] of team.entries()) {
+          if (player) {
+            player.team[slot] = { ...item, paidPrice: item.price };
+            player.budget -= item.price;
+          }
+        }
+      }
+      // Alone: the other player isn't in this round. Hand-over: a pass gives it to them.
+      const alone = { ...state, turnQueue: ["p1"] };
+      const handOver = { ...state, turnQueue: ["p1", "p2"] };
+      return { alone: decideBotMoveAt(alone, "p1", "hard"), handOver: decideBotMoveAt(handOver, "p1", "hard") };
+    }
+
+    it("takes an item rather than hand the other player the role they're missing", () => {
+      // The bot has its keeper already; the other player still needs one.
+      const decisions = decideBoth(gk("x", 4, 62), [gk("a", 3, 66), out("b", 3, 66)], [out("c", 3, 66)]);
+      expect(decisions).toEqual({ alone: { type: "pass" }, handOver: { type: "buy" } });
+    });
+
+    it("leaves the other player stuck with an item that costs them their bonus", () => {
+      // Their last slot must be a keeper; a cheap outfielder would fill it.
+      const decisions = decideBoth(out("x", 1, 62), [gk("a", 3, 66)], [out("c", 3, 66), out("d", 3, 66)]);
+      expect(decisions).toEqual({ alone: { type: "buy" }, handOver: { type: "pass" } });
+    });
   });
 
   it("values a role it still needs for the balanced bonus", () => {
