@@ -96,7 +96,7 @@ export function createGame(input: CreateGameInput): GameState {
   // Each game draws its own pool from the category; only those items come up.
   const random = input.random ?? Math.random;
   const { size } = effectivePoolSize(settings.poolSize, players.length, settings.slotCount, items.length);
-  const matchPool = markMysteryItems(drawMatchPool(items, size, random), settings.mysteryItems, random);
+  const matchPool = markMysteryItems(drawMatchPool(items, size, random, requiredRoles), settings.mysteryItems, random);
 
   const state: GameState = {
     mode,

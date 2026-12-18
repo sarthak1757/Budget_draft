@@ -4,7 +4,7 @@ import type { GameState } from "../../../types/game";
 import { decideBotAction } from "../bot";
 import { DEFAULT_SETTINGS } from "../constants";
 import { applyAction, createGame, getCurrentPlayerId } from "../engine";
-import { drawMatchPool, effectivePoolSize } from "../pool";
+import { buildBalancedBlocks, drawMatchPool, effectivePoolSize } from "../pool";
 import { toPublicState } from "../publicState";
 import { createSeededRandom } from "../seededRandom";
 import { makeItem, makePlayers, makeSettings, NOW } from "./helpers";
@@ -114,5 +114,105 @@ describe("a game's match pool", () => {
     expect("matchPool" in state).toBe(false);
     expect(state.poolSize).toBe(20);
     expect(state.categorySize).toBe(59);
+  });
+});
+
+// Cricket, 55 items: Batter 19, Bowler 17, All-rounder 10, Wicketkeeper 9.
+const cricket = SIM_CATEGORIES.find((category) => category.slug === "cricket");
+if (!cricket) throw new Error("no cricket");
+
+function countRoles(items: readonly { tag: string }[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const item of items) {
+    counts[item.tag] = (counts[item.tag] ?? 0) + 1;
+  }
+  return counts;
+}
+
+describe("Balanced team: the pool in blocks of 10", () => {
+  it.each([10, 20, 30])("pool %i: every block has 2 of each role plus 2 random, no item twice", (size) => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const blocks = buildBalancedBlocks(cricket.items, size, createSeededRandom(seed), cricket.roles);
+      expect(blocks).toHaveLength(size / 10);
+      for (const block of blocks) {
+        expect(block).toHaveLength(10);
+        const counts = countRoles(block);
+        for (const role of cricket.roles) {
+          expect(counts[role] ?? 0).toBeGreaterThanOrEqual(2);
+        }
+        // 4 roles x 2 = 8; the 2 random ones can be any role.
+        expect(Object.values(counts).reduce((sum, count) => sum + count, 0)).toBe(10);
+      }
+      const all = blocks.flat();
+      expect(new Set(ids(all)).size).toBe(size);
+    }
+  });
+
+  it("shuffles the blocks together, so the reveal order doesn't give the blocks away", () => {
+    const random = createSeededRandom(3);
+    const pool = drawMatchPool(cricket.items, 20, random, cricket.roles);
+    const blocks = buildBalancedBlocks(cricket.items, 20, createSeededRandom(3), cricket.roles);
+    expect(new Set(ids(pool))).toEqual(new Set(ids(blocks.flat())));
+    expect(ids(pool)).not.toEqual(ids(blocks.flat()));
+  });
+
+  it("draws the same pool from the same seed", () => {
+    const one = ids(drawMatchPool(cricket.items, 30, createSeededRandom(11), cricket.roles));
+    expect(ids(drawMatchPool(cricket.items, 30, createSeededRandom(11), cricket.roles))).toEqual(one);
+    expect(ids(drawMatchPool(cricket.items, 30, createSeededRandom(12), cricket.roles))).not.toEqual(one);
+  });
+
+  it("fills with random items when a role runs out", () => {
+    // Only 3 keepers: block 1 takes 2, block 2 the last one and a random item.
+    const items = [
+      ...Array.from({ length: 3 }, (_, i) => ({ ...makeItem(`k${i}`, 2, 60), tag: "Keeper" })),
+      ...Array.from({ length: 30 }, (_, i) => ({ ...makeItem(`b${i}`, 2, 60), tag: "Batter" })),
+      ...Array.from({ length: 30 }, (_, i) => ({ ...makeItem(`w${i}`, 2, 60), tag: "Bowler" })),
+    ];
+    for (let seed = 1; seed <= 10; seed++) {
+      const blocks = buildBalancedBlocks(items, 30, createSeededRandom(seed), ["Keeper", "Batter", "Bowler"]);
+      expect(blocks.map((block) => block.length)).toEqual([10, 10, 10]);
+      expect(countRoles(blocks.flat()).Keeper).toBe(3);
+      expect(new Set(ids(blocks.flat())).size).toBe(30);
+    }
+  });
+
+  it("gives every role its share in a smaller last block when the pool was raised", () => {
+    // 4 players x 7 slots: 28 = two blocks of 10 and one of 8.
+    const blocks = buildBalancedBlocks(cricket.items, 28, createSeededRandom(5), cricket.roles);
+    expect(blocks.map((block) => block.length)).toEqual([10, 10, 8]);
+    const last = countRoles(blocks[2] ?? []);
+    for (const role of cricket.roles) {
+      expect(last[role] ?? 0).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("with 5 roles takes 2 of each and nothing random", () => {
+    const roles = ["A", "B", "C", "D", "E"];
+    const items = roles.flatMap((role) => Array.from({ length: 10 }, (_, i) => ({ ...makeItem(`${role}${i}`, 2, 60), tag: role })));
+    const [block] = buildBalancedBlocks(items, 10, createSeededRandom(2), roles);
+    expect(Object.values(countRoles(block ?? []))).toEqual([2, 2, 2, 2, 2]);
+  });
+
+  it("is used for a new game with Balanced team on, and not with it off", () => {
+    const game = (balancedTeam: boolean, seed: number) =>
+      createGame({
+        mode: "bot",
+        settings: makeSettings({ categorySlug: "cricket", poolSize: 10, slotCount: 5, balancedTeam }),
+        players: makePlayers(2, ["p1", "p2"]),
+        items: cricket.items,
+        roles: cricket.roles,
+        now: NOW,
+        random: createSeededRandom(seed),
+      });
+    for (let seed = 1; seed <= 30; seed++) {
+      const counts = countRoles(game(true, seed).matchPool);
+      expect(cricket.roles.every((role) => (counts[role] ?? 0) >= 2)).toBe(true);
+    }
+    // Off: a plain random sample, so some games miss a role's share (9 keepers in 55).
+    const short = Array.from({ length: 30 }, (_, i) => countRoles(game(false, i + 1).matchPool)).filter(
+      (counts) => (counts.Wicketkeeper ?? 0) < 2,
+    );
+    expect(short.length).toBeGreaterThan(0);
   });
 });
