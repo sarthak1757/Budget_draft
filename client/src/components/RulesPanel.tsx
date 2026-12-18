@@ -10,8 +10,8 @@ interface RulesPanelProps {
 }
 
 const DRAFT_STYLES: { value: DraftStyle; label: string; description: string }[] = [
-  { value: "classic", label: "Classic", description: "Buy or pass at the listed price." },
-  { value: "auction", label: "Auction", description: "Bid against each other. Highest bid wins." },
+  { value: "classic", label: "Classic", description: "Buy or pass at the listed price. Last one left gets it." },
+  { value: "auction", label: "Auction", description: "Bid against each other. Highest bid wins; last one left gets it for $1." },
 ];
 
 // Why Balanced team can't be switched on, or null if it can.

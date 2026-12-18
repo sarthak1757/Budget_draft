@@ -13,7 +13,11 @@ function nameOf(players: PublicPlayerState[], playerId: string): string {
 export function describeEvent(event: PublicGameEvent, players: PublicPlayerState[]): string {
   if (event.type === "bought") {
     // event.price, not item.price: auctions and discounts change what was paid.
-    return `${nameOf(players, event.playerId)} bought ${event.item.name} for $${event.price}`;
+    const who = nameOf(players, event.playerId);
+    if (event.lastOneLeft === true) {
+      return `Everyone else passed, so ${who} gets ${event.item.name} for $${event.price}`;
+    }
+    return `${who} bought ${event.item.name} for $${event.price}`;
   }
   if (event.type === "bid") {
     return `${nameOf(players, event.playerId)} bid $${event.amount}`;
@@ -30,6 +34,10 @@ export function describeEvent(event: PublicGameEvent, players: PublicPlayerState
   }
   if (event.type === "peeked") {
     return `${nameOf(players, event.playerId)} peeked at the next item`;
+  }
+  if (event.playerId !== undefined) {
+    // The last one left, who had no room or money for it.
+    return `${nameOf(players, event.playerId)} can't take ${event.item.name}, so it's gone`;
   }
   return `Nobody bought ${event.item.name}, so it's gone`;
 }

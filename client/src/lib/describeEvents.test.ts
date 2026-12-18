@@ -16,6 +16,11 @@ describe("describeEvent", () => {
     expect(describeEvent({ type: "passed", playerId: "a", item, auto: true }, players)).toBe("Asha ran out of time and passed");
     expect(describeEvent({ type: "discarded", item }, players)).toBe("Nobody bought Hot Dog, so it's gone");
     expect(describeEvent({ type: "vetoed", playerId: "a", item }, players)).toBe("Asha vetoed Hot Dog");
+    // Last one left gets it, or loses it when they can't take it.
+    expect(describeEvent({ type: "bought", playerId: "a", item, price: 1, lastOneLeft: true }, players)).toBe(
+      "Everyone else passed, so Asha gets Hot Dog for $1",
+    );
+    expect(describeEvent({ type: "discarded", item, playerId: "a" }, players)).toBe("Asha can't take Hot Dog, so it's gone");
     // Says that someone peeked, never what they saw.
     expect(describeEvent({ type: "peeked", playerId: "a" }, players)).toBe("Asha peeked at the next item");
   });

@@ -19,6 +19,8 @@ describe("how to play", () => {
   it("has 4 short cards that use the real rule numbers", () => {
     expect(HOW_TO_PLAY_CARDS).toHaveLength(4);
     expect(HOW_TO_PLAY_CARDS[0]?.title).toBe("$20 for 5 slots");
+    expect(HOW_TO_PLAY_CARDS[0]?.text).toContain("draws 20 random items");
+    expect(HOW_TO_PLAY_CARDS[1]?.text).toContain("Last one left gets it");
     expect(HOW_TO_PLAY_CARDS[3]?.text).toContain("rated 10");
     for (const card of HOW_TO_PLAY_CARDS) {
       expect(card.text.length).toBeLessThan(160);

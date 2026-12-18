@@ -25,6 +25,7 @@ import {
   BENCH_RATING,
   CUSTOM_WORDS_MAX,
   CUSTOM_WORDS_MIN,
+  DEFAULT_POOL_SIZE,
   DEFAULT_SETTINGS,
   GUESS_OPTION_COUNT,
   LEFTOVER_POINTS_PER_DOLLAR,
@@ -58,12 +59,12 @@ export const HOW_TO_PLAY_CARDS: HelpCard[] = [
   {
     Icon: Wallet,
     title: `$${budget} for ${slots} slots`,
-    text: `Items are shown one at a time, each with a price ($${MIN_PRICE}–$${MAX_PRICE}) and a rating. Build the best team you can afford.`,
+    text: `Each game draws ${DEFAULT_POOL_SIZE} random items from the category, shown one at a time with a price ($${MIN_PRICE}–$${MAX_PRICE}) and a rating. Build the best team you can afford.`,
   },
   {
     Icon: ShoppingBag,
     title: "Buy or pass",
-    text: "On your turn, BUY the item or PASS it to the next player. The first one to buy gets it. Nobody wants it? It's gone.",
+    text: "On your turn, BUY the item or PASS it on. The first to buy gets it. Last one left gets it: when everyone else passes, it's theirs ($1 in an auction).",
   },
   {
     Icon: Scale,
