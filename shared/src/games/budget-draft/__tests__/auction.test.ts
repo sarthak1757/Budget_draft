@@ -101,11 +101,11 @@ describe("auction: winning and discarding", () => {
     expect(state.turnQueue).toEqual(["p2", "p3"]);
   });
 
-  it("discards the item when everyone passes without bidding", () => {
-    let state = auctionGame(2);
+  it("gives the item to the last one left for $1 when everyone else passes without bidding", () => {
+    let state = auctionGame(3);
     state = pass(state, "p1");
     state = pass(state, "p2");
-    expect(state.lastEvents).toContainEqual(expect.objectContaining({ type: "discarded" }));
+    expect(state.lastEvents.at(-1)).toMatchObject({ type: "bought", playerId: "p3", price: 1, lastOneLeft: true });
     expect(state.currentItem?.id).toBe("i2");
   });
 

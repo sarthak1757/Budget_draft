@@ -144,3 +144,83 @@ describe("last one left gets it (Classic)", () => {
     expect(player(state, "p2").budget).toBe(8);
   });
 });
+
+function auctionRound(options: { players: number; setup?: (state: GameState) => void }) {
+  const state = startGame({
+    playerCount: options.players,
+    items: [makeItem("star", 6, 90), ...makeItems(20)],
+    settings: { draftStyle: "auction" },
+  });
+  options.setup?.(state);
+  // In an auction the least anyone can pay is the $1 opening bid.
+  const { queue, cantAfford } = buildTurnQueue(state.players, state.firstPlayerIndex, () => 1);
+  state.turnQueue = queue;
+  state.cantAffordIds = cantAfford;
+  return state;
+}
+
+function bid(state: GameState, playerId: string, amount: number): GameState {
+  return act(state, { type: "bid", playerId, amount });
+}
+
+describe("last one left gets it (Auction)", () => {
+  it("2 players: I pass before any bid, so the other gets it for the opening $1", () => {
+    const state = pass(auctionRound({ players: 2 }), "p1");
+    expect(state.lastEvents.at(-1)).toEqual({ type: "bought", playerId: "p2", item: makeItem("star", 6, 90), price: 1, lastOneLeft: true });
+    expect(player(state, "p2").budget).toBe(19);
+    expect(state.currentItem?.id).toBe("i1");
+  });
+
+  it("bidding works as before: I bid $1, they go $2, $3, $4, I bid $5, they pass, I win at $5", () => {
+    let state = auctionRound({ players: 2 });
+    state = bid(state, "p1", 1);
+    state = bid(state, "p2", 2);
+    state = bid(state, "p1", 3);
+    state = bid(state, "p2", 4);
+    state = bid(state, "p1", 5);
+    state = pass(state, "p2");
+    expect(state.lastEvents.at(-1)).toEqual({ type: "bought", playerId: "p1", item: makeItem("star", 6, 90), price: 5 });
+    expect(player(state, "p1").budget).toBe(15);
+  });
+
+  it("3 players: after two passes the third gets it for $1", () => {
+    let state = pass(auctionRound({ players: 3 }), "p1");
+    expect(getCurrentPlayerId(state)).toBe("p2");
+    state = pass(state, "p2");
+    expect(state.lastEvents.at(-1)).toMatchObject({ type: "bought", playerId: "p3", price: 1, lastOneLeft: true });
+  });
+
+  it("3 players: once someone has bid, passes leave it to the high bidder at their bid", () => {
+    let state = bid(auctionRound({ players: 3 }), "p1", 2);
+    state = pass(pass(state, "p2"), "p3");
+    expect(state.lastEvents.at(-1)).toEqual({ type: "bought", playerId: "p1", item: makeItem("star", 6, 90), price: 2 });
+  });
+
+  it("4 players: three passes and the fourth gets it for $1", () => {
+    let state = auctionRound({ players: 4 });
+    for (const id of ["p1", "p2", "p3"]) {
+      state = pass(state, id);
+    }
+    expect(state.lastEvents.at(-1)).toMatchObject({ type: "bought", playerId: "p4", price: 1, lastOneLeft: true });
+  });
+
+  it("leaves out players with no empty slot or no money to bid: 4 players, two out, one pass is enough", () => {
+    let state = auctionRound({
+      players: 4,
+      setup: (s) => {
+        player(s, "p2").team = fill(3);
+        player(s, "p3").budget = 0;
+      },
+    });
+    expect(state.turnQueue).toEqual(["p1", "p4"]);
+    state = pass(state, "p1");
+    expect(state.lastEvents.at(-1)).toMatchObject({ type: "bought", playerId: "p4", price: 1, lastOneLeft: true });
+  });
+
+  it("2 players, the other has no empty slot: I choose as always, and a pass discards it", () => {
+    let state = auctionRound({ players: 2, setup: (s) => (player(s, "p2").team = fill(3)) });
+    expect(state.turnQueue).toEqual(["p1"]);
+    state = pass(state, "p1");
+    expect(state.lastEvents.map((event) => event.type)).toEqual(["passed", "discarded"]);
+  });
+});

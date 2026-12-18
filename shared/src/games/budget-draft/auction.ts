@@ -2,7 +2,7 @@ import type { Item, PublicItem } from "../../types/item";
 import type { AuctionState, GameState, PlayerState } from "../../types/game";
 import type { EngineResult, PlayerAction } from "./engine";
 import { canSpend, findFirstEmptySlot, getSpendBlockReason } from "./rules";
-import { endRound, makeTurnDeadline } from "./rounds";
+import { endRound, giveToLastOneLeft, makeTurnDeadline } from "./rounds";
 
 // Auction draft style.
 //
@@ -11,7 +11,9 @@ import { endRound, makeTurnDeadline } from "./rounds";
 //   chance to answer before it's their turn again.
 // - A PASS removes the player from the queue for this item.
 // - When the only player left in the queue is the high bidder, they win.
-// - If everyone passes before anyone bids, the item is discarded.
+// - Last one left gets it: if everyone but one passes before anyone bids,
+//   that player gets the item for the opening $1, without being asked.
+// - If the only player who could bid passes, the item is discarded.
 
 // The smallest bid allowed right now: $1 to open, then $1 more than the high bid.
 export function minimumBid(auction: AuctionState): number {
@@ -70,13 +72,19 @@ export function applyAuctionAction(next: GameState, player: PlayerState, item: I
 function settleAuction(next: GameState, item: Item, auction: AuctionState, now: number): void {
   while (true) {
     if (next.turnQueue.length === 0) {
-      // Everyone passed and nobody ever bid.
+      // The only player who could bid passed.
       next.lastEvents.push({ type: "discarded", item });
       endRound(next, now);
       return;
     }
 
     const frontId = next.turnQueue[0] as string;
+    if (next.turnQueue.length === 1 && auction.highBidderId === null) {
+      // Everyone else passed before any bid: the last one left gets it for the opening $1.
+      giveToLastOneLeft(next, item, frontId, minimumBid(auction));
+      endRound(next, now);
+      return;
+    }
     if (next.turnQueue.length === 1 && frontId === auction.highBidderId) {
       awardItem(next, item, frontId, auction.highBid);
       endRound(next, now);
