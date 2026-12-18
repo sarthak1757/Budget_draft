@@ -80,7 +80,7 @@ interface Plan {
 // A player's best plan for their empty slots from what's likely still to come.
 function makePlan(view: BotView, player: PublicPlayerState): Plan {
   const emptySlots = countEmptySlots(player);
-  const candidates = itemsTheBotMightGet(view.unseen, countActiveDrafters(view));
+  const candidates = itemsTheBotMightGet(view.unseen, countActiveDrafters(view), view.game.itemsRemaining);
   const table = buildPlanTable(candidates, emptySlots, player.budget);
   return { player, emptySlots, table, skipValue: planValue(table, emptySlots, player.budget) };
 }

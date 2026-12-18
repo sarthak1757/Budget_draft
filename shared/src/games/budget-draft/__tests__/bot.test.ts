@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { decideBotAction, guessRatingFromPrice } from "../bot";
-import { handOverIfBotPasses, makeBotView } from "../bots/view";
-import { makeItem, makeItems, startGame } from "./helpers";
+import { itemsTheBotMightGet } from "../bots/planning";
+import { handOverIfBotPasses, itemsAreRunningOut, makeBotView } from "../bots/view";
+import { createGame } from "../engine";
+import { createSeededRandom } from "../seededRandom";
+import { makeItem, makeItems, makePlayers, makeSettings, NOW, startGame } from "./helpers";
 
 function gameWithFirstItem(price: number, rating: number, extraItems = 30, draftStyle: "classic" | "auction" = "classic") {
   const items = [makeItem("first", price, rating), ...makeItems(extraItems)];
@@ -84,5 +87,48 @@ describe("handOverIfBotPasses", () => {
     const other = broke.players[1];
     if (other) other.budget = 3;
     expect(handOverIfBotPasses(makeBotView(broke, "p1"))).toBeNull();
+  });
+});
+
+describe("the bot's view of the pool", () => {
+  // 40 items in the category, a pool of 10: the bot can't tell which 10.
+  const category = makeItems(40, 1, 50).map((item, index) => ({ ...item, rating: 50 + index, price: 1 + (index % 10) }));
+  function game(seed: number) {
+    return createGame({
+      mode: "bot",
+      settings: makeSettings({ poolSize: 10, slotCount: 3 }),
+      players: makePlayers(2, ["p1", "p2"]),
+      items: category,
+      now: NOW,
+      random: createSeededRandom(seed),
+    });
+  }
+  const key = (item: { rating: number; price: number; tag: string }) => `${item.rating}/${item.price}/${item.tag}`;
+
+  it("sees every unrevealed item of the category, not just the pool, so it can't tell which were drawn", () => {
+    for (const seed of [1, 2, 3]) {
+      const state = game(seed);
+      const view = makeBotView(state, "p1");
+      expect(view.unseen).toHaveLength(39); // everything but the item on the table
+      const current = state.currentItem;
+      const all = [...view.unseen.map(key), current ? key(current) : ""].sort();
+      expect(all).toEqual(category.map(key).sort());
+      expect(view.game.itemsRemaining).toBe(9); // what it does know: how many more will come up
+    }
+  });
+
+  it("knows items are running out from how many are left in the pool, not in the category", () => {
+    const state = game(1);
+    expect(itemsAreRunningOut(makeBotView(state, "p1"))).toBe(false); // 10 items, 6 empty slots
+    state.itemPool = state.itemPool.slice(0, 4); // 5 items left with the one on the table
+    expect(itemsAreRunningOut(makeBotView(state, "p1"))).toBe(true);
+  });
+
+  it("plans on its share of the items still to come, spread over everything unseen", () => {
+    const unseen = Array.from({ length: 40 }, (_, i) => ({ rating: 50 + i, price: 1, tag: "" }));
+    const mine = itemsTheBotMightGet(unseen, 2, 10);
+    expect(mine).toHaveLength(5); // 10 to come, 2 players drafting
+    expect(mine.map((item) => item.rating)).toEqual([89, 81, 73, 65, 57]);
+    expect(itemsTheBotMightGet(unseen, 2)).toHaveLength(20); // a full category: every other item
   });
 });

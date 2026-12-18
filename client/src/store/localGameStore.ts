@@ -182,7 +182,12 @@ export const useLocalGameStore = create<LocalGameStore>()(
       migrate: (persisted) => {
         const saved = persisted as { game?: GameState | null };
         if (saved.game) {
-          saved.game = { ...saved.game, matchPool: saved.game.matchPool ?? [], categorySize: saved.game.categorySize ?? 0 };
+          saved.game = {
+            ...saved.game,
+            matchPool: saved.game.matchPool ?? [],
+            notDrawn: saved.game.notDrawn ?? [],
+            categorySize: saved.game.categorySize ?? 0,
+          };
         }
         return saved as never;
       },

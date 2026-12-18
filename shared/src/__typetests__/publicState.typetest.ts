@@ -21,5 +21,8 @@ emit("game:state", { ...fullState, itemsRemaining: 0 });
 // @ts-expect-error: nor with the match pool, which stays secret until the results
 export const leakedPool: PublicGameState = { ...toPublicState(fullState), matchPool: fullState.matchPool };
 
+// @ts-expect-error: nor with the items the game didn't draw
+export const leakedNotDrawn: PublicGameState = { ...toPublicState(fullState), notDrawn: fullState.notDrawn };
+
 // The correct way compiles fine.
 emit("game:state", toPublicState(fullState));

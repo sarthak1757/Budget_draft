@@ -72,16 +72,18 @@ export function planValue(table: PlanTable, slots: number, budget: number): numb
 }
 
 // Other players want the good items too, so the bot can't plan on getting
-// all of them. It assumes it gets one in every `share` of the best items
-// (share = number of players still drafting), like taking turns in a draft.
-export function itemsTheBotMightGet(unseen: UnseenItem[], share: number): UnseenItem[] {
+// all of them. Of the `itemsLeft` items still to come it expects about one in
+// every `share` (share = number of players still drafting), like taking turns
+// in a draft. It doesn't know which unseen items are in the pool, so it
+// spreads those picks evenly over everything unseen, best value first.
+export function itemsTheBotMightGet(unseen: UnseenItem[], share: number, itemsLeft = unseen.length): UnseenItem[] {
   const byValue = [...unseen];
   byValue.sort((a, b) => b.rating - b.price - (a.rating - a.price));
+  const count = Math.ceil(Math.min(itemsLeft, byValue.length) / share);
   const mine: UnseenItem[] = [];
-  for (let i = 0; i < byValue.length; i++) {
-    if (i % share === 0) {
-      mine.push(byValue[i] as UnseenItem);
-    }
+  const step = byValue.length / Math.max(1, count);
+  for (let pick = 0; pick < count; pick++) {
+    mine.push(byValue[Math.floor(pick * step)] as UnseenItem);
   }
   return mine;
 }

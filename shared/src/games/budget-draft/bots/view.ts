@@ -7,8 +7,10 @@ import { canSpend, countEmptySlots } from "../rules";
 
 // What a bot is allowed to know. Bots must play fair, so they never see the
 // full GameState: they get the same public state a human gets, plus the
-// items not revealed yet as a SORTED list. A careful human could work that
-// list out from the category page; what stays secret is the ORDER of the pile.
+// category's items not revealed yet as a SORTED list. A careful human could
+// work that list out from the category page. What stays secret is which of
+// them this game drew (only `game.itemsRemaining` of them will come up) and
+// the order they come in.
 export interface UnseenItem {
   rating: number;
   price: number;
@@ -23,7 +25,7 @@ export interface BotView {
 
 export function makeBotView(state: GameState, botId: string): BotView {
   const unseen: UnseenItem[] = [];
-  for (const item of state.itemPool) {
+  for (const item of [...state.itemPool, ...state.notDrawn]) {
     unseen.push({ rating: item.rating, price: item.price, tag: item.tag });
   }
   unseen.sort((a, b) => a.rating - b.rating || a.price - b.price);
@@ -75,7 +77,7 @@ export function itemsAreRunningOut(view: BotView): boolean {
   for (const player of view.game.players) {
     emptySlotsAcrossAllPlayers += countEmptySlots(player);
   }
-  const itemsLeftIncludingThisOne = view.unseen.length + 1;
+  const itemsLeftIncludingThisOne = view.game.itemsRemaining + 1;
   return itemsLeftIncludingThisOne <= emptySlotsAcrossAllPlayers;
 }
 

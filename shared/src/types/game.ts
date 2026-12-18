@@ -75,6 +75,9 @@ export interface GameState {
   // Every item drawn for this game, in the order they come up. SECRET until
   // the game ends; the results show it, with who got what.
   matchPool: Item[];
+  // The category's items this game didn't draw. SECRET: bots plan on them as
+  // unseen too, because nobody can tell which unseen items are in the pool.
+  notDrawn: Item[];
   categorySize: number; // how many items the category has ("Pool: 20 of 48 items")
   currentItem: Item | null;
   roundNumber: number; // goes up by 1 every time an item is revealed
@@ -98,9 +101,10 @@ export type PublicGameEvent = GameEvent<PublicItem>;
 // happily accept a full GameState here (extra properties are allowed when
 // assigning objects), and the hidden pool could leak to clients.
 // Items are PublicItems, so mystery ratings can be hidden.
-export type PublicGameState = Omit<GameState, "itemPool" | "matchPool" | "players" | "currentItem" | "lastEvents"> & {
+export type PublicGameState = Omit<GameState, "itemPool" | "matchPool" | "notDrawn" | "players" | "currentItem" | "lastEvents"> & {
   itemPool?: never;
   matchPool?: never;
+  notDrawn?: never;
   itemsRemaining: number;
   poolSize: number; // how many items this game drew (0 for games from before the match pool)
   players: PublicPlayerState[];

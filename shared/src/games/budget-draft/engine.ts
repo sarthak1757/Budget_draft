@@ -97,6 +97,7 @@ export function createGame(input: CreateGameInput): GameState {
   const random = input.random ?? Math.random;
   const { size } = effectivePoolSize(settings.poolSize, players.length, settings.slotCount, items.length);
   const matchPool = markMysteryItems(drawMatchPool(items, size, random, requiredRoles), settings.mysteryItems, random);
+  const drawnIds = new Set(matchPool.map((item) => item.id));
 
   const state: GameState = {
     mode,
@@ -105,6 +106,7 @@ export function createGame(input: CreateGameInput): GameState {
     players: playerStates,
     itemPool: [...matchPool],
     matchPool,
+    notDrawn: items.filter((item) => !drawnIds.has(item.id)),
     categorySize: items.length,
     currentItem: null,
     roundNumber: 0,

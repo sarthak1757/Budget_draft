@@ -102,6 +102,7 @@ export function reviveRoom(data: string, now: number, graceMs: number = RESTORE_
   if (room.game !== null) {
     // A game saved before the match pool existed: it carries on with no pool to show.
     room.game.matchPool ??= [];
+    room.game.notDrawn ??= [];
     room.game.categorySize ??= 0;
     room.game = restartClocks(disconnectAll(room.game, botIds), now + graceMs);
   }
