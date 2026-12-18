@@ -79,16 +79,16 @@ Mongoose and Socket.io.
 | Mode | How it works | Needs the server? |
 | --- | --- | --- |
 | 📱 Pass & Play | 2–4 players on one device. A "pass the device" screen between turns. | No (uses bundled data) |
-| 🌐 Online Room | Create a room, share the 6-letter code or link. Everyone taps **Ready**, and the host can start once they all have (changing a setting or a new player joining resets it). The host can tap a player to **make them host** or **remove** them (a removed player can't rejoin that room). Anyone who joins after the game started **watches** the same public board (no hidden ratings) and gets a seat on Rematch, up to 4 players. Everyone picks one of 12 **avatars** (also in local setup), shown on the board and the results. A small **lobby chat** (120 characters, one message per second, kept in memory only, closed once the game starts). The host picks the timers in the lobby (10–60s per turn, 5–20s per bid, 15–60s to vote; defaults 15s, 7s and 30s), and they stay for rematches. The host can **Rematch** from the results (same players, new shuffle), or pick **Best of 3** in the lobby: a scoreboard shows between games, Rematch plays the next game, and the series winner gets their own screen (each game's top score wins it, a tie gives every tied player a win, first to 2 or the most wins after 3). The host can make the room **private** with a 4-digit PIN: newcomers and spectators need it, players already seated don't (the server keeps only a salted hash, and 5 wrong PINs from one network locks that network out of the room for 5 minutes). The host can also create the room with **their own list** of 20–150 items (`name, price, rating, tag` per line, pasted from anywhere, kept for that room only). | Yes |
+| 🌐 Online Room | Create a room, share the 6-letter code or link. Everyone taps **Ready**, and the host can start once they all have (changing a setting or a new player joining resets it). The host can tap a player to **make them host** or **remove** them (a removed player can't rejoin that room). Anyone who joins after the game started **watches** the same public board (no hidden ratings) and gets a seat on Rematch, up to 4 players. Everyone picks one of 12 **avatars** (also in local setup), shown on the board and the results. A small **lobby chat** (120 characters, one message per second, kept in memory only, closed once the game starts). The host picks the timers in the lobby (10–60s per turn, 5–20s per bid, 15–60s to vote; defaults 15s, 7s and 30s), and they stay for rematches. The host can **Rematch** from the results (same players, a new pool), or pick **Best of 3** in the lobby: a scoreboard shows between games, Rematch plays the next game, and the series winner gets their own screen (each game's top score wins it, a tie gives every tied player a win, first to 2 or the most wins after 3). The host can make the room **private** with a 4-digit PIN: newcomers and spectators need it, players already seated don't (the server keeps only a salted hash, and 5 wrong PINs from one network locks that network out of the room for 5 minutes). The host can also create the room with **their own list** of 20–150 items (`name, price, rating, tag` per line, pasted from anywhere, kept for that room only). | Yes |
 | 🤖 Solo vs Bots | You against 1–3 bots (easy, medium or hard). | No |
-| 📅 Daily Challenge | Same category and item order for everyone today (UTC), against one hard bot. One try per day. Share your score as "Budget Draft #12 — 412 pts 🟩🟩🟨🟩⬜". | To post a score |
+| 📅 Daily Challenge | Same category, pool and item order for everyone today (UTC), against one hard bot. One try per day. Share your score as "Budget Draft #12 — 412 pts 🟩🟩🟨🟩⬜". | To post a score |
 
 Every mode can be played in either **draft style**, with any mix of the **extras**:
 
 | Draft style | |
 | --- | --- |
-| Classic | BUY or PASS at the listed price. The first BUY wins the item. |
-| Auction | Bid against each other, starting at $1. The highest bid wins. Online: 7s per bid by default (the host can pick 5–20s). |
+| Classic | BUY or PASS at the listed price. The first BUY wins the item. Last one left gets it: once everyone else passes, it's theirs. |
+| Auction | Bid against each other, starting at $1. The highest bid wins. Last one left gets it for $1 if nobody bid. Online: 7s per bid by default (the host can pick 5–20s). |
 
 | Extra (all off by default) | |
 | --- | --- |
@@ -96,7 +96,8 @@ Every mode can be played in either **draft style**, with any mix of the **extras
 | Mystery items | About 1 in 6 items hide their rating until the draft ends. |
 | Power-ups | Veto, Discount (Classic only) and Peek, once each per game. |
 
-The **Chaos** preset switches every extra on.
+The **Chaos** preset switches every extra on. The host also picks the **pool size**: each
+game draws 10, 20 or 30 items (20 by default) from the category, and only those come up.
 
 Also everywhere:
 
@@ -352,9 +353,10 @@ with zod and the engine, then sends everyone the new state. Clients can't skip t
 budget rule or act out of turn: the acting player's id comes from their socket, never
 from the message.
 
-**The item pool stays secret.** The full state includes `itemPool` (the shuffled items
-still to come). Clients only ever get `PublicGameState`, which has
-`itemPool?: never` and just an `itemsRemaining` count. Because every server→client
+**The item pool stays secret.** The full state includes `matchPool` (the items this game
+drew), `itemPool` (the ones still to come) and `notDrawn` (the rest of the category). Clients
+only ever get `PublicGameState`, which has all three as `never`, an `itemsRemaining` count and
+the pool's size; the whole pool, with who got what, is added only once the game is finished. Because every server→client
 socket event is typed with `PublicGameState`, sending the full state is a compile error.
 A type test (`shared/src/__typetests__`) checks that this protection holds.
 
@@ -389,7 +391,7 @@ A type test (`shared/src/__typetests__`) checks that this protection holds.
 | `room:series` (host only: single game or Best of 3) | |
 | `room:pin` (host only: a 4-digit PIN, or `null` to open the room again) | |
 | `game:start` (host only) | `game:end` (final state + results) |
-| `game:rematch` (host only, after the game ends: same players, new shuffle) | |
+| `game:rematch` (host only, after the game ends: same players, a new pool) | |
 | `turn:action` (buy/pass/bid/veto/discount + round number) | |
 | `turn:peek` (Peek: the next item comes back in the ack, to you only) | |
 | `vote:cast` | `reaction` (who sent which emoji) |
@@ -561,6 +563,25 @@ the old words.
 
 ## How Budget Draft works
 
+### The match pool
+
+Each new game, rematches included, draws its own pool from the category's full list (40–60
+items): the host's pool size (10, 20 or 30, default 20), different items, in random order.
+Only those items come up, and everyone drafts from the same pool.
+
+- The pool must hold everyone's slots, so it's raised to players × slots when that's more
+  (4 players × 7 slots = 28), and the lobby says so. It can't be more than the category has.
+- **Balanced team on**: the pool is built in blocks of 10, each with 2 of every role plus
+  random items from any role to make 10 (cricket: 2 wicket-keepers, 2 batters, 2 bowlers,
+  2 all-rounders and 2 random). 20 is 2 blocks, 30 is 3. With 5 roles it's 2 each and none
+  random. When a role runs out, a random item takes its place, and the blocks are shuffled
+  together so the order gives nothing away. **Off**: a plain random sample.
+- The draw uses the game's random, so a seeded game draws the same pool every time: everyone
+  gets the same Daily Challenge, and the server's replay of a daily score still matches.
+- The lobby shows "Pool: 20 of 48 items". Which items stays secret until the end; the results
+  list the whole pool in the order it came up, with who got each item, what they paid, and
+  what nobody took or never came up (and the role mix, with Balanced team on).
+
 ### The budget rule
 
 Every empty slot will need an item eventually, and the cheapest real item costs $1.
@@ -585,10 +606,14 @@ UI uses the same function to grey out BUY and explain why.
    budget rule are skipped too, and get a "can't afford" note. Budgets only change when
    someone buys, and a buy ends the round, so asking them would be pointless.
 3. Each player chooses **BUY** or **PASS**. The first BUY takes the item and ends the round.
+   **Last one left gets it**: once everyone else in the round has passed, the one player still
+   in gets the item automatically at its price, without choosing. With 2 players, a pass hands
+   the item straight to the other player.
    Online, each player gets 15 seconds by default (the host can pick 10–60s); running out of
    time counts as a pass. There is no "off" online, so one idle player can't freeze the game.
-4. If everyone passes, the item is discarded. If nobody can afford an item at all, it is
-   discarded straight away and the next one comes up.
+4. If the last one left can't take it (they were only in the round thanks to their Discount),
+   or the only player who could take it passes, the item is discarded. If nobody can afford an
+   item at all, it is discarded straight away and the next one comes up.
 5. The draft ends when every team is full. If the items run out first, the empty slots get
    **$0 "Bench Player" items rated 10**.
 
@@ -599,7 +624,9 @@ UI uses the same function to grey out BUY and explain why.
 2. Bidding goes round the table. A bid sends you to the back of the queue so everyone else
    answers first. **PASS** means you're out for this item.
 3. When everyone except the high bidder has passed, the high bidder gets the item **at their
-   bid**. If everyone passes before anyone bids, the item is discarded.
+   bid** (I bid $1, they bid $2, $3, $4, I bid $5, they pass: I win at $5). If everyone except
+   one player passes before anyone bids, that player gets it for the opening **$1**. If the only
+   player who could bid passes, the item is discarded.
 4. Players who can't afford the next bid are skipped automatically. The budget rule is what
    stops a bidding war: nobody can bid more than they can spend.
 5. Quick-bid buttons raise the high bid by +$1, +$2 or +$5 and grey out when the budget
@@ -624,21 +651,24 @@ UI uses the same function to grey out BUY and explain why.
 
 ### Bots
 
-Bots play fair. They never see the full game state, only what a player sees plus the list of
-items not revealed yet, **sorted by rating**. A careful human could work that list out
-from the category; the secret part, the order of the pile, stays hidden. Bots guess a
-mystery item's rating from its price.
+Bots play fair. They never see the full game state, only what a player sees plus the
+category's items not revealed yet, **sorted by rating**. A careful human could work that list
+out from the category; which of them this game drew, and their order, stays hidden (bots know
+how many are left, like everyone). Bots guess a mystery item's rating from its price, and
+follow last one left gets it like everyone else.
 
 | Level | How it plays |
 | --- | --- |
 | Easy | Takes an item when its rating per dollar is at least 11. Never pays for stars. |
 | Medium | Compares the item with the average rating still to come. Below average only as a bargain, above average up to its per-slot budget, and a fair price plus $2 for a star. |
-| Hard | Plans its budget across all its empty slots: is "this item now + the best plan for my other slots" better than "the best plan without it"? The plan is a small knapsack over the items still to come, thinned out for the other players. The same sum gives its highest auction bid. With Balanced team on, it values roles it still needs. |
+| Hard | Plans its budget across all its empty slots: is "this item now + the best plan for my other slots" better than "the best plan without it"? The plan is a small knapsack over the items still to come, thinned out for the other players. The same sum gives its highest auction bid. With Balanced team on, it values roles it still needs. When a pass would hand the item to the last one left, it also weighs what the item is worth to them: it takes an item rather than hand an opponent a role they're missing. |
 
 `shared/src/games/budget-draft/__tests__/botDifficulty.test.ts` plays 200 seeded games per check on the
-real seed categories, swapping seats each game. Hard must beat easy in at least 70% of
-games (it wins about 98% in Classic and Auction), and easy vs easy must stay between 40% and
-60% so neither seat is favoured.
+real seed categories with the standard 20-item pool, swapping seats each game. Hard must
+beat easy in most Classic games (about 55%) and in at least 75% of Auction ones (about 82%),
+and easy vs easy must stay between 40% and 60% so neither seat is favoured. Classic leaves
+less to skill than it used to: two players need 10 of the 20 items, and with last one left
+gets it nearly every item goes to one of them (with a whole category, hard won over 90%).
 
 ### Scoring and voting
 
@@ -744,7 +774,7 @@ test). Set `LOG_LEVEL` (`debug`, `info`, `warn`...) to change how much is writte
   in `shared/` meant pass-and-play, bots and online rooms all run the same code, and most
   of the game is tested without a browser, a socket or a database.
 - **Let the type system guard secrets.** Making every server-to-client event carry
-  `PublicGameState` (where `itemPool` is `never`) turned "don't leak the next items" from
+  `PublicGameState` (where `itemPool` and `matchPool` are `never`) turned "don't leak the next items" from
   a code-review rule into a compile error.
 - **An in-memory server still needs a plan for restarts.** Free hosting restarts on every
   deploy and after sleeping. Throttled snapshots, a TTL index and a grace period for the
