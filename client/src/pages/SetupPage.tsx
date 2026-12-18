@@ -16,6 +16,7 @@ import { Avatar } from "../components/Avatar";
 import { AvatarPicker } from "../components/AvatarPicker";
 import { DifficultyPicker } from "../components/DifficultyPicker";
 import { Sheet } from "../components/Sheet";
+import { PoolSizePicker } from "../components/PoolSizePicker";
 import { RulesPanel } from "../components/RulesPanel";
 import { Stepper } from "../components/Stepper";
 import { INPUT_CLASS, Label, PillButton, UrgentNote } from "../components/brand/primitives";
@@ -66,6 +67,7 @@ export function SetupPage() {
 
   let categoryName = categorySlug;
   let categoryRoles: string[] = [];
+  let categoryItemCount: number | null = null;
   if (categories.status === "ready") {
     const match = categories.data.find((category) => category.slug === categorySlug);
     if (!match) {
@@ -77,6 +79,7 @@ export function SetupPage() {
     }
     categoryName = `${match.emoji} ${match.name}`;
     categoryRoles = match.roles;
+    categoryItemCount = match.itemCount;
   }
 
   function updateName(index: number, value: string) {
@@ -220,6 +223,14 @@ export function SetupPage() {
             <Stepper label="Budget" value={budget} min={5} max={50} format={(v) => `$${v}`} onChange={setBudget} />
             <Stepper label="Slots" value={slots} min={MIN_SLOTS} max={MAX_SLOTS} onChange={setSlots} />
             <p className="text-sm text-mist">You must always keep at least $1 for each empty slot, so you can't blow it all on one pick.</p>
+            <PoolSizePicker
+              poolSize={rules.poolSize}
+              playerCount={names.length + (isBotMode ? botCount : 0)}
+              slotCount={slots}
+              categorySize={categoryItemCount}
+              canEdit
+              onChange={(poolSize) => setRules({ ...rules, poolSize })}
+            />
             <RulesPanel settings={{ ...rules, slotCount: slots }} categoryRoles={categoryRoles} onChange={setRules} />
           </Card>
 

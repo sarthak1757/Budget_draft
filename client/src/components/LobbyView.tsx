@@ -18,6 +18,7 @@ import { DISTANCE, enterTransition, exitTransition, SPRING } from "../lib/motion
 import { isTouchDevice } from "../lib/useMediaQuery";
 import { Avatar } from "./Avatar";
 import { AvatarPicker } from "./AvatarPicker";
+import { PoolSizePicker } from "./PoolSizePicker";
 import { RulesPanel } from "./RulesPanel";
 import { Sheet } from "./Sheet";
 import { Stepper } from "./Stepper";
@@ -279,6 +280,15 @@ export function LobbyView({
               max={MAX_SLOTS}
               disabled={!isHost || busy}
               onChange={(value) => onChangeSettings({ ...settings, slotCount: value })}
+            />
+            <PoolSizePicker
+              poolSize={settings.poolSize}
+              playerCount={room.players.length}
+              slotCount={settings.slotCount}
+              categorySize={room.customItemCount ?? category?.itemCount ?? null}
+              canEdit={isHost}
+              disabled={busy}
+              onChange={(poolSize) => onChangeSettings({ ...settings, poolSize })}
             />
             <RulesPanel
               settings={settings}
