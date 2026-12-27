@@ -23,7 +23,7 @@
     "e2e": "npm run test:e2e -w e2e"
   },
   "devDependencies": {
-    "concurrently": "^10.0.7"
+    "concurrently": "^10.1.0"
   },
   "engines": {
     "node": ">=22.9"
