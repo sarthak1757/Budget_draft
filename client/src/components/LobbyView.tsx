@@ -157,7 +157,7 @@ export function LobbyView({
         {/* New players slide in; someone who leaves or is removed fades out
             and the rows below slide up into the gap. */}
         {/* Big Spy groups (up to 20) get two columns on wider screens and tighter rows. */}
-        <ul className={room.players.length > 8 ? "grid gap-3 sm:grid-cols-2" : "grid gap-4"}>
+        <ul className={room.players.length > 8 ? "grid grid-cols-1 gap-3 sm:grid-cols-2" : "grid grid-cols-1 gap-4"}>
           <AnimatePresence key={layoutReady ? "layout" : "plain"} initial={false} mode="popLayout">
             {room.players.map((player) => (
               <m.li
