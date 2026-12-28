@@ -2,9 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { HeroTitle } from "../components/brand/HeroTitle";
 import { Hairline, Label, PillLink } from "../components/brand/primitives";
-import { NameField } from "../components/NameField";
 import { PublicRoomsList } from "../components/PublicRoomsList";
-import { OnlineCounter, QuickPlayButtons, QuickPlayError, SearchingSheet, useOpenMatchedRoom } from "../components/QuickPlay";
+import { QuickPlayPanel, SearchingSheet, useOpenMatchedRoom } from "../components/QuickPlay";
 import { PageShell } from "../components/ui";
 import { HUB_GAMES } from "../lib/hubGames";
 import { getStoredName } from "../lib/playerStorage";
@@ -24,20 +23,15 @@ export function HubPage() {
         <p className="max-w-xl text-mist">Pick a game. Play it passed around one phone, or online with everyone on their own.</p>
       </section>
 
-      {/* Quick Play: play online with strangers, no room code. */}
-      <section aria-label="Quick Play" className="mt-10 grid gap-3 sm:max-w-sm">
-        <OnlineCounter />
-        <NameField value={nickname} onChange={setNickname} label="Nickname for Quick Play" />
-        <QuickPlayError />
-      </section>
+      <QuickPlayPanel nickname={nickname} onNickname={setNickname} />
 
       <nav aria-label="Games" className="mt-8">
         <ul className="grid gap-4 sm:grid-cols-2">
           {HUB_GAMES.map((game, index) => (
-            <li key={game.to} className="grid gap-3">
+            <li key={game.to}>
               <Link
                 to={game.to}
-                className="group grid h-full gap-5 rounded-[1.75rem] border border-mist/15 bg-ink-raised p-6 transition hover:-translate-y-0.5 hover:border-gold sm:p-8"
+                className="group grid h-full grid-rows-[auto_1fr_auto] gap-5 rounded-[1.75rem] border border-mist/15 bg-ink-raised p-6 transition hover:-translate-y-0.5 hover:border-gold sm:p-8"
               >
                 <span className="flex items-center justify-between">
                   <Label className="text-mist/80">{String(index + 1).padStart(2, "0")}</Label>
@@ -63,7 +57,6 @@ export function HubPage() {
                   </span>
                 </span>
               </Link>
-              <QuickPlayButtons game={game.gameType} nickname={nickname} />
             </li>
           ))}
         </ul>

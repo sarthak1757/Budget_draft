@@ -1,42 +1,74 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import type { GameType, QueueModeName, RoomSnapshot } from "@budget-draft/shared";
+import { HUB_GAMES } from "../lib/hubGames";
 import { roomPath } from "../lib/routes";
 import { MATCH_COUNTDOWN_SECONDS, useMatchmakingStore } from "../store/matchmakingStore";
-import { Label, UrgentNote } from "./brand/primitives";
+import { Label, PillButton, UrgentNote } from "./brand/primitives";
 import { Countdown } from "./Countdown";
+import { NameField } from "./NameField";
 import { Sheet } from "./Sheet";
-import { Button } from "./ui";
-
-// Quick Play: minimal controls (a full UI pass comes later).
+import { Button, Card } from "./ui";
 
 const MODES: Record<GameType, { mode: QueueModeName; label: string }[]> = {
   "budget-draft": [
-    { mode: "classic", label: "Quick Play: Classic" },
-    { mode: "auction", label: "Quick Play: Auction" },
+    { mode: "classic", label: "Classic" },
+    { mode: "auction", label: "Auction" },
   ],
   spy: [
-    { mode: "classic", label: "Quick Play: Classic" },
-    { mode: "speed", label: "Quick Play: Speed Round" },
+    { mode: "classic", label: "Classic" },
+    { mode: "speed", label: "Speed" },
   ],
 };
 
-// The Quick Play buttons under one game's card.
-export function QuickPlayButtons({ game, nickname }: { game: GameType; nickname: string }) {
+// Play online with strangers, no room code: a nickname, then one row of modes per game.
+export function QuickPlayPanel({ nickname, onNickname }: { nickname: string; onNickname: (nickname: string) => void }) {
   const joinQueue = useMatchmakingStore((state) => state.joinQueue);
   const searching = useMatchmakingStore((state) => state.searching);
+  const presence = useMatchmakingStore((state) => state.presence);
   return (
-    <div className="flex flex-wrap gap-2">
-      {MODES[game].map(({ mode, label }) => (
-        <Button key={mode} variant="secondary" disabled={searching !== null} onClick={() => void joinQueue(game, mode, nickname)}>
-          {label}
-        </Button>
-      ))}
-    </div>
+    <section aria-label="Quick Play" className="mt-10">
+      <Card className="grid gap-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 className="display-serif text-4xl text-ivory sm:text-5xl">Quick Play</h2>
+          {presence !== null && <Label>{presence.online} online</Label>}
+        </div>
+        <div className="sm:max-w-sm">
+          <NameField value={nickname} onChange={onNickname} label="Your nickname" />
+        </div>
+        <QuickPlayError />
+        <div className="grid gap-6 sm:grid-cols-2">
+          {HUB_GAMES.map(({ gameType, title }) => (
+            <div key={gameType} role="group" aria-label={`Quick Play ${title}`} className="grid content-start gap-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <span className="display-serif text-2xl text-ivory">{title}</span>
+                {presence !== null && (
+                  <span className="text-sm text-mist">
+                    {presence.games[gameType].online} online · {presence.games[gameType].inQueue} waiting
+                  </span>
+                )}
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {MODES[gameType].map(({ mode, label }) => (
+                  <PillButton
+                    key={mode}
+                    className="px-3"
+                    disabled={searching !== null}
+                    onClick={() => void joinQueue(gameType, mode, nickname)}
+                  >
+                    {label}
+                  </PillButton>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Card>
+    </section>
   );
 }
 
-export function QuickPlayError() {
+function QuickPlayError() {
   const error = useMatchmakingStore((state) => state.error);
   if (error === null) {
     return null;
@@ -100,21 +132,6 @@ export function PublicRoomCountdown({ room }: { room: RoomSnapshot }) {
       <span>Match found! Starting in</span>
       <Countdown deadline={room.publicRoom.startsAt} totalSeconds={MATCH_COUNTDOWN_SECONDS} label="Starting in" variant="compact" />
     </div>
-  );
-}
-
-// "N online", and per game how many are around and waiting.
-export function OnlineCounter() {
-  const presence = useMatchmakingStore((state) => state.presence);
-  if (presence === null) {
-    return null;
-  }
-  const { "budget-draft": budget, spy } = presence.games;
-  return (
-    <p className="text-mist" aria-live="polite">
-      {presence.online} online · Budget Draft: {budget.online} online, {budget.inQueue} in queue · Spy: {spy.online} online, {spy.inQueue}{" "}
-      in queue
-    </p>
   );
 }
 
