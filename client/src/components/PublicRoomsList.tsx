@@ -5,10 +5,10 @@ import { storeName } from "../lib/playerStorage";
 import { roomPath } from "../lib/routes";
 import { socket } from "../lib/socket";
 import { ensureConnected } from "../store/matchmakingStore";
-import { Label, UrgentNote } from "./brand/primitives";
-import { Button } from "./ui";
+import { UrgentNote } from "./brand/primitives";
+import { Button, Card, CardTitle } from "./ui";
 
-const MODE_LABELS: Record<MatchMode, string> = {
+export const MODE_LABELS: Record<MatchMode, string> = {
   "budget:classic": "Budget Draft · Classic",
   "budget:auction": "Budget Draft · Auction",
   "spy:classic": "Spy · Classic",
@@ -16,7 +16,6 @@ const MODE_LABELS: Record<MatchMode, string> = {
 };
 
 // The public Quick Play rooms, kept up to date while this is on screen.
-// Minimal on purpose: a full UI pass comes later.
 export function PublicRoomsList({ nickname }: { nickname: string }) {
   const [rooms, setRooms] = useState<PublicRoomInfo[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -57,36 +56,40 @@ export function PublicRoomsList({ nickname }: { nickname: string }) {
   }
 
   return (
-    <section aria-label="Public rooms" className="mt-10 grid gap-3">
-      <Label>Public rooms</Label>
-      {error !== null && (
-        <p role="alert">
-          <UrgentNote>{error}</UrgentNote>
-        </p>
-      )}
-      {rooms !== null && rooms.length === 0 && <p className="text-mist">No public games right now. Try Quick Play.</p>}
-      {rooms !== null && rooms.length > 0 && (
-        <ul className="grid gap-2">
-          {rooms.map((room) => (
-            <li key={room.id} className="flex flex-wrap items-center gap-3 text-ivory">
-              <span>{MODE_LABELS[room.mode]}</span>
-              <span className="text-mist">
-                {room.players}/{room.maxPlayers} · {room.status}
-              </span>
-              {room.status === "starting" && room.players < room.maxPlayers && (
-                <Button variant="secondary" onClick={() => open(room)}>
-                  Join
-                </Button>
-              )}
-              {room.status === "playing" && (
-                <Button variant="ghost" onClick={() => open(room)}>
-                  Watch
-                </Button>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+    <section aria-label="Public rooms" className="mt-4">
+      <Card className="grid gap-4">
+        <CardTitle>Public rooms</CardTitle>
+        {error !== null && (
+          <p role="alert">
+            <UrgentNote>{error}</UrgentNote>
+          </p>
+        )}
+        {rooms !== null && rooms.length === 0 && <p className="text-mist">No public games right now. Try Quick Play.</p>}
+        {rooms !== null && rooms.length > 0 && (
+          <ul className="grid gap-4">
+            {rooms.map((room) => (
+              <li key={room.id} className="flex min-h-11 items-center justify-between gap-4">
+                <span className="min-w-0">
+                  <span className="block text-ivory">{MODE_LABELS[room.mode]}</span>
+                  <span className="text-sm text-mist">
+                    {room.players}/{room.maxPlayers} players · {room.status}
+                  </span>
+                </span>
+                {room.status === "starting" && room.players < room.maxPlayers && (
+                  <Button variant="secondary" onClick={() => open(room)}>
+                    Join
+                  </Button>
+                )}
+                {room.status === "playing" && (
+                  <Button variant="ghost" onClick={() => open(room)}>
+                    Watch
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
     </section>
   );
 }

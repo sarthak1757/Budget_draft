@@ -7,8 +7,9 @@ import { MATCH_COUNTDOWN_SECONDS, useMatchmakingStore } from "../store/matchmaki
 import { Label, PillButton, UrgentNote } from "./brand/primitives";
 import { Countdown } from "./Countdown";
 import { NameField } from "./NameField";
+import { MODE_LABELS } from "./PublicRoomsList";
 import { Sheet } from "./Sheet";
-import { Button, Card } from "./ui";
+import { Button, Card, CardTitle } from "./ui";
 
 const MODES: Record<GameType, { mode: QueueModeName; label: string }[]> = {
   "budget-draft": [
@@ -90,9 +91,16 @@ export function SearchingSheet() {
     <Sheet open={searching !== null} onClose={() => void cancel()} title="Quick Play">
       {searching !== null && (
         <div className="grid gap-4">
-          <p className="text-ivory" aria-live="polite">
-            Searching… ({searching.inQueue} in queue)
-          </p>
+          <div className="flex items-center gap-4">
+            <span aria-hidden className="size-8 shrink-0 animate-spin rounded-full border-2 border-mist/15 border-t-gold" />
+            <div>
+              <p className="display-serif text-3xl text-ivory">Finding players…</p>
+              <p className="text-sm text-mist" aria-live="polite">
+                {MODE_LABELS[searching.mode]} · {searching.inQueue} waiting
+              </p>
+            </div>
+          </div>
+          <QuickPlayError />
           {botOffer && (
             <>
               <p>Nobody else yet. Start now with bots in the empty seats?</p>
@@ -128,10 +136,10 @@ export function PublicRoomCountdown({ room }: { room: RoomSnapshot }) {
   }
   // The compact timer: the full one says "Hurry" in its last 5 seconds, which is all of this one.
   return (
-    <div className="mb-6 flex items-baseline justify-between gap-4 text-ivory">
-      <span>Match found! Starting in</span>
+    <Card className="mb-6 flex items-baseline justify-between gap-4">
+      <span className="display-serif text-2xl text-ivory">Match found! Starting in</span>
       <Countdown deadline={room.publicRoom.startsAt} totalSeconds={MATCH_COUNTDOWN_SECONDS} label="Starting in" variant="compact" />
-    </div>
+    </Card>
   );
 }
 
@@ -150,31 +158,34 @@ export function VoteKickPanel({
     return null;
   }
   const others = room.players.filter((player) => player.id !== playerId && player.isBot !== true);
-  if (others.length === 0) {
+  // A kick takes two votes, so with one other person the server always refuses it.
+  if (others.length < 2) {
     return null;
   }
   return (
-    <section aria-label="Vote to kick" className="mt-6 grid gap-2">
-      <Label>Vote to kick</Label>
-      <ul className="grid gap-2">
-        {others.map((player) => {
-          const vote = room.publicRoom?.kickVotes.find((open) => open.targetId === player.id);
-          const voted = vote?.voterIds.includes(me.id) ?? false;
-          return (
-            <li key={player.id} className="flex flex-wrap items-center gap-3">
-              <span className="text-ivory">{player.name}</span>
-              {vote !== undefined && (
-                <span className="text-mist">
-                  {vote.voterIds.length}/{vote.needed} votes
-                </span>
-              )}
-              <Button variant="ghost" disabled={voted} onClick={() => onVote(player.id)}>
-                {voted ? "Voted" : "Vote kick"}
-              </Button>
-            </li>
-          );
-        })}
-      </ul>
+    <section aria-label="Vote to kick" className="mt-6">
+      <Card className="grid gap-4">
+        <CardTitle>Vote to kick</CardTitle>
+        <ul className="grid grid-cols-1 gap-2">
+          {others.map((player) => {
+            const vote = room.publicRoom?.kickVotes.find((open) => open.targetId === player.id);
+            const voted = vote?.voterIds.includes(me.id) ?? false;
+            return (
+              <li key={player.id} className="flex items-center gap-3">
+                <span className="min-w-0 flex-1 truncate text-ivory">{player.name}</span>
+                {vote !== undefined && (
+                  <span className="shrink-0 text-sm text-mist">
+                    {vote.voterIds.length}/{vote.needed} votes
+                  </span>
+                )}
+                <Button variant="secondary" className="shrink-0" disabled={voted} onClick={() => onVote(player.id)}>
+                  {voted ? "Voted" : "Vote kick"}
+                </Button>
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
     </section>
   );
 }
