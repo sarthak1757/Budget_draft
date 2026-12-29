@@ -30,7 +30,6 @@ const today = toDateKey(NOW);
 
 beforeAll(async () => {
   stopMongo = await startMemoryMongo();
-  await DailyResultModel.init(); // builds the unique index before the tests rely on it
 });
 
 afterAll(async () => {
