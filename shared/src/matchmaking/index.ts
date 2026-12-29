@@ -8,7 +8,6 @@ import { playerNameSchema } from "../schemas";
 // One queue per game and mode. A queue never mixes games or modes.
 export const MATCH_MODES = ["budget:classic", "budget:auction", "spy:classic", "spy:speed"] as const;
 export type MatchMode = (typeof MATCH_MODES)[number];
-export const matchModeSchema = z.enum(MATCH_MODES);
 
 // The mode part of a queue, as the client picks it.
 export const QUEUE_MODE_NAMES = ["classic", "auction", "speed"] as const;

@@ -12,9 +12,6 @@ export interface ApiError {
 }
 
 // POST /api/admin/categories/:slug/import
-export interface ImportItemsPayload {
-  csv: string;
-}
 export interface ImportItemsResponse {
   added: number;
   updated: number;

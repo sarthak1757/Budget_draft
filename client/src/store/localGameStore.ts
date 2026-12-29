@@ -51,7 +51,6 @@ interface LocalGameStore {
   vote: (targetId: string) => void;
   finishVoting: () => void;
   confirmHandoff: () => void;
-  clearError: () => void;
   markResultSubmitted: () => void;
   reset: () => void;
 }
@@ -166,8 +165,6 @@ export const useLocalGameStore = create<LocalGameStore>()(
           set({ deviceHolderId: whoNeedsDevice(game) });
         }
       },
-
-      clearError: () => set({ error: null }),
 
       markResultSubmitted: () => set({ resultSubmitted: true }),
 

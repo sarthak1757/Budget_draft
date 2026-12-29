@@ -71,7 +71,6 @@ interface SpySoloStore {
   aiStep: (random?: () => number) => void;
   timeUp: () => void; // Speed Round: your time ran out
   emergency: () => void; // you call the emergency meeting
-  clearError: () => void;
   resetScores: () => void;
   quit: () => void;
 }
@@ -234,7 +233,6 @@ export const useSpySoloStore = create<SpySoloStore>()(
           set(result.ok ? { ...advance(result.state), error: null } : { error: result.error });
         },
 
-        clearError: () => set({ error: null }),
         resetScores: () => set({ scoreboard: [], usedWords: [] }),
         quit: () => set({ game: null, error: null, customWords: null }),
       };

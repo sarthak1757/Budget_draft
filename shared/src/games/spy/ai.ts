@@ -282,16 +282,6 @@ function mostSuspicious(
   return top ? { id: top.id, score: top.score } : null;
 }
 
-export function chooseVoteTarget(
-  state: SpyGameState,
-  voterId: string,
-  reference: SpyWordEntry,
-  difficulty: SpyAiDifficulty,
-  random: () => number,
-): string | null {
-  return mostSuspicious(state, voterId, reference, difficulty, random)?.id ?? null;
-}
-
 // ---- Drivers: what an AI player does, from what it may know ----
 
 function givenClues(state: SpyGameState): string[] {

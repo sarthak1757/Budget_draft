@@ -74,7 +74,6 @@ interface OnlineStore {
   peek: () => Promise<void>;
   vote: (targetPlayerId: string) => Promise<void>;
   react: (emoji: ReactionPayload["emoji"]) => void;
-  clearActionError: () => void;
   spySettings: (settings: SpySettings) => Promise<void>;
   spyCustomWords: (words: CustomSpyWord[] | null) => Promise<boolean>; // true once the server accepted it
   spyClue: (text: string) => Promise<boolean>; // true once the server accepted it
@@ -409,6 +408,5 @@ export const useOnlineStore = create<OnlineStore>()((set, get) => {
     react: (emoji) => {
       socket.emit("reaction:send", { emoji }, () => undefined);
     },
-    clearActionError: () => set({ actionError: null }),
   };
 });

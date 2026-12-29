@@ -22,7 +22,6 @@ interface MatchmakingStore {
   joinQueue: (game: GameType, mode: QueueModeName, nickname: string) => Promise<void>;
   cancel: () => Promise<void>;
   acceptBots: () => Promise<void>;
-  clearError: () => void;
   clearMatch: () => void;
 }
 
@@ -119,7 +118,6 @@ export const useMatchmakingStore = create<MatchmakingStore>()((set, get) => {
       }
     },
 
-    clearError: () => set({ error: null }),
     clearMatch: () => set({ matched: null }),
   };
 });
