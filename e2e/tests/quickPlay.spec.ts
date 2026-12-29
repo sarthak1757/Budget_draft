@@ -9,6 +9,38 @@ async function search(page: Page, nickname: string, game: string, mode: string):
     .click();
 }
 
+test("two strangers are matched and the game deals on its own", async ({ browser }) => {
+  const contexts = await Promise.all([browser.newContext(), browser.newContext()]);
+  const [ann, bo] = await Promise.all(contexts.map((context) => context.newPage()));
+  if (!ann || !bo) {
+    throw new Error("Both pages should have opened");
+  }
+  for (const page of [ann, bo]) {
+    await prepare(page);
+    await page.goto("/");
+  }
+  await search(ann, "Ann", "Budget Draft", "Classic");
+  await expect(ann.getByText("Budget Draft · Classic · 1 waiting")).toBeVisible();
+  await search(bo, "Bo", "Budget Draft", "Classic");
+
+  for (const page of [ann, bo]) {
+    await expect(page.getByText("Match found!")).toBeVisible();
+    await expect(page).toHaveURL(/\/budget-draft\/room\/[A-Z0-9]{6}$/);
+  }
+  // The server refuses all of these in a Quick Play room, so nobody is offered them (Ann is the host).
+  // Counted once, not with toHaveCount: that would retry until the deal, when the whole lobby goes away.
+  await expect(ann.getByText("Room code")).toBeVisible();
+  expect(await ann.getByRole("button", { name: "Make private with a PIN" }).count()).toBe(0);
+  expect(await ann.getByRole("combobox").count()).toBe(0);
+  expect(await ann.getByRole("button", { name: "I'm ready" }).count()).toBe(0);
+  await expect(ann.getByText("Match found!")).toBeVisible();
+
+  for (const page of [ann, bo]) {
+    await expect(page.getByRole("button", { name: /^BUY/ })).toBeVisible({ timeout: 15_000 });
+  }
+  await Promise.all(contexts.map((context) => context.close()));
+});
+
 test("going back while searching leaves the queue", async ({ browser }) => {
   const contexts = await Promise.all([browser.newContext(), browser.newContext()]);
   const [gone, next] = await Promise.all(contexts.map((context) => context.newPage()));

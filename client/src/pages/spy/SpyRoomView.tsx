@@ -26,6 +26,8 @@ export function SpyRoomView({ room, playerId, busy, onLeave }: SpyRoomViewProps)
     return null;
   }
   const isHost = room.hostId !== null && room.hostId === playerId;
+  // A Quick Play room's settings are fixed: the server refuses changes, even the host's.
+  const canEdit = isHost && room.publicRoom === null;
   if (spy.game === null) {
     const connected = room.players.filter((player) => player.isConnected).length;
     return (
@@ -52,10 +54,10 @@ export function SpyRoomView({ room, playerId, busy, onLeave }: SpyRoomViewProps)
               onChange={(settings) => void store.spySettings(settings)}
               playerCount={connected}
               mode="online"
-              disabled={!isHost || busy}
+              disabled={!canEdit || busy}
               customWordCount={spy.customWordCount}
             />
-            {isHost && <CustomWordsField activeCount={spy.customWordCount} onApply={store.spyCustomWords} disabled={busy} />}
+            {canEdit && <CustomWordsField activeCount={spy.customWordCount} onApply={store.spyCustomWords} disabled={busy} />}
             {spy.scoreboard.length > 0 && (
               <div className="grid gap-2">
                 <Label>Scoreboard</Label>

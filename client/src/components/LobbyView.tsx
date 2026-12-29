@@ -75,6 +75,11 @@ export function LobbyView({
   const [copied, setCopied] = useState(false);
   const [showingLink, setShowingLink] = useState(false);
   const isHost = room.hostId !== null && room.hostId === playerId;
+  // Quick Play rooms have fixed settings, no PIN and no host kick: the server refuses all three.
+  const isQuickPlay = room.publicRoom !== null;
+  const canEdit = isHost && !isQuickPlay;
+  // The countdown deals on its own, so there's nothing to get ready for.
+  const countingDown = isQuickPlay && room.publicRoom?.startsAt !== null;
   const connected = room.players.filter((player) => player.isConnected);
   const connectedCount = connected.length;
   const readyCount = connected.filter((player) => player.isReady).length;
@@ -143,7 +148,7 @@ export function LobbyView({
           )}
           {!copied && !canShare && "Copy invite link"}
         </Button>
-        <RoomPinControl hasPin={room.hasPin} hostPin={hostPin} isHost={isHost} busy={busy} onSetPin={onSetPin} />
+        <RoomPinControl hasPin={room.hasPin} hostPin={hostPin} isHost={canEdit} busy={busy} onSetPin={onSetPin} />
       </Card>
       <Sheet open={showingLink} onClose={() => setShowingLink(false)} title="Invite link">
         <p className="text-mist">Copying is blocked here. Press and hold the link to copy it.</p>
@@ -170,6 +175,7 @@ export function LobbyView({
                 <LobbyPlayerRow
                   player={player}
                   isMe={player.id === playerId}
+                  showReady={!countingDown}
                   // The host can manage everyone else.
                   onManage={isHost && player.id !== playerId ? () => setManagingId(player.id) : null}
                 />
@@ -178,7 +184,11 @@ export function LobbyView({
           </AnimatePresence>
         </ul>
         {room.players.length < 2 && <p className="mt-4 text-sm text-mist">Waiting for at least one more player…</p>}
-        {isHost && room.players.length > 1 && <p className="text-sm text-mist">Tap a player to make them host or remove them.</p>}
+        {isHost && room.players.length > 1 && (
+          <p className="text-sm text-mist">
+            {isQuickPlay ? "Tap a player to make them host." : "Tap a player to make them host or remove them."}
+          </p>
+        )}
         {me && (
           <Button variant="secondary" className="w-full" onClick={() => setPickingAvatar(true)} disabled={busy}>
             <span className="mr-3 inline-flex align-middle">
@@ -212,18 +222,22 @@ export function LobbyView({
               <Crown size={16} strokeWidth={ICON_STROKE} className="mr-2 inline" aria-hidden />
               {managing.isConnected ? "Make host" : "Make host (offline)"}
             </Button>
-            <Button
-              variant="danger"
-              disabled={busy}
-              onClick={() => {
-                onKick(managing.id);
-                setManagingId(null);
-              }}
-            >
-              <UserX size={16} strokeWidth={ICON_STROKE} className="mr-2 inline" aria-hidden />
-              Remove from room
-            </Button>
-            <p className="text-sm text-mist">A removed player can't come back into this room.</p>
+            {!isQuickPlay && (
+              <>
+                <Button
+                  variant="danger"
+                  disabled={busy}
+                  onClick={() => {
+                    onKick(managing.id);
+                    setManagingId(null);
+                  }}
+                >
+                  <UserX size={16} strokeWidth={ICON_STROKE} className="mr-2 inline" aria-hidden />
+                  Remove from room
+                </Button>
+                <p className="text-sm text-mist">A removed player can't come back into this room.</p>
+              </>
+            )}
           </div>
         )}
       </Sheet>
@@ -231,7 +245,7 @@ export function LobbyView({
       <LobbyChat messages={room.chat} playerId={playerId} onSend={onChat} />
 
       <Card className="grid gap-5">
-        <CardTitle>Settings{!isHost && " · host decides"}</CardTitle>
+        <CardTitle>Settings{isQuickPlay ? " · set by Quick Play" : !isHost && " · host decides"}</CardTitle>
         {gameSettings ?? (
           <>
             {room.customItemCount !== null ? (
@@ -239,7 +253,7 @@ export function LobbyView({
                 <Label>Category</Label>
                 <span className="display-serif text-2xl text-ivory">Custom list · {room.customItemCount} items</span>
               </p>
-            ) : isHost ? (
+            ) : canEdit ? (
               <label className="flex items-center justify-between gap-4">
                 <Label>Category</Label>
                 <select
@@ -263,14 +277,14 @@ export function LobbyView({
                 </span>
               </p>
             )}
-            <SeriesPicker bestOf={room.bestOf} isHost={isHost} disabled={busy} onPick={onBestOf} />
+            <SeriesPicker bestOf={room.bestOf} isHost={canEdit} disabled={busy} onPick={onBestOf} />
             <Stepper
               label="Budget"
               value={settings.startingBudget}
               min={5}
               max={50}
               format={(v) => `$${v}`}
-              disabled={!isHost || busy}
+              disabled={!canEdit || busy}
               onChange={(value) => onChangeSettings({ ...settings, startingBudget: value })}
             />
             <Stepper
@@ -278,7 +292,7 @@ export function LobbyView({
               value={settings.slotCount}
               min={MIN_SLOTS}
               max={MAX_SLOTS}
-              disabled={!isHost || busy}
+              disabled={!canEdit || busy}
               onChange={(value) => onChangeSettings({ ...settings, slotCount: value })}
             />
             <PoolSizePicker
@@ -286,19 +300,19 @@ export function LobbyView({
               playerCount={room.players.length}
               slotCount={settings.slotCount}
               categorySize={room.customItemCount ?? category?.itemCount ?? null}
-              canEdit={isHost}
+              canEdit={canEdit}
               disabled={busy}
               onChange={(poolSize) => onChangeSettings({ ...settings, poolSize })}
             />
             <RulesPanel
               settings={settings}
               categoryRoles={category ? category.roles : []}
-              disabled={!isHost || busy}
+              disabled={!canEdit || busy}
               onChange={onChangeSettings}
             />
             <TimerSettings
               settings={settings}
-              isHost={isHost}
+              isHost={canEdit}
               disabled={busy}
               // Online rooms have no bots, so everyone here is a human voter.
               showVote={room.players.length >= MIN_HUMANS_FOR_VOTE}
@@ -308,25 +322,29 @@ export function LobbyView({
         )}
       </Card>
 
-      <PillButton
-        variant={iAmReady ? "secondary" : "primary"}
-        className="py-4 text-lg"
-        aria-pressed={iAmReady}
-        disabled={busy || me === undefined}
-        onClick={() => onReady(!iAmReady)}
-      >
-        {iAmReady ? "Not ready yet" : "I'm ready"}
-      </PillButton>
-      <p className="text-center" aria-live="polite">
-        <Label>
-          {readyCount} of {connectedCount} ready
-          {connectedCount >= minToStart && allReady && !isHost && " · waiting for the host to start…"}
-        </Label>
-      </p>
-      {isHost && (
-        <PillButton className="py-4 text-lg" disabled={busy || connectedCount < minToStart || !allReady} onClick={onStart}>
-          {allReady ? "Start game" : "Waiting for everyone to be ready"}
-        </PillButton>
+      {!countingDown && (
+        <>
+          <PillButton
+            variant={iAmReady ? "secondary" : "primary"}
+            className="py-4 text-lg"
+            aria-pressed={iAmReady}
+            disabled={busy || me === undefined}
+            onClick={() => onReady(!iAmReady)}
+          >
+            {iAmReady ? "Not ready yet" : "I'm ready"}
+          </PillButton>
+          <p className="text-center" aria-live="polite">
+            <Label>
+              {readyCount} of {connectedCount} ready
+              {connectedCount >= minToStart && allReady && !isHost && " · waiting for the host to start…"}
+            </Label>
+          </p>
+          {isHost && (
+            <PillButton className="py-4 text-lg" disabled={busy || connectedCount < minToStart || !allReady} onClick={onStart}>
+              {allReady ? "Start game" : "Waiting for everyone to be ready"}
+            </PillButton>
+          )}
+        </>
       )}
       <Button variant="ghost" onClick={onLeave}>
         Leave room
@@ -465,10 +483,11 @@ function SeriesPicker({
 interface LobbyPlayerRowProps {
   player: RoomSnapshot["players"][number];
   isMe: boolean;
+  showReady: boolean;
   onManage: (() => void) | null; // set for the host, on everyone else's row
 }
 
-function LobbyPlayerRow({ player, isMe, onManage }: LobbyPlayerRowProps) {
+function LobbyPlayerRow({ player, isMe, showReady, onManage }: LobbyPlayerRowProps) {
   const content = (
     <>
       <Avatar name={player.name} avatar={player.avatar} />
@@ -476,7 +495,7 @@ function LobbyPlayerRow({ player, isMe, onManage }: LobbyPlayerRowProps) {
       {isMe && <Label className="shrink-0 text-mist/80">You</Label>}
       {player.isHost && <Label className="shrink-0 text-gold">Host</Label>}
       <span className="ml-auto flex shrink-0 items-center gap-3">
-        {player.isReady ? (
+        {!showReady ? null : player.isReady ? (
           <Label className="flex items-center gap-1 text-gold">
             {/* The tick pops in when a player turns ready. */}
             <m.span
