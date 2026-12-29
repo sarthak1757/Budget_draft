@@ -87,6 +87,15 @@ export function SearchingSheet() {
   const cancel = useMatchmakingStore((state) => state.cancel);
   const botOffer = useMatchmakingStore((state) => state.botOffer);
   const acceptBots = useMatchmakingStore((state) => state.acceptBots);
+  // Leaving the page (the Back button) stops the search too, or they'd be matched into a game they never see.
+  useEffect(
+    () => () => {
+      if (useMatchmakingStore.getState().searching !== null) {
+        void cancel();
+      }
+    },
+    [cancel],
+  );
   return (
     <Sheet open={searching !== null} onClose={() => void cancel()} title="Quick Play">
       {searching !== null && (

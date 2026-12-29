@@ -443,8 +443,8 @@ shared state (for example Redis) and the Socket.io Redis adapter.
 **Queues.** There is one first-come-first-served queue per game and mode: `budget:classic`,
 `budget:auction`, `spy:classic` and `spy:speed`. A queue never mixes games or modes. A
 socket is in at most one queue at a time; joining another queue moves it, and it leaves the
-queue when it disconnects, joins a room, or sends `queue:leave`. Joining and leaving are
-rate-limited per socket (6 in 10 seconds). The rules are pure functions in
+queue when it disconnects, joins a room, or sends `queue:leave`. Joining is rate-limited
+per socket (6 in 10 seconds); leaving never is. The rules are pure functions in
 `server/src/matchmaking/queue.ts`, unit-tested on their own.
 
 **Matching.** After every join, the server first seats waiting players in a public room of

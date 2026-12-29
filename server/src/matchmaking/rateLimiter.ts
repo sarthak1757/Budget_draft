@@ -1,5 +1,5 @@
 // A sliding-window limit per key (a socket id): at most `actions` within
-// `windowMs`. Used for queue joins and leaves, so a script can't spin the
+// `windowMs`. Used for queue joins, so a script can't spin the
 // matchmaker by joining and leaving in a loop.
 export class RateLimiter {
   private hits = new Map<string, number[]>();

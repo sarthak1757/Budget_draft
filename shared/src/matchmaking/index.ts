@@ -46,7 +46,7 @@ export const SEAT_TAKEOVER_MS = 30_000; // a disconnected player's seat goes to 
 export const PRESENCE_INTERVAL_MS = 5_000; // "N online" is sent at most this often
 export const VOTE_KICK_MS = 60_000; // a vote-kick stays open this long, and the cooldown after it
 
-// Queue joins and leaves per socket: this many within the window.
+// Queue joins per socket: this many within the window.
 export const QUEUE_RATE_LIMIT = { actions: 6, windowMs: 10_000 };
 
 export const queueJoinSchema = z

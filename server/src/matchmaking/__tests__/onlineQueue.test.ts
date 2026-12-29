@@ -54,19 +54,17 @@ describe("Quick Play queue", () => {
     expect(noName.ok).toBe(false);
   });
 
-  it("rate-limits joining and leaving", async () => {
+  it("rate-limits joining, but never refuses to leave", async () => {
     const client = await harness.newClient();
-    const results: boolean[] = [];
-    for (let i = 0; i < 8; i++) {
-      const res =
-        i % 2 === 0
-          ? await client.emitWithAck("queue:join", { game: "spy", mode: "classic", nickname: "Spinner" })
-          : await client.emitWithAck("queue:leave");
-      results.push(res.ok);
+    const joins: boolean[] = [];
+    const leaves: boolean[] = [];
+    for (let i = 0; i < 7; i++) {
+      joins.push((await client.emitWithAck("queue:join", { game: "spy", mode: "classic", nickname: "Spinner" })).ok);
+      leaves.push((await client.emitWithAck("queue:leave")).ok);
     }
-    expect(results.slice(0, 6).every(Boolean)).toBe(true);
-    expect(results.slice(6)).toEqual([false, false]);
-    await client.emitWithAck("queue:leave");
+    expect(joins).toEqual([true, true, true, true, true, true, false]);
+    expect(leaves.every(Boolean)).toBe(true);
+    expect(harness.server.matchmaker.isQueued(client.id ?? "")).toBe(false);
   });
 
   it("leaves the queue when the socket joins a room", async () => {

@@ -12,7 +12,7 @@ const TOO_FAST = "Slow down! Wait a few seconds before trying again.";
 export function registerMatchmakingHandlers(socket: GameSocket, ctx: SocketContext): void {
   socket.on("queue:join", (payload, ack) => {
     const reply = safeAck<QueueStatus>(ack);
-    if (!ctx.matchmaker.allowAction(socket.id)) {
+    if (!ctx.matchmaker.allowJoin(socket.id)) {
       reply({ ok: false, error: TOO_FAST });
       return;
     }
@@ -41,10 +41,7 @@ export function registerMatchmakingHandlers(socket: GameSocket, ctx: SocketConte
 
   socket.on("queue:leave", (ack) => {
     const reply = safeAck<null>(ack);
-    if (!ctx.matchmaker.allowAction(socket.id)) {
-      reply({ ok: false, error: TOO_FAST });
-      return;
-    }
+    // Never refused: a refused Cancel would leave them queued, and then in a match.
     ctx.matchmaker.leave(socket.id);
     reply({ ok: true, data: null });
   });

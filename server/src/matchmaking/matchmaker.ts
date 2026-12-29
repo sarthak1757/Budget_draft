@@ -145,8 +145,8 @@ export class Matchmaker {
     return null;
   }
 
-  // Counts one join or leave. False when this socket is going too fast.
-  allowAction(socketId: string): boolean {
+  // Counts one join. False when this socket is going too fast.
+  allowJoin(socketId: string): boolean {
     return this.limiter.allow(socketId, this.deps.now());
   }
 
