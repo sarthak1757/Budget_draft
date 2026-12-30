@@ -63,3 +63,24 @@ test("going back while searching leaves the queue", async ({ browser }) => {
   await expect(next).toHaveURL(/\/$/);
   await Promise.all(contexts.map((context) => context.close()));
 });
+
+test("the public rooms error goes away once the server can be reached", async ({ page }) => {
+  // Until "serverUp" is set, the game connection goes to a port nobody listens on.
+  await page.addInitScript(() => {
+    const RealWebSocket = window.WebSocket;
+    window.WebSocket = class extends RealWebSocket {
+      constructor(url: string | URL, protocols?: string | string[]) {
+        super(document.documentElement.dataset.serverUp === "true" ? url : "ws://127.0.0.1:1", protocols);
+      }
+    };
+  });
+  await prepare(page);
+  await page.goto("/");
+  const rooms = page.getByRole("region", { name: "Public rooms" });
+  await expect(rooms.getByRole("alert")).toContainText("Can't reach the game server");
+  await page.evaluate(() => {
+    document.documentElement.dataset.serverUp = "true";
+  });
+  await expect(rooms.getByText("No public games right now", { exact: false })).toBeVisible({ timeout: 15_000 });
+  await expect(rooms.getByRole("alert")).toBeHidden();
+});

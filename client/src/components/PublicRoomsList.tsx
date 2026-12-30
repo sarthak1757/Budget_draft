@@ -28,7 +28,10 @@ export function PublicRoomsList({ nickname }: { nickname: string }) {
     // A reconnect starts a fresh socket on the server: watch again.
     const watch = () => {
       void socket.emitWithAck("rooms:watch").then((response) => {
-        if (active && response.ok) setRooms(response.data);
+        if (active && response.ok) {
+          setRooms(response.data);
+          setError(null); // back in touch: "can't reach the server" is no longer true
+        }
       });
     };
     socket.on("connect", watch);
