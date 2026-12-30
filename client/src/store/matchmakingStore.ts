@@ -14,6 +14,7 @@ import { useOnlineStore } from "./onlineStore";
 // Quick Play: waiting in a public matchmaking queue.
 
 interface MatchmakingStore {
+  joining: boolean; // asked for a seat in the queue, no answer yet
   searching: { mode: MatchMode; inQueue: number } | null;
   matched: MatchFound | null; // a seat was found: the page opens the room
   botOffer: boolean; // waited a while: the server offers to fill the game with bots
@@ -58,7 +59,7 @@ export const useMatchmakingStore = create<MatchmakingStore>()((set, get) => {
   // page sends room:join with this id and lands back in the same seat.
   socket.on("match:found", (match) => {
     storePlayerId(match.code, match.playerId);
-    set({ searching: null, matched: match, botOffer: false });
+    set({ joining: false, searching: null, matched: match, botOffer: false });
   });
   socket.on("presence", (presence) => set({ presence }));
   socket.on("queue:botOffer", (offer) => {
@@ -74,6 +75,7 @@ export const useMatchmakingStore = create<MatchmakingStore>()((set, get) => {
   });
 
   return {
+    joining: false,
     searching: null,
     matched: null,
     botOffer: false,
@@ -81,14 +83,24 @@ export const useMatchmakingStore = create<MatchmakingStore>()((set, get) => {
     error: null,
 
     joinQueue: async (game, mode, nickname) => {
-      set({ error: null, botOffer: false });
+      // A second tap would reach the server as a new search, and pull them out of the match the first one found.
+      if (get().joining) {
+        return;
+      }
+      set({ joining: true, error: null, botOffer: false });
       try {
         // Still seated in an old room? Leave it first (that also closes the socket).
         if (useOnlineStore.getState().code !== null) {
           await useOnlineStore.getState().leaveRoom();
         }
         await ensureConnected();
+        if (!get().joining) {
+          return; // cancelled while connecting
+        }
         const response = await socket.emitWithAck("queue:join", { game, mode, nickname });
+        if (!get().joining) {
+          return; // cancelled, or already matched
+        }
         if (response.ok) {
           storeName(nickname.trim());
           set({ searching: response.data });
@@ -97,11 +109,13 @@ export const useMatchmakingStore = create<MatchmakingStore>()((set, get) => {
         }
       } catch {
         set({ error: "Can't reach the game server. Check your connection and try again." });
+      } finally {
+        set({ joining: false });
       }
     },
 
     cancel: async () => {
-      set({ searching: null, botOffer: false });
+      set({ joining: false, searching: null, botOffer: false });
       if (socket.connected) {
         await socket.emitWithAck("queue:leave").catch(() => undefined);
       }

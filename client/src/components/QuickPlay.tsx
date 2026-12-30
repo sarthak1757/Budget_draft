@@ -25,7 +25,7 @@ const MODES: Record<GameType, { mode: QueueModeName; label: string }[]> = {
 // Play online with strangers, no room code: a nickname, then one row of modes per game.
 export function QuickPlayPanel({ nickname, onNickname }: { nickname: string; onNickname: (nickname: string) => void }) {
   const joinQueue = useMatchmakingStore((state) => state.joinQueue);
-  const searching = useMatchmakingStore((state) => state.searching);
+  const busy = useMatchmakingStore((state) => state.joining || state.searching !== null);
   const presence = useMatchmakingStore((state) => state.presence);
   return (
     <section aria-label="Quick Play" className="mt-10">
@@ -51,12 +51,7 @@ export function QuickPlayPanel({ nickname, onNickname }: { nickname: string; onN
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {MODES[gameType].map(({ mode, label }) => (
-                  <PillButton
-                    key={mode}
-                    className="px-3"
-                    disabled={searching !== null}
-                    onClick={() => void joinQueue(gameType, mode, nickname)}
-                  >
+                  <PillButton key={mode} className="px-3" disabled={busy} onClick={() => void joinQueue(gameType, mode, nickname)}>
                     {label}
                   </PillButton>
                 ))}
@@ -90,7 +85,8 @@ export function SearchingSheet() {
   // Leaving the page (the Back button) stops the search too, or they'd be matched into a game they never see.
   useEffect(
     () => () => {
-      if (useMatchmakingStore.getState().searching !== null) {
+      const { joining, searching } = useMatchmakingStore.getState();
+      if (joining || searching !== null) {
         void cancel();
       }
     },
